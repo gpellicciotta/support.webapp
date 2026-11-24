@@ -28,7 +28,7 @@ See [validation-proof.md](T0309-add-podium-app-icon-for-hiscores-across-all/vali
 - [x] **[Verify]**    Run icon tests and confirm red-phase failures before changing generator code.
 - [x] **[Implement]** Add the podium `hiscores` glyph, regenerate all four icon styles, and update gallery.
 - [x] **[Visual]**    Capture and inspect `app-icon-gallery.html` screenshots in light and dark themes.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` to verify unit, browser, and lint checks.
+- [x] **[Verify]**    Run `python scripts/devops.py check` to verify unit, browser, and lint checks.
 - [x] **[Doc]**       Update `CHANGELOG.md` and `docs/specs/app-icons.md` if needed.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
@@ -61,4 +61,10 @@ See [validation-proof.md](T0309-add-podium-app-icon-for-hiscores-across-all/vali
 
 - [2026-11-24] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-11-24] **[Verify]**
+  Full check passed. Python passed 65 tests, Vitest passed 2622, and Playwright passed 1158. Integration and package validation passed.
+
+- [2026-11-24] **[Review]**
+  The first independent review timed out while running its own full suite. Retried after recording the completed full check.
 

@@ -130,3 +130,42 @@ Running 4 tests using 4 workers
   4 passed (4.6s)
 ```
 
+
+`python scripts/devops.py check` (exit 0)
+
+```text
+[... 2 lines omitted ...]
+All 28 markdown files passed linting.
+[... 2 lines omitted ...]
+All checks passed!
+[... 2 lines omitted ...]
+9 files already formatted
+[... 19 lines omitted ...]
+======================== 65 passed, 1 skipped in 5.43s ========================
+[... 3 lines omitted ...]
+> vitest run
+[... 1 lines omitted ...]
+ Test Files  63 passed (63)
+      Tests  2622 passed (2622)
+[... 1316 lines omitted ...]
+  50 skipped
+  1158 passed (10.4m)
+Command: "C:\Program Files\nodejs\npm.CMD" run test:integration
+[... 1 lines omitted ...]
+> @gpellicciotta/support.webapp@0.5.1-pre test:integration
+> vitest run --config vitest.integration.config.js
+[... 1 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+[... 2 lines omitted ...]
+Command: "C:\Program Files\nodejs\npm.CMD" pack --dry-run
+[... 150 lines omitted ...]
+npm notice name: @gpellicciotta/support.webapp
+npm notice version: 0.5.1-pre
+npm notice filename: gpellicciotta-support.webapp-0.5.1-pre.tgz
+[... 4 lines omitted ...]
+npm notice total files: 141
+[... 1 lines omitted ...]
+gpellicciotta-support.webapp-0.5.1-pre.tgz
+```
+
