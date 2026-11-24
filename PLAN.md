@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-*(Currently no tasks)*
+- [x] T0309 Add podium app icon for Hiscores across all four styles and update gallery.
 
 ## Backlog
 *(Currently no tasks)*
