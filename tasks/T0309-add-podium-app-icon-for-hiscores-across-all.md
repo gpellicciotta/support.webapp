@@ -1,0 +1,64 @@
+---
+id: T0309
+owner: "@codex"
+needs: []
+branch: —
+worktree: —
+status: active
+started_at: "2026-11-24T10:51:36Z"
+ended_at: —
+review: agent
+preview: none
+protocol: standard
+review_status: pending
+review_round: 1
+review_requested_at: "2026-11-24T10:56:28Z"
+---
+# T0309: Add podium app icon for Hiscores across all four styles and update gallery
+
+## Goals
+Add a `hiscores` podium app icon glyph to `scripts/generate-app-icons.py` and generate all four hexagon styles.
+Update `src/demo/app-icon-gallery.html` and Playwright checks to cover the new icon.
+See [technical-spec.md](T0309-add-podium-app-icon-for-hiscores-across-all/technical-spec.md).
+See [validation-proof.md](T0309-add-podium-app-icon-for-hiscores-across-all/validation-proof.md) for the gallery captures and test output.
+
+## Task Execution Steps
+- [x] **[Read]**      Inspect `scripts/generate-app-icons.py`, `src/demo/app-icon-gallery.html`, and icon tests.
+- [x] **[Implement]** Add failing test expectations for the `hiscores` icon in pytest and Playwright specs.
+- [x] **[Verify]**    Run icon tests and confirm red-phase failures before changing generator code.
+- [x] **[Implement]** Add the podium `hiscores` glyph, regenerate all four icon styles, and update gallery.
+- [x] **[Visual]**    Capture and inspect `app-icon-gallery.html` screenshots in light and dark themes.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` to verify unit, browser, and lint checks.
+- [x] **[Doc]**       Update `CHANGELOG.md` and `docs/specs/app-icons.md` if needed.
+- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+
+## Execution Log
+- [2026-11-24] **[Doc]**
+  Companion task file scaffolded at task creation.
+
+- [2026-11-24] **[Implement]**
+  Ran the icon generator in execution session 54008 (PID 22256).
+  - python scripts/generate-app-icons.py.
+
+- [2026-11-24] **[Doc]**
+  Recorded the Hiscores icon in the changelog. The existing icon guide already covers adoption and all renditions.
+
+- [2026-11-24] **[Visual]**
+  Inspected before and after captures at 1440 px and 390 px in both themes, plus the rendered 16 px PNGs.
+
+- [2026-11-24] **[Verify]**
+  Ran the full check in execution session 73572 (PID 17724).
+  - python scripts/devops.py check.
+
+- [2026-11-24] **[Read]**
+  Matched the existing glyph registry, fit map, rendition writer, and gallery structure.
+
+- [2026-11-24] **[Verify]**
+  Confirmed four Python failures for the missing icon registration and one browser failure for missing gallery previews.
+
+- [2026-11-24] **[Implement]**
+  Generated 56 Hiscores assets across four styles. Existing icon files matched byte for byte.
+
+- [2026-11-24] **[Review]**
+  Round 1 requested (mode: agent).
+
