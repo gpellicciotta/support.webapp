@@ -70,10 +70,10 @@ Other looks may omit them; each present token must pass ownership, resolution, a
 - `--icon-stroke-thin`: `1`, the existing thin icon stroke.
 - `--color-status-in-progress`: the existing sky-600 and sky-400 theme pair.
 - `--color-status-completed`: the existing green-700 and green-400 theme pair.
-- `--color-status-cancelled`: the existing danger role alias.
+- `--color-status-cancelled`: the muted text role alias, gray, since red and orange mark failure and danger.
 
 The contract marks status roles with `status: true`, enabling contrast and distinctness checks in every look that provides them.
-Its `distinctFrom` metadata preserves the in-progress role's minimum RGB distance of 60 from primary.
+Its `distinctFrom` metadata keeps a minimum RGB distance of 60: in progress from primary, and cancelled from danger.
 The static checks read these fields without naming a look.
 
 ## App-only tokens

@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.5.2-pre
+- Looks: Drew `--color-status-cancelled` gray as the muted text color in the neutral and template looks, instead of the danger color.
+- Tokens: Required [contract.json](src/contract.json) `--color-status-cancelled` to stay at least 60 apart from `--color-danger`.
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.
