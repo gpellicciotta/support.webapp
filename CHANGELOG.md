@@ -9,7 +9,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## v0.6.0-pre
+## v0.6.0 [released: 2026-12-03]
 - Looks: Drew `--color-status-cancelled` gray as the muted text color in the neutral and template looks, instead of the danger color.
 - Tokens: Required [contract.json](src/contract.json) `--color-status-cancelled` to stay at least 60 apart from `--color-danger`.
 
