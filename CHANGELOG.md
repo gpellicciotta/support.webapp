@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.6.1-pre
+- DevEx: Capped Playwright at two workers (override with `PW_WORKERS`) and kept integration tests serial under `VITEST_MAX_WORKERS`.
+- Template: Capped Playwright at two workers per run in generated apps; override with `PW_WORKERS`.
 
 ## v0.6.0 [released: 2026-12-03]
 - Looks: Drew `--color-status-cancelled` gray as the muted text color in the neutral and template looks, instead of the danger color.
