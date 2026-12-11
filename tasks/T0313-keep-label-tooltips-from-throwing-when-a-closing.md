@@ -4,9 +4,9 @@ owner: "@claude-code"
 needs: []
 branch: —
 worktree: —
-status: active
+status: completed
 started_at: "2026-12-11T11:00:37Z"
-ended_at: —
+ended_at: "2026-12-11T11:43:54Z"
 review: agent
 preview: none
 protocol: standard
@@ -15,6 +15,7 @@ review_round: 1
 review_requested_at: "2026-12-11T11:22:48Z"
 reviewed_by: "@codex"
 review_session: codex-20261211-19b0b1
+completion-commit: 12251476aa6d6cff1cc05fac7d581356835320d0
 ---
 # T0313: Keep label tooltips from throwing when a closing popover returns focus to an icon-button trigger
 
@@ -61,4 +62,7 @@ Size estimate: 2 files, 60 lines
 
 - [2026-12-11] **[Review]**
   Codex approved round 1 with no defects; findings in review-findings-1.md.
+
+- [2026-12-11] **[Complete]**
+  Task completed successfully.
 
