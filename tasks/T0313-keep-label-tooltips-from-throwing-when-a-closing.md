@@ -10,9 +10,11 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-11T11:22:48Z"
+reviewed_by: "@codex"
+review_session: codex-20261211-19b0b1
 ---
 # T0313: Keep label tooltips from throwing when a closing popover returns focus to an icon-button trigger
 
@@ -38,7 +40,7 @@ Size estimate: 2 files, 60 lines
 - [x] **[Implement]** Retry showPopover after the running hide in both tooltip kinds.
 - [x] **[Verify]**    Run the tooltip, popover, and menu e2e tests and the full checks.
 - [x] **[Doc]**       Update CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-11] **[Doc]**
@@ -52,4 +54,11 @@ Size estimate: 2 files, 60 lines
 
 - [2026-12-11] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-11] **[Review]**
+  Round 1 approved by @codex: [Decided]** Approved.
+  - Findings: [review-findings-1.md](T0313-keep-label-tooltips-from-throwing-when-a-closing/review-findings-1.md).
+
+- [2026-12-11] **[Review]**
+  Codex approved round 1 with no defects; findings in review-findings-1.md.
 
