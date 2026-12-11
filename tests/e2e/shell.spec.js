@@ -358,6 +358,42 @@ test('the page scroll mode keeps the sidebar and side panel in view between the 
     expect(problems).toEqual([]);
 });
 
+for (const scroll of ['page', 'main']) {
+    test(`a linked element in the ${scroll} scroll mode lands below the top bar and shows the target highlight`, async ({ page }) => {
+        const problems = await openDemo(page, demos[0].path);
+        await page.evaluate((mode) => {
+            document.body.classList.replace('app--scroll-main', `app--scroll-${mode}`);
+            const main = document.querySelector('.app__main');
+            const filler = () => Object.assign(document.createElement('div'), { className: 'shell-test-filler', style: 'block-size: 1500px' });
+            const line = Object.assign(document.createElement('p'), { id: 'linked-line', textContent: 'Linked line' });
+            main.append(filler(), line, filler());
+        }, scroll);
+        const line = page.locator('#linked-line');
+        const clearOfTopBar = async () => {
+            // The page scrolls under the sticky top bar; the main area scrolls inside its own box below the bars.
+            const top = await areaBox(page, 'top-bar');
+            const floor = scroll === 'page' ? top.y + top.height : (await areaBox(page, 'main')).y;
+            const box = await line.boundingBox();
+            expect(box.y).toBeGreaterThanOrEqual(floor - 1);
+            expect(box.y).toBeLessThan(floor + 64);
+        };
+        await page.evaluate(() => {
+            location.hash = '#linked-line';
+        });
+        await clearOfTopBar();
+        const unmarked = await page.evaluate(() => getComputedStyle(document.querySelector('.app__main')).backgroundColor);
+        await expect(line).not.toHaveCSS('background-color', unmarked);
+        await expect(line).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await page.evaluate(() => {
+            window.scrollTo(0, 0);
+            document.querySelector('.app__main').scrollTop = 0;
+            document.getElementById('linked-line').scrollIntoView();
+        });
+        await clearOfTopBar();
+        expect(problems).toEqual([]);
+    });
+}
+
 for (const demo of demos.filter(({ areas }) => areas.includes('sidebar'))) {
     test(`${demo.name} cycles its sidebar through open, rail, and hidden from the nav toggle`, async ({ page }) => {
         const { width } = page.viewportSize();

@@ -579,6 +579,9 @@ Layout rules:
 - Media queries cannot read custom properties, so 64rem is a constant; components use container queries instead.
 - `app--scroll-main`, the default without a scroll class, makes the main area the scroll container between the bars.
 - `app--scroll-page` scrolls the document; the top bar, the action bar, and the bottom bar stick.
+- A hash link or `scrollIntoView()` lands an element with an `id` in the main area a `--space-2` gap clear of the bars.
+- The linked `:target` shows the selected ground, spread `--space-1` past its box, or a Highlight outline in forced colors.
+- A router that scrolls without changing the hash marks its own target, since `:target` follows the URL only.
 - `app--width-reading`, `app--width-narrow`, and `app--width-content` center the top bar, banners, main area, and action bar.
 - The top bar's first and last icon buttons reach outward by their glyph inset, so the glyphs align with content text.
 - With a sidebar in the wide layout, the top bar starts on the sidebar's glyph column instead.
