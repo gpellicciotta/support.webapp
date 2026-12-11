@@ -32,7 +32,7 @@ Size estimate: 2 files, 60 lines
 ## Task Execution Steps
 - [x] **[Implement]** Add an e2e test that keyboard-closes a popover with an icon-button trigger.
 - [x] **[Verify]**    Prove the test fails with InvalidStateError before the fix.
-- [ ] **[Implement]** Retry showPopover after the running hide in both tooltip kinds.
+- [x] **[Implement]** Retry showPopover after the running hide in both tooltip kinds.
 - [ ] **[Verify]**    Run the tooltip, popover, and menu e2e tests and the full checks.
 - [ ] **[Doc]**       Update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
