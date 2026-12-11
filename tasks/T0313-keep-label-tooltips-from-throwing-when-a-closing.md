@@ -40,3 +40,10 @@ Size estimate: 2 files, 60 lines
 ## Execution Log
 - [2026-12-11] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-11] **[Verify]**
+  Reproduced the InvalidStateError in two new e2e tests, then fixed both tooltip kinds; tooltip, popover, menu e2e and full checks pass.
+  - Files touched: 2.
+  - Lines touched: 63.
+  - Reopenings: 0.
+
