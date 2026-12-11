@@ -1,11 +1,11 @@
 ---
 id: T0313
-owner: ~
+owner: "@claude-code"
 needs: []
 branch: —
 worktree: —
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-11T11:00:37Z"
 ended_at: —
 review: agent
 preview: none
@@ -14,12 +14,27 @@ protocol: standard
 # T0313: Keep label tooltips from throwing when a closing popover returns focus to an icon-button trigger
 
 ## Goals
-Keep label tooltips from throwing when a closing popover returns focus to an icon-button trigger.
+A keyboard-closed popover hides its panel, and Chromium moves focus back to the trigger during that hide.
+The label tooltip's `focusin` then calls `showPopover()` mid-hide, which throws `InvalidStateError` and leaves the label hidden.
+Make `attachLabelTooltips` and `attachTooltip` wait for the running show or hide to finish, then show the tooltip.
+The todos webapp found this in its T0441, and the user chose this upstream fix and a 0.6.1 release.
+Completion check: `npx playwright test tests/e2e/tooltip.spec.js` passes with no page errors.
+Size estimate: 2 files, 60 lines
+
+### Declared Files
+- src/js/tooltip.js
+- tests/e2e/tooltip.spec.js
+
+### Tests
+- Unit: none (jsdom has no popover top layer, so the error cannot occur there)
+- Integration: keyboard-close an icon-button menu, then expect no page errors and a visible label tooltip.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0313.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Implement]** Add an e2e test that keyboard-closes a popover with an icon-button trigger.
+- [ ] **[Verify]**    Prove the test fails with InvalidStateError before the fix.
+- [ ] **[Implement]** Retry showPopover after the running hide in both tooltip kinds.
+- [ ] **[Verify]**    Run the tooltip, popover, and menu e2e tests and the full checks.
+- [ ] **[Doc]**       Update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
