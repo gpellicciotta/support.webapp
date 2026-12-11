@@ -10,6 +10,9 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-11T11:22:48Z"
 ---
 # T0313: Keep label tooltips from throwing when a closing popover returns focus to an icon-button trigger
 
@@ -44,6 +47,9 @@ Size estimate: 2 files, 60 lines
 - [2026-12-11] **[Verify]**
   Reproduced the InvalidStateError in two new e2e tests, then fixed both tooltip kinds; tooltip, popover, menu e2e and full checks pass.
   - Files touched: 2.
-  - Lines touched: 63.
+  - Lines touched: 72.
   - Reopenings: 0.
+
+- [2026-12-11] **[Review]**
+  Round 1 requested (mode: agent).
 
