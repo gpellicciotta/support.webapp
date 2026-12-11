@@ -101,6 +101,38 @@ for (const missing of ['showPopover', 'hidePopover', 'both']) {
     });
 }
 
+for (const kind of ['label', 'description']) {
+    test(`${kind} tooltip shows when a keyboard-closed popover returns focus to its trigger`, async ({ page }) => {
+        const problems = await openGallery(page);
+        await page.evaluate(async tooltipKind => {
+            const { attachPopover } = await import('/js/popover.js');
+            const { attachLabelTooltips, createTooltip } = await import('/js/tooltip.js');
+            const root = document.createElement('div');
+            root.innerHTML = '<button type="button" class="icon-button" id="popover-tip-trigger" aria-label="More actions">⋮</button>'
+                + '<div id="popover-tip-panel"><button type="button">First action</button></div>';
+            document.body.prepend(root);
+            const trigger = root.querySelector('#popover-tip-trigger');
+            attachPopover(trigger, root.querySelector('#popover-tip-panel'));
+            const tooltip = tooltipKind === 'label'
+                ? attachLabelTooltips(root)
+                : createTooltip(document, { trigger, text: 'Opens the actions menu.' });
+            tooltip.element.id = 'popover-tip';
+        }, kind);
+        const trigger = page.locator('#popover-tip-trigger');
+        const tip = page.locator('#popover-tip');
+        await trigger.focus();
+        await page.keyboard.press('Escape');
+        await expect(tip).toBeHidden();
+        await page.keyboard.press('Enter');
+        await expect(page.getByRole('button', { name: 'First action' })).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(trigger).toBeFocused();
+        expect(problems).toEqual([]);
+        await expect(tip).toBeVisible();
+        expect(await tip.evaluate(element => element.matches(':popover-open'))).toBe(true);
+    });
+}
+
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
     test('authored description remains readable', async ({ page }) => {

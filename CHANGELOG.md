@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.6.1-pre
+- Components: Made [tooltip.js](src/js/tooltip.js) show a tooltip once a running popover show or hide ends, instead of throwing when a closing menu refocuses its trigger.
 - DevEx: Capped Playwright at two workers (override with `PW_WORKERS`) and kept integration tests serial under `VITEST_MAX_WORKERS`.
 - Template: Capped Playwright at two workers per run in generated apps; override with `PW_WORKERS`.
 
