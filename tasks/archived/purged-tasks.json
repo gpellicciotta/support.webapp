@@ -30,5 +30,13 @@
   "T0305": {
     "description": "Prevent touching borders on gallery status bars and action rows.",
     "purged_at": "2026-11-24"
+  },
+  "T0311": {
+    "description": "Offset anchor scrolling by the fixed shell header height and highlight the target, so linked lines stay visible.",
+    "purged_at": "2026-12-11"
+  },
+  "T0312": {
+    "description": "Stop the shell registering service-worker.mjs unless the app serves one, avoiding a 404 on every page load.",
+    "purged_at": "2026-12-11"
   }
 }

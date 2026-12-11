@@ -1,8 +1,8 @@
 ## Walkthrough & Validation
-- [tooltip.js](../../../src/js/tooltip.js) adds `showPopoverWhenFree`.
+- [tooltip.js](../../../../src/js/tooltip.js) adds `showPopoverWhenFree`.
   On `InvalidStateError` it retries on the next task, if the tooltip is still wanted and connected.
 - `attachTooltip` and `attachLabelTooltips` show through it, then place the tooltip once it shows.
-- [tooltip.spec.js](../../../tests/e2e/tooltip.spec.js) keyboard-closes a popover from an icon-button trigger, for each tooltip kind.
+- [tooltip.spec.js](../../../../tests/e2e/tooltip.spec.js) keyboard-closes a popover from an icon-button trigger, for each tooltip kind.
 
 ### Before the fix
 ```text
