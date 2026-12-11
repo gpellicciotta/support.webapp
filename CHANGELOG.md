@@ -9,6 +9,8 @@ All notable changes to this project are documented here.
 
 ---
 
+## v0.6.2-pre
+
 ## v0.6.1 [released: 2026-12-11]
 - Shell: Landed hash-linked and `scrollIntoView()` targets clear of the sticky page-scroll top bar, and marked the `:target` with the selected ground.
 - Components: Made [tooltip.js](src/js/tooltip.js) show a tooltip once a running popover show or hide ends, instead of throwing when a closing menu refocuses its trigger.
