@@ -34,7 +34,7 @@ Size estimate: 2 files, 60 lines
 - [x] **[Verify]**    Prove the test fails with InvalidStateError before the fix.
 - [x] **[Implement]** Retry showPopover after the running hide in both tooltip kinds.
 - [x] **[Verify]**    Run the tooltip, popover, and menu e2e tests and the full checks.
-- [ ] **[Doc]**       Update CHANGELOG.md.
+- [x] **[Doc]**       Update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
