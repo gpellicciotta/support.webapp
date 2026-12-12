@@ -7,21 +7,29 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: different-agent
 preview: none
 protocol: standard
 ---
 # T0314: Expose the field text inset as a public token so message lines outside a field wrapper align with control text
 
 ## Goals
-Expose the field text inset as a public token so message lines outside a field wrapper align with control text.
+Add a public contract token for the inline text inset of field controls, and make `field.css` derive its private inset from it.
+Document how an app aligns a hint, error, counter, or status line that sits outside a `.field` wrapper.
+See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-spec.md).
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0314.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read field.css message inset rules, contract.json, ADR-0001, and naming.md.
+- [ ] **[Implement]** Write failing contract and gallery tests for the token and an outside-wrapper error line.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Add the token to base and contract.json, and derive the private field inset from it.
+- [ ] **[Verify]**    Run lint, unit tests, and the field browser tests until all pass.
+- [ ] **[Doc]**       Update the visual style guide, gallery, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-12] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-12] **[Doc]**
+  Specified at the owner's request after a todos.webapp review found a misaligned food unit error.

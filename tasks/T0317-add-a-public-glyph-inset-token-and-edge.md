@@ -7,21 +7,27 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: different-agent
 preview: none
 protocol: standard
 ---
 # T0317: Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell
 
 ## Goals
-Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell.
+Add a public contract token for the gap between an icon button's touch target and its glyph.
+Add an `.icon-button` edge modifier that pulls a start or end button outward by that gap, as the shell does for top bar buttons.
+Make shell.css use the public token.
+See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-spec.md).
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0317.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read shell.css glyph inset rules, icon-button.css, contract.json, and naming.md.
+- [ ] **[Implement]** Write failing browser tests for edge-aligned icon button glyphs at 390 and 1440 px.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Add the token and the modifier, and switch shell.css to the token.
+- [ ] **[Verify]**    Run lint, unit tests, and the icon button and shell browser tests until all pass.
+- [ ] **[Doc]**       Update the gallery, the visual style guide, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-12] **[Doc]**
-  Companion task file scaffolded at task creation.
+  Specified at the owner's request from an audit of the todos.webapp layout and alignment rules.

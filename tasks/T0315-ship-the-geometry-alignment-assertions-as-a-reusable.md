@@ -7,21 +7,31 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: different-agent
 preview: none
 protocol: standard
 ---
 # T0315: Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps
 
 ## Goals
-Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps.
+Ship a geometry assertion module in the package, so every consuming app checks alignment the same way.
+Port it from todos.webapp `tests/e2e/geometry.js`, and add a text-start assertion.
+Use it in this repo's own alignment browser tests.
+See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusable/technical-spec.md).
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0315.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read todos.webapp geometry.js, its users, and this repo's gallery-helpers.js.
+- [ ] **[Implement]** Write failing unit tests for the pure assertion functions, including text starts.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Add the module under src/, with pure assertions and locator-based expect wrappers.
+- [ ] **[Implement]** Switch button-alignment.spec.js to the shipped module.
+- [ ] **[Verify]**    Run lint, unit tests, and the alignment browser tests until all pass.
+- [ ] **[Doc]**       Document the module in the guide's Verification section and update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-12] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-12] **[Doc]**
+  Specified at the owner's request from an audit of the todos.webapp layout and alignment rules.
