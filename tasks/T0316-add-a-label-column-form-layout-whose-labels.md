@@ -7,21 +7,35 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: human
 preview: none
 protocol: standard
 ---
 # T0316: Add a label-column form layout whose labels align with the first text line of their controls
 
 ## Goals
-Add a label-column form layout whose labels align with the first text line of their controls.
+Add a form layout with labels in a shared start column and controls in a shared end column, from todos.webapp `editor-columns`.
+Each label starts level with the first text line of its control, also beside a text area.
+Show it in the gallery and document when to use it.
+See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/technical-spec.md).
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0316.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read todos.webapp editor-columns rules, and this repo's form.css, field.css, and Fields and forms guide.
+- [ ] **[Implement]** Write failing browser tests for label and control alignment at 390 and 1440 px.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Add the layout class to form.css with tokens only.
+- [ ] **[Verify]**    Run lint, unit tests, and the form browser tests until all pass.
+- [ ] **[Doc]**       Add a gallery specimen, the guide entry, and the CHANGELOG.md line.
+- [ ] **[Visual]**    Capture gallery screenshots in light and dark themes at both widths.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-12] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-12] **[Doc]**
+  Specified at the owner's request from an audit of the todos.webapp layout and alignment rules.
+
+- [2026-12-12] **[Review]**
+  Review raised from different-agent to human.
+
