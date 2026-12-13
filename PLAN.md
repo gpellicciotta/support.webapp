@@ -9,3 +9,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0316 Add a label-column form layout whose labels align with the first text line of their controls.
 - [ ] T0315 Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps.
 - [ ] T0314 Expose the field text inset as a public token so message lines outside a field wrapper align with control text.
+- [ ] T0318 Let the admin console frame show the app icon before its title
