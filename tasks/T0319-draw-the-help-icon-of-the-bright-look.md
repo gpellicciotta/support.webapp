@@ -14,12 +14,16 @@ protocol: standard
 # T0319: Draw the help icon of the bright look with its circle, as the other looks do
 
 ## Goals
-Draw the help icon of the bright look with its circle, as the other looks do.
+Give `icon-help` of the bright look the circle around the question mark that the neutral and warm looks have.
+See the technical spec for the cause and tests.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0319.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical spec and the sprites of the three looks.
+- [ ] **[Implement]** Add the failing unit test of the technical spec.
+- [ ] **[Verify]**    Run the new test and confirm it fails.
+- [ ] **[Implement]** Replace the glyph in the bright sprite.
+- [ ] **[Verify]**    Run all checks and tests, and take before and after screenshots in the bright look.
+- [ ] **[Doc]**       Update `CHANGELOG.md`.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
