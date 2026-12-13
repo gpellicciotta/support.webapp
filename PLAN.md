@@ -2,9 +2,6 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-*(Currently no tasks)*
-
-## Backlog
 - [ ] T0317 Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell.
 - [ ] T0316 Add a label-column form layout whose labels align with the first text line of their controls.
 - [ ] T0315 Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps.
@@ -12,3 +9,6 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0318 Let the admin console frame show the app icon before its title
 - [ ] T0319 Draw the help icon of the bright look with its circle, as the other looks do
 - [ ] T0320 Add a version filter and text search to the admin Changelog screen
+
+## Backlog
+*(Currently no tasks)*
