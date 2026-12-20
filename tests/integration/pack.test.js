@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 
 const read = (path) => readFileSync(resolve(path), 'utf8');
 const shipped = ['src/', 'bin/'];
-const projectFiles = ['package.json', 'README.md', 'LICENSE.md', 'CHANGELOG.md', 'manifest.json'];
+const projectFiles = ['package.json', 'README.md', 'LICENSE.md', 'THIRD-PARTY-NOTICES.md', 'CHANGELOG.md', 'manifest.json'];
 const entryPoints = [
     'src/contract.json',
     'src/css/style.css',

@@ -1,6 +1,7 @@
 {
   "name": "@gpellicciotta/support.webapp",
   "version": "0.5.2-pre",
+  "license": "MIT",
   "description": "Shared visual design system and app starter",
   "type": "module",
   "engines": {
@@ -13,6 +14,7 @@
     "!src/index.html",
     "bin/",
     "LICENSE.md",
+    "THIRD-PARTY-NOTICES.md",
     "CHANGELOG.md",
     "manifest.json"
   ],

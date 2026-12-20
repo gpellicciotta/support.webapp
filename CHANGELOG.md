@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.5.2-pre
+- Docs: Normalized LICENSE.md to the shared MIT text and added THIRD-PARTY-NOTICES.md.
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.

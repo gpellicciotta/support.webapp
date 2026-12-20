@@ -30,3 +30,8 @@ See [requirements.md](docs/requirements.md) for scope and [index.md](docs/index.
 
 ## Guidelines
 This project follows the cross-project [dev-guidelines](https://github.com/gpellicciotta/dev-guidelines).
+
+---
+
+## License
+Licensed under the [MIT License](LICENSE.md); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
