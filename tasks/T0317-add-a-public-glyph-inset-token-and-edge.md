@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 427.6, input: 52, output: 8546, cache_read: 1372923, cache_write: 52430}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-21T20:28:04Z"
 ---
 # T0317: Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell
 
@@ -52,4 +55,7 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 
 - [2026-12-21] **[Doc]**
   Added gallery edge card and token swatch, style guide rule, and CHANGELOG bullets.
+
+- [2026-12-21] **[Review]**
+  Round 1 requested (mode: different-agent).
 
