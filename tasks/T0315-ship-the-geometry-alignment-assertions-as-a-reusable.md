@@ -11,6 +11,8 @@ ended_at: —
 review: different-agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 727.6, input: 40018, output: 4909, cache_read: 1175005, cache_write: 0}
 ---
 # T0315: Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps
 
