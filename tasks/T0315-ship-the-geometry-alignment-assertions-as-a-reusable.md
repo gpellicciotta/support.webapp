@@ -52,3 +52,6 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
   - Lines touched: 394.
   - Reopenings: 0.
 
+- [2026-12-21] **[Read]**
+  Checked geometry.js and its callers in todos.webapp history and read gallery-helpers.js.
+
