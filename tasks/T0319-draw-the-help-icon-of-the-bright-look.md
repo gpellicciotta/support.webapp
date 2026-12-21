@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 51.0, input: 32, output: 3914, cache_read: 611371, cache_write: 30338}
 ---
 # T0319: Draw the help icon of the bright look with its circle, as the other looks do
 
