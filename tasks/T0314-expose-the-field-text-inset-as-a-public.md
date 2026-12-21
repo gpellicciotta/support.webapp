@@ -63,3 +63,6 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
   Round 1 rejected by @codex: Lint, 2,653 unit tests, and 32 field browser tests passed.
   - Findings: [review-findings-1.md](T0314-expose-the-field-text-inset-as-a-public/review-findings-1.md).
 
+- [2026-12-21] **[Implement]**
+  Rework: measured the error text with a DOM Range, saw 24 px drift, hung the specimen icon in the margin; also touched gallery.css and field unit test beyond the declared files.
+
