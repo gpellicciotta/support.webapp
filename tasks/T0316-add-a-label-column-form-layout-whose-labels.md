@@ -25,7 +25,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [x] **[Implement]** Write failing browser tests for label and control alignment at 390 and 1440 px.
 - [x] **[Verify]**    Run the new tests and record their failure output.
 - [x] **[Implement]** Add the layout class to form.css with tokens only.
-- [ ] **[Verify]**    Run lint, unit tests, and the form browser tests until all pass.
+- [x] **[Verify]**    Run lint, unit tests, and the form browser tests until all pass.
 - [ ] **[Doc]**       Add a gallery specimen, the guide entry, and the CHANGELOG.md line.
 - [ ] **[Visual]**    Capture gallery screenshots in light and dark themes at both widths.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
