@@ -58,3 +58,6 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Read]**
   Read the technical spec, admin-changelog.js, admin-logs.js, table-state.js, and release-notes.js.
 
+- [2026-12-21] **[Implement]**
+  Added failing unit and Playwright tests for filtering, toolbar, and URL hash state.
+
