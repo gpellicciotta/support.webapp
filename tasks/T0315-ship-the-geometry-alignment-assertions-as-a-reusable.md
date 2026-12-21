@@ -5,9 +5,9 @@ session: codex-20261221-9981e5
 needs: []
 branch: task/T0315-ship-the-geometry-alignment-assertions-as-a-reusable
 worktree: .plan/work/T0315-ship-the-geometry-alignment-assertions-as-a-reusable
-status: active
+status: completed
 started_at: "2026-12-21T20:33:50Z"
-ended_at: —
+ended_at: "2026-12-21T20:46:36Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-21T20:46:00Z"
 reviewed_by: "@claude"
 review_session: claude-20261221-20d464
+completion-commit: 89e7966077c7eb69295ffeb2e669ccff48a830f0
 ---
 # T0315: Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps
 
@@ -72,4 +73,7 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
 - [2026-12-21] **[Review]**
   Round 1 approved by @claude: The work meets the goals.
   - Findings: [review-findings-1.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusable/review-findings-1.md).
+
+- [2026-12-21] **[Complete]**
+  Task completed successfully.
 
