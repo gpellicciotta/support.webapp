@@ -45,3 +45,6 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [2026-12-21] **[Verify]**
   Failing run recorded in validation-proof.md: 4 failed, 10 passed on desktop-light and mobile-light.
 
+- [2026-12-21] **[Implement]**
+  Added the token and edge modifiers; shell.css derives --_app-glyph-inset from the token.
+
