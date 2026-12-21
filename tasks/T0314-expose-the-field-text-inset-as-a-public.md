@@ -14,11 +14,12 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 495.4, input: 64, output: 12846, cache_read: 1908022, cache_write: 66288}
   review: {turns: 1, duration_s: 56.5, input: 27134, output: 971, cache_read: 240871, cache_write: 0}
-review_status: pending
+review_status: approved
 review_round: 2
 review_requested_at: "2026-12-21T20:56:27Z"
-review_session: codex-20261221-a98530
+review_session: codex-20261221-86a7f8
 work_duration: 500.6
+reviewed_by: "@codex"
 ---
 # T0314: Expose the field text inset as a public token so message lines outside a field wrapper align with control text
 
@@ -34,7 +35,7 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 - [x] **[Implement]** Add the token to base and contract.json, and derive the private field inset from it.
 - [x] **[Verify]**    Run lint, unit tests, and the field browser tests until all pass.
 - [x] **[Doc]**       Update the visual style guide, gallery, and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-12] **[Doc]**
@@ -70,4 +71,8 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 
 - [2026-12-21] **[Review]**
   Round 2 requested (mode: different-agent).
+
+- [2026-12-21] **[Review]**
+  Round 2 approved by @codex: The revised test measures the error text with a DOM Range and catches the previous 24 px offset.
+  - Findings: [review-findings-2.md](T0314-expose-the-field-text-inset-as-a-public/review-findings-2.md).
 
