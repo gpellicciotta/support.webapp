@@ -24,7 +24,7 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 - [x] **[Implement]** Write failing contract and gallery tests for the token and an outside-wrapper error line.
 - [x] **[Verify]**    Run the new tests and record their failure output.
 - [x] **[Implement]** Add the token to base and contract.json, and derive the private field inset from it.
-- [ ] **[Verify]**    Run lint, unit tests, and the field browser tests until all pass.
+- [x] **[Verify]**    Run lint, unit tests, and the field browser tests until all pass.
 - [ ] **[Doc]**       Update the visual style guide, gallery, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
