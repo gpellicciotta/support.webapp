@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 427.6, input: 52, output: 8546, cache_read: 1372923, cache_write: 52430}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-21T20:28:04Z"
+reviewed_by: "@codex"
+review_session: codex-20261221-e052eb
 ---
 # T0317: Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell
 
@@ -32,7 +34,7 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [x] **[Implement]** Add the token and the modifier, and switch shell.css to the token.
 - [x] **[Verify]**    Run lint, unit tests, and the icon button and shell browser tests until all pass.
 - [x] **[Doc]**       Update the gallery, the visual style guide, and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-12] **[Doc]**
@@ -58,4 +60,8 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 
 - [2026-12-21] **[Review]**
   Round 1 requested (mode: different-agent).
+
+- [2026-12-21] **[Review]**
+  Round 1 approved by @codex: The public token matches the specified formula and supplies both logical edge modifiers and the shell.
+  - Findings: [review-findings-1.md](T0317-add-a-public-glyph-inset-token-and-edge/review-findings-1.md).
 
