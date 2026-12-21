@@ -5,7 +5,7 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: suspended
+status: active
 started_at: —
 ended_at: —
 review: human
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 5, duration_s: 689.1, input: 513279, output: 80197, cache_read: 13095538}
 review_status: rejected
-review_round: 4
+review_round: 5
 review_requested_at: "2026-12-21T20:59:11Z"
 reviewed_by: "@gpellicciotta"
 ---
@@ -90,4 +90,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-21] **[Implement]**
   Spanned label rows with 1fr trailing row for 4 px message gap, and equalized segmented option widths.
+
+- [2026-12-21] **[Review]**
+  Round 5 rejected by @gpellicciotta: Error detaches below tall labels when help, hint and error all show; Calendar overflows its segmented option at 390. Make the label span all rows and test every message gap.
 
