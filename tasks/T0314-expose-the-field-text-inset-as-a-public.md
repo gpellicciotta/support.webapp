@@ -41,3 +41,6 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 - [2026-12-21] **[Read]**
   Read field.css, contract.json, ADR-0001, and naming.md; the token fits base.css in the Sizes category.
 
+- [2026-12-21] **[Implement]**
+  Wrote failing unit and e2e tests, then added the token and derived the field inset and control padding from it.
+
