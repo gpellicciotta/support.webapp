@@ -18,6 +18,7 @@ All notable changes to this project are documented here.
 - Tokens: Added `--field-text-inset`, the inline inset of text inside field controls, so message lines outside a `.field` wrapper can align with control text.
 - DevEx: Added reusable Playwright helpers for alignment, spacing, and field text positions.
 - Shell: Added `brandLogo` to show the app icon before the admin console title.
+- Modules: Added a version filter and text search toolbar with URL hash state to [admin-changelog.js](src/js/admin-changelog.js).
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.

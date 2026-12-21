@@ -1059,7 +1059,10 @@ export function initAdminConsoleDemo(doc, view) {
                                 ctx.dom.button('Fail fetch once', () => triggerChangelogMode('fail-once'), { 'data-demo-changelog': 'fail-once' }),
                                 ctx.dom.button('Simulate 401', () => triggerChangelogMode('unauthorized'), { 'data-demo-changelog': 'unauthorized' }))));
                     changelogController = changelogScreen.mount(changelogHost, ctx, route);
-                    return { dispose: () => changelogController?.dispose() };
+                    return {
+                        update: (next, nextCtx) => changelogController?.update?.(next, nextCtx),
+                        dispose: () => changelogController?.dispose()
+                    };
                 }
             }
         ]

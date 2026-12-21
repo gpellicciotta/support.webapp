@@ -94,6 +94,64 @@ test('admin console demo shows two pages of releases from a fake adapter and han
     expect(problems).toEqual([]);
 });
 
+test('admin changelog filters by version and text, persists across reload and back, and clears via keyboard', async ({ page }) => {
+    const problems = await openChangelog(page);
+    const screen = page.locator('[data-admin-changelog]');
+    const toolbar = screen.locator('[data-admin-changelog-toolbar]');
+    const search = screen.locator('[data-admin-changelog-filter="q"]');
+    const versionSelect = screen.locator('[data-admin-changelog-filter="version"]');
+    const releases = screen.locator('[data-release-notes-release]');
+
+    await expect(toolbar).toBeVisible();
+    await expect(releases).toHaveCount(10);
+
+    // Pick a version and verify only that release shows.
+    await versionSelect.selectOption('2.4.0');
+    await expect(releases).toHaveCount(1);
+    await expect(releases.first().locator('h2')).toHaveText('v2.4.0');
+    await expect(page).toHaveURL(/#\/changelog\?version=2\.4\.0$/);
+
+    // Search within the selected version (both filters combine).
+    await search.fill('broadcasts');
+    await expect(releases).toHaveCount(1);
+    await expect(page).toHaveURL(/#\/changelog\?.*q=broadcasts/);
+    await expect(page).toHaveURL(/#\/changelog\?.*version=2\.4\.0/);
+
+    // Reload restores both filters and filtered result.
+    await page.reload({ waitUntil: 'networkidle' });
+    await settleGalleryStyles(page);
+    await expect(search).toHaveValue('broadcasts');
+    await expect(versionSelect).toHaveValue('2.4.0');
+    await expect(releases).toHaveCount(1);
+
+    // Navigate to another hash then go back in browser history to verify filter restoration.
+    await page.evaluate(() => {
+        location.hash = '#/overview';
+    });
+    await expect(page.locator('[data-admin-console-title]')).toHaveText('Overview');
+    await page.goBack();
+    await expect(page.locator('[data-admin-console-title]')).toHaveText('Changelog');
+    await expect(search).toHaveValue('broadcasts');
+    await expect(versionSelect).toHaveValue('2.4.0');
+    await expect(releases).toHaveCount(1);
+
+    // Search for a term absent from 2.4.0 to see the empty state, then clear via keyboard.
+    await search.focus();
+    await search.fill('lockfile');
+    const clearButton = screen.locator('[data-admin-changelog-action="clear"]');
+    await expect(clearButton).toBeVisible();
+    await clearButton.focus();
+    await page.keyboard.press('Enter');
+
+    await expect(search).toBeFocused();
+    await expect(search).toHaveValue('');
+    await expect(versionSelect).toHaveValue('');
+    await expect(releases).toHaveCount(10);
+    await expect(page).toHaveURL(/#\/changelog$/);
+
+    expect(problems).toEqual([]);
+});
+
 for (const look of ['neutral', 'warm', 'bright']) {
     test(`${look} admin changelog screen renders without overflow or small targets`, async ({ page }, testInfo) => {
         if (process.env.T0302_BASELINE === '1') {

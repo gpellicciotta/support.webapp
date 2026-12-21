@@ -1499,13 +1499,15 @@ const consoleFrame = createAdminConsole(root, {
 
 - `createAdminChangelogScreen(options)` returns an [admin-console.js](../../src/js/admin-console.js) screen descriptor with default icon `note`, reusing `ctx.dom`, `ctx.signIn`, and `ctx.screenSignal`.
 - `attachAdminChangelog(root, options)` mounts into a container; `createAdminChangelog(doc, options)` creates a root in an injected document.
-- Controller methods: `refresh`, `showMore`, `setFilter`, `getFilter`, `expandAll`, `collapseAll`, `getReleases`, `getReleaseNotes`, `dispose`, and `destroy`.
+- Controller methods: `refresh`, `update`, `showMore`, `setFilter`, `getFilter`, `expandAll`, `collapseAll`, `getReleases`, `getFilteredReleases`, `getState`, `resetFilters`, `tableState`, `getReleaseNotes`, `dispose`, and `destroy`.
 - `options.adapter.fetchReleases({ signal })` returns a release array or `{ releases }` envelope; `normalizeReleasesResult` accepts both shapes.
-- Defaults to `groupByArea: true`, `showStatus: true`, `showFilter: false`, `collapsible: false`, and `pageSize: 10` (`DEFAULT_PAGE_SIZE`).
-- Empty lists render `.empty-state`; failures and 401 responses render [data-loader.js](../../src/js/data-loader.js) Retry and Sign in banners.
+- Defaults to `showToolbar: true`, `groupByArea: true`, `showStatus: true`, `showFilter: false`, `collapsible: false`, and `pageSize: 10` (`DEFAULT_PAGE_SIZE`).
+- `filterReleases(releases, { q, version })` filters releases in memory by version and case-insensitive visible entry text, area, or version number; [table-state.js](../../src/js/table-state.js) keeps `q` and `version` in the URL hash across reloads and `update(route)` calls.
+- Empty lists render `.empty-state`; no-match filters render `.empty-state` with a `Clear filters` button; failures and 401 responses render [data-loader.js](../../src/js/data-loader.js) Retry and Sign in banners.
 - `extraSections` appends app-specific sections after the releases; hooks use `data-admin-changelog-*` and `data-release-notes-*` only.
 
 Upgrading an existing app:
+- Apps already using `admin-changelog` get the version and text search toolbar automatically when they upgrade; pass `showToolbar: false` to opt out.
 - Replace `changelog-view.mjs` in Auth and ToDo with `createAdminChangelogScreen` from [admin-changelog.js](../../src/js/admin-changelog.js).
 - In Auth, pass `fetchReleases` that fetches `/CHANGELOG.md` and parses it with `parseChangelog`.
 - In ToDo, pass `fetchReleases: ({ signal }) => api.get('/changelog', { signal })`; `{ releases }` normalizes automatically.
