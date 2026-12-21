@@ -5,7 +5,7 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: suspended
+status: active
 started_at: —
 ended_at: —
 review: human
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 525.6, input: 458690, output: 65044, cache_read: 9241118}
 review_status: rejected
-review_round: 3
+review_round: 4
 review_requested_at: "2026-12-21T20:59:11Z"
 reviewed_by: "@gpellicciotta"
 ---
@@ -84,4 +84,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-21] **[Implement]**
   Kept three segmented options on one row at 390 px, restored Calendar, and tested three-plus-line labels.
+
+- [2026-12-21] **[Review]**
+  Round 4 rejected by @gpellicciotta: Errors and hints under a multi-line label start 41 px below their control; let the label span rows and test the gap. Equalize segmented option widths.
 
