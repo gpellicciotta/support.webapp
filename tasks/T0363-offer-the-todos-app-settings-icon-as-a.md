@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 445.7, input: 34383, output: 4769, cache_read: 1147097, cache_write: 0}
 ---
 # T0363: Offer the Todos app settings icon as a standard support.webapp icon for all apps
 
