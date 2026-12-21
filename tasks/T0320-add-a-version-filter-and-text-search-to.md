@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 235.4, input: 170096, output: 32626, cache_read: 3175820}
+  worker: {turns: 2, duration_s: 252.3, input: 184571, output: 33824, cache_read: 3781392}
 work_duration: 240.1
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
