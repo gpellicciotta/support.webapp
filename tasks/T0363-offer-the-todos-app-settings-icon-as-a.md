@@ -20,7 +20,7 @@ Offer the Todos app settings icon as a standard support.webapp icon for all apps
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0363.
 - [x] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
