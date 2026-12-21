@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 51.0, input: 32, output: 3914, cache_read: 611371, cache_write: 30338}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-21T21:13:16Z"
+reviewed_by: "@codex"
+review_session: codex-20261221-4a2613
 ---
 # T0319: Draw the help icon of the bright look with its circle, as the other looks do
 
@@ -30,7 +32,7 @@ See the technical spec for the cause and tests.
 - [x] **[Implement]** Replace the glyph in the bright sprite.
 - [x] **[Verify]**    Run all checks and tests, and take before and after screenshots in the bright look.
 - [x] **[Doc]**       Update `CHANGELOG.md`.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-13] **[Doc]**
@@ -59,4 +61,8 @@ See the technical spec for the cause and tests.
 
 - [2026-12-21] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-21] **[Review]**
+  Round 1 approved by @codex: [Decided]** We approve the change.
+  - Findings: [review-findings-1.md](T0319-draw-the-help-icon-of-the-bright-look/review-findings-1.md).
 
