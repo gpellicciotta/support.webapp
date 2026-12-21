@@ -94,3 +94,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-21] **[Review]**
   Round 5 rejected by @gpellicciotta: Error detaches below tall labels when help, hint and error all show; Calendar overflows its segmented option at 390. Make the label span all rows and test every message gap.
 
+- [2026-12-21] **[Implement]**
+  Spanned labels across all message rows and fitted segmented option text at 390 px.
+
