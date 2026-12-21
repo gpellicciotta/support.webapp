@@ -5,7 +5,7 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: suspended
+status: active
 started_at: "2026-12-21T20:57:31Z"
 ended_at: —
 review: human
@@ -13,9 +13,10 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 2, duration_s: 335.8, input: 220913, output: 40981, cache_read: 5426542}
-review_status: pending
+review_status: rejected
 review_round: 2
 review_requested_at: "2026-12-21T20:59:11Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0316: Add a label-column form layout whose labels align with the first text line of their controls
 
@@ -71,4 +72,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-21] **[Review]**
   Round 2 requested (mode: human).
+
+- [2026-12-21] **[Review]**
+  Round 2 rejected by @gpellicciotta: Hint and counter still stack, segmented options stack at 390, radio/checkbox groups lack columns, help toggle narrows its control. Fix these and add tests for them.
 
