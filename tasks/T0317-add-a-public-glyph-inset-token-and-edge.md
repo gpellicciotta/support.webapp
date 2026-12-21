@@ -22,7 +22,7 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 
 ## Task Execution Steps
 - [x] **[Read]**      Read shell.css glyph inset rules, icon-button.css, contract.json, and naming.md.
-- [ ] **[Implement]** Write failing browser tests for edge-aligned icon button glyphs at 390 and 1440 px.
+- [x] **[Implement]** Write failing browser tests for edge-aligned icon button glyphs at 390 and 1440 px.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Add the token and the modifier, and switch shell.css to the token.
 - [ ] **[Verify]**    Run lint, unit tests, and the icon button and shell browser tests until all pass.
