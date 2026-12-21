@@ -22,7 +22,7 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 ## Task Execution Steps
 - [x] **[Read]**      Read field.css message inset rules, contract.json, ADR-0001, and naming.md.
 - [x] **[Implement]** Write failing contract and gallery tests for the token and an outside-wrapper error line.
-- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [x] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Add the token to base and contract.json, and derive the private field inset from it.
 - [ ] **[Verify]**    Run lint, unit tests, and the field browser tests until all pass.
 - [ ] **[Doc]**       Update the visual style guide, gallery, and CHANGELOG.md.
