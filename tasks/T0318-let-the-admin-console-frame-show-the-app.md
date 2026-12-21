@@ -36,3 +36,6 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Implement]**
   Confirmed both logo unit cases and four browser cases failed before implementation. Added brandLogo to the shared shell builder. The demo uses attachAdminConsole, so its HTML supplies the image.
 
+- [2026-12-21] **[Verify]**
+  PATH="$PWD/.venv/bin:$PATH" python scripts/devops.py check (PID 3100785) reached generated-app tests. Installed locked dependencies locally after generated apps could not resolve ESLint plugins.
+
