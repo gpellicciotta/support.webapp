@@ -23,7 +23,7 @@ See the technical spec for the details and tests.
 - [x] **[Read]**      Read the technical spec, `admin-changelog.js`, `admin-logs.js`, `table-state.js`, and `release-notes.js`.
 - [x] **[Implement]** Add the failing unit and e2e tests of the technical spec.
 - [x] **[Verify]**    Run the new tests and confirm they fail.
-- [ ] **[Implement]** Add the toolbar, the filtering, and the address state.
+- [x] **[Implement]** Add the toolbar, the filtering, and the address state.
 - [ ] **[Verify]**    Run all checks and tests.
 - [ ] **[Visual]**    Compare before and after screenshots of the demo, light and dark.
 - [ ] **[Doc]**       Update `components.md` and `CHANGELOG.md`.
