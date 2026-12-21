@@ -27,7 +27,7 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
 - [x] **[Implement]** Add the module under src/, with pure assertions and locator-based expect wrappers.
 - [x] **[Implement]** Switch button-alignment.spec.js to the shipped module.
 - [x] **[Verify]**    Run lint, unit tests, and the alignment browser tests until all pass.
-- [ ] **[Doc]**       Document the module in the guide's Verification section and update CHANGELOG.md.
+- [x] **[Doc]**       Document the module in the guide's Verification section and update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
