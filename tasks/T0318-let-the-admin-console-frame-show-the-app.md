@@ -42,3 +42,6 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Visual]**
   Compared desktop headers. The icon aligns with the title in both themes. [light before](T0318-let-the-admin-console-frame-show-the-app/before-desktop-light.png) [light after](T0318-let-the-admin-console-frame-show-the-app/after-desktop-light.png) [dark before](T0318-let-the-admin-console-frame-show-the-app/before-desktop-dark.png) [dark after](T0318-let-the-admin-console-frame-show-the-app/after-desktop-dark.png).
 
+- [2026-12-21] **[Visual]**
+  Compared mobile headers. The icon aligns with the title in both themes. [light before](T0318-let-the-admin-console-frame-show-the-app/before-mobile-light.png) [light after](T0318-let-the-admin-console-frame-show-the-app/after-mobile-light.png) [dark before](T0318-let-the-admin-console-frame-show-the-app/before-mobile-dark.png) [dark after](T0318-let-the-admin-console-frame-show-the-app/after-mobile-dark.png).
+
