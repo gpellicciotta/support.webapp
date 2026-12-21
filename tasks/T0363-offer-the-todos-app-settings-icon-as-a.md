@@ -1,11 +1,11 @@
 ---
 id: T0363
-owner: ~
+owner: "@codex"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0363-offer-the-todos-app-settings-icon-as-a
+worktree: .plan/work/T0363-offer-the-todos-app-settings-icon-as-a
+status: active
+started_at: "2026-12-21T20:12:46Z"
 ended_at: —
 review: agent
 preview: none
