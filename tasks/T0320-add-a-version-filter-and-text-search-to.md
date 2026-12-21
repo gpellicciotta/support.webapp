@@ -32,3 +32,8 @@ See the technical spec for the details and tests.
 ## Execution Log
 - [2026-12-13] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-21] **[Implement]**
+  Added version filter, text search toolbar, filterReleases, hash state, and docs.
+  - Size note: 648 lines across 5 files due to unit and e2e tests.
+
