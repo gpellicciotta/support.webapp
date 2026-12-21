@@ -80,3 +80,9 @@ See the technical spec for the details and tests.
   Round 1 rejected by @codex: We reproduced two blocking issues with a Happy DOM controller check.
   - Findings: [review-findings-1.md](T0320-add-a-version-filter-and-text-search-to/review-findings-1.md).
 
+- [2026-12-21] **[Implement]**
+  Fixed live count for User Highlights chip and unknown version selection on route updates.
+  - Files touched: 5 (excluding CHANGELOG.md).
+  - Lines touched: 740.
+  - Reopenings: 0.
+
