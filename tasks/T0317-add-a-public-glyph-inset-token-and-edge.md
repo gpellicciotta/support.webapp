@@ -39,3 +39,6 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [2026-12-21] **[Read]**
   Read shell.css glyph inset rules, icon-button.css, contract.json, base.css, naming.md; token named --target-glyph-inset (group target, owner base).
 
+- [2026-12-21] **[Implement]**
+  Wrote two failing icon-button.spec.js tests (edge-end glyph alignment, RTL edge-start); the 390 and 1440 px projects cover both widths.
+
