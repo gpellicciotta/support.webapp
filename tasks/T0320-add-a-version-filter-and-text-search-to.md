@@ -5,9 +5,9 @@ session: antigravity-20261221-24ed95
 needs: []
 branch: task/T0320-add-a-version-filter-and-text-search-to
 worktree: .plan/work/T0320-add-a-version-filter-and-text-search-to
-status: active
+status: completed
 started_at: "2026-12-21T21:14:03Z"
-ended_at: —
+ended_at: "2026-12-21T21:21:48Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 2
 review_requested_at: "2026-12-21T21:21:00Z"
 review_session: codex-20261221-df2d55
 reviewed_by: "@codex"
+completion-commit: 7f5637778710585d74bc97f9963846c819b1d1bb
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
 
@@ -92,4 +93,7 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Review]**
   Round 2 approved by @codex: We verified both round-one fixes.
   - Findings: [review-findings-2.md](T0320-add-a-version-filter-and-text-search-to/review-findings-2.md).
+
+- [2026-12-21] **[Complete]**
+  Task completed successfully.
 
