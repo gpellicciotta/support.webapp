@@ -36,3 +36,7 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
 
 - [2026-12-12] **[Doc]**
   Specified at the owner's request from an audit of the todos.webapp layout and alignment rules.
+
+- [2026-12-21] **[Verify]**
+  Read todos.webapp revision f1708904, its callers, and gallery helpers. The new unit suite failed on the missing geometry module.
+
