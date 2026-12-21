@@ -66,3 +66,6 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 - [2026-12-21] **[Implement]**
   Rework: measured the error text with a DOM Range, saw 24 px drift, hung the specimen icon in the margin; also touched gallery.css and field unit test beyond the declared files.
 
+- [2026-12-21] **[Verify]**
+  Rework verified: lint, 2653 unit tests, and 32 field browser tests pass with exit 0; no screenshots captured.
+
