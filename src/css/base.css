@@ -16,6 +16,8 @@
   --target-min: 2.75rem;
   /* The gap between a medium icon button's touch target and its glyph. */
   --target-glyph-inset: calc((var(--target-min) - var(--icon-md)) / 2);
+  /* The inline inset of text inside a field control, from the control's outer edge. */
+  --field-text-inset: calc(var(--space-3) + var(--border-width));
   --width-main: 45rem;
   --width-sidebar: 16rem;
   --width-side-panel: 25rem;

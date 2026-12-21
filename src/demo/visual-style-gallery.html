@@ -311,6 +311,7 @@
             <ul class="token-grid">
                 <li class="token token--target-min" data-token="--target-min"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--target-min</code><span class="token__value"></span></li>
                 <li class="token token--target-glyph-inset" data-token="--target-glyph-inset"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--target-glyph-inset</code><span class="token__value"></span></li>
+                <li class="token token--field-text-inset" data-token="--field-text-inset"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--field-text-inset</code><span class="token__value"></span></li>
                 <li class="token token--icon-md" data-token="--icon-md"><span class="token__sample token__sample--square" aria-hidden="true"></span><code class="token__name">--icon-md</code><span class="token__value"></span></li>
                 <li class="token token--icon-stroke" data-token="--icon-stroke"><code class="token__name">--icon-stroke</code><span class="token__value"></span></li>
                 <li class="token token--icon-lg" data-token="--icon-lg"><span class="token__sample token__sample--square" aria-hidden="true"></span><code class="token__name">--icon-lg</code><span class="token__value"></span></li>
@@ -645,6 +646,11 @@
                     <label class="field__label" for="field-invalid">Invalid</label>
                     <input class="field__control" id="field-invalid" name="invalid" aria-invalid="true" aria-describedby="field-invalid-error">
                     <p class="field__error" id="field-invalid-error"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-alert"/></svg>Enter a name.</p>
+                </div>
+                <div id="field-outside">
+                    <label class="field__label" for="field-outside-control">Outside a field wrapper</label>
+                    <input class="field__control" id="field-outside-control" name="outside" aria-invalid="true" aria-describedby="field-outside-error">
+                    <p class="field__error message-outside" id="field-outside-error"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-alert"/></svg>Enter a unit.</p>
                 </div>
                 <div class="field">
                     <label class="field__label" for="field-valid">Valid</label>

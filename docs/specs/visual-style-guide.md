@@ -342,6 +342,8 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 - Read-only: a sunken ground without a border; focus still shows the focus border and glow.
 - Hint, counter, status, and error lines align their text start with the text inside their control.
   This applies to fields, buttons, link buttons, checkboxes, radios, and switches.
+- A message line outside `.field` takes `padding-inline: var(--field-text-inset)` to align with the control text.
+  End-aligned numeric controls use the same inset on the end side.
 - Section-wide status lines sit in their own full-width container, visually distinct from single-control messages.
 - Field rows keep their natural height, so messages sit one small step below the control in any grid.
 - A select replaces the native arrow with a chevron one small step inside the edge, like the collapsible's.

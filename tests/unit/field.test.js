@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { Window } from 'happy-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { attachField, createField } from '../../src/js/field.js';
@@ -391,5 +392,14 @@ describe('pointer blur deferral', () => {
         pointer('pointerup');
         await vi.runAllTimersAsync();
         expect(field.error).toBe(null);
+    });
+});
+
+describe('the field text inset token', () => {
+    const css = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+    it('is declared in base and derived by the field from the public token', () => {
+        expect(css('../../src/css/base.css')).toMatch(/--field-text-inset:\s*calc\(var\(--space-3\) \+ var\(--border-width\)\)/);
+        expect(css('../../src/css/components/field.css')).toMatch(/--_field-text-inset:\s*var\(--field-text-inset\)/);
     });
 });

@@ -104,6 +104,13 @@
       "required": true
     },
     {
+      "name": "--field-text-inset",
+      "category": "Sizes",
+      "group": "field",
+      "owner": "base",
+      "required": true
+    },
+    {
       "name": "--width-main",
       "category": "Widths",
       "group": "width",

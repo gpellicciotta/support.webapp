@@ -138,3 +138,33 @@ test('clicking submit from an empty required field still submits and then shows 
     await expect(nameError).toBeVisible();
     expect(problems).toEqual([]);
 });
+
+for (const width of [390, 1440]) {
+    test(`an error line outside a field wrapper starts with the control text at ${width} px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await openGallery(page);
+        const specimen = page.locator('#field-outside');
+        await expect(specimen).toHaveCount(1);
+        const starts = await specimen.evaluate((element) => {
+            const control = element.querySelector('.field__control');
+            const error = element.querySelector('.field__error');
+            const text = [...error.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const probe = document.createElement('span');
+            probe.style.marginInlineStart = 'var(--field-text-inset)';
+            element.append(probe);
+            const token = parseFloat(getComputedStyle(probe).marginInlineStart);
+            probe.remove();
+            const style = getComputedStyle(control);
+            return {
+                control: control.getBoundingClientRect().left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft),
+                error: range.getBoundingClientRect().left,
+                token,
+                controlInset: parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft)
+            };
+        });
+        expect(Math.abs(starts.error - starts.control)).toBeLessThanOrEqual(1);
+        expect(starts.controlInset).toBeCloseTo(starts.token, 1);
+    });
+}

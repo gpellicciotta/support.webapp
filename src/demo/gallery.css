@@ -379,6 +379,7 @@
 .token--offset-lift { --specimen: var(--offset-lift); }
 .token--target-min { --specimen: var(--target-min); }
 .token--target-glyph-inset { --specimen: var(--target-glyph-inset); }
+.token--field-text-inset { --specimen: var(--field-text-inset); }
 .token--icon-md { --specimen: var(--icon-md); }
 .token--icon-stroke { --specimen: var(--icon-stroke); }
 .token--icon-lg { --specimen: var(--icon-lg); }
@@ -490,4 +491,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+}
+
+/* The message text starts at the control text; its icon hangs in the margin before the inset. */
+.message-outside {
+  padding-inline: var(--field-text-inset);
+}
+
+.message-outside > .icon {
+  margin-inline-start: calc(-1 * (var(--icon-md) + var(--space-1)));
 }
