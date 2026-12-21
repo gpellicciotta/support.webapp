@@ -378,6 +378,7 @@
 .token--offset-press { --specimen: var(--offset-press); }
 .token--offset-lift { --specimen: var(--offset-lift); }
 .token--target-min { --specimen: var(--target-min); }
+.token--target-glyph-inset { --specimen: var(--target-glyph-inset); }
 .token--icon-md { --specimen: var(--icon-md); }
 .token--icon-stroke { --specimen: var(--icon-stroke); }
 .token--icon-lg { --specimen: var(--icon-lg); }
@@ -482,4 +483,11 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.edge-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }

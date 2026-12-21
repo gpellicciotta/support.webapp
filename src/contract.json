@@ -97,6 +97,13 @@
       "required": true
     },
     {
+      "name": "--target-glyph-inset",
+      "category": "Sizes",
+      "group": "target",
+      "owner": "base",
+      "required": true
+    },
+    {
       "name": "--width-main",
       "category": "Widths",
       "group": "width",

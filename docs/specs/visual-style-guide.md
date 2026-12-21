@@ -270,6 +270,8 @@ Their corners take the rounder of `--radius-chip` and `--radius-control`.
 - `--inverse` uses `--color-inverse`, or the text color when the look leaves it undefined.
   A look that defines `--color-inverse` must give it 4.5:1 against `--color-surface`.
 - Icon buttons need an `aria-label` naming the action and its object, such as "Delete Groceries".
+- Align a borderless icon button at a container edge by its glyph, not its touch target: add `icon-button--edge-start` or `icon-button--edge-end`.
+  The modifier pulls the button outward by `--target-glyph-inset`; use that token, never a scaled `--target-min`, for the same gap elsewhere.
 - Link buttons use underlined labels, transparent backgrounds, and link colors, with a 44 px target.
   The underline offset stays at `0.2em`, keeping the underline clear of the label.
   `--space-2` side padding keeps the label clear of the focus glow and of neighbors.

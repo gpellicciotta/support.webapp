@@ -1,6 +1,8 @@
 /*
  * Icon button: a square button with one decorative icon; its aria-label names the action and its object.
  * Variants: default (muted icon) and `--danger` (danger icon and focus ring).
+ * Edge modifiers `--edge-start` and `--edge-end` pull the button outward by `--target-glyph-inset`,
+ * so its glyph, not its 44 px box, meets the container's content edge.
  * Toggles set aria-pressed; pressed buttons take the selected ground and keep distinct hover and active grounds.
  */
 .icon-button {
@@ -66,4 +68,12 @@
   .icon-button[aria-pressed='true'] {
     border-width: var(--border-width-strong);
   }
+}
+
+.icon-button--edge-start {
+  margin-inline-start: calc(-1 * var(--target-glyph-inset));
+}
+
+.icon-button--edge-end {
+  margin-inline-end: calc(-1 * var(--target-glyph-inset));
 }

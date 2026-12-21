@@ -310,6 +310,7 @@
             <p>Touch targets, control heights, and icon sizes.</p>
             <ul class="token-grid">
                 <li class="token token--target-min" data-token="--target-min"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--target-min</code><span class="token__value"></span></li>
+                <li class="token token--target-glyph-inset" data-token="--target-glyph-inset"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--target-glyph-inset</code><span class="token__value"></span></li>
                 <li class="token token--icon-md" data-token="--icon-md"><span class="token__sample token__sample--square" aria-hidden="true"></span><code class="token__name">--icon-md</code><span class="token__value"></span></li>
                 <li class="token token--icon-stroke" data-token="--icon-stroke"><code class="token__name">--icon-stroke</code><span class="token__value"></span></li>
                 <li class="token token--icon-lg" data-token="--icon-lg"><span class="token__sample token__sample--square" aria-hidden="true"></span><code class="token__name">--icon-lg</code><span class="token__value"></span></li>
@@ -495,6 +496,9 @@
                 <li class="state"><button class="icon-button is-active" type="button" aria-label="More actions for Item four"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-more"/></svg></button><span class="state__label">Active</span></li>
                 <li class="state"><button class="icon-button" type="button" aria-label="Close the panel" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-close"/></svg></button><span class="state__label">Disabled</span></li>
             </ul>
+            <h3>Edge alignment</h3>
+            <p><code>icon-button--edge-end</code> and <code>icon-button--edge-start</code> pull a borderless button outward by <code>--target-glyph-inset</code>, so its glyph meets the content edge.</p>
+            <div class="card" id="icon-button-edge-card"><div class="card__body"><div class="edge-specimen"><span>Panel title</span><button class="icon-button icon-button--edge-end" type="button" aria-label="Close the panel"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-close"/></svg></button></div></div></div>
             <h3>Toggle</h3>
             <p>A toggle carries <code>aria-pressed</code>; pressed toggles take the selected ground and a primary border.</p>
             <ul class="states">

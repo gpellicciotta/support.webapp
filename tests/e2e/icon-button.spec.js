@@ -66,3 +66,45 @@ test('danger icon buttons use the danger color and the danger focus ring', async
     expectRing(await ring(page.locator(`#icon-button ${PLAIN}${STATES[0]}`).first()), focus, 'plain');
     expectRing(await forcedRing(page.locator(`#icon-button ${PLAIN}.is-focus`).first()), focus, 'plain specimen');
 });
+
+test('an edge-end icon button aligns its glyph, not its box, with the card content edge', async ({ page }) => {
+    await openGallery(page);
+    const card = page.locator('#icon-button-edge-card');
+    await expect(card).toHaveCount(1);
+    const measure = () => card.evaluate((element) => {
+        const style = getComputedStyle(element);
+        const content = element.getBoundingClientRect();
+        const button = element.querySelector('.icon-button--edge-end');
+        const glyph = button.querySelector('.icon').getBoundingClientRect();
+        const inset = (button.getBoundingClientRect().width - glyph.width) / 2;
+        const probe = document.createElement('span');
+        probe.style.marginInlineStart = 'var(--target-glyph-inset)';
+        element.append(probe);
+        const token = parseFloat(getComputedStyle(probe).marginInlineStart);
+        probe.remove();
+        return { glyphRight: glyph.right, contentRight: content.right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth), inset, token, margin: parseFloat(getComputedStyle(button).marginInlineEnd) };
+    });
+    const { glyphRight, contentRight, inset, token, margin } = await measure();
+    expect(Math.abs(glyphRight - contentRight)).toBeLessThanOrEqual(1);
+    expect(token).toBeCloseTo(inset, 1);
+    expect(margin).toBeCloseTo(-token, 1);
+});
+
+test('an edge-start icon button reverses the pull in right-to-left text', async ({ page }) => {
+    await openGallery(page);
+    const result = await page.evaluate(() => {
+        const button = document.createElement('button');
+        button.className = 'icon-button icon-button--edge-start';
+        document.body.append(button);
+        const ltr = parseFloat(getComputedStyle(button).marginLeft);
+        document.body.dir = 'rtl';
+        const rtl = parseFloat(getComputedStyle(button).marginRight);
+        const left = parseFloat(getComputedStyle(button).marginLeft);
+        document.body.dir = '';
+        button.remove();
+        return { ltr, rtl, left };
+    });
+    expect(result.ltr).toBeLessThan(0);
+    expect(result.rtl).toBe(result.ltr);
+    expect(result.left).toBe(0);
+});

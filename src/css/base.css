@@ -14,6 +14,8 @@
   --space-11: 4rem;
   --space-12: 4.5rem;
   --target-min: 2.75rem;
+  /* The gap between a medium icon button's touch target and its glyph. */
+  --target-glyph-inset: calc((var(--target-min) - var(--icon-md)) / 2);
   --width-main: 45rem;
   --width-sidebar: 16rem;
   --width-side-panel: 25rem;

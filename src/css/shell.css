@@ -84,7 +84,7 @@
  * In the wide layout with a sidebar, it starts on the sidebar's glyph column instead.
  */
 .app__top-bar {
-  --_app-glyph-inset: calc((var(--target-min) - var(--icon-md)) / 2);
+  --_app-glyph-inset: var(--target-glyph-inset);
   display: flex;
   grid-area: top;
   align-items: center;
