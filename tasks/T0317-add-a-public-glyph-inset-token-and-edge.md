@@ -11,6 +11,8 @@ ended_at: —
 review: different-agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 427.6, input: 52, output: 8546, cache_read: 1372923, cache_write: 52430}
 ---
 # T0317: Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell
 
