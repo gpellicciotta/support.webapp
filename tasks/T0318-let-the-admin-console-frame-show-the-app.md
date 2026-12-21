@@ -1,6 +1,7 @@
 ---
 id: T0318
 owner: "@codex"
+session: codex-20261221-711ca1
 needs: []
 branch: task/T0318-let-the-admin-console-frame-show-the-app
 worktree: .plan/work/T0318-let-the-admin-console-frame-show-the-app
