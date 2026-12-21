@@ -1,6 +1,7 @@
 ---
 id: T0314
 owner: "@claude"
+session: claude-20261221-8fcb26
 needs: []
 branch: task/T0314-expose-the-field-text-inset-as-a-public
 worktree: .plan/work/T0314-expose-the-field-text-inset-as-a-public
