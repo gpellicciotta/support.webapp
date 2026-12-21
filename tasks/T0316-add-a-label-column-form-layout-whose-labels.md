@@ -52,3 +52,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-21] **[Read]**
   Read form.css, field.css, visual-style-guide.md, and todos.webapp tokens.css.
 
+- [2026-12-21] **[Visual]**
+  Captured and inspected before/after screenshots in light and dark themes at 390 and 1440 px.
+
