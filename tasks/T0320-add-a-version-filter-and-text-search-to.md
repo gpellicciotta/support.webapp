@@ -64,3 +64,6 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Verify]**
   Confirmed red-phase failures, then passed lint, 2665 unit tests, and 20 e2e tests.
 
+- [2026-12-21] **[Doc]**
+  Updated components.md upgrade notes and CHANGELOG.md under v0.5.2-pre.
+
