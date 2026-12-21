@@ -42,3 +42,6 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [2026-12-21] **[Implement]**
   Wrote two failing icon-button.spec.js tests (edge-end glyph alignment, RTL edge-start); the 390 and 1440 px projects cover both widths.
 
+- [2026-12-21] **[Verify]**
+  Failing run recorded in validation-proof.md: 4 failed, 10 passed on desktop-light and mobile-light.
+
