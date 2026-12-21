@@ -36,3 +36,6 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [2026-12-21] **[Verify]**
   Added --target-glyph-inset (base.css, contract.json, gallery token list), edge modifiers in icon-button.css, shell.css uses the token, gallery card, style guide, CHANGELOG. Added gallery.css rules for specimen and swatch. devops.py check not runnable (support_python missing); lint, unit, full Playwright pass.
 
+- [2026-12-21] **[Read]**
+  Read shell.css glyph inset rules, icon-button.css, contract.json, base.css, naming.md; token named --target-glyph-inset (group target, owner base).
+
