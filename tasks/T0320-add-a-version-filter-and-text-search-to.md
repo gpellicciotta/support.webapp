@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 235.4, input: 170096, output: 32626, cache_read: 3175820}
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
 
