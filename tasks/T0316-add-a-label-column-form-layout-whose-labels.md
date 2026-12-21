@@ -1,6 +1,7 @@
 ---
 id: T0316
 owner: "@gemini"
+session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
