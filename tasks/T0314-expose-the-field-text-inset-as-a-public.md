@@ -38,3 +38,6 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 - [2026-12-21] **[Doc]**
   Added --field-text-inset to base and contract, derived field.css from it, added gallery specimen, tests, guide, and changelog.
 
+- [2026-12-21] **[Read]**
+  Read field.css, contract.json, ADR-0001, and naming.md; the token fits base.css in the Sizes category.
+
