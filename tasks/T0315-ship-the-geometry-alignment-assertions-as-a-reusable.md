@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 727.6, input: 40018, output: 4909, cache_read: 1175005, cache_write: 0}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-21T20:46:00Z"
 ---
 # T0315: Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps
 
@@ -59,4 +62,7 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
 
 - [2026-12-21] **[Doc]**
   Updated the Verification section and the existing prerelease changelog.
+
+- [2026-12-21] **[Review]**
+  Round 1 requested (mode: different-agent).
 
