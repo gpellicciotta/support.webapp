@@ -1,11 +1,11 @@
 ---
 id: T0315
-owner: ~
+owner: "@codex"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0315-ship-the-geometry-alignment-assertions-as-a-reusable
+worktree: .plan/work/T0315-ship-the-geometry-alignment-assertions-as-a-reusable
+status: active
+started_at: "2026-12-21T20:33:50Z"
 ended_at: —
 review: different-agent
 preview: none
