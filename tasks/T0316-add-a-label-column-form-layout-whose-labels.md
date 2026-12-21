@@ -40,3 +40,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-12] **[Review]**
   Review raised from different-agent to human.
 
+- [2026-12-21] **[Implement]**
+  Added .form--columns in form.css, width tokens in base.css and contract.json, gallery specimen, guide entry, and tests.
+
