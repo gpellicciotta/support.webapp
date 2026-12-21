@@ -21,7 +21,7 @@ Use it in this repo's own alignment browser tests.
 See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusable/technical-spec.md).
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read todos.webapp geometry.js, its users, and this repo's gallery-helpers.js.
+- [x] **[Read]**      Read todos.webapp geometry.js, its users, and this repo's gallery-helpers.js.
 - [ ] **[Implement]** Write failing unit tests for the pure assertion functions, including text starts.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Add the module under src/, with pure assertions and locator-based expect wrappers.
