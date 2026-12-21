@@ -88,3 +88,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-21] **[Review]**
   Round 4 rejected by @gpellicciotta: Errors and hints under a multi-line label start 41 px below their control; let the label span rows and test the gap. Equalize segmented option widths.
 
+- [2026-12-21] **[Implement]**
+  Spanned label rows with 1fr trailing row for 4 px message gap, and equalized segmented option widths.
+
