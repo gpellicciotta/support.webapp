@@ -22,7 +22,7 @@ See the technical spec for the cause and tests.
 - [x] **[Read]**      Read the technical spec and the sprites of the three looks.
 - [x] **[Implement]** Add the failing unit test of the technical spec.
 - [x] **[Verify]**    Run the new test and confirm it fails.
-- [ ] **[Implement]** Replace the glyph in the bright sprite.
+- [x] **[Implement]** Replace the glyph in the bright sprite.
 - [ ] **[Verify]**    Run all checks and tests, and take before and after screenshots in the bright look.
 - [ ] **[Doc]**       Update `CHANGELOG.md`.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
