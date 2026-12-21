@@ -15,10 +15,11 @@ usage:
   worker: {turns: 3, duration_s: 316.9, input: 213848, output: 41349, cache_read: 5098305}
   review: {turns: 1, duration_s: 59.0, input: 25328, output: 1477, cache_read: 312118, cache_write: 0}
 work_duration: 335.1
-review_status: pending
+review_status: approved
 review_round: 2
 review_requested_at: "2026-12-21T21:21:00Z"
-review_session: codex-20261221-7390d6
+review_session: codex-20261221-df2d55
+reviewed_by: "@codex"
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
 
@@ -35,7 +36,7 @@ See the technical spec for the details and tests.
 - [x] **[Verify]**    Run all checks and tests.
 - [x] **[Visual]**    Compare before and after screenshots of the demo, light and dark.
 - [x] **[Doc]**       Update `components.md` and `CHANGELOG.md`.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-13] **[Doc]**
@@ -87,4 +88,8 @@ See the technical spec for the details and tests.
 
 - [2026-12-21] **[Review]**
   Round 2 requested (mode: agent).
+
+- [2026-12-21] **[Review]**
+  Round 2 approved by @codex: We verified both round-one fixes.
+  - Findings: [review-findings-2.md](T0320-add-a-version-filter-and-text-search-to/review-findings-2.md).
 
