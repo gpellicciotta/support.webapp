@@ -26,7 +26,7 @@ See the technical spec for the details and tests.
 - [x] **[Implement]** Add the option to the frame and use it in the demo.
 - [x] **[Verify]**    Run all checks and tests.
 - [x] **[Visual]**    Compare before and after screenshots of the demo, light and dark.
-- [ ] **[Doc]**       Update `components.md` and `CHANGELOG.md`.
+- [x] **[Doc]**       Update `components.md` and `CHANGELOG.md`.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
