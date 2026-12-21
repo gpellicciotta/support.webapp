@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 445.7, input: 34383, output: 4769, cache_read: 1147097, cache_write: 0}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-21T20:20:17Z"
 ---
 # T0363: Offer the Todos app settings icon as a standard support.webapp icon for all apps
 
@@ -40,4 +43,7 @@ Offer the Todos app settings icon as a standard support.webapp icon for all apps
 
 - [2026-12-21] **[Doc]**
   We updated the gallery, style guide, and prerelease changelog.
+
+- [2026-12-21] **[Review]**
+  Round 1 requested (mode: agent).
 
