@@ -14,10 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 495.4, input: 64, output: 12846, cache_read: 1908022, cache_write: 66288}
   review: {turns: 1, duration_s: 56.5, input: 27134, output: 971, cache_read: 240871, cache_write: 0}
-review_status: rejected
-review_round: 1
-review_requested_at: "2026-12-21T20:54:14Z"
-reviewed_by: "@codex"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-21T20:56:27Z"
 review_session: codex-20261221-a98530
 work_duration: 500.6
 ---
@@ -68,4 +67,7 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 
 - [2026-12-21] **[Verify]**
   Rework verified: lint, 2653 unit tests, and 32 field browser tests pass with exit 0; no screenshots captured.
+
+- [2026-12-21] **[Review]**
+  Round 2 requested (mode: different-agent).
 
