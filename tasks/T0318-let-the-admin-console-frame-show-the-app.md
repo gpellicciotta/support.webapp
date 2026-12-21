@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 728.1, input: 39216, output: 5380, cache_read: 1528741, cache_write: 0}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-21T21:11:37Z"
 ---
 # T0318: Let the admin console frame show the app icon before its title
 
@@ -55,4 +58,7 @@ See the technical spec for the details and tests.
 
 - [2026-12-21] **[Doc]**
   Documented the upgrade for both APIs and added the changelog entry under v0.5.2-pre.
+
+- [2026-12-21] **[Review]**
+  Round 1 requested (mode: agent).
 
