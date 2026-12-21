@@ -5,9 +5,9 @@ session: claude-20261221-f3b743
 needs: []
 branch: task/T0317-add-a-public-glyph-inset-token-and-edge
 worktree: .plan/work/T0317-add-a-public-glyph-inset-token-and-edge
-status: active
+status: completed
 started_at: "2026-12-21T20:20:53Z"
-ended_at: —
+ended_at: "2026-12-21T20:29:16Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-21T20:28:04Z"
 reviewed_by: "@codex"
 review_session: codex-20261221-e052eb
+completion-commit: 5e57a8b3ba496f90b300496f225a6fae0f1f0a39
 ---
 # T0317: Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell
 
@@ -65,4 +66,7 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [2026-12-21] **[Review]**
   Round 1 approved by @codex: The public token matches the specified formula and supplies both logical edge modifiers and the shell.
   - Findings: [review-findings-1.md](T0317-add-a-public-glyph-inset-token-and-edge/review-findings-1.md).
+
+- [2026-12-21] **[Complete]**
+  Task completed successfully.
 

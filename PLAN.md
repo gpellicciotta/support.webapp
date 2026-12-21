@@ -3,7 +3,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
 - [x] T0363 Offer the Todos app settings icon as a standard support.webapp icon for all apps.
-- [~] T0317 [owner: @claude] Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell.
+- [x] T0317 Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell.
 - [ ] T0316 Add a label-column form layout whose labels align with the first text line of their controls.
 - [ ] T0315 Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps.
 - [ ] T0314 Expose the field text inset as a public token so message lines outside a field wrapper align with control text.
