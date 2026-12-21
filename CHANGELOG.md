@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.5.2-pre
+- Looks: Drew the bright look `icon-help` with its circle, as the neutral and warm looks do.
 - Docs: Normalized LICENSE.md to the shared MIT text and added THIRD-PARTY-NOTICES.md.
 - Looks: Added the core `icon-app-settings` sliders to every look and the icon gallery.
 - Tokens: Added `--target-glyph-inset`, the gap between an icon button's touch target and its glyph, and made the shell use it.

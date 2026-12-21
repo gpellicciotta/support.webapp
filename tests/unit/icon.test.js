@@ -130,6 +130,12 @@ describe('core icon ids', () => {
                 }
             });
 
+            it('draws help as a question mark inside a circle', () => {
+                const glyph = glyphs.find(({ id }) => id === 'icon-help');
+                expect(glyph?.body).toMatch(/<circle\b[^>]*\br="9"/);
+                expect(glyph.body).toContain('<path');
+            });
+
             it('provides the seven standard admin console screen glyphs', () => {
                 const ids = new Set(glyphs.map(({ id }) => id));
                 const adminIds = ['icon-overview', 'icon-people', 'icon-sessions', 'icon-events', 'icon-logs', 'icon-broadcast', 'icon-note'];
