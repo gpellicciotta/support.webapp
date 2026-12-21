@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 252.3, input: 184571, output: 33824, cache_read: 3781392}
 work_duration: 240.1
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-21T21:18:37Z"
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
 
@@ -66,4 +69,7 @@ See the technical spec for the details and tests.
 
 - [2026-12-21] **[Doc]**
   Updated components.md upgrade notes and CHANGELOG.md under v0.5.2-pre.
+
+- [2026-12-21] **[Review]**
+  Round 1 requested (mode: agent).
 
