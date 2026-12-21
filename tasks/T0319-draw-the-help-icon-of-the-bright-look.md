@@ -34,3 +34,6 @@ See the technical spec for the cause and tests.
 - [2026-12-21] **[Verify]**
   Added circle to bright icon-help, new unit test, changelog. Full vitest passes; devops check and screenshots not run (support_python missing).
 
+- [2026-12-21] **[Read]**
+  Step done; see validation-proof.md.
+
