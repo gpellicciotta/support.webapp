@@ -1,6 +1,7 @@
 ---
 id: T0319
 owner: "@claude"
+session: claude-20261221-beec76
 needs: []
 branch: task/T0319-draw-the-help-icon-of-the-bright-look
 worktree: .plan/work/T0319-draw-the-help-icon-of-the-bright-look
