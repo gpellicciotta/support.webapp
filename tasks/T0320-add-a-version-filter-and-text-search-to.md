@@ -15,10 +15,9 @@ usage:
   worker: {turns: 3, duration_s: 316.9, input: 213848, output: 41349, cache_read: 5098305}
   review: {turns: 1, duration_s: 59.0, input: 25328, output: 1477, cache_read: 312118, cache_write: 0}
 work_duration: 335.1
-review_status: rejected
-review_round: 1
-review_requested_at: "2026-12-21T21:18:37Z"
-reviewed_by: "@codex"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-21T21:21:00Z"
 review_session: codex-20261221-7390d6
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
@@ -85,4 +84,7 @@ See the technical spec for the details and tests.
   - Files touched: 5 (excluding CHANGELOG.md).
   - Lines touched: 740.
   - Reopenings: 0.
+
+- [2026-12-21] **[Review]**
+  Round 2 requested (mode: agent).
 
