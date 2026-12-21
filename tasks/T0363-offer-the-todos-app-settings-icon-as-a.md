@@ -36,3 +36,6 @@ Offer the Todos app settings icon as a standard support.webapp icon for all apps
   - Lines touched: 39.
   - Reopenings: 0.
 
+- [2026-12-21] **[Doc]**
+  We updated the gallery, style guide, and prerelease changelog.
+
