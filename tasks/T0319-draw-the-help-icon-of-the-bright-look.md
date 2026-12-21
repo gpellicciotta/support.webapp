@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 51.0, input: 32, output: 3914, cache_read: 611371, cache_write: 30338}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-21T21:13:16Z"
 ---
 # T0319: Draw the help icon of the bright look with its circle, as the other looks do
 
@@ -53,4 +56,7 @@ See the technical spec for the cause and tests.
 
 - [2026-12-21] **[Doc]**
   Step done; see validation-proof.md.
+
+- [2026-12-21] **[Review]**
+  Round 1 requested (mode: agent).
 
