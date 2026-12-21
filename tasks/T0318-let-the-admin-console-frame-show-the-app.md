@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 728.1, input: 39216, output: 5380, cache_read: 1528741, cache_write: 0}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-21T21:11:37Z"
+reviewed_by: "@claude"
+review_session: claude-20261221-6c699f
 ---
 # T0318: Let the admin console frame show the app icon before its title
 
@@ -32,7 +34,7 @@ See the technical spec for the details and tests.
 - [x] **[Verify]**    Run all checks and tests.
 - [x] **[Visual]**    Compare before and after screenshots of the demo, light and dark.
 - [x] **[Doc]**       Update `components.md` and `CHANGELOG.md`.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-13] **[Doc]**
@@ -61,4 +63,8 @@ See the technical spec for the details and tests.
 
 - [2026-12-21] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-21] **[Review]**
+  Round 1 approved by @claude: The change meets the goals.
+  - Findings: [review-findings-1.md](T0318-let-the-admin-console-frame-show-the-app/review-findings-1.md).
 

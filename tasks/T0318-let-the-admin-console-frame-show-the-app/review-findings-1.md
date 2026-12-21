@@ -4,10 +4,13 @@ round: 1
 verdict: approved
 blocking: 0
 reviewer: "@claude"
-reviewed_at: 2026-12-21T21:11:37Z
+reviewed_at: 2026-12-21T21:12:04Z
 reviewed_commit: "316862a"
 base_commit: "990ea5c"
 branch: task/T0318-let-the-admin-console-frame-show-the-app
+session: claude-20261221-6c699f
+session_agent: claude-code
+session_created_at: 2026-12-21T21:11:37Z
 ---
 # Review Findings: Task T0318 (Round 1)
 
