@@ -38,9 +38,9 @@ Command: `npm test` (exit code 0)
 
 
  Test Files  64 passed (64)
-      Tests  2665 passed (2665)
-   Start at  21:17:24
-   Duration  3.81s (environment 36%, tests 27%, import 19%, transform 17%, worker 1%)
+      Tests  2666 passed (2666)
+   Start at  21:20:36
+   Duration  3.48s (environment 44%, tests 30%, import 20%, transform 5%, worker 1%)
 ```
 
 Command: `npx playwright test admin-changelog.spec.js` (exit code 0)
