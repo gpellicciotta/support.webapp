@@ -49,3 +49,6 @@ See the technical spec for the cause and tests.
 - [2026-12-21] **[Verify]**
   Step done; see validation-proof.md.
 
+- [2026-12-21] **[Doc]**
+  Step done; see validation-proof.md.
+
