@@ -19,7 +19,7 @@ Give `icon-help` of the bright look the circle around the question mark that the
 See the technical spec for the cause and tests.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical spec and the sprites of the three looks.
+- [x] **[Read]**      Read the technical spec and the sprites of the three looks.
 - [ ] **[Implement]** Add the failing unit test of the technical spec.
 - [ ] **[Verify]**    Run the new test and confirm it fails.
 - [ ] **[Implement]** Replace the glyph in the bright sprite.
