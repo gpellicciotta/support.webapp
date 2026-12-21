@@ -48,3 +48,6 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Verify]**
   PATH="$PWD/.venv/bin:$PATH" python scripts/devops.py check (PID 3142473) passed. All 19 targeted unit tests and 24 browser tests passed. See [validation proof](T0318-let-the-admin-console-frame-show-the-app/validation-proof.md).
 
+- [2026-12-21] **[Read]**
+  Checked the technical spec, shell builder, attached demo, and documented brand markup.
+
