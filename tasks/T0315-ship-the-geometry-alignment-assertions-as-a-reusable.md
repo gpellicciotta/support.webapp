@@ -40,3 +40,6 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
 - [2026-12-21] **[Verify]**
   Read todos.webapp revision f1708904, its callers, and gallery helpers. The new unit suite failed on the missing geometry module.
 
+- [2026-12-21] **[Implement]**
+  Ported box and text checks, migrated gallery assertions, and documented imports. Excluded testing from vendored assets after the manifest regression test failed.
+
