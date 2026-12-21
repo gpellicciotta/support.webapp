@@ -44,3 +44,6 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 - [2026-12-21] **[Implement]**
   Wrote failing unit and e2e tests, then added the token and derived the field inset and control padding from it.
 
+- [2026-12-21] **[Verify]**
+  Lint, 2653 unit tests, and 1178 browser tests pass; proof is in validation-proof.md.
+
