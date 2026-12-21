@@ -30,3 +30,7 @@ See the technical spec for the cause and tests.
 ## Execution Log
 - [2026-12-13] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-21] **[Verify]**
+  Added circle to bright icon-help, new unit test, changelog. Full vitest passes; devops check and screenshots not run (support_python missing).
+
