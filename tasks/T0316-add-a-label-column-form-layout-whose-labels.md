@@ -67,3 +67,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-21] **[Review]**
   Round 1 rejected by @gpellicciotta: Help toggle and multi-line labels break the columns; segmented label sits 5 px high. Align controls to start and cover these parts with tests.
 
+- [2026-12-21] **[Implement]**
+  Aligned controls to start, placed help toggle in column 3, and matched segmented label offset.
+
