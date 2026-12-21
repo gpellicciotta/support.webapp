@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 252.3, input: 184571, output: 33824, cache_read: 3781392}
 work_duration: 240.1
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-21T21:18:37Z"
+reviewed_by: "@codex"
+review_session: codex-20261221-7390d6
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
 
@@ -72,4 +74,8 @@ See the technical spec for the details and tests.
 
 - [2026-12-21] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-21] **[Review]**
+  Round 1 rejected by @codex: We reproduced two blocking issues with a Happy DOM controller check.
+  - Findings: [review-findings-1.md](T0320-add-a-version-filter-and-text-search-to/review-findings-1.md).
 
