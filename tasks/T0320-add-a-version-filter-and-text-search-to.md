@@ -61,3 +61,6 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Implement]**
   Added failing unit and Playwright tests for filtering, toolbar, and URL hash state.
 
+- [2026-12-21] **[Verify]**
+  Confirmed red-phase failures, then passed lint, 2665 unit tests, and 20 e2e tests.
+
