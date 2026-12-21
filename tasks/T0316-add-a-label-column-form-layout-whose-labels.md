@@ -76,3 +76,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-21] **[Review]**
   Round 2 rejected by @gpellicciotta: Hint and counter still stack, segmented options stack at 390, radio/checkbox groups lack columns, help toggle narrows its control. Fix these and add tests for them.
 
+- [2026-12-21] **[Implement]**
+  Shared hint/counter row, kept help toggle in column 1, added radio/checkbox columns, and kept segmented options inline at 390 px.
+
