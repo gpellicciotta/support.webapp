@@ -1,22 +1,22 @@
 ## Walkthrough & Validation
 
-### Failing-first browser test (red phase, round 5)
-Command: `npx playwright test tests/e2e/form.spec.js --project=desktop-light --project=mobile-light -g "column form layout"` (exit code 1)
+### Failing-first browser test (red phase, round 6)
+Command: `npx playwright test tests/e2e/form.spec.js --project=desktop-light --project=mobile-light -g "column form"` (exit code 1)
 ```text
-Running 2 tests using 2 workers
+Running 4 tests using 4 workers
 [... 5 lines omitted ...]
-  1) [desktop-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
+  1) [mobile-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
 
-    Error: form-columns-email: message sits one small step below control
+    Error: form-columns-view-label: segmented option text fits inside its box
 
-    expect(received).toBeLessThanOrEqual(expected)
+    expect(received).toBe(expected) // Object.is equality
 
-    Expected: <= 4.5
-    Received:    41
-[... 24 lines omitted ...]
-  2 failed
-    [desktop-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
+    Expected: true
+    Received: false
+[... 14 lines omitted ...]
+  1 failed
     [mobile-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
+  3 passed (2.0s)
 ```
 
 ### Final verification (green phase)
@@ -35,16 +35,16 @@ Command: `npm run lint && npm test && npx playwright test tests/e2e/form.spec.js
 
  Test Files  63 passed (63)
       Tests  2658 passed (2658)
-   Start at  22:51:27
-   Duration  3.27s (environment 43%, tests 31%, import 21%, transform 4%, worker 1%)
+   Start at  23:50:20
+   Duration  3.16s (environment 43%, tests 32%, import 22%, transform 3%, worker 1%)
 
-    Isolate  63 workers spawned · ~303ms startup each (spawn + environment, per file)
-             at least ~1.43s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  63 workers spawned · ~287ms startup each (spawn + environment, per file)
+             at least ~1.36s faster with isolate: false — reuses workers across files instead of one per file
 
 
-Running 32 tests using 6 workers
-[... 32 lines omitted ...]
-  32 passed (8.6s)
+Running 36 tests using 6 workers
+[... 36 lines omitted ...]
+  36 passed (8.8s)
 ```
 
 ### Screenshots
