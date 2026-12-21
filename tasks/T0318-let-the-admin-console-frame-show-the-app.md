@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 728.1, input: 39216, output: 5380, cache_read: 1528741, cache_write: 0}
 ---
 # T0318: Let the admin console frame show the app icon before its title
 
