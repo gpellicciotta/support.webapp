@@ -82,3 +82,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-21] **[Review]**
   Round 3 rejected by @gpellicciotta: Segmented options still wrap at 390 px with three options; restore Calendar in the gallery, fix the wrap, and test labels longer than two lines.
 
+- [2026-12-21] **[Implement]**
+  Kept three segmented options on one row at 390 px, restored Calendar, and tested three-plus-line labels.
+
