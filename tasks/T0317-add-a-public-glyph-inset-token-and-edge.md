@@ -32,3 +32,7 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 ## Execution Log
 - [2026-12-12] **[Doc]**
   Specified at the owner's request from an audit of the todos.webapp layout and alignment rules.
+
+- [2026-12-21] **[Verify]**
+  Added --target-glyph-inset (base.css, contract.json, gallery token list), edge modifiers in icon-button.css, shell.css uses the token, gallery card, style guide, CHANGELOG. Added gallery.css rules for specimen and swatch. devops.py check not runnable (support_python missing); lint, unit, full Playwright pass.
+
