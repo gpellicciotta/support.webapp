@@ -30,3 +30,9 @@ Offer the Todos app settings icon as a standard support.webapp icon for all apps
 - [2026-12-21] **[Implement]**
   We added the shared sliders without changing existing settings glyphs. Commit 8242dd8.
 
+- [2026-12-21] **[Verify]**
+  We confirmed five initial failures and 72 passing icon tests. Full checks passed with Chromium 1255 and 50 skips. [Evidence and screenshots](T0363-offer-the-todos-app-settings-icon-as-a/validation-proof.md).
+  - Files touched: 9.
+  - Lines touched: 39.
+  - Reopenings: 0.
+
