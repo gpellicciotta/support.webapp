@@ -43,3 +43,6 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
 - [2026-12-21] **[Implement]**
   Ported box and text checks, migrated gallery assertions, and documented imports. Excluded testing from vendored assets after the manifest regression test failed.
 
+- [2026-12-21] **[Verify]**
+  Lint, 2644 unit tests, 32 alignment cases, and three packaging tests passed. Installing locked dependencies locally resolved generated-app failures. The full check passed. See validation-proof.md.
+
