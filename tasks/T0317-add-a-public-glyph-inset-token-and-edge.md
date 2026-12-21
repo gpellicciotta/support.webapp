@@ -1,11 +1,11 @@
 ---
 id: T0317
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0317-add-a-public-glyph-inset-token-and-edge
+worktree: .plan/work/T0317-add-a-public-glyph-inset-token-and-edge
+status: active
+started_at: "2026-12-21T20:20:53Z"
 ended_at: —
 review: different-agent
 preview: none
