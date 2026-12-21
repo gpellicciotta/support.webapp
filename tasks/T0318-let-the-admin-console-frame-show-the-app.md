@@ -1,11 +1,11 @@
 ---
 id: T0318
-owner: ~
+owner: "@codex"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0318-let-the-admin-console-frame-show-the-app
+worktree: .plan/work/T0318-let-the-admin-console-frame-show-the-app
+status: active
+started_at: "2026-12-21T20:59:26Z"
 ended_at: —
 review: agent
 preview: none
