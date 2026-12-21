@@ -1,6 +1,7 @@
 ---
 id: T0317
 owner: "@claude"
+session: claude-20261221-f3b743
 needs: []
 branch: task/T0317-add-a-public-glyph-inset-token-and-edge
 worktree: .plan/work/T0317-add-a-public-glyph-inset-token-and-edge
