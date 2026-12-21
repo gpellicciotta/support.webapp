@@ -1,11 +1,11 @@
 ---
 id: T0320
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0320-add-a-version-filter-and-text-search-to
+worktree: .plan/work/T0320-add-a-version-filter-and-text-search-to
+status: active
+started_at: "2026-12-21T21:14:03Z"
 ended_at: —
 review: agent
 preview: none
