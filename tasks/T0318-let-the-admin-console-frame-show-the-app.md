@@ -51,3 +51,6 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Read]**
   Checked the technical spec, shell builder, attached demo, and documented brand markup.
 
+- [2026-12-21] **[Doc]**
+  Documented the upgrade for both APIs and added the changelog entry under v0.5.2-pre.
+
