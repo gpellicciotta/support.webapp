@@ -5,7 +5,7 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: suspended
+status: active
 started_at: "2026-12-21T20:29:31Z"
 ended_at: —
 review: human
@@ -13,9 +13,10 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 239.3, input: 181777, output: 28707, cache_read: 3868612}
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-21T20:33:34Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0316: Add a label-column form layout whose labels align with the first text line of their controls
 
@@ -62,4 +63,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-21] **[Review]**
   Round 1 requested (mode: human).
+
+- [2026-12-21] **[Review]**
+  Round 1 rejected by @gpellicciotta: Help toggle and multi-line labels break the columns; segmented label sits 5 px high. Align controls to start and cover these parts with tests.
 
