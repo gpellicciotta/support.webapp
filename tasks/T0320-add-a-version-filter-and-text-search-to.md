@@ -37,3 +37,8 @@ See the technical spec for the details and tests.
   Added version filter, text search toolbar, filterReleases, hash state, and docs.
   - Size note: 648 lines across 5 files due to unit and e2e tests.
 
+- [2026-12-21] **[Visual]**
+  Compared light and dark demo screenshots before and after adding the toolbar.
+  - Before: before-light.png, before-dark.png.
+  - After: after-light.png, after-dark.png.
+
