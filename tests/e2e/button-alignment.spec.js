@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectCenterAligned, expectRightAligned, expectTextStartAligned } from '../../src/testing/geometry.js';
 import { openGallery, selectGalleryLook, tokenColor, tokenLength } from './gallery-helpers.js';
 
 const px = (value) => Number.parseFloat(value);
@@ -121,9 +122,7 @@ for (const look of ['neutral', 'warm']) {
         expect(wrapped, 'rows with wrapped names').toBeGreaterThan(0);
         // Icon-only actions center on the first line of the row text, which here is its only line.
         const iconRow = page.locator('#row .row').filter({ has: page.locator('.row__actions .icon-button') }).first();
-        const mainBox = await iconRow.locator('.row__main').boundingBox();
-        const iconBox = await iconRow.locator('.icon-button').boundingBox();
-        expect(iconBox.y + iconBox.height / 2).toBeCloseTo(mainBox.y + mainBox.height / 2, 0);
+        await expectCenterAligned(iconRow.locator('.row__main'), iconRow.locator('.icon-button'), { tolerance: 0.49 });
         expect(problems).toEqual([]);
     });
 }
@@ -142,11 +141,10 @@ test('row actions end at the row end edge', async ({ page }) => {
 
 test('form and card buttons flow to the end edge', async ({ page }) => {
     const problems = await openGallery(page);
-    const form = await page.locator('#form .form').boundingBox();
+    const form = page.locator('#form .form');
     const formButtons = page.locator('#form .form__actions .button');
-    const lastFormButton = await formButtons.last().boundingBox();
-    expect(lastFormButton.x + lastFormButton.width).toBeCloseTo(form.x + form.width, 0);
-    expect((await formButtons.first().boundingBox()).x).toBeGreaterThan(form.x);
+    await expectRightAligned(formButtons.last(), form, { tolerance: 0.49 });
+    expect((await formButtons.first().boundingBox()).x).toBeGreaterThan((await form.boundingBox()).x);
     const card = page.locator('#card article.card').filter({ has: page.locator('.button') }).first();
     const content = await card.evaluate((element) => {
         const box = element.getBoundingClientRect();
@@ -157,6 +155,15 @@ test('form and card buttons flow to the end edge', async ({ page }) => {
     expect(cardButton.x + cardButton.width).toBeCloseTo(content.right, 0);
     expect(cardButton.x, 'card button keeps its natural width').toBeGreaterThan(content.left + 1);
     expect(problems).toEqual([]);
+});
+
+test('message text aligns with the control content inside its border and padding', async ({ page }) => {
+    await page.setContent('<input style="border: 3px solid; padding: 7px"><p style="padding-left: 10px">Hint</p>');
+    const hint = page.locator('p');
+    const field = page.locator('input');
+    await expectTextStartAligned(hint, field);
+    await hint.evaluate(element => element.style.paddingLeft = '12px');
+    await expect(expectTextStartAligned(hint, field)).rejects.toThrow('delta 2px');
 });
 
 test('the error summary title takes the danger color and its links the text color', async ({ page }) => {

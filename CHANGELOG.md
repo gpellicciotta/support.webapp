@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 - Looks: Added the core `icon-app-settings` sliders to every look and the icon gallery.
 - Tokens: Added `--target-glyph-inset`, the gap between an icon button's touch target and its glyph, and made the shell use it.
 - Components: Added `icon-button--edge-start` and `icon-button--edge-end` to align an icon button by its glyph at a container edge.
+- DevEx: Added reusable Playwright helpers for alignment, spacing, and field text positions.
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.

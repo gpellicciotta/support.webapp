@@ -11,8 +11,8 @@ export function buildManifest(root = packageRoot) {
     function walk(folder, prefix = '') {
         for (const item of readdirSync(folder, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
             const name = `${prefix}${item.name}`;
-            // The gallery and the per-app icons stay out of the package; apps copy their own icon files.
-            if (name === 'demo' || name === 'index.html' || name === 'img/app-icons') {
+            // Test helpers ship in npm but stay out of vendored app assets.
+            if (name === 'testing' || name === 'demo' || name === 'index.html' || name === 'img/app-icons') {
                 continue;
             }
             if (item.isSymbolicLink()) {

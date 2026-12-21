@@ -658,6 +658,20 @@ The shell defines placement areas without moving controls; see [ADR-0004](../adr
 ---
 
 ## Verification
+We check alignment at 390 and 1280 CSS pixels with the [geometry helpers](../../src/testing/geometry.js).
+Install Playwright in the consuming app and import the helpers in browser tests.
+
+```js
+import { expectRightAligned, expectTextStartAligned } from '@gpellicciotta/support.webapp/src/testing/geometry.js';
+
+await expectRightAligned(saveButton, form, { tolerance: 1 });
+await expectTextStartAligned(hint, input, { label: 'Email hint' });
+```
+
+The `expect*` helpers read locators. Their `assert*` counterparts accept measured boxes or numeric text coordinates.
+Edges allow 2 px by default. Centers and text starts or ends allow 1 px.
+Text checks compare rendered message contents with the control’s inner edge after border and padding.
+
 - [tokens.test.js](../../tests/unit/tokens.test.js) checks the contract, contrast pairs, fallbacks, and raw colors statically.
 - [gallery.test.js](../../tests/unit/gallery.test.js) checks the switchers and that the gallery covers every token.
 - [icon.test.js](../../tests/unit/icon.test.js) checks `createIcon`, the icon class, and that every look sprite holds the core ids.
