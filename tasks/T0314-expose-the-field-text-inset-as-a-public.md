@@ -18,7 +18,7 @@ review_status: approved
 review_round: 2
 review_requested_at: "2026-12-21T20:56:27Z"
 review_session: codex-20261221-86a7f8
-work_duration: 500.6
+work_duration: 624.1
 reviewed_by: "@codex"
 ---
 # T0314: Expose the field text inset as a public token so message lines outside a field wrapper align with control text
