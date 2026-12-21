@@ -32,3 +32,7 @@ See the technical spec for the details and tests.
 ## Execution Log
 - [2026-12-13] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-21] **[Implement]**
+  Confirmed both logo unit cases and four browser cases failed before implementation. Added brandLogo to the shared shell builder. The demo uses attachAdminConsole, so its HTML supplies the image.
+
