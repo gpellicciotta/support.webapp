@@ -55,3 +55,6 @@ See the technical spec for the details and tests.
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
 
+- [2026-12-21] **[Read]**
+  Read the technical spec, admin-changelog.js, admin-logs.js, table-state.js, and release-notes.js.
+
