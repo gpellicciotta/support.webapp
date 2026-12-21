@@ -5,9 +5,9 @@ session: claude-20261221-8fcb26
 needs: []
 branch: task/T0314-expose-the-field-text-inset-as-a-public
 worktree: .plan/work/T0314-expose-the-field-text-inset-as-a-public
-status: active
+status: completed
 started_at: "2026-12-21T20:46:51Z"
-ended_at: —
+ended_at: "2026-12-21T20:57:16Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_requested_at: "2026-12-21T20:56:27Z"
 review_session: codex-20261221-86a7f8
 work_duration: 624.3
 reviewed_by: "@codex"
+completion-commit: 990ea5cd4bb1c321bfec9e54ccbc275cc9353240
 ---
 # T0314: Expose the field text inset as a public token so message lines outside a field wrapper align with control text
 
@@ -75,4 +76,7 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 - [2026-12-21] **[Review]**
   Round 2 approved by @codex: The revised test measures the error text with a DOM Range and catches the previous 24 px offset.
   - Findings: [review-findings-2.md](T0314-expose-the-field-text-inset-as-a-public/review-findings-2.md).
+
+- [2026-12-21] **[Complete]**
+  Task completed successfully.
 
