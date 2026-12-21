@@ -1,11 +1,11 @@
 ---
 id: T0314
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0314-expose-the-field-text-inset-as-a-public
+worktree: .plan/work/T0314-expose-the-field-text-inset-as-a-public
+status: active
+started_at: "2026-12-21T20:46:51Z"
 ended_at: —
 review: different-agent
 preview: none
