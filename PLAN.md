@@ -8,7 +8,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0315 Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps.
 - [x] T0314 Expose the field text inset as a public token so message lines outside a field wrapper align with control text.
 - [x] T0318 Let the admin console frame show the app icon before its title
-- [ ] T0319 Draw the help icon of the bright look with its circle, as the other looks do
+- [~] T0319 [owner: @claude] Draw the help icon of the bright look with its circle, as the other looks do
 - [ ] T0320 Add a version filter and text search to the admin Changelog screen
 
 ## Backlog

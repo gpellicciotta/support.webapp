@@ -1,11 +1,11 @@
 ---
 id: T0319
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0319-draw-the-help-icon-of-the-bright-look
+worktree: .plan/work/T0319-draw-the-help-icon-of-the-bright-look
+status: active
+started_at: "2026-12-21T21:12:20Z"
 ended_at: —
 review: agent
 preview: none
