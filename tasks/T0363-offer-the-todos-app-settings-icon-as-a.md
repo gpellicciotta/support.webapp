@@ -26,3 +26,7 @@ Offer the Todos app settings icon as a standard support.webapp icon for all apps
 ## Execution Log
 - [2026-12-19] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-21] **[Implement]**
+  We added the shared sliders without changing existing settings glyphs. Commit 8242dd8.
+
