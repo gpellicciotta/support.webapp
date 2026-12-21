@@ -24,7 +24,7 @@ See the technical spec for the details and tests.
 - [x] **[Implement]** Add the failing unit and e2e tests of the technical spec.
 - [x] **[Verify]**    Run the new tests and confirm they fail.
 - [x] **[Implement]** Add the toolbar, the filtering, and the address state.
-- [ ] **[Verify]**    Run all checks and tests.
+- [x] **[Verify]**    Run all checks and tests.
 - [x] **[Visual]**    Compare before and after screenshots of the demo, light and dark.
 - [x] **[Doc]**       Update `components.md` and `CHANGELOG.md`.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
