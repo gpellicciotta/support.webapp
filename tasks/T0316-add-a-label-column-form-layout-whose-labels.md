@@ -1,11 +1,11 @@
 ---
 id: T0316
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0316-add-a-label-column-form-layout-whose-labels
+worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
+status: active
+started_at: "2026-12-21T20:29:31Z"
 ended_at: —
 review: human
 preview: none
