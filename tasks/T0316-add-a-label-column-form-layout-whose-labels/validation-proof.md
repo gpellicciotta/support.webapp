@@ -1,22 +1,22 @@
 ## Walkthrough & Validation
 
-### Failing-first browser test (red phase, round 4)
+### Failing-first browser test (red phase, round 5)
 Command: `npx playwright test tests/e2e/form.spec.js --project=desktop-light --project=mobile-light -g "column form layout"` (exit code 1)
 ```text
 Running 2 tests using 2 workers
 [... 5 lines omitted ...]
-  1) [mobile-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
+  1) [desktop-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
 
-    Error: form-columns-view-label: segmented options share one row
+    Error: form-columns-email: message sits one small step below control
 
     expect(received).toBeLessThanOrEqual(expected)
 
-    Expected: <= 1
-    Received:    52
-[... 14 lines omitted ...]
-  1 failed
+    Expected: <= 4.5
+    Received:    41
+[... 24 lines omitted ...]
+  2 failed
+    [desktop-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
     [mobile-light] › tests/e2e/form.spec.js:159:1 › column form layout aligns labels with the first text line and starts every control in one column 
-  1 passed (2.0s)
 ```
 
 ### Final verification (green phase)
@@ -35,16 +35,16 @@ Command: `npm run lint && npm test && npx playwright test tests/e2e/form.spec.js
 
  Test Files  63 passed (63)
       Tests  2658 passed (2658)
-   Start at  22:19:17
-   Duration  3.40s (environment 43%, tests 31%, import 22%, transform 3%, worker 1%)
+   Start at  22:51:27
+   Duration  3.27s (environment 43%, tests 31%, import 21%, transform 4%, worker 1%)
 
-    Isolate  63 workers spawned · ~309ms startup each (spawn + environment, per file)
-             at least ~1.46s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  63 workers spawned · ~303ms startup each (spawn + environment, per file)
+             at least ~1.43s faster with isolate: false — reuses workers across files instead of one per file
 
 
 Running 32 tests using 6 workers
 [... 32 lines omitted ...]
-  32 passed (8.4s)
+  32 passed (8.6s)
 ```
 
 ### Screenshots
