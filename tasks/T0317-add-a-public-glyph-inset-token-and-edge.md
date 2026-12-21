@@ -26,7 +26,7 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [x] **[Verify]**    Run the new tests and record their failure output.
 - [x] **[Implement]** Add the token and the modifier, and switch shell.css to the token.
 - [x] **[Verify]**    Run lint, unit tests, and the icon button and shell browser tests until all pass.
-- [ ] **[Doc]**       Update the gallery, the visual style guide, and CHANGELOG.md.
+- [x] **[Doc]**       Update the gallery, the visual style guide, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
