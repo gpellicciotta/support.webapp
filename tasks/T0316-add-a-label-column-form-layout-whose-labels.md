@@ -11,6 +11,8 @@ ended_at: —
 review: human
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 239.3, input: 181777, output: 28707, cache_read: 3868612}
 ---
 # T0316: Add a label-column form layout whose labels align with the first text line of their controls
 
