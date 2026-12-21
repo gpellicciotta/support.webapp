@@ -1,6 +1,7 @@
 ---
 id: T0363
 owner: "@codex"
+session: codex-20261221-3f46ba
 needs: []
 branch: task/T0363-offer-the-todos-app-settings-icon-as-a
 worktree: .plan/work/T0363-offer-the-todos-app-settings-icon-as-a
