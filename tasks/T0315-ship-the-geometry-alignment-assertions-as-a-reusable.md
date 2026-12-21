@@ -46,3 +46,9 @@ See [technical-spec.md](T0315-ship-the-geometry-alignment-assertions-as-a-reusab
 - [2026-12-21] **[Verify]**
   Lint, 2644 unit tests, 32 alignment cases, and three packaging tests passed. Installing locked dependencies locally resolved generated-app failures. The full check passed. See validation-proof.md.
 
+- [2026-12-21] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 6.
+  - Lines touched: 394.
+  - Reopenings: 0.
+
