@@ -1,6 +1,7 @@
 ---
 id: T0320
 owner: "@gemini"
+session: antigravity-20261221-24ed95
 needs: []
 branch: task/T0320-add-a-version-filter-and-text-search-to
 worktree: .plan/work/T0320-add-a-version-filter-and-text-search-to
