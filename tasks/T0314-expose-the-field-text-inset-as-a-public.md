@@ -20,7 +20,7 @@ Document how an app aligns a hint, error, counter, or status line that sits outs
 See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-spec.md).
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read field.css message inset rules, contract.json, ADR-0001, and naming.md.
+- [x] **[Read]**      Read field.css message inset rules, contract.json, ADR-0001, and naming.md.
 - [ ] **[Implement]** Write failing contract and gallery tests for the token and an outside-wrapper error line.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Add the token to base and contract.json, and derive the private field inset from it.
