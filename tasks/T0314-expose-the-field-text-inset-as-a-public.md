@@ -11,6 +11,8 @@ ended_at: —
 review: different-agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 438.2, input: 48, output: 9696, cache_read: 1301652, cache_write: 54598}
 ---
 # T0314: Expose the field text inset as a public token so message lines outside a field wrapper align with control text
 
