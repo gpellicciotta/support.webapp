@@ -5,9 +5,9 @@ session: claude-20261221-beec76
 needs: []
 branch: task/T0319-draw-the-help-icon-of-the-bright-look
 worktree: .plan/work/T0319-draw-the-help-icon-of-the-bright-look
-status: active
+status: completed
 started_at: "2026-12-21T21:12:20Z"
-ended_at: —
+ended_at: "2026-12-21T21:13:47Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-21T21:13:16Z"
 reviewed_by: "@codex"
 review_session: codex-20261221-4a2613
+completion-commit: b1f814fa46f677199d470a8ca655f50f2ec3632a
 ---
 # T0319: Draw the help icon of the bright look with its circle, as the other looks do
 
@@ -66,4 +67,7 @@ See the technical spec for the cause and tests.
 - [2026-12-21] **[Review]**
   Round 1 approved by @codex: [Decided]** We approve the change.
   - Findings: [review-findings-1.md](T0319-draw-the-help-icon-of-the-bright-look/review-findings-1.md).
+
+- [2026-12-21] **[Complete]**
+  Task completed successfully.
 
