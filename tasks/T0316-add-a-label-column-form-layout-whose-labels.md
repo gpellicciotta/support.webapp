@@ -5,7 +5,7 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: suspended
+status: active
 started_at: —
 ended_at: —
 review: human
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 450.6, input: 406978, output: 58894, cache_read: 7315945}
 review_status: rejected
-review_round: 2
+review_round: 3
 review_requested_at: "2026-12-21T20:59:11Z"
 reviewed_by: "@gpellicciotta"
 ---
@@ -78,4 +78,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-21] **[Implement]**
   Shared hint/counter row, kept help toggle in column 1, added radio/checkbox columns, and kept segmented options inline at 390 px.
+
+- [2026-12-21] **[Review]**
+  Round 3 rejected by @gpellicciotta: Segmented options still wrap at 390 px with three options; restore Calendar in the gallery, fix the wrap, and test labels longer than two lines.
 
