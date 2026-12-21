@@ -42,3 +42,9 @@ See the technical spec for the details and tests.
   - Before: before-light.png, before-dark.png.
   - After: after-light.png, after-dark.png.
 
+- [2026-12-21] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 5.
+  - Lines touched: 648.
+  - Reopenings: 0.
+
