@@ -24,7 +24,7 @@ See the technical spec for the cause and tests.
 - [x] **[Verify]**    Run the new test and confirm it fails.
 - [x] **[Implement]** Replace the glyph in the bright sprite.
 - [x] **[Verify]**    Run all checks and tests, and take before and after screenshots in the bright look.
-- [ ] **[Doc]**       Update `CHANGELOG.md`.
+- [x] **[Doc]**       Update `CHANGELOG.md`.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
