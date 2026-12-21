@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 235.4, input: 170096, output: 32626, cache_read: 3175820}
-work_duration: 235.4
+work_duration: 240.1
 ---
 # T0320: Add a version filter and text search to the admin Changelog screen
 
