@@ -23,7 +23,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 ## Task Execution Steps
 - [x] **[Read]**      Read todos.webapp editor-columns rules, and this repo's form.css, field.css, and Fields and forms guide.
 - [x] **[Implement]** Write failing browser tests for label and control alignment at 390 and 1440 px.
-- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [x] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Add the layout class to form.css with tokens only.
 - [ ] **[Verify]**    Run lint, unit tests, and the form browser tests until all pass.
 - [ ] **[Doc]**       Add a gallery specimen, the guide entry, and the CHANGELOG.md line.
