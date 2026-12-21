@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 438.2, input: 48, output: 9696, cache_read: 1301652, cache_write: 54598}
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-21T20:54:14Z"
+reviewed_by: "@codex"
+review_session: codex-20261221-a98530
 ---
 # T0314: Expose the field text inset as a public token so message lines outside a field wrapper align with control text
 
@@ -54,4 +56,8 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 
 - [2026-12-21] **[Review]**
   Round 1 requested (mode: different-agent).
+
+- [2026-12-21] **[Review]**
+  Round 1 rejected by @codex: Lint, 2,653 unit tests, and 32 field browser tests passed.
+  - Findings: [review-findings-1.md](T0314-expose-the-field-text-inset-as-a-public/review-findings-1.md).
 
