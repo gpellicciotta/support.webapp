@@ -20,7 +20,7 @@ See the technical spec for the cause and tests.
 
 ## Task Execution Steps
 - [x] **[Read]**      Read the technical spec and the sprites of the three looks.
-- [ ] **[Implement]** Add the failing unit test of the technical spec.
+- [x] **[Implement]** Add the failing unit test of the technical spec.
 - [ ] **[Verify]**    Run the new test and confirm it fails.
 - [ ] **[Implement]** Replace the glyph in the bright sprite.
 - [ ] **[Verify]**    Run all checks and tests, and take before and after screenshots in the bright look.
