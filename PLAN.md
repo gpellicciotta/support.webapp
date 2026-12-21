@@ -7,7 +7,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [!] T0316 [reason: awaiting human review] [owner: @gemini] Add a label-column form layout whose labels align with the first text line of their controls.
 - [x] T0315 Ship the geometry alignment assertions as a reusable Playwright helper for consuming apps.
 - [x] T0314 Expose the field text inset as a public token so message lines outside a field wrapper align with control text.
-- [~] T0318 [owner: @codex] Let the admin console frame show the app icon before its title
+- [x] T0318 Let the admin console frame show the app icon before its title
 - [ ] T0319 Draw the help icon of the bright look with its circle, as the other looks do
 - [ ] T0320 Add a version filter and text search to the admin Changelog screen
 

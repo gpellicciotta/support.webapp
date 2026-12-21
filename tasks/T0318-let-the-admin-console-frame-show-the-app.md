@@ -5,9 +5,9 @@ session: codex-20261221-711ca1
 needs: []
 branch: task/T0318-let-the-admin-console-frame-show-the-app
 worktree: .plan/work/T0318-let-the-admin-console-frame-show-the-app
-status: active
+status: completed
 started_at: "2026-12-21T20:59:26Z"
-ended_at: —
+ended_at: "2026-12-21T21:12:04Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-21T21:11:37Z"
 reviewed_by: "@claude"
 review_session: claude-20261221-6c699f
+completion-commit: 461a269b41d6a170994e201913270712c4e1b867
 ---
 # T0318: Let the admin console frame show the app icon before its title
 
@@ -68,4 +69,7 @@ See the technical spec for the details and tests.
 - [2026-12-21] **[Review]**
   Round 1 approved by @claude: The change meets the goals.
   - Findings: [review-findings-1.md](T0318-let-the-admin-console-frame-show-the-app/review-findings-1.md).
+
+- [2026-12-21] **[Complete]**
+  Task completed successfully.
 
