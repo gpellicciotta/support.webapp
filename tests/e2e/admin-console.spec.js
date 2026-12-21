@@ -1,9 +1,29 @@
 // Browser integration checks for admin-console.js in the admin console shell demo:
 // hash routing, browser back button, route marks, screen titles, skip link, forbidden gate, and signed-out shell.
 import { expect, test } from '@playwright/test';
+import { expectCenterAligned } from '../../src/testing/geometry.js';
 import { selectGalleryLook, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
 
 const BREAKPOINT = 1024;
+
+test('admin console brand aligns the loaded app icon before its title', async ({ page }) => {
+    const problems = await openConsole(page);
+    if (page.viewportSize().width < BREAKPOINT) {
+        await page.locator('[data-demo-panel-close]').click();
+        await expect(page.locator('[data-admin-console-panel]')).toBeHidden();
+    }
+    const brand = page.locator('[data-admin-console-brand]');
+    await expect(brand).toHaveAccessibleName('Admin Console');
+    const logo = brand.locator('img.app__brand-logo');
+    const title = brand.locator('span');
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    await expect(title).toHaveText('Admin Console');
+    await expectCenterAligned(logo, title);
+    const box = await logo.boundingBox();
+    expect(box.x + box.width).toBeLessThan((await title.boundingBox()).x);
+    expect(problems).toEqual([]);
+});
 
 /**
  * Open the admin console demo and watch for console, page, and network errors.

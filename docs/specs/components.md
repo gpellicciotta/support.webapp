@@ -1214,6 +1214,7 @@ import { createAdminConsole } from './admin-console.js';
 
 const consoleFrame = createAdminConsole(document.getElementById('app'), {
     title: 'Admin Console',
+    brandLogo: '/app-icon.png',
     backLink: { href: '/', label: 'Back to Auth' },
     screens: [
         { name: 'overview', title: 'Overview', icon: 'lists', mount: mountOverview },
@@ -1241,6 +1242,11 @@ await consoleFrame.start();
 - Session lookup (`checkSession`), account lookup (`checkAccount`), and authorization (`isAuthorized`) stay with the app as callbacks.
 
 Upgrading an existing app:
+- Pass the app icon URL as `brandLogo` to `createAdminConsole` for both signed-in and signed-out top bars.
+  The decorative image precedes the title and leaves the link name unchanged.
+  Omit the option for a text-only brand. Gate pages have no top bar.
+- With `attachAdminConsole`, add the `app__brand-logo` image before the title span in your existing brand link.
+  Reserve the shield for links and buttons that open the console.
 - Replace local router, shell builder, account menu wiring, and gate helpers in Auth's and ToDo's `admin/js/main.mjs` with [admin-console.js](../../src/js/admin-console.js).
 - Remove app-local `.gate` and `.gate__actions` CSS rules; [shell.css](../../src/css/shell.css) styles `.app__gate` and `.app__gate-actions`.
 - Pass session lookup, account check, sign-in, and sign-out callbacks in options, and keep `ctx.editor` or `ctx.panel` for detail panels.

@@ -552,6 +552,7 @@ function initAdminConsole(root, options, attached) {
         }, navListEl, endListEl);
 
         const brandHref = options.brandHref ?? `#/${defaultScreen()}`;
+        const brandLogo = options.brandLogo;
         const topActionsEl = dom.h('div', {
             class: 'app__top-actions',
             'data-admin-console-top-actions': ''
@@ -561,7 +562,9 @@ function initAdminConsole(root, options, attached) {
             skipEl,
             dom.h('header', { class: 'app__top-bar' },
                 toggleEl,
-                dom.h('a', { class: 'app__brand', href: brandHref, 'data-admin-console-brand': '' }, appTitle),
+                dom.h('a', { class: 'app__brand', href: brandHref, 'data-admin-console-brand': '' },
+                    brandLogo ? dom.h('img', { class: 'app__brand-logo', src: brandLogo, alt: '', width: 32, height: 32 }) : null,
+                    brandLogo ? dom.h('span', null, appTitle) : appTitle),
                 topActionsEl),
             sidebarEl,
             bannersEl,

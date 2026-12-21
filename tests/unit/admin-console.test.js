@@ -181,6 +181,24 @@ describe('displayName', () => {
 });
 
 describe('createAdminConsole shell, marks, titles, and skip link', () => {
+    it.each(['showShell', 'showSignedOut'])('preserves the text-only brand in %s', (show) => {
+        const frame = createAdminConsole(document);
+        frame[show]();
+        expect(frame.element.querySelector('.app__brand').innerHTML).toBe('Admin Console');
+        frame.destroy();
+    });
+
+    it.each(['showShell', 'showSignedOut'])('places a decorative app logo before the title in %s', (show) => {
+        const frame = createAdminConsole(document, { brandLogo: '/app.png', title: 'Reports' });
+        frame[show]();
+        const brand = frame.element.querySelector('.app__brand');
+        expect(brand.childNodes).toHaveLength(2);
+        const [logo, title] = brand.children;
+        expect(logo.matches('img.app__brand-logo[src="/app.png"][alt=""][width="32"][height="32"]')).toBe(true);
+        expect(title.outerHTML).toBe('<span>Reports</span>');
+        frame.destroy();
+    });
+
     it('builds the shell with side panel, route marks, screen titles, back link, and skip link focus', () => {
         const env = createEnvironment('/admin/#/users');
         const host = env.doc.createElement('div');
