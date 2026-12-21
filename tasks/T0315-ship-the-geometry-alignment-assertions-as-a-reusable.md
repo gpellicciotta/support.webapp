@@ -1,6 +1,7 @@
 ---
 id: T0315
 owner: "@codex"
+session: codex-20261221-9981e5
 needs: []
 branch: task/T0315-ship-the-geometry-alignment-assertions-as-a-reusable
 worktree: .plan/work/T0315-ship-the-geometry-alignment-assertions-as-a-reusable
