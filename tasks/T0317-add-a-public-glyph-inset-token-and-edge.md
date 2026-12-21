@@ -48,3 +48,6 @@ See [technical-spec.md](T0317-add-a-public-glyph-inset-token-and-edge/technical-
 - [2026-12-21] **[Implement]**
   Added the token and edge modifiers; shell.css derives --_app-glyph-inset from the token.
 
+- [2026-12-21] **[Doc]**
+  Added gallery edge card and token swatch, style guide rule, and CHANGELOG bullets.
+
