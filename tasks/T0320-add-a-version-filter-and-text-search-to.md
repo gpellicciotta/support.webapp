@@ -20,7 +20,7 @@ Both filters work together, and the address keeps them, as in the Logs screen.
 See the technical spec for the details and tests.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical spec, `admin-changelog.js`, `admin-logs.js`, `table-state.js`, and `release-notes.js`.
+- [x] **[Read]**      Read the technical spec, `admin-changelog.js`, `admin-logs.js`, `table-state.js`, and `release-notes.js`.
 - [ ] **[Implement]** Add the failing unit and e2e tests of the technical spec.
 - [ ] **[Verify]**    Run the new tests and confirm they fail.
 - [ ] **[Implement]** Add the toolbar, the filtering, and the address state.
