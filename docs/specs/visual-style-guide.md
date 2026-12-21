@@ -193,6 +193,8 @@ Components reference only core ids; apps may add local glyphs in their own sprit
 - In script, call `setSpriteUrl` once with the vendored sprite path, then `createIcon(document, 'close')`.
 - `createIcon` takes the name without the `icon-` prefix, plus `size`, `className`, and `label` options.
 - `spriteIcon` is a deprecated compatibility alias; it goes away in the next minor release.
+- Use `createIcon(document, 'app-settings')` for three horizontal sliders in every look.
+  The existing `icon-settings` varies by look, including a gear in Bright.
 - The [Icon section](../../src/demo/visual-style-gallery.html#icon) shows every size and every glyph.
 
 **[Decided]** `createIcon` throws until the app calls `setSpriteUrl`.

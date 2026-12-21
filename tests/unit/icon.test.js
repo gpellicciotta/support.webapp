@@ -106,7 +106,7 @@ describe('core icon ids', () => {
         expect(new Set(icons).size).toBe(icons.length);
         expect(icons.filter((id) => !/^icon-[a-z0-9]+(-[a-z0-9]+)*$/.test(id))).toEqual([]);
         expect(icons).toEqual(expect.arrayContaining([
-            'icon-alert', 'icon-check', 'icon-help', 'icon-close', 'icon-more', 'icon-chevron-down',
+            'icon-alert', 'icon-check', 'icon-help', 'icon-close', 'icon-more', 'icon-chevron-down', 'icon-app-settings',
             'icon-nav-menu', 'icon-nav-collapse', 'icon-nav-hide', 'icon-nav-close', 'icon-refresh',
             'icon-overview', 'icon-people', 'icon-sessions', 'icon-events', 'icon-logs', 'icon-broadcast', 'icon-note'
         ]));
@@ -120,6 +120,14 @@ describe('core icon ids', () => {
             it('provides every core id', () => {
                 const ids = new Set(glyphs.map(({ id }) => id));
                 expect(icons.filter((id) => !ids.has(id))).toEqual([]);
+            });
+
+            it('draws app settings as three horizontal sliders', () => {
+                const glyph = glyphs.find(({ id }) => id === 'icon-app-settings');
+                expect(glyph?.body).toContain('M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1');
+                for (const [x, y] of [[15, 6], [9, 12], [17, 18]]) {
+                    expect(glyph.body).toContain(`<circle cx="${x}" cy="${y}" r="2"`);
+                }
             });
 
             it('provides the seven standard admin console screen glyphs', () => {

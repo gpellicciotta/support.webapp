@@ -109,6 +109,12 @@
   <symbol id="icon-bin" viewBox="0 0 24 24">
     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
   </symbol>
+  <symbol id="icon-app-settings" viewBox="0 0 24 24">
+    <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/>
+    <circle cx="15" cy="6" r="2"/>
+    <circle cx="9" cy="12" r="2"/>
+    <circle cx="17" cy="18" r="2"/>
+  </symbol>
   <symbol id="icon-settings" viewBox="0 0 24 24">
     <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/>
     <circle cx="15" cy="6" r="2"/>
