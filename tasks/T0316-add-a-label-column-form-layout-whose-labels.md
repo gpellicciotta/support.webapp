@@ -43,3 +43,9 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-21] **[Implement]**
   Added .form--columns in form.css, width tokens in base.css and contract.json, gallery specimen, guide entry, and tests.
 
+- [2026-12-21] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 8.
+  - Lines touched: 155.
+  - Reopenings: 0.
+
