@@ -34,3 +34,7 @@ See [technical-spec.md](T0314-expose-the-field-text-inset-as-a-public/technical-
 
 - [2026-12-12] **[Doc]**
   Specified at the owner's request after a todos.webapp review found a misaligned food unit error.
+
+- [2026-12-21] **[Doc]**
+  Added --field-text-inset to base and contract, derived field.css from it, added gallery specimen, tests, guide, and changelog.
+
