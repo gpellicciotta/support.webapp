@@ -1,6 +1,7 @@
 ---
 id: T0366
 owner: "@claude"
+session: claude-20261222-050b91
 needs: []
 branch: task/T0366-give-the-field-help-preview-a-gap-drop
 worktree: .plan/work/T0366-give-the-field-help-preview-a-gap-drop
