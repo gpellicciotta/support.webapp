@@ -26,3 +26,7 @@ Show a field's help text as a tooltip when hovering its help button on desktop, 
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Verify]**
+  Unit tests will check collapsed help, expanded help, and teardown. Browser tests will hover, leave, and click twice while checking visibility and accessible state.
+
