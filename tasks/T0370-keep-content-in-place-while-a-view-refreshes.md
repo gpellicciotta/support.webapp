@@ -46,3 +46,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Doc]**
   Added the refreshing-view wireframe at 6076ff7, following modernize.server b680f4f2. Preview passed at 1280 and 390 px in both themes; see validation-proof.md and technical-spec.md.
 
+- [2026-12-22] **[Decide]**
+  Approve review.html entries W1 to W6 before implementation: content kept on reload, inline warning on refresh failure, unchanged data skipped, non-overlapping polls, disabled Retry, danger first-load banner.
+
