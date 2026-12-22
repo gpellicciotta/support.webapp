@@ -1,6 +1,7 @@
 ---
 id: T0374
 owner: "@claude"
+session: claude-20261222-4b1795
 needs: []
 branch: task/T0374-stop-form-labels-breaking-mid-word-at-320
 worktree: .plan/work/T0374-stop-form-labels-breaking-mid-word-at-320
