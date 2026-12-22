@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1376.9, input: 138, output: 55661, cache_read: 8427456, cache_write: 170934}
 ---
 # T0371: Make the side navigation and side panels resizable, remembering each width per browser
 
