@@ -1,7 +1,7 @@
 ---
 id: T0372
 owner: ~
-needs: []
+needs: ['T0367', 'T0368', 'T0369', 'T0370', 'T0371']
 branch: —
 worktree: —
 status: ready
@@ -14,7 +14,18 @@ protocol: standard
 # T0372: Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels
 
 ## Goals
-Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
+Publish a release that plan and modernize.server can vendor.
+
+## Source
+Created on 2026-12-22 from the human's review of the plan web UI, which should reuse the Modernize UI's recent improvements.
+
+## Requirements
+- Start after T0367, T0368, T0369, T0370 and T0371 are complete.
+- Choose the version by semantic versioning and update CHANGELOG.md.
+- Ask the human before pushing or tagging; the release is not pre-approved.
+
+## Verification
+- The release checks pass and the gallery shows every new component.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0372.
