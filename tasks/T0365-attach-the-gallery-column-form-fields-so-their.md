@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 502.2, input: 86, output: 14206, cache_read: 2620710, cache_write: 71660}
 ---
 # T0365: Attach the gallery Column form fields so their help hover preview and click toggle work
 
