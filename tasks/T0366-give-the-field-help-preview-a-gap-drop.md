@@ -51,6 +51,12 @@ Give the field help preview a gap, drop its describedby while expanded, document
 - [2026-12-22] **[Doc]**
   Recorded the mouse-only preview exception in the guide's Tooltip section, and the gap and description rules in components.md.
 
+- [2026-12-22] **[Verify]**
+  Recorded the task outcomes.
+  - Files touched: 7.
+  - Lines touched: 156.
+  - Reopenings: 0.
+
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/archived/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
 - Findings PM2 to PM5: preview gap, `aria-describedby` while expanded, Tooltip guide exception, placement and tap tests.
