@@ -27,6 +27,9 @@ Give the field help preview a gap, drop its describedby while expanded, document
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
 
+- [2026-12-22] **[Decided]**
+  Gave the field preview a 4 px gap below the button, keeping the start-aligned placement. Why: the task scopes PM2 to a gap, and overlays are exempt from the overlap rule.
+
 ## Source
-- Post-merge review of T0364 on 2026-12-22: `.plan/tasks/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
+- Post-merge review of T0364 on 2026-12-22: `.plan/tasks/archived/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
 - Findings PM2 to PM5: preview gap, `aria-describedby` while expanded, Tooltip guide exception, placement and tap tests.
