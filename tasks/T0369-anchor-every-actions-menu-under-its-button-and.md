@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 583.1, input: 114, output: 33485, cache_read: 5284673, cache_write: 119578}
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
