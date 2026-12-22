@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 112.7, input: 19878, output: 3848, cache_read: 328559, cache_write: 0}
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
