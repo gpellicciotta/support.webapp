@@ -46,3 +46,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Why: ui-guidelines place wireframes in apps, not the shared system.
   - Reviewer: confirm or require a human approval round.
 
+- [2026-12-22] **[Implement]**
+  Added pane-resizer.js with drag, arrow, Home, End, and double-click reset, four width-limit tokens, shell handle styles, and list editor demo wiring.
+  - Red phase: unit import failure; 10 browser tests failed.
+  - Green phase: 22 unit and 10 browser tests passed.
+
