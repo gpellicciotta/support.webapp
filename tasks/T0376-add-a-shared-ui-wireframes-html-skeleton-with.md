@@ -1,6 +1,7 @@
 ---
 id: T0376
 owner: "@claude"
+session: claude-20261222-a7deec
 needs: []
 branch: task/T0376-add-a-shared-ui-wireframes-html-skeleton-with
 worktree: .plan/work/T0376-add-a-shared-ui-wireframes-html-skeleton-with
