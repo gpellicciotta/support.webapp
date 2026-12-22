@@ -56,3 +56,6 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-22] **[Verify]**
   Red phase: chip-combo unit suite fails to resolve chip-combo.js; all 20 browser tests fail with no #chip-combo section.
 
+- [2026-12-22] **[Implement]**
+  Built chip-combo.js, its partial, gallery section, and catalog entry at 7073f75 and f6cfb4c.
+
