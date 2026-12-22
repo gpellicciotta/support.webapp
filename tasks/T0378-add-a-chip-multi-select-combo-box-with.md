@@ -65,3 +65,9 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-22] **[Verify]**
   Full devops check passed at f6cfb4c; chip-combo unit and browser suites green at 1280, 390, 320 px, light and dark; see validation-proof.md.
 
+- [2026-12-22] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 10.
+  - Lines touched: 342.
+  - Reopenings: 0.
+
