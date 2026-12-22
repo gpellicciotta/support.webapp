@@ -4,9 +4,9 @@ owner: ~
 needs: []
 branch: —
 worktree: —
-status: ready
+status: cancelled
 started_at: —
-ended_at: —
+ended_at: "2026-12-22T20:54:59Z"
 review: agent
 preview: none
 protocol: standard
@@ -25,3 +25,7 @@ Fix the button alignment browser tests that the second gallery form from commit 
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Cancelled]**
+  Duplicate of T0377, which names the cause: the gallery #form section now holds two forms.
+
