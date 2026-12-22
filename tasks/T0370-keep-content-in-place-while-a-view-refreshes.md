@@ -49,3 +49,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Approve review.html entries W1 to W6 before implementation: content kept on reload, inline warning on refresh failure, unchanged data skipped, non-overlapping polls, disabled Retry, danger first-load banner.
 
+- [2026-12-22] **[Doc]**
+  Expect an add/add conflict with T0367, T0368 and T0369 on docs/design/ui-wireframes.html; merge the screens into one page.
+
