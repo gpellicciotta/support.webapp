@@ -1,0 +1,426 @@
+{
+ "1280-light": {
+  "log": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "failed": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "failedBanner": {
+   "lines": 1,
+   "textRight": 981,
+   "buttonLeft": 993,
+   "buttonTop": 229,
+   "textTop": 219,
+   "buttonH": 44,
+   "buttonW": 102
+  },
+  "signedOut": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "notice": {
+   "linkH": 44,
+   "linkW": 84,
+   "dismiss": false
+  },
+  "signIn": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "overview": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "visibleScreenButtons": [
+   "Overview & Steps",
+   "Execution Log",
+   "Agent Logs",
+   "Diff",
+   "Reviews"
+  ],
+  "menus": 0,
+  "problems": []
+ },
+ "1280-dark": {
+  "log": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "failed": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "failedBanner": {
+   "lines": 1,
+   "textRight": 981,
+   "buttonLeft": 993,
+   "buttonTop": 229,
+   "textTop": 219,
+   "buttonH": 44,
+   "buttonW": 102
+  },
+  "signedOut": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "notice": {
+   "linkH": 44,
+   "linkW": 84,
+   "dismiss": false
+  },
+  "signIn": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "overview": {
+   "scroll": 1280,
+   "spill": []
+  },
+  "visibleScreenButtons": [
+   "Overview & Steps",
+   "Execution Log",
+   "Agent Logs",
+   "Diff",
+   "Reviews"
+  ],
+  "menus": 0,
+  "problems": []
+ },
+ "390-light": {
+  "log": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failed": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failedBanner": {
+   "lines": 1,
+   "textRight": 365,
+   "buttonLeft": 263,
+   "buttonTop": 498,
+   "textTop": 402,
+   "buttonH": 44,
+   "buttonW": 102
+  },
+  "signedOut": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "notice": {
+   "linkH": 44,
+   "linkW": 84,
+   "dismiss": false
+  },
+  "signIn": {
+   "scroll": 390,
+   "spill": []
+  },
+  "overview": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "visibleScreenButtons": [
+   "Overview & Steps",
+   "Execution Log",
+   "Agent Logs",
+   "Diff",
+   "Reviews"
+  ],
+  "menus": 0,
+  "problems": []
+ },
+ "390-dark": {
+  "log": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failed": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failedBanner": {
+   "lines": 1,
+   "textRight": 365,
+   "buttonLeft": 263,
+   "buttonTop": 498,
+   "textTop": 402,
+   "buttonH": 44,
+   "buttonW": 102
+  },
+  "signedOut": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "notice": {
+   "linkH": 44,
+   "linkW": 84,
+   "dismiss": false
+  },
+  "signIn": {
+   "scroll": 390,
+   "spill": []
+  },
+  "overview": {
+   "scroll": 390,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "visibleScreenButtons": [
+   "Overview & Steps",
+   "Execution Log",
+   "Agent Logs",
+   "Diff",
+   "Reviews"
+  ],
+  "menus": 0,
+  "problems": []
+ },
+ "320-light": {
+  "log": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failed": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failedBanner": {
+   "lines": 1,
+   "textRight": 295,
+   "buttonLeft": 193,
+   "buttonTop": 626,
+   "textTop": 506,
+   "buttonH": 44,
+   "buttonW": 102
+  },
+  "signedOut": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "notice": {
+   "linkH": 44,
+   "linkW": 84,
+   "dismiss": false
+  },
+  "signIn": {
+   "scroll": 320,
+   "spill": []
+  },
+  "overview": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "visibleScreenButtons": [
+   "Overview & Steps",
+   "Execution Log",
+   "Agent Logs",
+   "Diff",
+   "Reviews"
+  ],
+  "menus": 0,
+  "problems": []
+ },
+ "320-dark": {
+  "log": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failed": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "failedBanner": {
+   "lines": 1,
+   "textRight": 295,
+   "buttonLeft": 193,
+   "buttonTop": 626,
+   "textTop": 506,
+   "buttonH": 44,
+   "buttonW": 102
+  },
+  "signedOut": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "notice": {
+   "linkH": 44,
+   "linkW": 84,
+   "dismiss": false
+  },
+  "signIn": {
+   "scroll": 320,
+   "spill": []
+  },
+  "overview": {
+   "scroll": 320,
+   "spill": [
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab",
+    "BUTTON.tabs__tab"
+   ]
+  },
+  "visibleScreenButtons": [
+   "Overview & Steps",
+   "Execution Log",
+   "Agent Logs",
+   "Diff",
+   "Reviews"
+  ],
+  "menus": 0,
+  "problems": []
+ },
+ "behavior": {
+  "draft": {
+   "active": "wf-log-text",
+   "value": "half typed draft",
+   "sel": [
+    5,
+    10
+   ],
+   "sameHeader": true,
+   "sameInput": true,
+   "entries": 4
+  },
+  "scroll": {
+   "before": 229,
+   "max": 229,
+   "after": {
+    "top": 229,
+    "max": 271,
+    "lastVisible": false
+   }
+  },
+  "after401": {
+   "reqBefore": 21,
+   "reqPoll": 21,
+   "reqAfterAdd": 22,
+   "draft": "",
+   "entries": 11,
+   "log": "Run 13 · requests 22 · 401: refreshes paused until sign-in."
+  },
+  "problems": [],
+  "live": {
+   "mutations": [
+    "Task could not be refreshed: Service temporarily unavailable. Showing data from 05:22 PM.",
+    "Task could not be refreshed: Service temporarily unavailable. Showing data from 05:22 PM."
+   ],
+   "sameNodeOnRepeat": true,
+   "bannerBack": true
+  },
+  "bannerRole": null,
+  "bannerText": "Task could not be refreshed: Service temporarily unavailable.\nShowing data from 05:22 PM.",
+  "retry": {
+   "disabledWhile": true,
+   "active": "H1#wf-task-title",
+   "banner": false
+  },
+  "tabsArrow": "Execution Log",
+  "tabSwitchImmediate": "Execution Log",
+  "step": {
+   "checked": true,
+   "focused": true
+  },
+  "unposted": {
+   "shown": false,
+   "attr": true
+  },
+  "patch": {
+   "dirtyDraft": {
+    "value": "server B",
+    "focused": true
+   },
+   "unchangedAttrKeepsDraft": "draft 2",
+   "reorder": {
+    "order": "kc,kb,ka",
+    "sameNode": true,
+    "focus": "ka"
+   },
+   "handAdded": "old data",
+   "selectFollows": "y",
+   "positionalShift": "u1=typed in first,u2="
+  },
+  "slowFirst": "- - - L L L L L L L L L L L L C C C",
+  "slowTab": "Exe Exe Exe Exe Exe Exe Exe Exe Exe Exe Exe Exe Exe Exe Exe Ove Ove Ove"
+ },
+ "review": {
+  "saved": "Accept",
+  "iframeHash": "refresh-execution-log",
+  "iframeLoaded": 2,
+  "beforeAt320": "wireframe-refresh-failed-390-light.png",
+  "export": [
+   "# T0370 review decisions, round 2",
+   "",
+   "- W1 Changed data patches in place (F1): Pending",
+   "- W2 Reused nodes get the new listeners (F1): Accept"
+  ],
+  "entries": 9,
+  "brokenImages": [],
+  "problems": []
+ }
+}

@@ -5,7 +5,7 @@ session: claude-20261222-f95d12
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: suspended
+status: active
 started_at: "2026-12-22T17:04:50Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 998.1, input: 192, output: 87121, cache_read: 13233102, cache_write: 373713}
 review_status: rejected
-review_round: 1
+review_round: 2
 reviewed_by: "@gpellicciotta"
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
@@ -68,4 +68,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Doc]**
   Size note: the estimate rose to 10 files and 520 lines, above the typical line; splitting would ship a loader that loses focus or keeps polling after a 401.
+
+- [2026-12-22] **[Review]**
+  Round 2 rejected by @gpellicciotta: Plan adds listeners by hand, so W2 leaves stale handlers; specify plan's openStream pause and one-time log viewer mount; stop Retry and writes while paused.
 
