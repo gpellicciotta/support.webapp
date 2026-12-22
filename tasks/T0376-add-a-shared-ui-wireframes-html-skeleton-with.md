@@ -44,3 +44,8 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
 - [2026-12-22] **[Implement]**
   Added the shared ui-wireframes.html skeleton: one theme and start control, a screen index, four scoped screen sections, and window.wireframe helpers.
 
+- [2026-12-22] **[Verify]**
+  Unit and browser tests failed first, then passed in all four projects over file and http; screenshots in the companion directory.
+  - Full check fails only on T0373's button-alignment tests.
+  - Four-branch merge simulation produced no conflicts.
+
