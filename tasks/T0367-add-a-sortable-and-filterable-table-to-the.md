@@ -56,3 +56,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 1 rejected by @gpellicciotta: Rebuild on .toolbar, .field, .empty-state and table-state. Add a non-sortable Actions column, a mid-table numeric column, and consumer-like data. Resolve mobile cards versus scrolling first.
 
+- [2026-12-22] **[Decide]**
+  Human chose cards with a Sort by select on phones, and descending first for numeric columns.
+
+## Human Decisions (2026-12-22)
+- On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
+- Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
