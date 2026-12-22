@@ -67,6 +67,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Cards with one Sort by select below 40rem.
   - Actions column, mid-table Log size, missing values last.
 
+- [2026-12-22] **[Verify]**
+  New wireframe spec failed 13 checks first, then passed with the shared wireframe checks. Full check failed only on T0373's button-alignment tests.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
