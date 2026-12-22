@@ -35,6 +35,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [ ] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Decide]**    Obtain human approval of wireframe review entries W1 to W6 before changing the library.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
