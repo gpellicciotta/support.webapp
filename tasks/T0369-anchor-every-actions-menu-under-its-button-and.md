@@ -81,6 +81,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Waits for T0376, a shared wireframe page skeleton; rebase onto it and move this task's screen into its own scoped section.
 
+- [2026-12-22] **[Doc]**
+  Rebased on the shared wireframe skeleton and rebuilt the screen at 16fef6f around plan's Sessions, log page and task log tab, per plan#T0934. Preview passed at 1280, 390 and 320 px.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
