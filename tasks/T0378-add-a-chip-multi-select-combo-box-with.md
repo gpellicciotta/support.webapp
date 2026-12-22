@@ -24,6 +24,7 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - Typing narrows the candidate list; Enter or a click adds the highlighted candidate; only candidates can be added unless `allowNew` is set.
 - Candidates have a value and a display label; a chosen candidate leaves the list; `exclude(value)` hides others (for example an agent that already has a model).
 - Candidates come from an array or an async function `(query) => Promise<candidates>`, with loading, empty and error states, debounced.
+- An opt-in `reorderable` mode: each chip gets ← → move buttons (44 px targets, keyboard accessible) and drag on desktop; order changes are announced; `get()` keeps chip order.
 - Full keyboard support per the WAI-ARIA combobox pattern; Backspace in an empty input removes the last chip; read-only and disabled states; `get()` returns `{value}` or `{value, error}` like the other fields.
 - Wireframe first, in its own section of `docs/design/ui-wireframes.html`, showing plan#T0926's three uses: Needs (cross-project `project#Txxxx`), Agents, and agent-model pairs; and modernize.server's profile view.
 
