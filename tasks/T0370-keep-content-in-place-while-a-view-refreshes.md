@@ -66,3 +66,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Approve review.html round 2 entries W1 to W9 before implementation. W5 also queues a plan Backlog task; approving it authorizes creating that task in plan.
 
+- [2026-12-22] **[Doc]**
+  Size note: the estimate rose to 10 files and 520 lines, above the typical line; splitting would ship a loader that loses focus or keeps polling after a 401.
+
