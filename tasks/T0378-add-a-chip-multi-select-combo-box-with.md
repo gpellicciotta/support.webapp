@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 2838.7, input: 72, output: 15854, cache_read: 8657652, cache_write: 40073}
 work_duration: 2148.2
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-22T23:51:13Z"
 ---
 # T0378: Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view
 
@@ -70,4 +73,7 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
   - Files touched: 10.
   - Lines touched: 342.
   - Reopenings: 0.
+
+- [2026-12-22] **[Review]**
+  Round 1 requested (mode: agent).
 
