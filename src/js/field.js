@@ -12,6 +12,7 @@
 
 import { createIcon } from './icon.js';
 import { announce } from './live-region.js';
+import { createTooltip } from './tooltip.js';
 
 const PARTS = ['hint', 'help', 'counter', 'status', 'error'];
 const VALIDITY_KEYS = ['valueMissing', 'typeMismatch', 'patternMismatch', 'tooLong', 'tooShort', 'rangeUnderflow', 'rangeOverflow',
@@ -271,7 +272,9 @@ export function attachField(element, options = {}) {
         return true;
     }
 
+    let preview;
     const onToggle = () => {
+        preview.close();
         const expanded = toggle.getAttribute('aria-expanded') !== 'true';
         toggle.setAttribute('aria-expanded', String(expanded));
         parts.help.hidden = !expanded;
@@ -310,6 +313,12 @@ export function attachField(element, options = {}) {
         validate();
     };
     if (toggle && parts.help) {
+        preview = createTooltip(doc, {
+            trigger: toggle,
+            text: parts.help.textContent,
+            showOnFocus: false,
+            getText: () => parts.help.hidden ? parts.help.textContent : ''
+        });
         toggle.addEventListener('click', onToggle);
     }
     control.addEventListener('input', onInput);
@@ -330,6 +339,7 @@ export function attachField(element, options = {}) {
             latest = SETTLED_FALSE;
             dropHeld();
             pointer.release();
+            preview?.destroy();
             toggle?.removeEventListener('click', onToggle);
             control.removeEventListener('input', onInput);
             control.removeEventListener('blur', onBlur);

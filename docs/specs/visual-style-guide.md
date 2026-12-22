@@ -335,6 +335,7 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 - `createField(doc, options)` builds the skeleton; `attachField(element, options)` enhances server-rendered markup.
 - `createField` returns the field element, control, and validation methods; its help toggle enhances the markup.
 - The help toggle is a real button with `aria-expanded` and `aria-controls`; collapsed help stays described.
+- Hover the button with a mouse to preview collapsed help. Click or use the keyboard to toggle inline help.
 - The counter shows the length against `maxlength` and joins `aria-describedby`.
 - Invalid: `aria-invalid` on the control, a danger border, and an error line with the alert icon.
 - Pending: `aria-busy` on the field, and a muted status line with the more icon.

@@ -131,6 +131,28 @@ describe('createField', () => {
 });
 
 describe('attachField', () => {
+    it('previews current collapsed help only for a mouse and removes the preview on destroy', () => {
+        const element = mount(SKELETON);
+        const field = attachField(element);
+        const toggle = element.querySelector('.field__help-toggle');
+        const enter = pointerType => toggle.dispatchEvent(new window.PointerEvent('pointerenter', { pointerType }));
+        const preview = () => doc.querySelector('.tooltip:not([hidden])');
+        enter('touch');
+        expect(preview()).toBeNull();
+        element.querySelector('.field__help').textContent = 'Updated help';
+        enter('mouse');
+        expect(preview()?.textContent).toBe('Updated help');
+        toggle.click();
+        enter('mouse');
+        expect(preview()).toBeNull();
+        toggle.click();
+        enter('mouse');
+        expect(preview()?.textContent).toBe('Updated help');
+        field.destroy();
+        enter('mouse');
+        expect(doc.querySelector('.tooltip')).toBeNull();
+    });
+
     it('toggles the help text with its button and keeps it described while collapsed', () => {
         const element = mount(SKELETON);
         attachField(element, { document: doc });

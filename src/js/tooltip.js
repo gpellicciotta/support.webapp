@@ -2,7 +2,7 @@
 import { anchorPanel } from './anchor.js';
 
 /** Enhance an authored trigger and text-only tooltip. Returns reversible lifecycle methods. */
-export function attachTooltip(trigger, element) {
+export function attachTooltip(trigger, element, { showOnFocus = true, getText } = {}) {
     const doc = trigger.ownerDocument;
     const view = doc.defaultView;
     const nativePopover = typeof element.showPopover === 'function' && typeof element.hidePopover === 'function';
@@ -60,6 +60,13 @@ export function attachTooltip(trigger, element) {
         if (destroyed || opened || trigger.matches(':disabled, [aria-disabled="true"]')) {
             return;
         }
+        if (getText) {
+            const text = getText();
+            if (!text) {
+                return;
+            }
+            element.textContent = text;
+        }
         element.hidden = false;
         if (nativePopover) {
             element.showPopover();
@@ -87,9 +94,11 @@ export function attachTooltip(trigger, element) {
             hovered = false; leave();
         });
     }
-    listen(trigger, 'focus', () => {
-        focused = true; open();
-    });
+    if (showOnFocus) {
+        listen(trigger, 'focus', () => {
+            focused = true; open();
+        });
+    }
     listen(trigger, 'blur', () => {
         focused = false; leave();
     });
@@ -103,7 +112,7 @@ export function attachTooltip(trigger, element) {
     listen(view, 'resize', reposition);
     // Capture scroll events from nested scrolling containers as well as the page.
     doc.addEventListener('scroll', reposition, true);
-    if (doc.activeElement === trigger) {
+    if (showOnFocus && doc.activeElement === trigger) {
         focused = true; open();
     }
     return {
@@ -131,12 +140,12 @@ export function attachTooltip(trigger, element) {
 }
 
 /** Build plain tooltip text in the supplied document, then enhance its trigger. */
-export function createTooltip(doc, { trigger, text }) {
+export function createTooltip(doc, { trigger, text, showOnFocus, getText }) {
     const element = doc.createElement('span');
     element.className = 'tooltip';
     element.textContent = text;
     doc.body.append(element);
-    const controller = attachTooltip(trigger, element);
+    const controller = attachTooltip(trigger, element, { showOnFocus, getText });
     return { ...controller, destroy() {
         controller.destroy(); element.remove();
     } };

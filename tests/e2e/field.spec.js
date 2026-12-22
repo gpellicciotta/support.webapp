@@ -38,6 +38,32 @@ test('the field section shows every field state with its icon, text, and color',
     expect(problems).toEqual([]);
 });
 
+test('mouse hover previews field help without changing the inline toggle', async ({ page }) => {
+    const failures = [];
+    page.on('requestfailed', request => failures.push(request.url()));
+    const problems = await openGallery(page);
+    const field = page.locator('#field .field[data-field]').first();
+    const toggle = field.locator('.field__help-toggle');
+    const help = field.locator('.field__help');
+    const preview = page.getByRole('tooltip').filter({ hasText: await help.textContent() });
+    await toggle.evaluate(button => button.scrollIntoView({ block: 'center' }));
+    await toggle.hover();
+    await expect(preview).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(help).toBeHidden();
+    await page.mouse.move(0, 0);
+    await expect(preview).toBeHidden();
+    await toggle.hover();
+    await expect(preview).toBeVisible();
+    await toggle.click();
+    await expect(help).toBeVisible();
+    await expect(preview).toBeHidden();
+    await toggle.click();
+    await expect(help).toBeHidden();
+    await expect(preview).toBeHidden();
+    expect([...problems, ...failures]).toEqual([]);
+});
+
 test('the help toggle works by keyboard and keeps the help text described', async ({ page }) => {
     const problems = await openGallery(page);
     const field = page.locator('#field .field[data-field]').first();

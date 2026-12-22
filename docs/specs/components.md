@@ -173,6 +173,7 @@ The shell fixes it above bottom navigation and action bars, with safe-area spaci
 
 ### field
 Field. Every part except the label and the control is optional. The help text stays in `aria-describedby` while collapsed.
+Hover the help button with a mouse to preview collapsed help. Clicking dismisses the tooltip and toggles inline help.
 Hint, status, and error lines (`.field__hint`, `.field__status`, `.field__error`) align with a button, link button, checkbox, radio, or switch.
 Place them directly after the control, or inside a `.field` wrapper.
 `attachField` orders `aria-describedby` as hint, help, counter, status, and error, naming only visible status and error lines.
@@ -847,6 +848,7 @@ Tooltip. Explicit text supplies the accessible description; the trigger retains 
 ```
 
 Import `attachTooltip(trigger, element)` or `createTooltip(doc, { trigger, text })` from [tooltip.js](../../src/js/tooltip.js).
+Set `showOnFocus` to `false` for mouse-only previews. Optional `getText()` supplies current text and suppresses empty previews.
 Controllers expose `element`, `open()`, `close()`, `isOpen()`, and `destroy()`.
 Attachment preserves existing descriptions, removes the native title, and restores authored attributes on destruction.
 The builder inserts plain text and removes its generated element on destruction.
