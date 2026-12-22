@@ -32,7 +32,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that drags, reloads and keeps the width, and resizes by keyboard.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0371.
+- [x] **[Implement]** Implement required changes for T0371.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
@@ -53,8 +53,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Verify]**
   Full check passed lint, pytest, and Vitest; nine browser failures are pre-existing button-alignment tests and one flaky timeout that passed on rerun.
-  - Proof: validation-proof.md.
-  - Screenshots: screenshots/ before and after at 1280 and 390 px.
+  - Proof: [validation-proof.md](T0371-make-the-side-navigation-and-side-panels-resizable/validation-proof.md).
+  - Screenshots: [before](T0371-make-the-side-navigation-and-side-panels-resizable/screenshots/before-1280-light-default.png), [after](T0371-make-the-side-navigation-and-side-panels-resizable/screenshots/after-1280-light-handle-focus.png).
 
 - [2026-12-22] **[Doc]**
   Documented resize handles in the style guide, components spec, and ADR-0004, and added Shell and Tokens bullets to CHANGELOG.md.
