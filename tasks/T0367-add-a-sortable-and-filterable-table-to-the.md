@@ -62,6 +62,11 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Waits for T0376, a shared wireframe page skeleton; rebase onto it and move this task's screen into its own scoped section.
 
+- [2026-12-22] **[Implement]**
+  Rebased onto T0376 and rebuilt the #wf-table screen for findings WF-01 to WF-14, at commit 0d45b94.
+  - Cards with one Sort by select below 40rem.
+  - Actions column, mid-table Log size, missing values last.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
