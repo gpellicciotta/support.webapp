@@ -91,6 +91,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Verify]**
   Reworked spec failed 20 checks first, then 82 wireframe checks passed. Full check failed only on T0373's button-alignment tests.
 
+- [2026-12-22] **[Review]**
+  Wireframe round 3 awaits human approval in review.html: 20 rows with persisted decisions and keyboard shortcuts.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
