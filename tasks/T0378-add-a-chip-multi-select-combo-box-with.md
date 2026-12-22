@@ -50,3 +50,6 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-22] **[Decide]**
   Chose key chip-combo, reused the chevron icon for move buttons, and a manual popover listbox; see technical-spec.md.
 
+- [2026-12-22] **[Verify]**
+  Red phase: chip-combo unit suite fails to resolve chip-combo.js; all 20 browser tests fail with no #chip-combo section.
+
