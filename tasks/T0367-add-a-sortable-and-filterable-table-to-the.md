@@ -2,7 +2,7 @@
 id: T0367
 owner: "@codex"
 session: codex-20261222-84d6b5
-needs: []
+needs: ['T0376']
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
 status: ready
