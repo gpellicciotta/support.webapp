@@ -20,7 +20,7 @@ Show a field's help text as a tooltip when hovering its help button on desktop, 
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0364.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
