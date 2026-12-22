@@ -1,11 +1,11 @@
 ---
 id: T0364
-owner: ~
+owner: "@codex"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0364-show-a-field-s-help-text-as-a
+worktree: .plan/work/T0364-show-a-field-s-help-text-as-a
+status: active
+started_at: "2026-12-22T07:24:57Z"
 ended_at: —
 review: agent
 preview: none

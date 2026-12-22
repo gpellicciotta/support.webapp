@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [ ] T0364 Show a field's help text as a tooltip when hovering its help button on desktop, keeping the click toggle.
+- [~] T0364 [owner: @codex] Show a field's help text as a tooltip when hovering its help button on desktop, keeping the click toggle.
 - [x] T0363 Offer the Todos app settings icon as a standard support.webapp icon for all apps.
 - [x] T0317 Add a public glyph inset token and edge modifier so icon buttons align by glyph outside the shell.
 - [x] T0316 Add a label-column form layout whose labels align with the first text line of their controls.
