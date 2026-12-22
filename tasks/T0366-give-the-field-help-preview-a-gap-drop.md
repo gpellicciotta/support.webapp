@@ -33,6 +33,10 @@ Give the field help preview a gap, drop its describedby while expanded, document
 - [2026-12-22] **[Decided]**
   Added a tooltip gap option defaulting to 0 px, so other tooltips keep their placement. Why: this task covers only the field help preview.
 
+- [2026-12-22] **[Implement]**
+  Added the gap option, the 4 px help preview gap, and the describedby sync on toggle and attach.
+  - Tests: tooltip and field unit tests, field browser tests.
+
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/archived/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
 - Findings PM2 to PM5: preview gap, `aria-describedby` while expanded, Tooltip guide exception, placement and tap tests.
