@@ -86,3 +86,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Approve review.html round 4 entries P1 to P11 and L1. Plan needs agent aliases in /api/agents and should refuse nan limits; creating those plan tasks needs approval.
 
+- [2026-12-22] **[Decide]**
+  Round 4 review deferred: rebase onto T0376's shared wireframe page first, then request review once on the merged page.
+
