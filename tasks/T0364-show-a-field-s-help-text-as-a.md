@@ -5,9 +5,9 @@ session: codex-20261222-a4979c
 needs: []
 branch: task/T0364-show-a-field-s-help-text-as-a
 worktree: .plan/work/T0364-show-a-field-s-help-text-as-a
-status: active
+status: completed
 started_at: "2026-12-22T07:24:57Z"
-ended_at: —
+ended_at: "2026-12-22T07:35:01Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-22T07:34:20Z"
 reviewed_by: "@claude"
 review_session: claude-20261222-0d4433
+completion-commit: b532389517f33e1dfb1877c5cb9d8d65f49a6cdd
 ---
 # T0364: Show a field's help text as a tooltip when hovering its help button on desktop, keeping the click toggle
 
@@ -56,4 +57,7 @@ Show a field's help text as a tooltip when hovering its help button on desktop, 
 - [2026-12-22] **[Review]**
   Round 1 approved by @claude: The change meets the goal.
   - Findings: [review-findings-1.md](T0364-show-a-field-s-help-text-as-a/review-findings-1.md).
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
