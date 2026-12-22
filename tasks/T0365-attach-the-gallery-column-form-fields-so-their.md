@@ -25,3 +25,7 @@ Attach the gallery Column form fields so their help hover preview and click togg
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+## Source
+- Post-merge review of T0364 on 2026-12-22: `.plan/tasks/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
+- Finding PM1: `initSpecimens` wires only `#field` and `#form form[data-form]`, so the T0316 Column form help button does nothing.
