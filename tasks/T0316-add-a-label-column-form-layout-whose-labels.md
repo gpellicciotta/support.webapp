@@ -5,9 +5,9 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: active
+status: completed
 started_at: —
-ended_at: —
+ended_at: "2026-12-22T07:24:57Z"
 review: human
 preview: none
 protocol: standard
@@ -17,6 +17,7 @@ review_status: approved
 review_round: 7
 review_requested_at: "2026-12-21T20:59:11Z"
 reviewed_by: "@gpellicciotta"
+completion-commit: 97810f0534cadc74335e6dc4f7e1da0874b4cf2f
 ---
 # T0316: Add a label-column form layout whose labels align with the first text line of their controls
 
@@ -105,4 +106,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-22] **[Review]**
   Round 7 approved by @gpellicciotta.
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
