@@ -1,0 +1,3476 @@
+{
+ "console": [],
+ "checks": {
+  "sweep": {
+   "940": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [],
+    "cards": false
+   },
+   "920": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [],
+    "cards": false
+   },
+   "900": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [],
+    "cards": false
+   },
+   "880": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [],
+    "cards": false
+   },
+   "860": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [],
+    "cards": false
+   },
+   "840": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [],
+    "cards": false
+   },
+   "820": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [],
+    "cards": false
+   },
+   "780": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "760": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "740": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "720": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "700": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "680": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "660": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "640": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "620": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "600": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "560": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "520": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "480": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "440": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "414": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "390": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "data-cards-below @CODE"
+    ],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "375": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "data-cards-below @CODE"
+    ],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "360": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "data-cards-below @CODE",
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "340": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [
+     "data-cards-below @CODE",
+     "--table-sticky-offset @CODE"
+    ],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   },
+   "320": {
+    "hscroll": 0,
+    "midword": [],
+    "punct": [],
+    "small": [],
+    "overlaps": [
+     [
+      "A:iris-comet",
+      "TD:Running",
+      81,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:birch-lantern",
+      "TD:Running",
+      104,
+      4
+     ],
+     [
+      "TD:Running",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:ember-quartz",
+      "TD:Waiting",
+      108,
+      4
+     ],
+     [
+      "TD:Waiting",
+      "BUTTON:",
+      44,
+      2
+     ],
+     [
+      "A:granite-owl",
+      "TD:Failed",
+      90,
+      4
+     ],
+     [
+      "TD:Failed",
+      "BUTTON:",
+      44,
+      2
+     ]
+    ],
+    "cards": true
+   }
+  },
+  "scan default 1280 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan empty 1280 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan loading 1280 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan error 1280 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan readonly 1280 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan default 1280 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan empty 1280 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan loading 1280 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan error 1280 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan readonly 1280 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan default 820 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "--table-sticky-offset @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan default 820 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "--table-sticky-offset @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "scan default 390 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan empty 390 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan loading 390 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan error 390 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan readonly 390 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log iris-comet",
+     90,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log birch-lante",
+     90,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:Open log ember-quart",
+     90,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:Open log granite-owl",
+     90,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan default 390 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan empty 390 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan loading 390 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan error 390 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan readonly 390 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log iris-comet",
+     90,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log birch-lante",
+     90,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:Open log ember-quart",
+     90,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:Open log granite-owl",
+     90,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan default 360 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE",
+    "--table-sticky-offset @CODE"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan default 360 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE",
+    "--table-sticky-offset @CODE"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan default 320 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan empty 320 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan loading 320 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan error 320 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan readonly 320 light": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log iris-comet",
+     90,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log birch-lante",
+     90,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:Open log ember-quart",
+     90,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:Open log granite-owl",
+     90,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan default 320 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "scan empty 320 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan loading 320 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan error 320 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [],
+   "cards": true
+  },
+  "scan readonly 320 dark": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     81,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log iris-comet",
+     90,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     104,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:Open log birch-lante",
+     90,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     108,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:Open log ember-quart",
+     90,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     90,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:Open log granite-owl",
+     90,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "interact 1280-light": {
+   "screen-menu": {
+    "trigger": [
+     1180,
+     372,
+     1224,
+     416
+    ],
+    "menu": [
+     1032,
+     420,
+     1224,
+     518
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "screen-menu-after-scroll": {
+    "trigger": [
+     1180,
+     172,
+     1224,
+     216
+    ],
+    "menu": [
+     1032,
+     420,
+     1224,
+     518
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "after-escape-focus": "Session actions",
+   "kbd-arrow-open": {
+    "trigger": [
+     1180,
+     172,
+     1224,
+     216
+    ],
+    "menu": [
+     1032,
+     220,
+     1224,
+     318
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "kbd-end-focus": "Download CSV",
+   "kbd-enter-open": {
+    "trigger": [
+     1180,
+     172,
+     1224,
+     216
+    ],
+    "menu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": false,
+    "expanded": "false",
+    "focus": "",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "last-row-menu": {
+    "trigger": [
+     1087,
+     846,
+     1131,
+     890
+    ],
+    "menu": [
+     939,
+     894,
+     1131,
+     1001
+    ],
+    "vh": 900,
+    "vw": 1280
+   },
+   "first-row-menu": {
+    "trigger": [
+     1087,
+     285,
+     1131,
+     329
+    ],
+    "menu": [
+     939,
+     333,
+     1131,
+     440
+    ],
+    "items": [
+     "Open log",
+     "Stop session"
+    ]
+   },
+   "cards": false,
+   "sort-enter": [
+    "Sorted by Log size, largest first.",
+    "#wf-table?sort=-size",
+    [
+     "Log size:descending"
+    ]
+   ],
+   "sort-space": [
+    "Sorted by Log size, smallest first.",
+    "#wf-table?sort=size"
+   ],
+   "sort-third": [
+    "Sorted by Started, newest first (default).",
+    "#wf-table"
+   ],
+   "started-toggle": [
+    "Sorted by Started, oldest first.",
+    "Sorted by Started, newest first (default).",
+    "Sorted by Started, oldest first."
+   ],
+   "sticky": [
+    0,
+    49
+   ],
+   "sort-th-sizes": [
+    "Session:235x48",
+    "Status:191x48",
+    "Started:271x48",
+    "Log size:181x48",
+    "Task:136x48"
+   ],
+   "time": [
+    "2026-12-15 16:45",
+    "2026-12-15T16:45",
+    null,
+    null
+   ],
+   "filter": [
+    "2 of 12 sessions",
+    true,
+    "#wf-table?q=fail&sort=started"
+   ],
+   "filter-nomatch": [
+    true,
+    "No session matches \u201cfail\u201d with status Completed.",
+    false,
+    false,
+    "0 of 12 sessions"
+   ],
+   "escape-filter": "",
+   "after-clear-focus": "wf-table-filter"
+  },
+  "interact 1280-dark": {
+   "screen-menu": {
+    "trigger": [
+     1180,
+     372,
+     1224,
+     416
+    ],
+    "menu": [
+     1032,
+     420,
+     1224,
+     518
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "screen-menu-after-scroll": {
+    "trigger": [
+     1180,
+     172,
+     1224,
+     216
+    ],
+    "menu": [
+     1032,
+     420,
+     1224,
+     518
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "after-escape-focus": "Session actions",
+   "kbd-arrow-open": {
+    "trigger": [
+     1180,
+     172,
+     1224,
+     216
+    ],
+    "menu": [
+     1032,
+     220,
+     1224,
+     318
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "kbd-end-focus": "Download CSV",
+   "kbd-enter-open": {
+    "trigger": [
+     1180,
+     172,
+     1224,
+     216
+    ],
+    "menu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "vw": 1280,
+    "vh": 900,
+    "open": false,
+    "expanded": "false",
+    "focus": "",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "last-row-menu": {
+    "trigger": [
+     1087,
+     846,
+     1131,
+     890
+    ],
+    "menu": [
+     939,
+     894,
+     1131,
+     1001
+    ],
+    "vh": 900,
+    "vw": 1280
+   },
+   "first-row-menu": {
+    "trigger": [
+     1087,
+     285,
+     1131,
+     329
+    ],
+    "menu": [
+     939,
+     333,
+     1131,
+     440
+    ],
+    "items": [
+     "Open log",
+     "Stop session"
+    ]
+   },
+   "cards": false,
+   "sort-enter": [
+    "Sorted by Log size, largest first.",
+    "#wf-table?sort=-size",
+    [
+     "Log size:descending"
+    ]
+   ],
+   "sort-space": [
+    "Sorted by Log size, smallest first.",
+    "#wf-table?sort=size"
+   ],
+   "sort-third": [
+    "Sorted by Started, newest first (default).",
+    "#wf-table"
+   ],
+   "started-toggle": [
+    "Sorted by Started, oldest first.",
+    "Sorted by Started, newest first (default).",
+    "Sorted by Started, oldest first."
+   ],
+   "sticky": [
+    0,
+    49
+   ],
+   "sort-th-sizes": [
+    "Session:235x48",
+    "Status:191x48",
+    "Started:271x48",
+    "Log size:181x48",
+    "Task:136x48"
+   ],
+   "time": [
+    "2026-12-15 16:45",
+    "2026-12-15T16:45",
+    null,
+    null
+   ],
+   "filter": [
+    "2 of 12 sessions",
+    true,
+    "#wf-table?q=fail&sort=started"
+   ],
+   "filter-nomatch": [
+    true,
+    "No session matches \u201cfail\u201d with status Completed.",
+    false,
+    false,
+    "0 of 12 sessions"
+   ],
+   "escape-filter": "",
+   "after-clear-focus": "wf-table-filter"
+  },
+  "interact 390-light": {
+   "screen-menu": {
+    "trigger": [
+     330,
+     800,
+     374,
+     844
+    ],
+    "menu": [
+     182,
+     848,
+     374,
+     946
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "screen-menu-after-scroll": {
+    "trigger": [
+     330,
+     600,
+     374,
+     644
+    ],
+    "menu": [
+     182,
+     848,
+     374,
+     946
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "after-escape-focus": "Session actions",
+   "kbd-arrow-open": {
+    "trigger": [
+     330,
+     600,
+     374,
+     644
+    ],
+    "menu": [
+     182,
+     648,
+     374,
+     746
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "kbd-end-focus": "Download CSV",
+   "kbd-enter-open": {
+    "trigger": [
+     330,
+     600,
+     374,
+     644
+    ],
+    "menu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": false,
+    "expanded": "false",
+    "focus": "",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "last-row-menu": {
+    "trigger": [
+     313,
+     790,
+     357,
+     834
+    ],
+    "menu": [
+     165,
+     838,
+     357,
+     945
+    ],
+    "vh": 844,
+    "vw": 390
+   },
+   "first-row-menu": {
+    "trigger": [
+     313,
+     400,
+     357,
+     444
+    ],
+    "menu": [
+     165,
+     448,
+     357,
+     555
+    ],
+    "items": [
+     "Open log",
+     "Stop session"
+    ]
+   },
+   "cards": true,
+   "sortby": [
+    [
+     "Started, newest first (default)",
+     "Session, A to Z",
+     "Session, Z to A",
+     "Status, A to Z",
+     "Status, Z to A",
+     "Started, oldest first",
+     "Log size, largest first",
+     "Log size, smallest first",
+     "Task, A to Z",
+     "Task, Z to A"
+    ],
+    "Sorted by Log size, largest first.",
+    "#wf-table?sort=-size"
+   ],
+   "sortby-default": "Sorted by Started, newest first (default).",
+   "time": [
+    "2026-12-22 09:05",
+    "2026-12-22T09:05",
+    null,
+    null
+   ],
+   "filter": [
+    "2 of 12 sessions",
+    true,
+    "#wf-table?q=fail"
+   ],
+   "filter-nomatch": [
+    true,
+    "No session matches \u201cfail\u201d with status Completed.",
+    false,
+    false,
+    "0 of 12 sessions"
+   ],
+   "escape-filter": "",
+   "after-clear-focus": "wf-table-filter"
+  },
+  "interact 390-dark": {
+   "screen-menu": {
+    "trigger": [
+     330,
+     800,
+     374,
+     844
+    ],
+    "menu": [
+     182,
+     848,
+     374,
+     946
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "screen-menu-after-scroll": {
+    "trigger": [
+     330,
+     600,
+     374,
+     644
+    ],
+    "menu": [
+     182,
+     848,
+     374,
+     946
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "after-escape-focus": "Session actions",
+   "kbd-arrow-open": {
+    "trigger": [
+     330,
+     600,
+     374,
+     644
+    ],
+    "menu": [
+     182,
+     648,
+     374,
+     746
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "kbd-end-focus": "Download CSV",
+   "kbd-enter-open": {
+    "trigger": [
+     330,
+     600,
+     374,
+     644
+    ],
+    "menu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "vw": 390,
+    "vh": 844,
+    "open": false,
+    "expanded": "false",
+    "focus": "",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "last-row-menu": {
+    "trigger": [
+     313,
+     790,
+     357,
+     834
+    ],
+    "menu": [
+     165,
+     838,
+     357,
+     945
+    ],
+    "vh": 844,
+    "vw": 390
+   },
+   "first-row-menu": {
+    "trigger": [
+     313,
+     400,
+     357,
+     444
+    ],
+    "menu": [
+     165,
+     448,
+     357,
+     555
+    ],
+    "items": [
+     "Open log",
+     "Stop session"
+    ]
+   },
+   "cards": true,
+   "sortby": [
+    [
+     "Started, newest first (default)",
+     "Session, A to Z",
+     "Session, Z to A",
+     "Status, A to Z",
+     "Status, Z to A",
+     "Started, oldest first",
+     "Log size, largest first",
+     "Log size, smallest first",
+     "Task, A to Z",
+     "Task, Z to A"
+    ],
+    "Sorted by Log size, largest first.",
+    "#wf-table?sort=-size"
+   ],
+   "sortby-default": "Sorted by Started, newest first (default).",
+   "time": [
+    "2026-12-22 09:05",
+    "2026-12-22T09:05",
+    null,
+    null
+   ],
+   "filter": [
+    "2 of 12 sessions",
+    true,
+    "#wf-table?q=fail"
+   ],
+   "filter-nomatch": [
+    true,
+    "No session matches \u201cfail\u201d with status Completed.",
+    false,
+    false,
+    "0 of 12 sessions"
+   ],
+   "escape-filter": "",
+   "after-clear-focus": "wf-table-filter"
+  },
+  "interact 320-light": {
+   "screen-menu": {
+    "trigger": [
+     260,
+     298,
+     304,
+     342
+    ],
+    "menu": [
+     112,
+     346,
+     304,
+     444
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "screen-menu-after-scroll": {
+    "trigger": [
+     260,
+     98,
+     304,
+     142
+    ],
+    "menu": [
+     112,
+     346,
+     304,
+     444
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "after-escape-focus": "Session actions",
+   "kbd-arrow-open": {
+    "trigger": [
+     260,
+     98,
+     304,
+     142
+    ],
+    "menu": [
+     112,
+     146,
+     304,
+     244
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "kbd-end-focus": "Download CSV",
+   "kbd-enter-open": {
+    "trigger": [
+     260,
+     98,
+     304,
+     142
+    ],
+    "menu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": false,
+    "expanded": "false",
+    "focus": "",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "last-row-menu": {
+    "trigger": [
+     243,
+     586,
+     287,
+     630
+    ],
+    "menu": [
+     95,
+     634,
+     287,
+     741
+    ],
+    "vh": 640,
+    "vw": 320
+   },
+   "first-row-menu": {
+    "trigger": [
+     243,
+     298,
+     287,
+     342
+    ],
+    "menu": [
+     95,
+     346,
+     287,
+     453
+    ],
+    "items": [
+     "Open log",
+     "Stop session"
+    ]
+   },
+   "cards": true,
+   "sortby": [
+    [
+     "Started, newest first (default)",
+     "Session, A to Z",
+     "Session, Z to A",
+     "Status, A to Z",
+     "Status, Z to A",
+     "Started, oldest first",
+     "Log size, largest first",
+     "Log size, smallest first",
+     "Task, A to Z",
+     "Task, Z to A"
+    ],
+    "Sorted by Log size, largest first.",
+    "#wf-table?sort=-size"
+   ],
+   "sortby-default": "Sorted by Started, newest first (default).",
+   "time": [
+    "2026-12-22 09:05",
+    "2026-12-22T09:05",
+    null,
+    null
+   ],
+   "filter": [
+    "2 of 12 sessions",
+    true,
+    "#wf-table?q=fail"
+   ],
+   "filter-nomatch": [
+    true,
+    "No session matches \u201cfail\u201d with status Completed.",
+    false,
+    false,
+    "0 of 12 sessions"
+   ],
+   "escape-filter": "",
+   "after-clear-focus": "wf-table-filter"
+  },
+  "interact 320-dark": {
+   "screen-menu": {
+    "trigger": [
+     260,
+     298,
+     304,
+     342
+    ],
+    "menu": [
+     112,
+     346,
+     304,
+     444
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "screen-menu-after-scroll": {
+    "trigger": [
+     260,
+     98,
+     304,
+     142
+    ],
+    "menu": [
+     112,
+     346,
+     304,
+     444
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "after-escape-focus": "Session actions",
+   "kbd-arrow-open": {
+    "trigger": [
+     260,
+     98,
+     304,
+     142
+    ],
+    "menu": [
+     112,
+     146,
+     304,
+     244
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": true,
+    "expanded": "true",
+    "focus": "Refresh",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "kbd-end-focus": "Download CSV",
+   "kbd-enter-open": {
+    "trigger": [
+     260,
+     98,
+     304,
+     142
+    ],
+    "menu": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "vw": 320,
+    "vh": 640,
+    "open": false,
+    "expanded": "false",
+    "focus": "",
+    "items": [
+     "Refresh",
+     "Download CSV"
+    ]
+   },
+   "last-row-menu": {
+    "trigger": [
+     243,
+     586,
+     287,
+     630
+    ],
+    "menu": [
+     95,
+     634,
+     287,
+     741
+    ],
+    "vh": 640,
+    "vw": 320
+   },
+   "first-row-menu": {
+    "trigger": [
+     243,
+     298,
+     287,
+     342
+    ],
+    "menu": [
+     95,
+     346,
+     287,
+     453
+    ],
+    "items": [
+     "Open log",
+     "Stop session"
+    ]
+   },
+   "cards": true,
+   "sortby": [
+    [
+     "Started, newest first (default)",
+     "Session, A to Z",
+     "Session, Z to A",
+     "Status, A to Z",
+     "Status, Z to A",
+     "Started, oldest first",
+     "Log size, largest first",
+     "Log size, smallest first",
+     "Task, A to Z",
+     "Task, Z to A"
+    ],
+    "Sorted by Log size, largest first.",
+    "#wf-table?sort=-size"
+   ],
+   "sortby-default": "Sorted by Started, newest first (default).",
+   "time": [
+    "2026-12-22 09:05",
+    "2026-12-22T09:05",
+    null,
+    null
+   ],
+   "filter": [
+    "2 of 12 sessions",
+    true,
+    "#wf-table?q=fail"
+   ],
+   "filter-nomatch": [
+    true,
+    "No session matches \u201cfail\u201d with status Completed.",
+    false,
+    false,
+    "0 of 12 sessions"
+   ],
+   "escape-filter": "",
+   "after-clear-focus": "wf-table-filter"
+  },
+  "spacing 390": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     100,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     129,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     131,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     111,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "zoom200 390": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "data-cards-below @CODE",
+    "--table-sticky-offset @CODE",
+    "iris-comet @A",
+    "birch-lantern @A",
+    "ember-quartz @A",
+    "granite-owl @A",
+    "amber-falcon @A",
+    "cobalt-river @A",
+    "kelp-meadow @A",
+    "dune-sparrow @A",
+    "fjord-maple @A",
+    "harbor-lynx @A"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     148,
+     8
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     148,
+     8
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     148,
+     8
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     148,
+     8
+    ],
+    [
+     "A:amber-falcon",
+     "TD:Completed",
+     148,
+     8
+    ],
+    [
+     "A:cobalt-river",
+     "TD:Failed",
+     148,
+     8
+    ],
+    [
+     "A:kelp-meadow",
+     "TD:Waiting",
+     148,
+     8
+    ],
+    [
+     "A:dune-sparrow",
+     "TD:Completed",
+     148,
+     8
+    ]
+   ],
+   "cards": true
+  },
+  "spacing 320": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     100,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     129,
+     4
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     131,
+     4
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     44,
+     2
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     111,
+     4
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     44,
+     2
+    ]
+   ],
+   "cards": true
+  },
+  "zoom200 320": {
+   "hscroll": 0,
+   "midword": [
+    "Sessions @H3.view-header__title"
+   ],
+   "punct": [
+    "data-cards-below @CODE",
+    "--table-sticky-offset @CODE",
+    "iris-comet @A",
+    "birch-lantern @A",
+    "ember-quartz @A",
+    "granite-owl @A",
+    "amber-falcon @A",
+    "cobalt-river @A",
+    "kelp-meadow @A",
+    "dune-sparrow @A",
+    "fjord-maple @A",
+    "harbor-lynx @A"
+   ],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     78,
+     8
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     78,
+     8
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     78,
+     8
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     78,
+     8
+    ],
+    [
+     "A:amber-falcon",
+     "TD:Completed",
+     78,
+     8
+    ],
+    [
+     "A:cobalt-river",
+     "TD:Failed",
+     78,
+     8
+    ],
+    [
+     "A:kelp-meadow",
+     "TD:Waiting",
+     78,
+     8
+    ],
+    [
+     "A:dune-sparrow",
+     "TD:Completed",
+     78,
+     8
+    ]
+   ],
+   "cards": true
+  },
+  "spacing 1280": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [
+    "--table-sticky-offset @CODE"
+   ],
+   "small": [],
+   "overlaps": [],
+   "cards": false
+  },
+  "zoom200 1280": {
+   "hscroll": 0,
+   "midword": [],
+   "punct": [],
+   "small": [],
+   "overlaps": [
+    [
+     "A:iris-comet",
+     "TD:Running",
+     150,
+     8
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     88,
+     4
+    ],
+    [
+     "A:birch-lantern",
+     "TD:Running",
+     194,
+     8
+    ],
+    [
+     "TD:Running",
+     "BUTTON:",
+     88,
+     4
+    ],
+    [
+     "A:ember-quartz",
+     "TD:Waiting",
+     205,
+     8
+    ],
+    [
+     "TD:Waiting",
+     "BUTTON:",
+     88,
+     4
+    ],
+    [
+     "A:granite-owl",
+     "TD:Failed",
+     170,
+     8
+    ],
+    [
+     "TD:Failed",
+     "BUTTON:",
+     88,
+     4
+    ]
+   ],
+   "cards": true
+  },
+  "contrast light": [
+   [
+    "indicator Session",
+    "\"\u2195\" / \"\"",
+    6.92
+   ],
+   [
+    "indicator Status",
+    "\"\u2195\" / \"\"",
+    6.92
+   ],
+   [
+    "indicator Started",
+    "\"\u25bc\" / \"\"",
+    4.72
+   ],
+   [
+    "indicator Log size",
+    "\"\u2195\" / \"\"",
+    6.92
+   ],
+   [
+    "indicator Task",
+    "\"\u2195\" / \"\"",
+    6.92
+   ],
+   [
+    "badge Running",
+    18.41
+   ],
+   [
+    "badge Waiting",
+    5.96
+   ],
+   [
+    "badge Failed",
+    5.96
+   ],
+   [
+    "badge Completed",
+    5.02
+   ],
+   [
+    "count",
+    7.24
+   ]
+  ],
+  "contrast dark": [
+   [
+    "indicator Session",
+    "\"\u2195\" / \"\"",
+    6.34
+   ],
+   [
+    "indicator Status",
+    "\"\u2195\" / \"\"",
+    6.34
+   ],
+   [
+    "indicator Started",
+    "\"\u25bc\" / \"\"",
+    6.5
+   ],
+   [
+    "indicator Log size",
+    "\"\u2195\" / \"\"",
+    6.34
+   ],
+   [
+    "indicator Task",
+    "\"\u2195\" / \"\"",
+    6.34
+   ],
+   [
+    "badge Running",
+    15.55
+   ],
+   [
+    "badge Waiting",
+    8.91
+   ],
+   [
+    "badge Failed",
+    8.91
+   ],
+   [
+    "badge Completed",
+    11.58
+   ],
+   [
+    "count",
+    7.87
+   ]
+  ]
+ }
+}

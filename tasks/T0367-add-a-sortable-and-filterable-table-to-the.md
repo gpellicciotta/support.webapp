@@ -5,7 +5,7 @@ session: claude-20261222-3890a1
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: suspended
+status: active
 started_at: "2026-12-22T20:43:58Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 2239.7, input: 20064, output: 126070, cache_read: 13774901, cache_write: 244303}
 review_status: rejected
-review_round: 2
+review_round: 3
 reviewed_by: "@gpellicciotta"
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
@@ -93,6 +93,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Review]**
   Wireframe round 3 awaits human approval in review.html: 20 rows with persisted decisions and keyboard shortcuts.
+
+- [2026-12-22] **[Review]**
+  Round 3 rejected by @gpellicciotta: Show Started as local time with a UTC tooltip. Keep row and screen menus inside the viewport and anchored on scroll. Fix "Sessi/ons" at 200% text. Open log goes in the row menu.
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
