@@ -59,3 +59,6 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-22] **[Implement]**
   Built chip-combo.js, its partial, gallery section, and catalog entry at 7073f75 and f6cfb4c.
 
+- [2026-12-22] **[Implement]**
+  Size note: 10 counted files cross the typical line; gallery.css and ui-wireframes.test.js were undeclared, needed for the static specimens and the screen list.
+
