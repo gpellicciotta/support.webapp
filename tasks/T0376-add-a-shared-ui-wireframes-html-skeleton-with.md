@@ -40,3 +40,7 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Implement]**
+  Added the shared ui-wireframes.html skeleton: one theme and start control, a screen index, four scoped screen sections, and window.wireframe helpers.
+
