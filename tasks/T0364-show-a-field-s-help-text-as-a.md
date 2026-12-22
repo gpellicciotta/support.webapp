@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 558.0, input: 38545, output: 5736, cache_read: 1397706, cache_write: 0}
 ---
 # T0364: Show a field's help text as a tooltip when hovering its help button on desktop, keeping the click toggle
 
