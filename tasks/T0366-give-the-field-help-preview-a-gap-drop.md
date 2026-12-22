@@ -5,9 +5,9 @@ session: claude-20261222-050b91
 needs: []
 branch: task/T0366-give-the-field-help-preview-a-gap-drop
 worktree: .plan/work/T0366-give-the-field-help-preview-a-gap-drop
-status: active
+status: completed
 started_at: "2026-12-22T22:09:43Z"
-ended_at: —
+ended_at: "2026-12-22T22:28:01Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-22T22:26:35Z"
 reviewed_by: "@claude"
 review_session: claude-20261222-082373
+completion-commit: 36bcb5636208106932b92420625f7c6ccde1a5ad
 ---
 # T0366: Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement
 
@@ -71,6 +72,9 @@ Give the field help preview a gap, drop its describedby while expanded, document
 - [2026-12-22] **[Review]**
   Round 1 approved by @claude: Approved.
   - Findings: [review-findings-1.md](T0366-give-the-field-help-preview-a-gap-drop/review-findings-1.md).
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/archived/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
