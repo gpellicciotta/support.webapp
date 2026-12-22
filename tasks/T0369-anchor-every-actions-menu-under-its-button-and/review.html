@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T0369 · Anchored Actions menus and Download actions · Design approval</title>
+<style>
+    body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
+    header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+    .panes { display: flex; gap: 1rem; overflow-x: auto; padding-block: .5rem; }
+    .panes h3 { margin: .25rem 0; font-size: 1rem; }
+    iframe { border: 1px solid #8a94a0; background: #fff; height: 720px; }
+    .entry { border: 1px solid #c8ced6; border-radius: 6px; padding: .75rem 1rem; margin-block: .75rem; }
+    .entry[aria-current="true"] { outline: 3px solid #2f6fe4; }
+    .entry h3 { margin: 0 0 .25rem; }
+    .entry dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .5rem 0; }
+    .entry dt { font-weight: 600; }
+    .entry dd { margin: 0; }
+    .decision { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: start; }
+    textarea { width: min(40rem, 100%); min-height: 3.5rem; }
+    kbd { border: 1px solid #8a94a0; border-radius: 3px; padding: 0 .25rem; }
+    .shots { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .shots img { max-height: 240px; border: 1px solid #c8ced6; }
+</style>
+</head>
+<body>
+<h1>T0369 · Anchored Actions menus and Download actions · Design approval</h1>
+<p>Left: the current toolbar shell demo with its ⋯ menu open, captured by <code>before.cjs</code>, since its modules need a server.
+Today's <code>anchorPanel</code> already places an attached menu 4 px under its button; the gaps are W1 to W4.
+Right: the proposed wireframe, live; open the top-bar ⋯ menu, scroll down, and open the last row's ⋯ menu.
+The anchoring is promoted from the modernize.server Actions menu at commit <code>4bf44532</code>, which attaches it with <code>align: 'end'</code>.</p>
+<header>
+    <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
+    <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
+    <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
+</header>
+<section class="panes" aria-label="Side by side">
+    <div><h3>Current library demo (<code>src/demo/shell-toolbar.html</code>)</h3><img id="before" alt="Current toolbar demo with its menu open"></div>
+    <div><h3>Proposed wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
+</section>
+
+<h2>Screenshots</h2>
+<p>Taken by <code>preview.cjs</code> with the menu open, top and bottom of the page.</p>
+<div class="shots" id="shots"></div>
+
+<h2>Entries</h2>
+<div id="entries"></div>
+<p><a id="export" download="T0369-review.md" href="#">Export decisions as Markdown</a></p>
+
+<script>
+const root = '../../work/T0369-anchor-every-actions-menu-under-its-button-and/';
+const ENTRIES = [
+    { id: 'W1', severity: 'major', title: 'Every Actions menu is end-aligned by default',
+      observed: 'attachMenu defaults to align start, so each app must pass align end; the account menu, toolbar demo and modernize.server each do.',
+      proposed: 'attachMenu defaults to align end, so a menu opens 4 px under its button with end edges aligned. Popovers keep start. The gallery demo with a text trigger keeps an explicit start.' },
+    { id: 'W2', severity: 'major', title: 'Menus that fit on neither side scroll',
+      observed: 'anchorPanel flips above only when the menu fits above; otherwise it opens below and runs past the window bottom.',
+      proposed: 'Below when it fits, above when only that fits, else on the roomier side with a max height and its own scroll. Always 4 px inside every viewport edge.' },
+    { id: 'W3', severity: 'major', title: 'Unattached menus get anchored too',
+      observed: 'The plan web UI opens its View actions menu with popovertarget only, so the browser centers it in the window.',
+      proposed: 'Add attachMenus(root, options) to menu.js: it attaches every [aria-haspopup="menu"][popovertarget] button inside root, once, so declarative menus anchor with one call.' },
+    { id: 'W4', severity: 'major', title: 'downloadAction helper in file-download.js',
+      observed: 'Apps hand-build Blob links for each download action, as the plan log viewer and modernize.server dom.js do.',
+      proposed: 'downloadAction({ id, title, filename, source, type }) returns an action-registry descriptor whose run() saves the file. source is a string, Blob, JSON value, or a function returning one, maybe async; strings save as text/plain.' },
+    { id: 'W5', severity: 'minor', title: 'Download labels and file names',
+      observed: 'The task names the actions Download Formatted and Download Raw; the plan web UI already says Download raw.',
+      proposed: 'Sentence case, as every other menu item: Download formatted saves name.txt with readable lines; Download raw saves name.log with the bytes as received.' },
+    { id: 'W6', severity: 'minor', title: 'Download items sit after a separator',
+      observed: 'Menus mix commands and downloads without grouping.',
+      proposed: 'Downloads come last in the menu, after a separator, in the order formatted then raw.' },
+];
+const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
+const store = JSON.parse(localStorage.getItem('T0369-review') || '{}');
+const box = document.querySelector('#entries');
+let current = 0;
+
+for (const entry of ENTRIES) {
+    const saved = store[entry.id] || { choice: 'Pending', note: '' };
+    const article = document.createElement('article');
+    article.className = 'entry';
+    article.id = entry.id;
+    article.innerHTML = '<h3></h3><dl><dt>Severity</dt><dd class="severity"></dd><dt>Observed</dt><dd class="observed"></dd><dt>Proposed</dt><dd class="proposed"></dd></dl>'
+        + '<div class="decision"><label>Decision <select></select></label><label>Note <textarea></textarea></label></div>';
+    article.querySelector('h3').textContent = entry.id + ' · ' + entry.title;
+    article.querySelector('.severity').textContent = entry.severity;
+    article.querySelector('.observed').textContent = entry.observed;
+    article.querySelector('.proposed').textContent = entry.proposed;
+    const select = article.querySelector('select');
+    for (const choice of CHOICES) {
+        select.append(new Option(choice, choice, false, choice === saved.choice));
+    }
+    const note = article.querySelector('textarea');
+    note.value = saved.note;
+    select.onchange = note.oninput = () => {
+        store[entry.id] = { choice: select.value, note: note.value };
+        save();
+    };
+    article.onfocusin = () => mark(ENTRIES.indexOf(entry));
+    box.append(article);
+}
+
+function mark(index) {
+    current = Math.max(0, Math.min(ENTRIES.length - 1, index));
+    document.querySelectorAll('.entry').forEach((node, at) => node.setAttribute('aria-current', String(at === current)));
+}
+
+function save() {
+    localStorage.setItem('T0369-review', JSON.stringify(store));
+    const lines = ['# T0369 review decisions', ''];
+    for (const entry of ENTRIES) {
+        const saved = store[entry.id] || { choice: 'Pending', note: '' };
+        lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
+    }
+    document.querySelector('#export').href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(lines.join('\n') + '\n');
+}
+
+document.addEventListener('keydown', event => {
+    if (event.target.matches('textarea, input, select')) {
+        return;
+    }
+    const nodes = document.querySelectorAll('.entry');
+    if (event.key === 'j' || event.key === 'k') {
+        mark(current + (event.key === 'j' ? 1 : -1));
+        nodes[current].scrollIntoView({ block: 'nearest' });
+    }
+    else if (/^[1-4]$/.test(event.key)) {
+        const select = nodes[current].querySelector('select');
+        select.value = CHOICES[Number(event.key)];
+        select.onchange();
+    }
+});
+
+const shots = document.querySelector('#shots');
+for (const where of ['top', 'bottom']) {
+    for (const width of [1280, 390, 320]) {
+        for (const theme of ['light', 'dark']) {
+            const img = document.createElement('img');
+            img.src = `wireframe-${where}-${width}-${theme}.png`;
+            img.alt = `Wireframe, ${where} of page, ${width} px, ${theme}`;
+            img.loading = 'lazy';
+            shots.append(img);
+        }
+    }
+}
+
+const [width, theme] = ['#width', '#theme'].map(id => document.querySelector(id));
+const before = document.querySelector('#before');
+const after = document.querySelector('#after');
+function show() {
+    after.width = width.value;
+    before.src = 'before-toolbar-' + (width.value === '1280' ? '1280' : '390') + '-' + theme.value + '.png';
+    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#actions-menu';
+}
+width.onchange = theme.onchange = show;
+show();
+mark(0);
+save();
+</script>
+</body>
+</html>
