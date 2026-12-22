@@ -14,7 +14,22 @@ protocol: standard
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
 ## Goals
-Add list and map editor fields to the design system, promoted from the modernize.server profile view.
+Let apps edit list and per-key settings with real controls instead of raw JSON text.
+
+## Source
+Created on 2026-12-22 from the human's review of the plan web UI, which should reuse the Modernize UI's recent improvements.
+
+## Requirements
+- Promote the add-one-by-one list editor from `modernize.server/src/modernize_server/webapp/views/profile.js`, naming the source commit.
+- List field: add an item, remove an item, keep order; an empty list shows a muted empty line.
+- Map field: repeatable rows of a key select (from a given set) and a value input, refusing duplicate keys.
+- Both fields emit the same value shape as a JSON setting, so apps can swap them in without API changes.
+- Update the wireframe first and get it approved before changing the app.
+- Compare app and wireframe side by side at 1280 and 390 px, light and dark, and open every menu, popover and tooltip.
+
+## Verification
+- Unit tests for add, remove, duplicate keys and value shape.
+- A Playwright test of both fields in the gallery at 1280 and 390 px.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0368.
