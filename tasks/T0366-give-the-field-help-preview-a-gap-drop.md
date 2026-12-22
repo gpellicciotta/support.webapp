@@ -41,6 +41,13 @@ Give the field help preview a gap, drop its describedby while expanded, document
   Unit and browser tests failed first, then passed; the full check passed with exit code 0.
   - Evidence: validation-proof.md.
 
+- [2026-12-22] **[Visual]**
+  Captured Form Name hover at 1440 and 390 px, light and dark, before and after.
+  - [before-desktop-light.png](T0366-give-the-field-help-preview-a-gap-drop/before-desktop-light.png).
+  - [after-desktop-light.png](T0366-give-the-field-help-preview-a-gap-drop/after-desktop-light.png).
+  - [after-desktop-dark.png](T0366-give-the-field-help-preview-a-gap-drop/after-desktop-dark.png).
+  - [after-mobile-light.png](T0366-give-the-field-help-preview-a-gap-drop/after-mobile-light.png).
+
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/archived/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
 - Findings PM2 to PM5: preview gap, `aria-describedby` while expanded, Tooltip guide exception, placement and tap tests.
