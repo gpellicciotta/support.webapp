@@ -13,4 +13,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0320 Add a version filter and text search to the admin Changelog screen
 
 ## Backlog
-*(Currently no tasks)*
+- [ ] T0365 Attach the gallery Column form fields so their help hover preview and click toggle work.
