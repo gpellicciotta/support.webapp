@@ -1,0 +1,4945 @@
+{
+ "errors": {
+  "light-1280": [],
+  "light-390": [],
+  "light-360": [],
+  "light-320": [],
+  "dark-1280": [],
+  "dark-390": [],
+  "dark-360": [],
+  "dark-320": []
+ },
+ "runs": [
+  {
+   "tag": "light-1280",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": [
+     {
+      "c": "visually-hidden",
+      "t": "Actions"
+     }
+    ]
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     69,
+     52,
+     261,
+     194
+    ],
+    "vw": 1280
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     1019,
+     52,
+     1211,
+     203
+    ],
+    "vw": 1280
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     52,
+     1159,
+     219
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     52,
+     1159,
+     219
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     180,
+     1159,
+     437
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     939,
+     155,
+     1159,
+     421
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     268,
+     1159,
+     513
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     268,
+     1159,
+     513
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     998,
+     555,
+     1190,
+     750
+    ],
+    "vw": 1280,
+    "btnBottom": 551
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 771.046875,
+    "y": 725,
+    "width": 63.953125,
+    "height": 44
+   },
+   "covered": [],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "light-390",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     29,
+     52,
+     221,
+     194
+    ],
+    "vw": 390
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     169,
+     52,
+     361,
+     203
+    ],
+    "vw": 390
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     52,
+     309,
+     219
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     52,
+     309,
+     219
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     52,
+     309,
+     309
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     89,
+     52,
+     309,
+     318
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     440,
+     309,
+     685
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     440,
+     309,
+     685
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -144,
+    "inside": true,
+    "open": true,
+    "menu": [
+     169,
+     534,
+     357,
+     729
+    ],
+    "vw": 390,
+    "btnBottom": 530
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 170,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 309.734375,
+    "y": 713,
+    "width": 59.265625,
+    "height": 44
+   },
+   "covered": [
+    "Actions for session s-0037",
+    "Actions for session s-0036"
+   ],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "light-360",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     29,
+     52,
+     221,
+     194
+    ],
+    "vw": 360
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     139,
+     52,
+     331,
+     203
+    ],
+    "vw": 360
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     52,
+     279,
+     219
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     52,
+     279,
+     219
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     52,
+     279,
+     309
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     59,
+     52,
+     279,
+     318
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     417,
+     279,
+     662
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     417,
+     279,
+     662
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -144,
+    "inside": true,
+    "open": true,
+    "menu": [
+     139,
+     534,
+     327,
+     729
+    ],
+    "vw": 360,
+    "btnBottom": 530
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 170,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 283.078125,
+    "y": 713,
+    "width": 55.921875,
+    "height": 44
+   },
+   "covered": [
+    "Actions for session s-0037",
+    "Actions for session s-0036"
+   ],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "light-320",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     29,
+     52,
+     221,
+     194
+    ],
+    "vw": 320
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     99,
+     52,
+     291,
+     203
+    ],
+    "vw": 320
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     52,
+     239,
+     219
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     52,
+     239,
+     219
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     52,
+     239,
+     309
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     19,
+     52,
+     239,
+     318
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 20.17,
+      "color": "rgb(2, 6, 23)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.56,
+      "color": "rgb(148, 163, 184)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     369,
+     239,
+     614
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     369,
+     239,
+     614
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -144,
+    "inside": true,
+    "open": true,
+    "menu": [
+     99,
+     510,
+     287,
+     705
+    ],
+    "vw": 320,
+    "btnBottom": 506
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 170,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 247.546875,
+    "y": 701,
+    "width": 51.453125,
+    "height": 44
+   },
+   "covered": [
+    "Actions for session s-0038",
+    "Actions for session s-0037",
+    "Actions for session s-0036"
+   ],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "dark-1280",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": [
+     {
+      "c": "visually-hidden",
+      "t": "Actions"
+     }
+    ]
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     69,
+     52,
+     261,
+     194
+    ],
+    "vw": 1280
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     1019,
+     52,
+     1211,
+     203
+    ],
+    "vw": 1280
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     52,
+     1159,
+     219
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     52,
+     1159,
+     219
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     180,
+     1159,
+     437
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     939,
+     155,
+     1159,
+     421
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     268,
+     1159,
+     513
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     967,
+     268,
+     1159,
+     513
+    ],
+    "vw": 1280,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     998,
+     555,
+     1190,
+     750
+    ],
+    "vw": 1280,
+    "btnBottom": 551
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 771.046875,
+    "y": 725,
+    "width": 63.953125,
+    "height": 44
+   },
+   "covered": [],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "dark-390",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     29,
+     52,
+     221,
+     194
+    ],
+    "vw": 390
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     169,
+     52,
+     361,
+     203
+    ],
+    "vw": 390
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     52,
+     309,
+     219
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     52,
+     309,
+     219
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     52,
+     309,
+     309
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     89,
+     52,
+     309,
+     318
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     440,
+     309,
+     685
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     117,
+     440,
+     309,
+     685
+    ],
+    "vw": 390,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -144,
+    "inside": true,
+    "open": true,
+    "menu": [
+     169,
+     534,
+     357,
+     729
+    ],
+    "vw": 390,
+    "btnBottom": 530
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 170,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 309.734375,
+    "y": 713,
+    "width": 59.265625,
+    "height": 44
+   },
+   "covered": [
+    "Actions for session s-0037",
+    "Actions for session s-0036"
+   ],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "dark-360",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     29,
+     52,
+     221,
+     194
+    ],
+    "vw": 360
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     139,
+     52,
+     331,
+     203
+    ],
+    "vw": 360
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     52,
+     279,
+     219
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     52,
+     279,
+     219
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     52,
+     279,
+     309
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     59,
+     52,
+     279,
+     318
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     417,
+     279,
+     662
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     87,
+     417,
+     279,
+     662
+    ],
+    "vw": 360,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -144,
+    "inside": true,
+    "open": true,
+    "menu": [
+     139,
+     534,
+     327,
+     729
+    ],
+    "vw": 360,
+    "btnBottom": 530
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 170,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 283.078125,
+    "y": 713,
+    "width": 55.921875,
+    "height": 44
+   },
+   "covered": [
+    "Actions for session s-0037",
+    "Actions for session s-0036"
+   ],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "dark-320",
+   "geom_sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "switcher": {
+    "gapBelow": 4,
+    "gapAbove": -190,
+    "endDelta": 120,
+    "startDelta": 0,
+    "inside": true,
+    "open": true,
+    "menu": [
+     29,
+     52,
+     221,
+     194
+    ],
+    "vw": 320
+   },
+   "account": {
+    "gapBelow": 4,
+    "gapAbove": -199,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     99,
+     52,
+     291,
+     203
+    ],
+    "vw": 320
+   },
+   "account_focus_after_esc": "Alex North",
+   "actions-sessions-operator": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     52,
+     239,
+     219
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-sessions-reader": {
+    "gapBelow": 4,
+    "gapAbove": -215,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     52,
+     239,
+     219
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Newest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Oldest first",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "By task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Newest first",
+     "Oldest first",
+     "By task",
+     "Newest first",
+     "End:By task",
+     "Home:Newest first"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Newest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Oldest first",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "By task",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-operator": {
+    "gapBelow": 4,
+    "gapAbove": -305,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     52,
+     239,
+     309
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download raw",
+     "Open task T0123",
+     "End:Download raw",
+     "Home:Open task T0123"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-log-reader": {
+    "gapBelow": 4,
+    "gapAbove": -314,
+    "endDelta": 0,
+    "startDelta": -176,
+    "inside": true,
+    "open": true,
+    "menu": [
+     19,
+     52,
+     239,
+     318
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Open task T0123",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Load more",
+      "desc": "This is the last page",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 202,
+      "labelLines": 1
+     },
+     {
+      "name": "Download raw",
+      "desc": "Operators and humans only",
+      "disabled": "true",
+      "h": 53,
+      "w": 202,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Open task T0123",
+     "Load earlier",
+     "Load moreThis is the last page",
+     "Download formatted",
+     "Download rawOperators and humans only",
+     "Open task T0123",
+     "End:Download rawOperators and humans only",
+     "Home:Open task T0123"
+    ],
+    "contrast": [
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "This is the last page",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__hint",
+      "text": "Operators and humans only",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Open task T0123",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load earlier",
+      "ratio": 17.06,
+      "color": "rgb(248, 250, 252)",
+      "opacity": 1
+     },
+     {
+      "sel": "#wf-actions-menu-actions .menu__item span:first-child",
+      "text": "Load more",
+      "ratio": 2.36,
+      "color": "rgb(71, 85, 105)",
+      "opacity": 1
+     }
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "live_items": [
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Load more",
+     "desc": "Turn off Live to page",
+     "disabled": "true",
+     "h": 53,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 174,
+     "labelLines": 1
+    }
+   ],
+   "reader_mode": {
+    "disabled": true,
+    "hint": "Raw: operators and humans only.",
+    "hintVisible": true,
+    "describedby": null,
+    "labelTitle": "The lines exactly as received"
+   },
+   "actions-task-operator": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     369,
+     239,
+     614
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "actions-task-reader": {
+    "gapBelow": 4,
+    "gapAbove": -293,
+    "endDelta": 0,
+    "startDelta": -148,
+    "inside": true,
+    "open": true,
+    "menu": [
+     47,
+     369,
+     239,
+     614
+    ],
+    "vw": 320,
+    "items": [
+     {
+      "name": "Add to queue",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Delete task",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Load earlier",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     },
+     {
+      "name": "Download formatted",
+      "desc": null,
+      "disabled": null,
+      "h": 44,
+      "w": 174,
+      "labelLines": 1
+     }
+    ],
+    "expanded": "true",
+    "arrows": [
+     "Add to queue",
+     "Delete task",
+     "Load earlier",
+     "Download formatted",
+     "Add to queue",
+     "End:Download formatted",
+     "Home:Add to queue"
+    ],
+    "focus_after_esc": "Actions",
+    "closed_after_esc": true
+   },
+   "geom_task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "bottom_row": {
+    "gapBelow": 4,
+    "gapAbove": -243,
+    "endDelta": 0,
+    "startDelta": -144,
+    "inside": true,
+    "open": true,
+    "menu": [
+     99,
+     510,
+     287,
+     705
+    ],
+    "vw": 320,
+    "btnBottom": 506
+   },
+   "pending_items": [
+    {
+     "name": "Open log",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Open task T0123",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 170,
+     "labelLines": 1
+    },
+    {
+     "name": "Download raw",
+     "desc": "Preparing the file\u2026",
+     "disabled": "true",
+     "h": 53,
+     "w": 170,
+     "labelLines": 1
+    }
+   ],
+   "other_row_pending": null,
+   "fail_toast": "Could not download session-s-0042-raw.log: the server stopped responding.\n\nTry again",
+   "try_again_box": {
+    "x": 247.546875,
+    "y": 701,
+    "width": 51.453125,
+    "height": 44
+   },
+   "covered": [
+    "Actions for session s-0038",
+    "Actions for session s-0037",
+    "Actions for session s-0036"
+   ],
+   "focus_after_try_again": "Actions for session s-0042"
+  },
+  {
+   "tag": "spacing-1280",
+   "sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": [
+     {
+      "c": "visually-hidden",
+      "t": "Actions"
+     }
+    ]
+   },
+   "log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "menu_items": [
+    {
+     "name": "Add to queue",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Delete task",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    }
+   ]
+  },
+  {
+   "tag": "spacing-390",
+   "sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "task": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "menu_items": [
+    {
+     "name": "Add to queue",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Delete task",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    }
+   ]
+  },
+  {
+   "tag": "spacing-320",
+   "sessions": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "log": {
+    "hscroll": 0,
+    "midWord": [],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "task": {
+    "hscroll": 0,
+    "midWord": [
+     "**[Implement]**"
+    ],
+    "small": [],
+    "overlaps": [],
+    "clipped": []
+   },
+   "menu_items": [
+    {
+     "name": "Add to queue",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Delete task",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Load earlier",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    },
+    {
+     "name": "Download formatted",
+     "desc": null,
+     "disabled": null,
+     "h": 44,
+     "w": 207,
+     "labelLines": 1
+    }
+   ]
+  }
+ ]
+}

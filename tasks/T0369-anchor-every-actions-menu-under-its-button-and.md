@@ -5,7 +5,7 @@ session: claude-20261222-d46870
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: suspended
+status: active
 started_at: "2026-12-22T20:24:40Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 2660.9, input: 280, output: 128399, cache_read: 23067102, cache_write: 599536}
 review_status: rejected
-review_round: 2
+review_round: 3
 reviewed_by: "@gpellicciotta"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
@@ -92,6 +92,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Verify]**
   Lint, 66 pytest and 2759 Vitest tests passed; 1235 browser tests passed. Eight T0373 failures predate this task; one admin-changelog failure passed on three reruns.
+
+- [2026-12-22] **[Review]**
+  Round 3 rejected by @gpellicciotta: Keep phones' Sort by select and sortable headers, per the human rule and T0367. Fix Try again overflow. Show local times with UTC tooltips. Do the action bar here.
 
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
