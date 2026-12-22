@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>T0367 review</title>
+<style>body{font:16px system-ui;margin:2rem}section{display:flex;gap:1rem;overflow:auto}iframe{border:1px solid grey;height:610px}textarea{display:block;width:90%;margin:1rem 0}</style>
+<h1>T0367 · Readings table · Design approval</h1>
+<p>The gallery shows static headings. Try filtering and sorting the three data columns in the proposal.</p>
+<label>Width <select id="width"><option>390</option><option>1280</option></select></label>
+<label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
+<section><div><h2>Current gallery excerpt</h2><iframe title="Current"></iframe></div>
+<div><h2>Proposed wireframe</h2><iframe title="Proposal"></iframe></div></section>
+<label>Decision <select id="choice"><option>Pending</option><option>Accept</option><option>Change</option><option>Drop</option><option>Discuss</option></select></label> (1–4)
+<textarea placeholder="Review notes"></textarea><a download="T0367.md">Export Markdown</a>
+<script>
+const root='../../work/T0367-add-a-sortable-and-filterable-table-to-the/';
+const [before,after]=document.querySelectorAll('iframe');
+const [size,mode,choice]=document.querySelectorAll('select');
+const notes=document.querySelector('textarea');
+function show(){
+ before.width=after.width=size.value;
+ before.srcdoc='<html data-theme="'+mode.value+'"><link rel="stylesheet" href="'+root+'src/looks/neutral/index.css"><body>'+"            <div class=\"table__scroll\" role=\"region\" aria-labelledby=\"readings-caption\" tabindex=\"0\">\n                <table class=\"table\">\n                    <caption class=\"table__caption\" id=\"readings-caption\">Readings this week</caption>\n                    <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Meter location</th><th scope=\"col\" class=\"table__numeric\">Energy used</th><th scope=\"col\">Details</th></tr></thead>\n                    <tbody>\n                        <tr><th scope=\"row\">Monday</th><td>Kitchen electricity meter</td><td class=\"table__numeric\">18.50 kWh</td><td><button class=\"button button--secondary\" type=\"button\">View Monday</button></td></tr>\n                        <tr><th scope=\"row\">Tuesday</th><td>Kitchen electricity meter</td><td class=\"table__numeric\">9.25 kWh</td><td>Verified</td></tr>\n                        <tr><th scope=\"row\">Wednesday</th><td>Garden workshop meter</td><td class=\"table__numeric\">105.00 kWh</td><td>Verified</td></tr>\n                    </tbody>\n                </table>\n";
+ after.src=root+'docs/design/ui-wireframes.html?theme='+mode.value+'#readings';
+}
+mode.onchange=size.onchange=show;
+show();
+choice.value=localStorage.T0367choice||'Pending';
+notes.value=localStorage.T0367notes||'';
+function save(){
+ localStorage.T0367choice=choice.value;
+ localStorage.T0367notes=notes.value;
+ document.querySelector('a').href='data:text/markdown;charset=utf-8,'+encodeURIComponent('# T0367 · '+choice.value+'\n\n'+notes.value);
+}
+choice.onchange=notes.oninput=save;
+document.onkeydown=e=>{if(e.target!==notes && /^[1-4]$/.test(e.key)){choice.selectedIndex=Number(e.key);save();}};
+save();
+</script>
