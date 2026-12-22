@@ -43,3 +43,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Doc]**
   Added the Actions menu wireframe at eda96b3, promoted from modernize.server 4bf44532. Preview passed at 1280, 390 and 320 px in both themes; see validation-proof.md.
 
+- [2026-12-22] **[Decide]**
+  Approve review.html entries W1 to W6 before implementation: default end alignment, scrolling fallback, attachMenus, downloadAction, sentence-case labels, downloads after a separator.
+
