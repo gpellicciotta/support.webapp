@@ -14,6 +14,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [~] T0367 [owner: @codex] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [ ] T0368 Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [ ] T0369 Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
+- [ ] T0370 Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
 
 ## Backlog
 - [ ] T0366 Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement.
