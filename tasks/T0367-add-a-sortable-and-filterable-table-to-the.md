@@ -73,6 +73,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Implement]**
   Size note: the wireframe screen adds about 490 counted lines; splitting it would leave the approval screen incomplete.
 
+- [2026-12-22] **[Review]**
+  Wireframe round 2 awaits approval in review.html, with five questions: single sort select, 40rem cards, bounded sticky header, default-column toggle, ascending dates.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
