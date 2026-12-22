@@ -18,7 +18,7 @@ protocol: standard
 Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0377.
+- [x] **[Implement]** Implement required changes for T0377.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
