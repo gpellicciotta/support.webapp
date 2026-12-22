@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../work/T0368-add-list-and-map-editor-fields-to-the/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed, sunken, and set apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-sprite { display: none; }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+            font-size: var(--text-sm);
+        }
+        .wireframe-screen {
+            max-inline-size: 56rem;
+            margin-inline: auto;
+            padding: var(--space-4);
+        }
+        .wireframe-screen > :is(.form, .table__frame) { margin-block: var(--space-4); }
+        .wireframe-value {
+            margin: 0;
+            padding: var(--space-3);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        /* In a table cell the editors need a minimum width, since their text wraps anywhere; the Context select keeps its own width. */
+        .wireframe-table .wireframe-value-cell > :is(.list-field, .map-field) { min-inline-size: var(--width-text-min); }
+        .wireframe-table td:nth-child(3) > .field__control { inline-size: auto; }
+        .wireframe-table .wireframe-value-cell { inline-size: 100%; }
+
+        /*
+         * Proposed list field: one row per item in the order added, then an add row.
+         * Item text wraps anywhere, so long paths and origins never widen the page.
+         * Rows start their text where a control's text starts, so a column label stays level with the first row.
+         */
+        .list-field {
+            container-type: inline-size;
+            display: grid;
+            gap: var(--space-2);
+            min-inline-size: 0;
+        }
+        .list-field__items {
+            display: grid;
+            gap: var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .list-field__items:empty { display: none; }
+        .list-field__item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1);
+            min-inline-size: 0;
+            min-block-size: var(--target-min);
+            padding-inline-start: var(--field-text-inset);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+        }
+        .list-field__text,
+        .map-field__key-text {
+            flex: 1;
+            min-inline-size: 0;
+            padding-block: calc(var(--space-2) + var(--border-width));
+            overflow-wrap: anywhere;
+        }
+        .list-field__empty,
+        .map-field__empty {
+            margin: 0;
+            padding-block: calc(var(--space-2) + var(--border-width));
+            padding-inline: var(--field-text-inset);
+            color: var(--color-text-muted);
+        }
+        .list-field__add {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+        }
+        .list-field__add > .field__control { flex: 1; min-inline-size: 0; }
+        @container (inline-size < 20rem) {
+            .list-field__add { flex-direction: column; }
+            .list-field__add > .field__control { align-self: stretch; }
+        }
+
+        /*
+         * Proposed map field: one row per key, with a key select, a value input, a remove button, and an error line.
+         * Rows share their column widths; below 30rem of field width, the key stacks above its value.
+         */
+        .map-field {
+            container-type: inline-size;
+            display: grid;
+            gap: var(--space-3);
+            min-inline-size: 0;
+        }
+        .map-field__rows {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr) auto;
+            gap: var(--space-3) var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .map-field__rows:empty { display: none; }
+        .map-field__row {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: subgrid;
+            row-gap: var(--space-1);
+            align-items: start;
+        }
+        .map-field__row > .map-field__value { grid-column: 2; grid-row: 1; }
+        .map-field__row > .icon-button { grid-column: 3; grid-row: 1; }
+        .map-field__row > :is(.field__hint, .field__error) { grid-column: 1 / -1; padding-inline: var(--field-text-inset); }
+        .map-field__key-text { padding-inline: var(--field-text-inset); }
+        .map-field > .button { justify-self: start; }
+        @container (inline-size < 30rem) {
+            .map-field__rows { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-4); }
+            .map-field__row { row-gap: var(--space-2); }
+            .map-field__row > .map-field__key { grid-column: 1 / -1; }
+            .map-field__row > .icon-button { grid-column: 2; grid-row: 2; }
+            .map-field__row > .map-field__value { grid-column: 1; grid-row: 2; }
+        }
+
+        /* The label column holds the new editors in its control column, as it does for field groups. */
+        .form--columns .field > :is(.list-field, .map-field) { grid-row: 1; }
+    </style>
+</head>
+<body>
+    <svg class="wireframe-sprite" aria-hidden="true" focusable="false">
+        <symbol id="wf-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="wf-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="wf-icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></symbol>
+        <symbol id="wf-icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+    </svg>
+    <nav class="wireframe-controls" aria-label="Wireframe controls">
+        <span>Wireframe · example data only</span>
+        <label>Theme
+            <select id="wireframe-theme"><option>light</option><option>dark</option></select>
+        </label>
+        <label>Start
+            <select id="wireframe-start"><option value="filled">filled</option><option value="empty">empty</option><option value="readonly">read-only</option></select>
+        </label>
+    </nav>
+
+    <main id="list-and-map-editors" class="wireframe-screen">
+        <h1>Server and work settings</h1>
+        <p>List and map editor fields, promoted from the modernize.server profile view, commit <code>ba7a8ae9</code>.
+            The settings and agent names follow plan's configuration; paths, origins, and <code>old-agent</code> are examples.</p>
+
+        <h2 id="editors-form-title">In a label-column form</h2>
+        <form class="form form--columns" id="editors-form" aria-labelledby="editors-form-title" novalidate>
+            <div class="form__actions">
+                <button class="button button--secondary" type="reset">Discard</button>
+                <button class="button" type="submit">Save</button>
+            </div>
+        </form>
+
+        <h2 id="editors-table-title">In a settings table cell</h2>
+        <div class="table__frame wireframe-table" role="region" aria-labelledby="editors-table-title" tabindex="0">
+            <table class="table" aria-labelledby="editors-table-title">
+                <thead>
+                    <tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Context</th><th scope="col">Help</th></tr>
+                </thead>
+                <tbody id="editors-table-body"></tbody>
+            </table>
+        </div>
+
+        <h2>Emitted values</h2>
+        <pre class="wireframe-value" id="wireframe-value" aria-live="polite"></pre>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const theme = document.querySelector('#wireframe-theme');
+        const start = document.querySelector('#wireframe-start');
+        theme.value = params.get('theme') === 'dark' ? 'dark' : 'light';
+        start.value = ['empty', 'readonly'].includes(params.get('start')) ? params.get('start') : 'filled';
+        document.documentElement.dataset.theme = theme.value;
+        theme.onchange = () => {
+            document.documentElement.dataset.theme = theme.value;
+        };
+        start.onchange = () => {
+            params.set('start', start.value);
+            location.search = params.toString();
+        };
+        const readOnly = start.value === 'readonly';
+        const empty = start.value === 'empty';
+
+        function icon(name) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'icon');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.setAttribute('focusable', 'false');
+            const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+            use.setAttribute('href', '#wf-icon-' + name);
+            svg.append(use);
+            return svg;
+        }
+
+        function el(tag, attributes, ...children) {
+            const node = document.createElement(tag);
+            for (const [name, value] of Object.entries(attributes || {})) {
+                if (value === true) {
+                    node.setAttribute(name, '');
+                }
+                else if (value !== false && value !== null && value !== undefined) {
+                    node.setAttribute(name, String(value));
+                }
+            }
+            node.append(...children.flat());
+            return node;
+        }
+
+        function errorLine(id) {
+            return el('p', { class: 'field__error', id, hidden: true });
+        }
+
+        function showError(line, control, message) {
+            line.replaceChildren(...(message ? [icon('alert'), message] : []));
+            line.hidden = !message;
+            if (message) {
+                control.setAttribute('aria-invalid', 'true');
+            }
+            else {
+                control.removeAttribute('aria-invalid');
+            }
+        }
+
+        // Escape restores the value a text control had when it took focus, as the forms rule asks.
+        function restoreOnEscape(input, onRestore) {
+            let onFocus = input.value;
+            input.addEventListener('focus', () => {
+                onFocus = input.value;
+            });
+            input.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && input.value !== onFocus) {
+                    event.preventDefault();
+                    input.value = onFocus;
+                    onRestore();
+                }
+            });
+        }
+
+        function addButton(label) {
+            return el('button', { class: 'button button--secondary', type: 'button', 'aria-label': label }, icon('plus'), 'Add');
+        }
+
+        function changed(node) {
+            node.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        /*
+         * Prototype of createListField: returns { node, get, set, report }.
+         * get() returns { value: string[], error }; items compare exactly unless ignoreCase is set.
+         */
+        function createListField(options) {
+            const id = options.id;
+            const same = (a, b) => (options.ignoreCase ? a.toLowerCase() === b.toLowerCase() : a === b);
+            let items = [];
+            const list = el('ul', { class: 'list-field__items', 'aria-label': options.itemsLabel });
+            const emptyLine = el('p', { class: 'list-field__empty' }, options.empty);
+            const input = el('input', {
+                class: 'field__control', id: id + '-add', autocomplete: 'off', spellcheck: 'false',
+                placeholder: options.placeholder, 'aria-label': 'New ' + options.itemName, 'aria-describedby': id + '-add-error'
+            });
+            const add = addButton('Add ' + options.itemName);
+            const addError = errorLine(id + '-add-error');
+            const addRow = el('div', { class: 'list-field__add' }, input, add);
+            const node = el('div', { class: 'list-field', role: 'group', 'aria-labelledby': options.labelledBy },
+                list, emptyLine, readOnly ? [] : [addRow, addError]);
+
+            function render(focusIndex) {
+                list.replaceChildren(...items.map((item, index) => {
+                    const remove = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Remove ' + item }, icon('close'));
+                    remove.onclick = () => {
+                        items = items.filter((_, at) => at !== index);
+                        render(Math.min(index, items.length - 1));
+                        changed(node);
+                    };
+                    return el('li', { class: 'list-field__item' }, el('span', { class: 'list-field__text' }, item), readOnly ? [] : remove);
+                }));
+                emptyLine.hidden = items.length > 0;
+                add.disabled = !input.value.trim();
+                if (focusIndex !== undefined) {
+                    (list.querySelectorAll('.icon-button')[focusIndex] || input).focus();
+                }
+            }
+
+            function addItem() {
+                const item = input.value.trim();
+                if (!item) {
+                    return;
+                }
+                const problem = items.some(other => same(other, item)) ? '“' + item + '” is already in the list.'
+                    : options.validate ? options.validate(item) : '';
+                showError(addError, input, problem);
+                if (problem) {
+                    return;
+                }
+                items = [...items, item];
+                input.value = '';
+                render();
+                input.focus();
+                changed(node);
+            }
+
+            input.addEventListener('input', () => {
+                add.disabled = !input.value.trim();
+                showError(addError, input, '');
+            });
+            input.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    addItem();
+                }
+            });
+            restoreOnEscape(input, () => {
+                add.disabled = !input.value.trim();
+                showError(addError, input, '');
+            });
+            add.onclick = addItem;
+
+            return {
+                node,
+                get: () => ({ value: [...items], error: input.value.trim() ? 'Add or clear the new ' + options.itemName + '.' : '' }),
+                set: value => {
+                    items = Array.isArray(value) ? value.map(String) : [];
+                    render();
+                },
+                report: () => {
+                    const pending = input.value.trim();
+                    showError(addError, input, pending ? 'Add or clear the new ' + options.itemName + '.' : '');
+                    return pending ? input : null;
+                }
+            };
+        }
+
+        /*
+         * Prototype of createMapField: returns { node, get, set, report }.
+         * get() returns { value: object, error }; keys keep their stored order, and new keys follow in row order.
+         * Each key select lists its own key, even one outside the key set, and the keys no other row uses.
+         */
+        function createMapField(options) {
+            const id = options.id;
+            const norm = key => (options.ignoreCase ? key.toLowerCase() : key);
+            let rows = [];
+            let storedOrder = [];
+            const list = el('ul', { class: 'map-field__rows', 'aria-label': options.rowsLabel });
+            const emptyLine = el('p', { class: 'map-field__empty' }, options.empty);
+            const add = addButton('Add ' + options.keyName);
+            const node = el('div', { class: 'map-field', role: 'group', 'aria-labelledby': options.labelledBy },
+                list, emptyLine, readOnly ? [] : add);
+
+            const problem = row => (row.value.trim() ? (options.validate ? options.validate(row.value.trim()) : '')
+                : 'Enter ' + options.valueName + ' for ' + row.key + '.');
+
+            function render(focus) {
+                list.replaceChildren(...rows.map((row, index) => {
+                    const errorId = id + '-row-' + index + '-error';
+                    const error = errorLine(errorId);
+                    let key;
+                    if (readOnly) {
+                        key = el('span', { class: 'map-field__key-text' }, row.key);
+                    }
+                    else {
+                        key = el('select', { class: 'field__control map-field__key', 'aria-label': options.keyLabel + ' ' + (index + 1) });
+                        const taken = rows.filter(other => other !== row).map(other => norm(other.key));
+                        const choices = options.keys.filter(choice => !taken.includes(norm(choice)));
+                        if (!options.keys.includes(row.key)) {
+                            choices.unshift(row.key);
+                        }
+                        for (const choice of choices) {
+                            key.append(new Option(choice, choice, false, choice === row.key));
+                        }
+                        key.onchange = () => {
+                            row.key = key.value;
+                            render({ index, part: '.map-field__key' });
+                            changed(node);
+                        };
+                    }
+                    const unknown = !options.keys.includes(row.key);
+                    const noteId = id + '-row-' + index + '-note';
+                    const note = unknown ? el('p', { class: 'field__hint', id: noteId }, options.unknownNote(row.key)) : [];
+                    const value = el('input', {
+                        class: 'field__control map-field__value', autocomplete: 'off', spellcheck: 'false', readonly: readOnly,
+                        placeholder: options.placeholder, 'aria-label': options.valueLabel + ' for ' + row.key,
+                        'aria-describedby': unknown ? noteId + ' ' + errorId : errorId
+                    });
+                    value.value = row.value;
+                    value.addEventListener('input', () => {
+                        row.value = value.value;
+                        if (!error.hidden) {
+                            showError(error, value, problem(row));
+                        }
+                    });
+                    value.addEventListener('change', () => showError(error, value, problem(row)));
+                    restoreOnEscape(value, () => {
+                        row.value = value.value;
+                        showError(error, value, '');
+                        changed(node);
+                    });
+                    if (row.shown) {
+                        showError(error, value, problem(row));
+                    }
+                    const remove = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Remove ' + row.key }, icon('close'));
+                    remove.onclick = () => {
+                        rows = rows.filter(other => other !== row);
+                        render(rows.length ? { index: Math.min(index, rows.length - 1), part: '.icon-button' } : { add: true });
+                        changed(node);
+                    };
+                    return el('li', { class: 'map-field__row' }, key, value, readOnly ? [] : remove, note, error);
+                }));
+                emptyLine.hidden = rows.length > 0;
+                const used = rows.map(row => norm(row.key));
+                add.disabled = options.keys.every(key => used.includes(norm(key)));
+                if (focus) {
+                    const target = focus.add ? add : list.children[focus.index]?.querySelector(focus.part);
+                    target?.focus();
+                }
+            }
+
+            add.onclick = () => {
+                const used = rows.map(row => norm(row.key));
+                const free = options.keys.find(key => !used.includes(norm(key)));
+                if (free) {
+                    rows = [...rows, { key: free, value: '' }];
+                    render({ index: rows.length - 1, part: '.map-field__key' });
+                    changed(node);
+                }
+            };
+
+            return {
+                node,
+                get: () => {
+                    const ordered = [...rows].sort((a, b) => {
+                        const left = storedOrder.indexOf(a.key);
+                        const right = storedOrder.indexOf(b.key);
+                        return (left < 0 ? Infinity : left) - (right < 0 ? Infinity : right) || rows.indexOf(a) - rows.indexOf(b);
+                    });
+                    const invalid = rows.find(row => problem(row));
+                    return {
+                        value: Object.fromEntries(ordered.map(row => [row.key, row.value.trim()])),
+                        error: invalid ? problem(invalid) : ''
+                    };
+                },
+                set: value => {
+                    const entries = Object.entries(value && typeof value === 'object' ? value : {});
+                    storedOrder = entries.map(([key]) => key);
+                    rows = entries.map(([key, text]) => ({ key, value: String(text) }));
+                    render();
+                },
+                report: () => {
+                    rows.forEach(row => {
+                        row.shown = true;
+                    });
+                    render();
+                    return list.querySelector('[aria-invalid="true"]');
+                }
+            };
+        }
+
+        const AGENTS = ['claude-code', 'antigravity', 'codex', 'copilot'];
+        const LIMIT = /^((\d+(\.\d+)?%)|([a-z0-9]+=\d+(\.\d+)?%))(\s*,\s*[a-z0-9]+=\d+(\.\d+)?%)*$/;
+        const SETTINGS = [
+            {
+                key: 'server-project-roots', kind: 'list', label: 'Project roots', itemName: 'project root', placeholder: 'Add a directory…',
+                empty: 'No roots; any directory is accepted.', help: 'Directories under which new projects may be registered.',
+                hint: 'Paths compare exactly, so Test-Data and test-data are two roots.',
+                value: ['/srv/example-team/repositories/modernization-reference-software-options/checkouts', '/srv/example-team/tools']
+            },
+            {
+                key: 'server-embed-origins', kind: 'list', label: 'Embed origins', itemName: 'origin', placeholder: 'https://example.com', ignoreCase: true,
+                empty: 'No origins may embed the pages.', help: 'Origins allowed to show plan pages in a frame.',
+                hint: 'Origins compare without case.',
+                validate: item => (/^https?:\/\/[^/?#\s]+$/i.test(item) ? '' : 'Enter an origin such as https://example.com, without a path.'),
+                value: ['https://intranet.example.com:8443']
+            },
+            {
+                key: 'work-agent-max-usage', kind: 'map', label: 'Agent usage limits', keyName: 'agent', keyLabel: 'Agent', valueLabel: 'Usage limit',
+                valueName: 'a usage limit', placeholder: '80% or week=80%', ignoreCase: true, empty: 'No agent limits; work-max-usage applies.',
+                help: 'Quota usage limits per agent that override work-max-usage.',
+                hint: 'One limit per agent, such as 100% or 5h=90%,week=80%.',
+                validate: text => (LIMIT.test(text) ? '' : 'Use a percent such as 80%, or windows such as 5h=90%,week=80%.'),
+                value: { antigravity: 'week=80%', codex: '100%', 'old-agent': '90%' }
+            },
+            {
+                key: 'work-agent-default-models', kind: 'map', label: 'Agent default models', keyName: 'agent', keyLabel: 'Agent', valueLabel: 'Model',
+                valueName: 'a model', placeholder: 'Model identifier', ignoreCase: true, empty: 'No default models; each agent picks its own.',
+                help: 'Default model identifiers per agent.', hint: 'One model per agent.',
+                value: { 'claude-code': 'claude-sonnet-4-5', codex: 'gpt-5' }
+            }
+        ];
+
+        function build(setting, labelledBy, prefix) {
+            const common = { id: prefix + setting.key, labelledBy, empty: setting.empty, placeholder: setting.placeholder, ignoreCase: setting.ignoreCase, validate: setting.validate };
+            const field = setting.kind === 'list'
+                ? createListField({ ...common, itemName: setting.itemName, itemsLabel: setting.label })
+                : createMapField({ ...common, keys: AGENTS, keyName: setting.keyName, keyLabel: setting.keyLabel, valueLabel: setting.valueLabel, valueName: setting.valueName, rowsLabel: setting.label,
+                    unknownNote: key => key + ' is not a configured agent; plan keeps its value until you remove it.' });
+            field.set(empty ? (setting.kind === 'list' ? [] : {}) : setting.value);
+            return field;
+        }
+
+        const fields = [];
+        const form = document.querySelector('#editors-form');
+        const actions = form.querySelector('.form__actions');
+        let formChanges = 0;
+        form.addEventListener('change', () => {
+            formChanges += 1;
+            showValue();
+        });
+        form.addEventListener('input', showValue);
+        for (const setting of SETTINGS) {
+            const labelId = 'form-' + setting.key + '-label';
+            const helpId = 'form-' + setting.key + '-help';
+            const editor = build(setting, labelId, 'form-');
+            const toggle = el('button', { class: 'field__help-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': helpId, 'aria-label': 'Help for ' + setting.label }, icon('help'));
+            const help = el('p', { class: 'field__help', id: helpId, hidden: true }, setting.help);
+            toggle.onclick = () => {
+                help.hidden = !help.hidden;
+                toggle.setAttribute('aria-expanded', String(!help.hidden));
+            };
+            form.insertBefore(el('div', { class: 'field' },
+                el('span', { class: 'field__label', id: labelId }, setting.label), toggle, help, editor.node,
+                el('p', { class: 'field__hint' }, setting.hint)), actions);
+            fields.push({ setting, editor, initial: JSON.stringify(editor.get().value) });
+        }
+        for (const button of actions.querySelectorAll('button')) {
+            button.disabled = readOnly;
+        }
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            const invalid = fields.map(({ editor }) => editor.report()).find(Boolean);
+            invalid?.focus();
+            showValue();
+        });
+        form.addEventListener('reset', event => {
+            event.preventDefault();
+            location.reload();
+        });
+
+        const body = document.querySelector('#editors-table-body');
+        const tableFields = [];
+        for (const setting of SETTINGS) {
+            const nameId = 'table-' + setting.key + '-name';
+            const helpRowId = 'table-' + setting.key + '-help';
+            const editor = build(setting, nameId, 'table-');
+            const helpButton = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Help for ' + setting.key, 'aria-expanded': 'false', 'aria-controls': helpRowId }, icon('help'));
+            const helpRow = el('tr', { id: helpRowId, hidden: true }, el('td', { colspan: 4 }, setting.help));
+            helpButton.onclick = () => {
+                helpRow.hidden = !helpRow.hidden;
+                helpButton.setAttribute('aria-expanded', String(!helpRow.hidden));
+            };
+            const context = el('select', { class: 'field__control', 'aria-label': setting.key + ' context', disabled: readOnly },
+                ['project', 'user', 'default'].map(scope => el('option', {}, scope)));
+            body.append(el('tr', {},
+                el('td', {}, el('code', { id: nameId }, setting.key)),
+                el('td', { class: 'wireframe-value-cell' }, editor.node),
+                el('td', {}, context),
+                el('td', {}, helpButton)), helpRow);
+            tableFields.push({ setting, editor });
+        }
+        body.addEventListener('change', showValue);
+        body.addEventListener('input', showValue);
+
+        function showValue() {
+            const lines = ['form change events: ' + formChanges];
+            for (const { setting, editor, initial } of fields) {
+                const { value, error } = editor.get();
+                lines.push('form ' + setting.key + ': ' + JSON.stringify({ value, error, edited: JSON.stringify(value) !== initial }));
+            }
+            for (const { setting, editor } of tableFields) {
+                lines.push('table ' + setting.key + ': ' + JSON.stringify(editor.get()));
+            }
+            document.querySelector('#wireframe-value').textContent = lines.join('\n');
+        }
+        showValue();
+    </script>
+</body>
+</html>

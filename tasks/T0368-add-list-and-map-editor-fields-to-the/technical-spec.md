@@ -2,32 +2,45 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#list-and-map-editors).
-Round 1 was rejected; see [review-findings-wireframe-r1.md](review-findings-wireframe-r1.md).
-The round 2 decisions awaiting approval are in [review.html](review.html), entries W1 to W13.
+Rounds 1 and 2 were rejected; see [round 1](review-findings-wireframe-r1.md) and [round 2](review-findings-wireframe-r2.md).
+The round 3 decisions awaiting approval are in [review.html](review.html), entries N1 to N15 and L1.
 The consumers are plan `views/config.js` and modernize.server `views/profile.js`.
 
 ### Proposed Behavior
 - Both fields sit in a `.field` with a `span.field__label`, an optional help toggle, and a hint.
-- Each editor is a `role="group"` node named by `aria-labelledby`, so it fits `.form--columns` and table cells.
+- Each editor is a `role="group"` node named by `aria-labelledby` and described by its hint and help ids.
+- Both editors set `white-space: normal`, so they wrap inside nowrap table cells such as plan's.
 - List field: one sunken row per item, in insertion order; item text wraps anywhere; a remove icon button ends each row.
-- List field: a text input and a secondary `Add` button with the plus icon; Enter adds; `Add` is disabled while blank.
-- List field: a duplicate, or an item a `validate(item)` hook refuses, shows an error line and is not added.
-- List field: an optional `choices` array swaps the input for a select of unused choices, as the source does.
-- Map field: one row per entry with a key select, a value input, a remove icon button, and an error line.
-- Map field: each key select lists its own key, even an unknown stored one, plus keys no other row uses.
-- Map field: an unknown stored key gets an app-worded note line under its row.
-- Map field: `Add` appends the first unused key, focuses its select, and is disabled when every key has a row.
-- Map field: a blank value, or one `validate(value)` refuses, is a row error; `report()` shows all and returns the first invalid control.
-- Map field: below 30rem of field width, the key select takes the full row and the value sits under it with remove.
-- Both fields compare exactly by default; `ignoreCase` compares without case.
-- `readOnly` hides Add, remove, and the add input, and shows keys as text and values as read-only inputs.
+- List field: remove hover raises the button to the surface, as the removable chip does.
+- List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
+- List field: `Add` is disabled while blank; a duplicate, or an item `validate(item)` refuses, shows an error line.
+- List field: `choices` swaps the input for a select of unused choices, still added with `Add`.
+- `keyOf(item)` decides duplicates and replaces `ignoreCase`; the default compares exactly.
+- Map field: one row per entry with a key select, a value input, note and error lines, and a remove icon button last.
+- Map field: `keyOf(key)` names the key a stored spelling means, such as plan's agent aliases in any case.
+- Map field: the select shows the canonical key; the row keeps its stored spelling until its key changes.
+- Map field: a note says `Stored as gemini, a name of antigravity.`, or `Stored as Codex.` for case variants.
+- Map field: an unknown stored key keeps its own option and gets an app-worded note.
+- Map field: each select lists its own key plus keys no other row uses; two stored rows for one key raise a row error.
+- Map field: `Add` sits at the field end, appends the first unused key, prefills `defaultValue(key)`, and focuses the select.
+- Map field: `Add` is disabled when every key has a row.
+- Map field: rows the user touched are validated with `validate(value)`; untouched stored rows are left to the server.
+- Map field: `setError(key, message)` shows a server error on that key's row and returns its control.
+- Map field: below 30rem of field width, key and remove share a line and the value takes the next.
+- Map field: below 16rem, key, value, notes, errors, and remove each take a line, remove at the end.
+- `readOnly` hides Add, remove, and the add input; read-only maps drop the remove column and keep row end insets.
 - Both fields show an app-worded muted empty line, aligned with control text, while empty.
-- Escape restores a value input or add input to its value on focus.
-- `get()` returns `{ value, error }`: `string[]` or `{[key: string]: string}`, and `[]` or `{}` when empty.
+- Escape restores a value input or add input to its value on focus; an add resets that value.
+- `get()` returns `{ value }` when valid and `{ value, error }` only while invalid, as modernize's controls expect.
+- `report()` shows every row error and returns the first invalid control.
 - Map values keep stored key order, with new keys after them, so re-adding a removed key reads as unedited.
-- Add, remove, and key changes dispatch a bubbling `change` event; value inputs bubble their own events.
+- Add-row and key-select events stop at the editor, which dispatches one bubbling `change` per add, remove, or key change.
+- A `name` option adds a hidden input holding the JSON value, so `FormData` carries it.
+- The editors do not join `attachForm` in this task; apps read `get()`, as plan and modernize do.
+- The `.form--columns` placement rule lives in the editor stylesheets; `form.css` stays unchanged.
 - In a table cell, the consumer gives the editor `min-inline-size: var(--width-text-min)`.
-- Plan's adapter sends `get().value`, refuses Save while `error` is set, and compares JSON text as today.
+- Plan's adapter sends `get().value`, refuses Save while `error` is set, maps server errors with `setError`, and compares JSON text.
+- Known limit: at 320 px a label-column field leaves 130 px of input text; T0375 stacks labels below a container width.
 
 ### Declared Files
 - src/js/list-field.js (new)
@@ -39,19 +52,22 @@ The consumers are plan `views/config.js` and modernize.server `views/profile.js`
 - src/demo/gallery.js
 - docs/specs/visual-style-guide.md
 - docs/specs/components.md
-- src/css/components/form.css
 - docs/design/ui-wireframes.html
 - tests/unit/list-field.test.js (new)
 - tests/unit/map-field.test.js (new)
 - tests/e2e/list-field.spec.js (new)
 
-Size estimate: 6 files, 350 lines
+Size estimate: 5 files, 350 lines
+
+The estimate counts modified files only; new files, such as the modules, stylesheets, and tests, are not counted.
+The counted files are `style.css`, the gallery page, `gallery.js`, `visual-style-guide.md`, and `components.md`.
 
 ### Tests
 - Unit: list add, blank refusal, duplicate refusal, remove keeps order, empty line toggles, `get` and `set` round-trip arrays.
-- Unit: map add uses the first unused key, select lists its own and unused keys, unknown keys stay, duplicate keys are refused.
-- Unit: map blank and invalid values return errors, stored key order is kept, read-only hides edits, `set` round-trips objects.
+- Unit: map add uses the first unused key and defaultValue, selects list own and unused keys, keyOf resolves aliases, unknown keys stay.
+- Unit: map touched blank and invalid values return errors, error is absent when valid, setError marks a row, key order is kept.
+- Unit: one change event per edit, hidden input JSON, read-only hides edits, and `set` round-trips objects.
 - Integration: Playwright drives both gallery fields at 1280, 390, and 320 px in light and dark, in a label-column form and a table cell.
-- Integration: it checks value shape, overflow, select text fit, label alignment, read-only, help toggles, and change events.
+- Integration: it checks value shape, overflow in nowrap cells, select and value text fit, label alignment, read-only, help, and events.
 
 Completion check: `python scripts/devops.py check`, including the new unit and Playwright specs.

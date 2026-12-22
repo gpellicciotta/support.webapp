@@ -1,15 +1,17 @@
 ## Walkthrough & Validation
-The round 2 wireframe is verified at commit `45c4d3f`.
-Implementation waits for approval of [review.html](review.html), entries W1 to W13.
+The round 3 wireframe is verified at commit `195e035`.
+Implementation waits for approval of [review.html](review.html), entries N1 to N15 and L1.
 
-### Wireframe check, round 2
+### Wireframe check, round 3
 Command, run from the task worktree: `node {{companion-dir}}/preview.cjs`.
 It runs at 1280, 390, and 320 px, in light and dark, and checks:
-- empty, read-only, and filled starts, with no page or editor overflow;
-- selected key text fitting its select, and label alignment at 1280 px;
-- help toggles, duplicates, case rules, origin validation, and Escape;
-- unknown keys, blank and invalid row errors, stored key order, and change events;
-- Save focusing the first invalid row, and the table cell frame.
+- empty, read-only, and filled starts, with no page overflow and no editor spill, also in nowrap table cells;
+- key select and value text fit, except label-column inputs at 320 px, the known limit L1 that T0375 covers;
+- read-only row end insets, label alignment at 1280 px, `aria-describedby`, and help toggles;
+- remove hover grounds, one change per edit, and no change from typing in an add input;
+- `get()` without `error` when valid, duplicates by `keyOf`, origin validation, and Escape after an add;
+- agent aliases and case variants, unknown keys, plan's limit grammar on ten specs, and stored key order;
+- server row errors, Save focusing the first invalid row, `FormData` hidden inputs, and the modernize form.
 
 Exit code: 0.
 
@@ -45,5 +47,5 @@ Command: `.venv/bin/python -m pytest -q tests/test_markdown_links.py`.
 Exit code: 0.
 
 ```text
-3 passed in 0.45s
+3 passed in 0.39s
 ```
