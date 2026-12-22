@@ -5,9 +5,9 @@ session: claude-20261222-a7deec
 needs: []
 branch: task/T0376-add-a-shared-ui-wireframes-html-skeleton-with
 worktree: .plan/work/T0376-add-a-shared-ui-wireframes-html-skeleton-with
-status: active
+status: completed
 started_at: "2026-12-22T19:31:48Z"
-ended_at: —
+ended_at: "2026-12-22T19:54:04Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-22T19:52:13Z"
 reviewed_by: "@claude"
 review_session: claude-20261222-cb9606
+completion-commit: 2b80327fc53149fdd832a4dc7279894151042fb5
 ---
 # T0376: Add a shared ui-wireframes.html skeleton with scoped screen scripts and one theme control, so T0367 to T0370 merge cleanly
 
@@ -82,4 +83,7 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
 - [2026-12-22] **[Review]**
   Round 1 approved by @claude: Approved: the skeleton meets every requirement and verification item, and all relevant checks pass.
   - Findings: [review-findings-1.md](T0376-add-a-shared-ui-wireframes-html-skeleton-with/review-findings-1.md).
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
