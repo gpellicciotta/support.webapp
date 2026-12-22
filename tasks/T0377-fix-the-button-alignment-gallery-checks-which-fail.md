@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 869.8, input: 60, output: 8834, cache_read: 1563697, cache_write: 68687}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-22T21:57:05Z"
+reviewed_by: "@claude"
+review_session: claude-20261222-bd5c5e
 ---
 # T0377: Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms
 
@@ -26,7 +28,7 @@ Fix the button-alignment gallery checks, which fail on main since the gallery's 
 - [x] **[Implement]** Implement required changes for T0377.
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -47,4 +49,8 @@ Fix the button-alignment gallery checks, which fail on main since the gallery's 
 
 - [2026-12-22] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-22] **[Review]**
+  Round 1 approved by @claude: Approved: the fix addresses the root cause, and the spec passes in all four projects.
+  - Findings: [review-findings-1.md](T0377-fix-the-button-alignment-gallery-checks-which-fail/review-findings-1.md).
 
