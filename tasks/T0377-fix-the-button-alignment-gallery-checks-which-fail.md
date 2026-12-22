@@ -5,9 +5,9 @@ session: claude-20261222-20d31e
 needs: []
 branch: task/T0377-fix-the-button-alignment-gallery-checks-which-fail
 worktree: .plan/work/T0377-fix-the-button-alignment-gallery-checks-which-fail
-status: active
+status: completed
 started_at: "2026-12-22T21:42:27Z"
-ended_at: —
+ended_at: "2026-12-22T21:57:51Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-22T21:57:05Z"
 reviewed_by: "@claude"
 review_session: claude-20261222-bd5c5e
+completion-commit: bbb0462907b6dee5bbe796a8ecb3a851fbb73e06
 ---
 # T0377: Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms
 
@@ -54,4 +55,7 @@ Fix the button-alignment gallery checks, which fail on main since the gallery's 
 - [2026-12-22] **[Review]**
   Round 1 approved by @claude: Approved: the fix addresses the root cause, and the spec passes in all four projects.
   - Findings: [review-findings-1.md](T0377-fix-the-button-alignment-gallery-checks-which-fail/review-findings-1.md).
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
