@@ -4,8 +4,8 @@ owner: "@claude"
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-22T20:43:58Z"
 ended_at: —
 review: agent
 preview: none
