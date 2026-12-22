@@ -5,9 +5,9 @@ session: claude-20261222-4b1795
 needs: []
 branch: task/T0374-stop-form-labels-breaking-mid-word-at-320
 worktree: .plan/work/T0374-stop-form-labels-breaking-mid-word-at-320
-status: active
+status: completed
 started_at: "2026-12-22T22:28:17Z"
-ended_at: —
+ended_at: "2026-12-22T22:57:41Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-22T22:49:35Z"
 reviewed_by: "@claude"
 review_session: claude-20261222-bb3ae7
+completion-commit: 1e5f51d780f818e857c41a36f0053222e58cb457
 ---
 # T0374: Stop form labels breaking mid-word at 320 px in the label-column layout
 
@@ -71,4 +72,7 @@ support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320
 - [2026-12-22] **[Review]**
   Round 1 approved by @claude: Approved.
   - Findings: [review-findings-1.md](T0374-stop-form-labels-breaking-mid-word-at-320/review-findings-1.md).
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
