@@ -4,7 +4,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 ## Next Milestone
 - [ ] T0378 Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view.
 - [~] T0367 [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
-- [ ] T0368 [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
+- [ ] T0368 [needs: T0378] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [!] T0369 [reason: needs review: approve round 3 wireframe entries W1 to W12 in review.html, including label casing and the action bar follow-up, before changing the library] [owner: @claude] Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
 - [ ] T0370 [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
