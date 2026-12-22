@@ -5,7 +5,7 @@ session: claude-20261222-d46870
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: suspended
+status: active
 started_at: "2026-12-22T13:21:25Z"
 ended_at: —
 review: agent
@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 583.1, input: 114, output: 33485, cache_read: 5284673, cache_write: 119578}
+review_status: rejected
+review_round: 1
+reviewed_by: "@gpellicciotta"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -54,3 +57,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Doc]**
   Expect an add/add conflict with T0367 and T0368 on docs/design/ui-wireframes.html; merge the screens into one page.
 
+- [2026-12-22] **[Review]**
+  Round 1 rejected by @gpellicciotta: Placement is right, but the wireframe omits the Actions-menu-only rule, plan's log toolbar mapping, download progress and failure states, and attachMenus would end-align text pickers.
+
+## Human Decision (2026-12-22)
+- Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
+- Document this rule in the visual style guide with the menu component.
