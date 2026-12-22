@@ -30,6 +30,9 @@ Attach the gallery Column form fields so their help hover preview and click togg
 - [2026-12-22] **[Implement]**
   Attached the Column form [data-field] fields in initSpecimens with attachField, so the Title help toggle collapses on click and previews on hover.
 
+- [2026-12-22] **[Verify]**
+  Added a failing Playwright test, saw it fail in all four projects, then pass after the fix; devops.py check passed. Evidence and before/after screenshots are in validation-proof.md.
+
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
 - Finding PM1: `initSpecimens` wires only `#field` and `#form form[data-form]`, so the T0316 Column form help button does nothing.
