@@ -1,11 +1,11 @@
 ---
 id: T0374
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0374-stop-form-labels-breaking-mid-word-at-320
+worktree: .plan/work/T0374-stop-form-labels-breaking-mid-word-at-320
+status: active
+started_at: "2026-12-22T22:28:17Z"
 ended_at: —
 review: agent
 preview: none
