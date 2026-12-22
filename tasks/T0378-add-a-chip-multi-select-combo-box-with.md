@@ -40,7 +40,7 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [x] **[Implement]** Draw the `wf-chip-combo` wireframe screen with plan's three uses and modernize's profile.
 - [x] **[Implement]** Author the chip combo unit and browser tests from technical-spec.md.
 - [x] **[Verify]**    Run the new tests and record their failing output.
-- [ ] **[Implement]** Build `chip-combo.js`, its partial, and the gallery section.
+- [x] **[Implement]** Build `chip-combo.js`, its partial, and the gallery section.
 - [ ] **[Verify]**    Run the new and affected tests, lint, and the full check; record output.
 - [ ] **[Visual]**    Screenshot the gallery and wireframe at 1280, 390 and 320 px, light and dark.
 - [ ] **[Doc]**       Update the catalog, the style guide, and CHANGELOG.md.
