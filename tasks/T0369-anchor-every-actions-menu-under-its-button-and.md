@@ -63,6 +63,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Doc]**
   Rebased on main and reworked the wireframe at 73071b5 around plan's session log, answering F1 to F8. Preview passed at 1280, 390 and 320 px in both themes.
 
+- [2026-12-22] **[Doc]**
+  Added the Actions-menu rule to the visual style guide. Its Why line is our inference and needs confirmation.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
