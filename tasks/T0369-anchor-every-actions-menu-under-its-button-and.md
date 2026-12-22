@@ -39,3 +39,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Doc]**
+  Added the Actions menu wireframe at eda96b3, promoted from modernize.server 4bf44532. Preview passed at 1280, 390 and 320 px in both themes; see validation-proof.md.
+
