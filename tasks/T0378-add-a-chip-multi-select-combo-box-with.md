@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 1800.1, input: 2, output: 7}
+  worker: {turns: 3, duration_s: 1818.2, input: 10, output: 1872, cache_read: 918110, cache_write: 8610}
 work_duration: 1826.7
 ---
 # T0378: Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view
