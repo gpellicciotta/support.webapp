@@ -59,6 +59,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Human chose cards with a Sort by select on phones, and descending first for numeric columns.
 
+- [2026-12-22] **[Decide]**
+  Waits for T0376, a shared wireframe page skeleton; rebase onto it and move this task's screen into its own scoped section.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
