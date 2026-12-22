@@ -1,11 +1,11 @@
 ---
 id: T0370
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0370-keep-content-in-place-while-a-view-refreshes
+worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
+status: active
+started_at: "2026-12-22T13:31:28Z"
 ended_at: —
 review: agent
 preview: none
