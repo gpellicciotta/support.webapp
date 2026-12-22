@@ -46,3 +46,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Approve review.html entries W1 to W6 before implementation: default end alignment, scrolling fallback, attachMenus, downloadAction, sentence-case labels, downloads after a separator.
 
+- [2026-12-22] **[Verify]**
+  Lint and 2757 unit tests passed. Eight pre-existing button-alignment browser failures from commit 97810f0 are tracked as T0373.
+
