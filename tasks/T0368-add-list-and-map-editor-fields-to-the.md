@@ -36,6 +36,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [ ] **[Implement]** Implement required changes for T0368.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Decide]**    Get human approval of wireframe entries W1 to W8 in the companion review.html.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
