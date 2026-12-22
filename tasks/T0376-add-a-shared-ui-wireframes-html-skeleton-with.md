@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1216.5, input: 98, output: 37274, cache_read: 4189505, cache_write: 114659}
 ---
 # T0376: Add a shared ui-wireframes.html skeleton with scoped screen scripts and one theme control, so T0367 to T0370 merge cleanly
 
