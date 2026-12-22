@@ -36,3 +36,6 @@ Show a field's help text as a tooltip when hovering its help button on desktop, 
 - [2026-12-22] **[Doc]**
   Updated the field and tooltip specifications, gallery, style guide, and existing prerelease changelog.
 
+- [2026-12-22] **[Verify]**
+  Inspected [after and before screenshots](T0364-show-a-field-s-help-text-as-a/comparison.png) across light and dark themes at 390 and 1440 pixels. The preview overlays the control without shifting it. Full verification ran with python scripts/devops.py check in session 3689.
+
