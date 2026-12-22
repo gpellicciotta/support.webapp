@@ -1,0 +1,1270 @@
+{
+ "1280-light-filled": {
+  "pageScroll": 1280,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "modernize-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   }
+  ],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent default models",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 160
+   }
+  ],
+  "table": {
+   "frameClient": 862,
+   "frameScroll": 862,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "helpOpenOverlaps": [
+   "Project roots: field__label x field__help-toggle",
+   "Embed origins: field__label x field__help-toggle",
+   "Agent usage limits: field__label x field__help-toggle",
+   "Agent default models: field__label x field__help-toggle"
+  ],
+  "helpOrder": [
+   [
+    "field__label @38,208",
+    "field__help-toggle @38,324",
+    "field__help @329,380",
+    "map-field @38,380",
+    "field__hint @370,380"
+   ]
+  ],
+  "errors": []
+ },
+ "1280-light-readonly": {
+  "pageScroll": 1280,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   }
+  ],
+  "table": {
+   "frameClient": 862,
+   "frameScroll": 862,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "1280-light-empty": {
+  "pageScroll": 1280,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   }
+  ],
+  "table": {
+   "frameClient": 862,
+   "frameScroll": 862,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "1280-dark-filled": {
+  "pageScroll": 1280,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   },
+   {
+    "id": "modernize-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   }
+  ],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent default models",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 160
+   }
+  ],
+  "table": {
+   "frameClient": 862,
+   "frameScroll": 862,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "helpOpenOverlaps": [
+   "Project roots: field__label x field__help-toggle",
+   "Embed origins: field__label x field__help-toggle",
+   "Agent usage limits: field__label x field__help-toggle",
+   "Agent default models: field__label x field__help-toggle"
+  ],
+  "helpOrder": [
+   [
+    "field__label @38,208",
+    "field__help-toggle @38,324",
+    "field__help @329,380",
+    "map-field @38,380",
+    "field__hint @370,380"
+   ]
+  ],
+  "errors": []
+ },
+ "1280-dark-readonly": {
+  "pageScroll": 1280,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   }
+  ],
+  "table": {
+   "frameClient": 862,
+   "frameScroll": 862,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "1280-dark-empty": {
+  "pageScroll": 1280,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 160
+   }
+  ],
+  "table": {
+   "frameClient": 862,
+   "frameScroll": 862,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "390-light-filled": {
+  "pageScroll": 390,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "modernize-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   }
+  ],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 154
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent default models",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 154
+   }
+  ],
+  "table": {
+   "frameClient": 356,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "helpOpenOverlaps": [
+   "Project roots: field__label x field__help-toggle",
+   "Embed origins: field__label x field__help-toggle",
+   "Agent usage limits: field__label x field__help-toggle",
+   "Agent default models: field__label x field__help-toggle"
+  ],
+  "helpOrder": [
+   [
+    "field__label @-483,16",
+    "field__help-toggle @-483,126",
+    "field__help @224,182",
+    "map-field @-483,182",
+    "field__hint @307,182"
+   ]
+  ],
+  "errors": []
+ },
+ "390-light-readonly": {
+  "pageScroll": 390,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 154
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   }
+  ],
+  "table": {
+   "frameClient": 356,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "390-light-empty": {
+  "pageScroll": 390,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 154
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   }
+  ],
+  "table": {
+   "frameClient": 356,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "390-dark-filled": {
+  "pageScroll": 390,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "modernize-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   }
+  ],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 154
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent default models",
+    "delta": -2,
+    "labelLines": 2,
+    "labelWidth": 154
+   }
+  ],
+  "table": {
+   "frameClient": 356,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "helpOpenOverlaps": [
+   "Project roots: field__label x field__help-toggle",
+   "Embed origins: field__label x field__help-toggle",
+   "Agent usage limits: field__label x field__help-toggle",
+   "Agent default models: field__label x field__help-toggle"
+  ],
+  "helpOrder": [
+   [
+    "field__label @-483,16",
+    "field__help-toggle @-483,126",
+    "field__help @224,182",
+    "map-field @-483,182",
+    "field__hint @307,182"
+   ]
+  ],
+  "errors": []
+ },
+ "390-dark-readonly": {
+  "pageScroll": 390,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 154
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   }
+  ],
+  "table": {
+   "frameClient": 356,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "390-dark-empty": {
+  "pageScroll": 390,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 1,
+    "labelWidth": 154
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 2,
+    "labelWidth": 154
+   }
+  ],
+  "table": {
+   "frameClient": 356,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "320-light-filled": {
+  "pageScroll": 320,
+  "overlaps": [],
+  "clipped": [
+   "editors-form \"claude-sonnet-4-5\" needs 139 has 130"
+  ],
+  "removeAlign": [
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "modernize-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   }
+  ],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 4,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": -2,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent default models",
+    "delta": -2,
+    "labelLines": 5,
+    "labelWidth": 96
+   }
+  ],
+  "table": {
+   "frameClient": 286,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "helpOpenOverlaps": [
+   "Project roots: field__label x field__help-toggle",
+   "Embed origins: field__label x field__help-toggle",
+   "Agent usage limits: field__label x field__help-toggle",
+   "Agent default models: field__label x field__help-toggle"
+  ],
+  "helpOrder": [
+   [
+    "field__label @-504,16",
+    "field__help-toggle @-504,68",
+    "field__help @203,124",
+    "map-field @-504,124",
+    "field__hint @286,124"
+   ]
+  ],
+  "errors": []
+ },
+ "320-light-readonly": {
+  "pageScroll": 320,
+  "overlaps": [],
+  "clipped": [
+   "editors-form \"claude-sonnet-4-5\" needs 139 has 130"
+  ],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 4,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 5,
+    "labelWidth": 96
+   }
+  ],
+  "table": {
+   "frameClient": 286,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "320-light-empty": {
+  "pageScroll": 320,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 4,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 5,
+    "labelWidth": 96
+   }
+  ],
+  "table": {
+   "frameClient": 286,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "320-dark-filled": {
+  "pageScroll": 320,
+  "overlaps": [],
+  "clipped": [
+   "editors-form \"claude-sonnet-4-5\" needs 139 has 130"
+  ],
+  "removeAlign": [
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -154,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -133,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -196,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "editors-table-body",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": -104,
+    "sameLine": false
+   },
+   {
+    "id": "modernize-form",
+    "keyH": 44,
+    "removeH": 44,
+    "centerDelta": 0,
+    "sameLine": true
+   }
+  ],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 4,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": -2,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent default models",
+    "delta": -2,
+    "labelLines": 5,
+    "labelWidth": 96
+   }
+  ],
+  "table": {
+   "frameClient": 286,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "helpOpenOverlaps": [
+   "Project roots: field__label x field__help-toggle",
+   "Embed origins: field__label x field__help-toggle",
+   "Agent usage limits: field__label x field__help-toggle",
+   "Agent default models: field__label x field__help-toggle"
+  ],
+  "helpOrder": [
+   [
+    "field__label @-504,16",
+    "field__help-toggle @-504,68",
+    "field__help @203,124",
+    "map-field @-504,124",
+    "field__hint @286,124"
+   ]
+  ],
+  "errors": []
+ },
+ "320-dark-readonly": {
+  "pageScroll": 320,
+  "overlaps": [],
+  "clipped": [
+   "editors-form \"claude-sonnet-4-5\" needs 139 has 130"
+  ],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 4,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 5,
+    "labelWidth": 96
+   }
+  ],
+  "table": {
+   "frameClient": 286,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ },
+ "320-dark-empty": {
+  "pageScroll": 320,
+  "overlaps": [],
+  "clipped": [],
+  "removeAlign": [],
+  "labels": [
+   {
+    "label": "Project roots",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Embed origins",
+    "delta": 0,
+    "labelLines": 4,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent usage limits",
+    "delta": 0,
+    "labelLines": 3,
+    "labelWidth": 96
+   },
+   {
+    "label": "Agent default models",
+    "delta": 0,
+    "labelLines": 5,
+    "labelWidth": 96
+   }
+  ],
+  "table": {
+   "frameClient": 286,
+   "frameScroll": 639,
+   "overflowX": "auto"
+  },
+  "smallTargets": [],
+  "errors": []
+ }
+}

@@ -5,7 +5,7 @@ session: claude-20261222-20831a
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-22T16:40:10Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1241.5, input: 268, output: 130317, cache_read: 20464961, cache_write: 482331}
 review_status: rejected
-review_round: 2
+review_round: 3
 reviewed_by: "@gpellicciotta"
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
@@ -74,4 +74,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Decide]**
   Approve review.html round 3 entries N1 to N15 and L1 before implementation. L1 accepts label-column input clipping at 320 px until T0375 lands.
+
+- [2026-12-22] **[Review]**
+  Round 3 rejected by @gpellicciotta: Phone table hides remove, Add, Context and Help off-frame; show plan's settings as phone cards. Keep remove with its row below 16rem; keep removed stored choices re-addable.
 

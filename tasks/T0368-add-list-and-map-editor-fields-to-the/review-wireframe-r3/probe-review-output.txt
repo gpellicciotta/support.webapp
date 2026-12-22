@@ -1,0 +1,6 @@
+edge {"optionsAfterRemovingStored":["Choose a folder…","copybooks/shared","legacy/copy"],"setErrorWithoutRow":null,"shownAfterMissing":[],"untouched":{"value":{"codex":"foo=80%"}}}
+frames [{"id":"before","src":"wireframe-r2.html?theme=light&start=filled#list-and-map-editors","width":"390"},{"id":"after","src":"../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html?theme=light&start=filled#list-and-map-editors","width":"390"}]
+review {"current":"N4","entryTop":541,"panesBottom":525,"store":"{\"N4\":{\"choice\":\"Change\",\"note\":\"\"}}","exportHref":"data:text/markdown;charset=utf-8,# T0368 review decisions, round 3\n\n- N1 get() omits error when valid: **Pending**\n- N2 Editors set white-space: normal: **Pendi"}
+panes 1280 {"client":1392,"scroll":2580,"height":525,"viewport":900}
+after reload Change
+errors []

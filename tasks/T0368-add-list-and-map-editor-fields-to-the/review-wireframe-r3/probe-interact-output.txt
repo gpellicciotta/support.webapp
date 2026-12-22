@@ -1,0 +1,28 @@
+1280 light remove focus {"outline":"solid 2px off 2px","boxShadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color(srgb 0.145098 0.388235 0.921569 / 0.2) 0px 0px 4px 2px","btnRight":1072,"rowRight":1072,"btnTop":297.734375,"rowTop":297.734375,"btnBottom":341.734375,"rowBottom":341.734375}
+1280 dark remove focus {"outline":"solid 2px off 2px","boxShadow":"rgb(126, 162, 246) 0px 0px 0px 2px, color(srgb 0.494118 0.635294 0.964706 / 0.2) 0px 0px 4px 2px","btnRight":1072,"rowRight":1072,"btnTop":297.734375,"rowTop":297.734375,"btnBottom":341.734375,"rowBottom":341.734375}
+390 light remove focus {"outline":"solid 2px off 2px","boxShadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color(srgb 0.145098 0.388235 0.921569 / 0.2) 0px 0px 4px 2px","btnRight":374,"rowRight":374,"btnTop":427.734375,"rowTop":427.734375,"btnBottom":471.734375,"rowBottom":493.734375}
+390 dark remove focus {"outline":"solid 2px off 2px","boxShadow":"rgb(126, 162, 246) 0px 0px 0px 2px, color(srgb 0.494118 0.635294 0.964706 / 0.2) 0px 0px 4px 2px","btnRight":374,"rowRight":374,"btnTop":427.734375,"rowTop":427.734375,"btnBottom":471.734375,"rowBottom":493.734375}
+320 light remove focus {"outline":"solid 2px off 2px","boxShadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color(srgb 0.145098 0.388235 0.921569 / 0.2) 0px 0px 4px 2px","btnRight":304,"rowRight":304,"btnTop":428.234375,"rowTop":428.234375,"btnBottom":472.234375,"rowBottom":494.234375}
+320 dark remove focus {"outline":"solid 2px off 2px","boxShadow":"rgb(126, 162, 246) 0px 0px 0px 2px, color(srgb 0.494118 0.635294 0.964706 / 0.2) 0px 0px 4px 2px","btnRight":304,"rowRight":304,"btnTop":428.234375,"rowTop":428.234375,"btnBottom":472.234375,"rowBottom":494.234375}
+choices options [ 'Choose a folder…', 'copybooks/shared', 'legacy/copy' ]
+choices add disabled before pick true
+choices add disabled after pick false
+choices after Enter on select ["copybooks"]
+choices after Add ["copybooks","legacy/copy"] focus SELECT New copybook library
+choices options now [ 'Choose a folder…', 'copybooks/shared' ]
+old-agent -> copilot options [ 'claude-code', 'copilot' ] {"value":{"gemini":"week=80%","Codex":"100%","copilot":"90%"},"edited":true}
+gemini -> claude-code -> antigravity {"value":{"antigravity":"week=80%","Codex":"100%","copilot":"90%"},"edited":true}
+typed x then Escape: changes 4 -> 5 {"value":{"antigravity":"week=80%","Codex":"100%","copilot":"90%"},"edited":true}
+Escape with no edit since focus keeps 90%
+blank codex {"value":{"antigravity":"week=80%","Codex":"","copilot":"90%"},"error":"Enter a usage limit for codex.","edited":true} error visible true
+missing 0
+tab order ["BUTTON Help for Agent usage limits","SELECT Agent 1","INPUT Usage limit for antigravity","BUTTON Remove antigravity","SELECT Agent 2","INPUT Usage limit for codex","BUTTON Remove codex","SELECT Agent 3","INPUT Usage limit for copilot","BUTTON Remove copilot","BUTTON Add agent","BUTTON Help for Agent default models"]
+after removing all usage rows focus BUTTON Add agent empty visible true
+after adding 4 rows: add disabled true focus SELECT Agent 4
+get with 4 blank added rows {"value":{"antigravity":"","codex":"","claude-code":"","copilot":""},"error":"Enter a usage limit for claude-code.","edited":true}
+visible row errors before Save 0
+after Save focus INPUT Usage limit for claude-code visible errors 4
+error line roles [ 'null/null', 'null/null' ]
+readonly value inputs focusable 5 readonly attr 5
+readonly list rows aria [ 'Project roots 2', 'Embed origins 1' ]
+errors []
