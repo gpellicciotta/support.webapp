@@ -1,11 +1,11 @@
 ---
 id: T0377
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0377-fix-the-button-alignment-gallery-checks-which-fail
+worktree: .plan/work/T0377-fix-the-button-alignment-gallery-checks-which-fail
+status: active
+started_at: "2026-12-22T21:42:27Z"
 ended_at: —
 review: agent
 preview: none
