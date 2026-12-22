@@ -30,3 +30,7 @@ Fix the button-alignment gallery checks, which fail on main since the gallery's 
 - [2026-12-22] **[Implement]**
   Scoped the form end-edge checks to each gallery form and raised the action-container count to 7.
 
+- [2026-12-22] **[Verify]**
+  Spec failed 8 tests before the fix and passed 32 after; the full devops check passed.
+  - Proof in validation-proof.md.
+
