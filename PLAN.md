@@ -3,7 +3,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
 - [x] T0377 Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms.
-- [ ] T0365 Attach the gallery Column form fields so their help hover preview and click toggle work.
+- [~] T0365 [owner: @claude] Attach the gallery Column form fields so their help hover preview and click toggle work.
 - [ ] T0366 Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement.
 - [ ] T0374 Stop form labels breaking mid-word at 320 px in the label-column layout.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.

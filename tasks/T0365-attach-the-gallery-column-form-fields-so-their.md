@@ -1,11 +1,11 @@
 ---
 id: T0365
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0365-attach-the-gallery-column-form-fields-so-their
+worktree: .plan/work/T0365-attach-the-gallery-column-form-fields-so-their
+status: active
+started_at: "2026-12-22T21:58:08Z"
 ended_at: —
 review: agent
 preview: none
