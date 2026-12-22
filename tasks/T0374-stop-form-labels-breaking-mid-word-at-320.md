@@ -44,3 +44,7 @@ support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320
   - Column rules skip .field--stacked fields.
   - Gallery gained a Project roots field with a help toggle.
 
+- [2026-12-22] **[Verify]**
+  Unit and browser tests failed first, then passed; python scripts/devops.py check exited 0.
+  - Proof and 320 px light and dark captures in validation-proof.md.
+
