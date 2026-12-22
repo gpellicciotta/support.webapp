@@ -1,6 +1,7 @@
 ---
 id: T0378
 owner: "@claude"
+session: claude-20261222-0d25fe
 needs: []
 branch: task/T0378-add-a-chip-multi-select-combo-box-with
 worktree: .plan/work/T0378-add-a-chip-multi-select-combo-box-with
