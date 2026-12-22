@@ -38,3 +38,9 @@ support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Implement]**
+  Added fitColumnLabels, which stacks a column form field when a label word does not fit; attachForm and the gallery call it.
+  - Column rules skip .field--stacked fields.
+  - Gallery gained a Project roots field with a help toggle.
+
