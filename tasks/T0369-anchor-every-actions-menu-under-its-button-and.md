@@ -69,6 +69,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Approve review.html round 2 entries W1 to W10: trigger-based alignment, attachMenus skipping owned triggers, download states, runtime file names, and which log controls stay visible.
 
+- [2026-12-22] **[Verify]**
+  Lint, 66 pytest and 2745 Vitest tests passed; 1204 browser tests passed. The eight button-alignment failures predate this task and are tracked as T0373.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
