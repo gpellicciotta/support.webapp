@@ -14,7 +14,22 @@ protocol: standard
 # T0378: Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view
 
 ## Goals
-Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view.
+Give the design system one combo box for choosing several values from a known set: chips for the chosen values, type-ahead to add more.
+
+## Source
+Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pickers on plan's New Task and Edit Task pages), and support.webapp#T0368 wireframe review round 4, finding Q1. The human chose a separate support.webapp task, with T0368's list field built on it.
+
+## Requirements
+- Chosen values show as chips under the input, each with a remove (x) button of at least 44 px target.
+- Typing narrows the candidate list; Enter or a click adds the highlighted candidate; only candidates can be added unless `allowNew` is set.
+- Candidates have a value and a display label; a chosen candidate leaves the list; `exclude(value)` hides others (for example an agent that already has a model).
+- Candidates come from an array or an async function `(query) => Promise<candidates>`, with loading, empty and error states, debounced.
+- Full keyboard support per the WAI-ARIA combobox pattern; Backspace in an empty input removes the last chip; read-only and disabled states; `get()` returns `{value}` or `{value, error}` like the other fields.
+- Wireframe first, in its own section of `docs/design/ui-wireframes.html`, showing plan#T0926's three uses: Needs (cross-project `project#Txxxx`), Agents, and agent-model pairs; and modernize.server's profile view.
+
+## Verification
+- Unit tests for filtering, exclusion, async results, keyboard and `get()`.
+- Browser tests at 1280, 390 and 320 px, light and dark; screen reader names and announcements.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0378.
