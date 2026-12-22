@@ -18,7 +18,7 @@ protocol: standard
 Show a field's help text as a tooltip when hovering its help button on desktop, keeping the click toggle.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0364.
+- [x] **[Implement]** Implement required changes for T0364.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
