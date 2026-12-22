@@ -77,6 +77,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 2 rejected by @gpellicciotta: Rule text contradicts visible View/Follow/pager and the library's action bar; wireframe plan's real log places; trigger rule breaks todos status menu; disabled reasons unreachable by keyboard.
 
+- [2026-12-22] **[Decide]**
+  Waits for T0376, a shared wireframe page skeleton; rebase onto it and move this task's screen into its own scoped section.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
