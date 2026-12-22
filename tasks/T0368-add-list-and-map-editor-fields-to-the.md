@@ -60,3 +60,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 1 rejected by @gpellicciotta: Rejected: long items overflow phones, unknown stored keys display wrong, map rows clip agent names, no read-only state, ignores label-column layout; redo with plan's agent settings.
 
+- [2026-12-22] **[Implement]**
+  Reworked the wireframe at 45c4d3f for round 1 findings F1 to F12, rebased on main. Checks pass at 1280, 390 and 320 px in both themes.
+
