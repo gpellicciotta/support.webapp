@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 869.8, input: 60, output: 8834, cache_read: 1563697, cache_write: 68687}
 ---
 # T0377: Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms
 
