@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../work/T0368-add-list-and-map-editor-fields-to-the/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed, sunken, and set apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-sprite { display: none; }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+            font-size: var(--text-sm);
+        }
+        .wireframe-screen {
+            max-inline-size: 40rem;
+            margin-inline: auto;
+            padding: var(--space-4);
+        }
+        .wireframe-screen > .form { margin-block: var(--space-4); }
+        .wireframe-value {
+            margin: 0;
+            padding: var(--space-3);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Proposed list field: removable chips in the order added, then an add row. */
+        .list-field__items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .list-field__items:empty { display: none; }
+        .list-field__empty,
+        .map-field__empty {
+            margin: 0;
+            padding-inline: var(--field-text-inset);
+            color: var(--color-text-muted);
+        }
+        .list-field__add {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .list-field__add > .field__control { flex: 1; min-inline-size: 0; }
+
+        /* Proposed map field: one row per key, a key select, a value input, and a remove button. */
+        .map-field {
+            display: grid;
+            gap: var(--space-2);
+        }
+        .map-field__rows {
+            display: grid;
+            gap: var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .map-field__rows:empty { display: none; }
+        .map-field__row {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .map-field__add { justify-self: start; }
+        fieldset.field {
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+        fieldset.field > legend.field__label {
+            margin-block-end: var(--space-1);
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <svg class="wireframe-sprite" aria-hidden="true" focusable="false">
+        <symbol id="wf-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="wf-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </svg>
+    <nav class="wireframe-controls" aria-label="Wireframe controls">
+        <span>Wireframe · example data only</span>
+        <label>Theme
+            <select id="wireframe-theme"><option>light</option><option>dark</option></select>
+        </label>
+        <label>Start
+            <select id="wireframe-start"><option value="filled">filled</option><option value="empty">empty</option></select>
+        </label>
+    </nav>
+
+    <main id="list-and-map-editors" class="wireframe-screen">
+        <h1>Analysis settings</h1>
+        <p>Promoted from the modernize.server profile view, commit <code>ba7a8ae9</code>.</p>
+        <form class="form" novalidate>
+            <div class="field" id="excluded-folders">
+                <label class="field__label" for="excluded-folders-add">Excluded folders</label>
+                <ul class="list-field__items" aria-label="Excluded folders"></ul>
+                <p class="list-field__empty">No folders yet.</p>
+                <div class="list-field__add">
+                    <input class="field__control" id="excluded-folders-add" autocomplete="off" placeholder="Add folder…" aria-describedby="excluded-folders-hint excluded-folders-error">
+                    <button class="button button--secondary" type="button" disabled>Add</button>
+                </div>
+                <p class="field__hint" id="excluded-folders-hint">The analysis skips these folders, in the order shown.</p>
+                <p class="field__error" id="excluded-folders-error" hidden></p>
+            </div>
+
+            <fieldset class="field" id="counter-units">
+                <legend class="field__label">Unit per counter</legend>
+                <div class="map-field">
+                    <ul class="map-field__rows"></ul>
+                    <p class="map-field__empty">No units set.</p>
+                    <button class="button button--secondary map-field__add" type="button">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-icon-plus"/></svg>Add unit
+                    </button>
+                </div>
+                <p class="field__hint" id="counter-units-hint">Each counter takes one unit; a counter already set leaves the key list.</p>
+            </fieldset>
+        </form>
+        <h2>Emitted value</h2>
+        <pre class="wireframe-value" id="wireframe-value" aria-live="polite"></pre>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const theme = document.querySelector('#wireframe-theme');
+        const start = document.querySelector('#wireframe-start');
+        theme.value = params.get('theme') === 'dark' ? 'dark' : 'light';
+        start.value = params.get('start') === 'empty' ? 'empty' : 'filled';
+        function applyTheme() {
+            document.documentElement.dataset.theme = theme.value;
+        }
+        applyTheme();
+        theme.onchange = applyTheme;
+
+        const KEYS = ['Steps', 'Water', 'Sleep', 'Weight'];
+        let folders = start.value === 'empty' ? [] : ['test-data', 'old-copies'];
+        let units = start.value === 'empty' ? [] : [['Steps', 'steps'], ['Water', 'glasses']];
+        start.onchange = () => {
+            params.set('start', start.value);
+            location.search = params.toString();
+        };
+
+        function icon(name) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'icon');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.setAttribute('focusable', 'false');
+            const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+            use.setAttribute('href', '#wf-icon-' + name);
+            svg.append(use);
+            return svg;
+        }
+
+        function showValue() {
+            document.querySelector('#wireframe-value').textContent = JSON.stringify({
+                'excluded-folders': folders,
+                'counter-units': Object.fromEntries(units)
+            }, null, 2);
+        }
+
+        // List field
+        const list = document.querySelector('#excluded-folders');
+        const items = list.querySelector('.list-field__items');
+        const listEmpty = list.querySelector('.list-field__empty');
+        const addInput = list.querySelector('#excluded-folders-add');
+        const addButton = list.querySelector('.list-field__add .button');
+        const listError = list.querySelector('.field__error');
+
+        function renderList(focusIndex) {
+            items.replaceChildren(...folders.map((folder, index) => {
+                const remove = document.createElement('button');
+                remove.className = 'chip__remove';
+                remove.type = 'button';
+                remove.setAttribute('aria-label', 'Remove ' + folder);
+                remove.append(icon('close'));
+                remove.onclick = () => {
+                    folders = folders.filter((_, at) => at !== index);
+                    renderList(Math.min(index, folders.length - 1));
+                };
+                const chip = document.createElement('li');
+                chip.className = 'chip chip--removable';
+                chip.append(folder, remove);
+                return chip;
+            }));
+            listEmpty.hidden = folders.length > 0;
+            if (focusIndex !== undefined) {
+                const target = items.querySelectorAll('.chip__remove')[focusIndex];
+                (target || addInput).focus();
+            }
+            showValue();
+        }
+
+        function setListError(message) {
+            listError.hidden = !message;
+            listError.textContent = message;
+            if (message) {
+                addInput.setAttribute('aria-invalid', 'true');
+            }
+            else {
+                addInput.removeAttribute('aria-invalid');
+            }
+        }
+
+        function addFolder() {
+            const value = addInput.value.trim();
+            if (!value) {
+                return;
+            }
+            if (folders.includes(value)) {
+                setListError('“' + value + '” is already in the list.');
+                return;
+            }
+            folders = [...folders, value];
+            addInput.value = '';
+            addButton.disabled = true;
+            setListError('');
+            renderList();
+            addInput.focus();
+        }
+
+        addInput.oninput = () => {
+            addButton.disabled = !addInput.value.trim();
+            setListError('');
+        };
+        addInput.onkeydown = event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addFolder();
+            }
+        };
+        addButton.onclick = addFolder;
+
+        // Map field
+        const map = document.querySelector('#counter-units');
+        const rows = map.querySelector('.map-field__rows');
+        const mapEmpty = map.querySelector('.map-field__empty');
+        const addRow = map.querySelector('.map-field__add');
+
+        function renderMap(focus) {
+            rows.replaceChildren(...units.map(([key, value], index) => {
+                const select = document.createElement('select');
+                select.className = 'field__control';
+                select.setAttribute('aria-label', 'Counter ' + (index + 1));
+                const taken = units.map(([other]) => other).filter(other => other !== key);
+                for (const choice of KEYS.filter(choice => !taken.includes(choice))) {
+                    select.append(new Option(choice, choice, false, choice === key));
+                }
+                select.onchange = () => {
+                    units[index] = [select.value, units[index][1]];
+                    renderMap({ index, part: 'select' });
+                };
+                const input = document.createElement('input');
+                input.className = 'field__control';
+                input.autocomplete = 'off';
+                input.value = value;
+                input.setAttribute('aria-label', 'Unit for ' + key);
+                input.oninput = () => {
+                    units[index] = [units[index][0], input.value];
+                    showValue();
+                };
+                const remove = document.createElement('button');
+                remove.className = 'icon-button icon-button--edge-end';
+                remove.type = 'button';
+                remove.setAttribute('aria-label', 'Remove ' + key);
+                remove.append(icon('close'));
+                remove.onclick = () => {
+                    units = units.filter((_, at) => at !== index);
+                    renderMap(units.length ? { index: Math.min(index, units.length - 1), part: 'remove' } : { add: true });
+                };
+                const row = document.createElement('li');
+                row.className = 'map-field__row';
+                row.append(select, input, remove);
+                return row;
+            }));
+            mapEmpty.hidden = units.length > 0;
+            addRow.disabled = units.length >= KEYS.length;
+            if (focus) {
+                const row = rows.children[focus.index];
+                const target = focus.add ? (addRow.disabled ? rows.querySelector('select') : addRow)
+                    : row && row.querySelector(focus.part === 'remove' ? '.icon-button' : focus.part);
+                if (target) {
+                    target.focus();
+                }
+            }
+            showValue();
+        }
+
+        addRow.onclick = () => {
+            const free = KEYS.find(key => !units.some(([taken]) => taken === key));
+            if (!free) {
+                return;
+            }
+            units = [...units, [free, '']];
+            renderMap({ index: units.length - 1, part: 'select' });
+        };
+
+        renderList();
+        renderMap();
+    </script>
+</body>
+</html>

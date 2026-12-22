@@ -1,25 +1,32 @@
 ## Walkthrough & Validation
-The wireframe phase is verified; implementation waits for approval of [review.html](review.html).
+The round 2 wireframe is verified at commit `45c4d3f`.
+Implementation waits for approval of [review.html](review.html), entries W1 to W13.
 
-### Wireframe check
+### Wireframe check, round 2
 Command, run from the task worktree: `node {{companion-dir}}/preview.cjs`.
-It checks empty and filled starts, add, Enter, duplicate refusal, remove focus, map keys, Add disabling, and the emitted JSON.
-It also checks horizontal overflow and console errors, at 390 and 1280 px in light and dark.
+It runs at 1280, 390, and 320 px, in light and dark, and checks:
+- empty, read-only, and filled starts, with no page or editor overflow;
+- selected key text fitting its select, and label alignment at 1280 px;
+- help toggles, duplicates, case rules, origin validation, and Escape;
+- unknown keys, blank and invalid row errors, stored key order, and change events;
+- Save focusing the first invalid row, and the table cell frame.
+
 Exit code: 0.
 
 ```text
-390 light passed
-390 dark passed
 1280 light passed
 1280 dark passed
+390 light passed
+390 dark passed
+320 light passed
+320 dark passed
 ```
 
-Screenshots:
-- [Filled, 390, light](wireframe-filled-390-light.png) and [dark](wireframe-filled-390-dark.png)
-- [Filled, 1280, light](wireframe-filled-1280-light.png) and [dark](wireframe-filled-1280-dark.png)
-- [Empty, 390, light](wireframe-empty-390-light.png) and [dark](wireframe-empty-390-dark.png)
-- [Empty, 1280, light](wireframe-empty-1280-light.png) and [dark](wireframe-empty-1280-dark.png)
-- [Review page](review-page.png)
+Screenshots, each at 1280, 390, and 320 px in light and dark:
+- Filled after edits: [1280 light](wireframe-filled-1280-light.png), [390 dark](wireframe-filled-390-dark.png), [320 light](wireframe-filled-320-light.png).
+- Read-only: [1280 dark](wireframe-readonly-1280-dark.png), [390 light](wireframe-readonly-390-light.png), [320 dark](wireframe-readonly-320-dark.png).
+- Empty: [1280 light](wireframe-empty-1280-light.png), [390 dark](wireframe-empty-390-dark.png), [320 light](wireframe-empty-320-light.png).
+- [Review page](review-page.png), comparing round 1 with round 2.
 
 ### Lint
 Command: `.venv/bin/python scripts/devops.py lint`.
@@ -38,5 +45,5 @@ Command: `.venv/bin/python -m pytest -q tests/test_markdown_links.py`.
 Exit code: 0.
 
 ```text
-3 passed in 0.91s
+3 passed in 0.45s
 ```
