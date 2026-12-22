@@ -48,3 +48,6 @@ support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320
   Unit and browser tests failed first, then passed; python scripts/devops.py check exited 0.
   - Proof and 320 px light and dark captures in validation-proof.md.
 
+- [2026-12-22] **[Doc]**
+  Updated components.md, visual-style-guide.md, and CHANGELOG.md; T0368's wireframe must call fitColumnLabels on its column form.
+
