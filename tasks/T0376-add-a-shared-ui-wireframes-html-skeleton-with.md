@@ -63,3 +63,8 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
   - [Desktop light](T0376-add-a-shared-ui-wireframes-html-skeleton-with/after-desktop-light-http.png).
   - [Phone dark](T0376-add-a-shared-ui-wireframes-html-skeleton-with/after-mobile-dark-http.png).
 
+- [2026-12-22] **[Visual]**
+  Before, the base commit had no page: opening its path failed with ERR_FILE_NOT_FOUND and showed a blank tab.
+  - [Before, blank](T0376-add-a-shared-ui-wireframes-html-skeleton-with/before-desktop-light-file.png).
+  - [After, desktop light from a file](T0376-add-a-shared-ui-wireframes-html-skeleton-with/after-mobile-light-file.png).
+
