@@ -100,3 +100,6 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [2026-12-22] **[Review]**
   Round 6 rejected by @gpellicciotta: Show one Column form field with its help open. In the Form section, place the help button right after the label text, not at the far right of the label line.
 
+- [2026-12-22] **[Implement]**
+  Placed help toggle directly after label text in field.css and opened Column form help in gallery.
+
