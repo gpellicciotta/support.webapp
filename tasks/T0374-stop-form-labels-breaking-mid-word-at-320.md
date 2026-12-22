@@ -30,7 +30,7 @@ support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320
 - Visual style gallery captures in light and dark.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0374.
+- [x] **[Implement]** Implement required changes for T0374.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
