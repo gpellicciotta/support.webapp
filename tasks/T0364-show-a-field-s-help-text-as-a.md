@@ -1,6 +1,7 @@
 ---
 id: T0364
 owner: "@codex"
+session: codex-20261222-a4979c
 needs: []
 branch: task/T0364-show-a-field-s-help-text-as-a
 worktree: .plan/work/T0364-show-a-field-s-help-text-as-a
