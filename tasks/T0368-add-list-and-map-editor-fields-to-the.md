@@ -5,7 +5,7 @@ session: claude-20261222-20831a
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-22T20:12:57Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 5, duration_s: 2258.3, input: 424, output: 189498, cache_read: 35669049, cache_write: 985522}
 review_status: rejected
-review_round: 3
+review_round: 4
 reviewed_by: "@gpellicciotta"
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
@@ -92,4 +92,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Implement]**
   Rebased onto main with T0376 and moved the round 4 screen into the shared page's #wf-list-map section (ed0b998); skeleton unit 14/14, e2e 32/32, preview.cjs all six passes. devops check fails only in button-alignment.spec.js, which predates this branch; queued T0377.
+
+- [2026-12-22] **[Review]**
+  Round 4 rejected by @gpellicciotta: Draw plan#T0926 Needs and agent-model pickers: chips, type-ahead, async labeled choices. Use T0367's card pattern at 40rem with labels; wrap help rows.
 

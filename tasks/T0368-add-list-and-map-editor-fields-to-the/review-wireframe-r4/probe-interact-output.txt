@@ -1,0 +1,45 @@
+== 1280 light
+P4 options after remove: [ 'copybooks/shared', 'legacy/copy', 'old/removed-folder' ]
+P4 focus after remove: Remove copybooks
+P4 re-added: modernize source-copybook-libraries: {"value":["copybooks","old/removed-folder"],"edited":false}
+P7 changes before/after type+Escape: 2 2 value 100%
+P6 banner: {
+  hidden: false,
+  text: "Invalid work_agent_max_usage entry for 'copilot': empty quota limit",
+  focused: false,
+  tabindex: null
+}
+P6 row error: { focus: 'Usage limit for codex', banner: true }
+Tab from table frame: Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts@955,61 > Remove /srv/example-team/tools@955,113 > New project root@280,165 > server-project-roots context@1031,60 > Help for server-project-roots@1163,56 > Remove https://intranet.example.com:8443@955,239 > New origin@280,291 > server-embed-origins context@1031,238 > Help for server-embed-origins@1163,234
+Add focus: Agent 4 claude-code
+errors: []
+== 390 dark
+P4 options after remove: [ 'copybooks/shared', 'legacy/copy', 'old/removed-folder' ]
+P4 focus after remove: Remove copybooks
+P4 re-added: modernize source-copybook-libraries: {"value":["copybooks","old/removed-folder"],"edited":false}
+P7 changes before/after type+Escape: 2 2 value 100%
+P6 banner: {
+  hidden: false,
+  text: "Invalid work_agent_max_usage entry for 'copilot': empty quota limit",
+  focused: false,
+  tabindex: null
+}
+P6 row error: { focus: 'Usage limit for codex', banner: true }
+Tab from table frame: Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts@317,428 > Remove /srv/example-team/tools@317,550 > New project root@29,602 > server-project-roots context@29,654 > Help for server-project-roots@317,654 > Remove https://intranet.example.com:8443@317,839 > New origin@29,856 > server-embed-origins context@29,428 > Help for server-embed-origins@317,428
+Add focus: Agent 4 claude-code
+errors: []
+== 320 light
+P4 options after remove: [ 'copybooks/shared', 'legacy/copy', 'old/removed-folder' ]
+P4 focus after remove: Remove copybooks
+P4 re-added: modernize source-copybook-libraries: {"value":["copybooks","old/removed-folder"],"edited":false}
+P7 changes before/after type+Escape: 2 2 value 100%
+P6 banner: {
+  hidden: false,
+  text: "Invalid work_agent_max_usage entry for 'copilot': empty quota limit",
+  focused: false,
+  tabindex: null
+}
+P6 row error: { focus: 'Usage limit for codex', banner: true }
+Tab from table frame: Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts@247,428 > Remove /srv/example-team/tools@247,550 > New project root@29,602 > server-project-roots context@29,706 > Help for server-project-roots@247,706 > Remove https://intranet.example.com:8443@247,428 > New origin@29,502 > server-embed-origins context@29,606 > Help for server-embed-origins@247,606
+Add focus: Agent 4 claude-code
+errors: []

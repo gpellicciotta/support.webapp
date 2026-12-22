@@ -1,0 +1,6 @@
+1280 { panesScroll: 0, pageScroll: 0 }
+390 { panesScroll: 0, pageScroll: 0 }
+320 { panesScroll: 0, pageScroll: 0 }
+after reload P2: Change
+export: # T0368 review decisions, round 4 |  | - P1 Plan’s settings show as cards on phones: **Pending** | - P2 Narrow map rows are divided: **Change**
+errors []
