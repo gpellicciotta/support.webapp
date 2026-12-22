@@ -72,3 +72,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Implement]**
   Reworked the wireframe at 195e035 for round 2 findings N1 to N15. Checks pass at 1280, 390 and 320 px in both themes; queued T0375 for W13.
 
+- [2026-12-22] **[Decide]**
+  Approve review.html round 3 entries N1 to N15 and L1 before implementation. L1 accepts label-column input clipping at 320 px until T0375 lands.
+
