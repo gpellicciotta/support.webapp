@@ -30,3 +30,6 @@ Show a field's help text as a tooltip when hovering its help button on desktop, 
 - [2026-12-22] **[Verify]**
   Unit tests will check collapsed help, expanded help, and teardown. Browser tests will hover, leave, and click twice while checking visibility and accessible state.
 
+- [2026-12-22] **[Implement]**
+  Reused the shared tooltip with mouse-only activation and current help text. Clicking closes the preview before toggling inline help. The new unit and browser tests failed before implementation and passed afterward.
+
