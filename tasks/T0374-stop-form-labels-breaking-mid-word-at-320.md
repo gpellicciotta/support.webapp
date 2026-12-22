@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1272.8, input: 124, output: 39992, cache_read: 5518479, cache_write: 111774}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-22T22:49:35Z"
 ---
 # T0374: Stop form labels breaking mid-word at 320 px in the label-column layout
 
@@ -58,4 +61,7 @@ support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320
   - Files touched: 8.
   - Lines touched: 390.
   - Reopenings: 0.
+
+- [2026-12-22] **[Review]**
+  Round 1 requested (mode: agent).
 
