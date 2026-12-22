@@ -1,7 +1,7 @@
 ---
 id: T0372
 owner: ~
-needs: ['T0367', 'T0368', 'T0369', 'T0370', 'T0371']
+needs: ['T0367', 'T0368', 'T0369', 'T0370', 'T0378']
 branch: —
 worktree: —
 status: ready
