@@ -15,6 +15,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0368 Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [ ] T0369 Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
 - [ ] T0370 Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
+- [ ] T0371 Make the side navigation and side panels resizable, remembering each width per browser.
 
 ## Backlog
 - [ ] T0366 Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement.
