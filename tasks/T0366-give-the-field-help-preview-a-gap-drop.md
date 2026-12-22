@@ -37,6 +37,10 @@ Give the field help preview a gap, drop its describedby while expanded, document
   Added the gap option, the 4 px help preview gap, and the describedby sync on toggle and attach.
   - Tests: tooltip and field unit tests, field browser tests.
 
+- [2026-12-22] **[Verify]**
+  Unit and browser tests failed first, then passed; the full check passed with exit code 0.
+  - Evidence: validation-proof.md.
+
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/archived/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
 - Findings PM2 to PM5: preview gap, `aria-describedby` while expanded, Tooltip guide exception, placement and tap tests.
