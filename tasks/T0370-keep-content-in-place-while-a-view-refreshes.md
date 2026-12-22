@@ -2,7 +2,7 @@
 id: T0370
 owner: "@claude"
 session: claude-20261222-f95d12
-needs: []
+needs: ['T0376']
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
 status: active
