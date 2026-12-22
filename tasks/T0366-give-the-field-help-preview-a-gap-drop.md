@@ -1,11 +1,11 @@
 ---
 id: T0366
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0366-give-the-field-help-preview-a-gap-drop
+worktree: .plan/work/T0366-give-the-field-help-preview-a-gap-drop
+status: active
+started_at: "2026-12-22T22:09:43Z"
 ended_at: —
 review: agent
 preview: none
