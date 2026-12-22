@@ -87,6 +87,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Doc]**
   Rewrote the style guide rule: actions and view options go in the Actions menu; each visible control states its reason. The Why line still needs confirmation.
 
+- [2026-12-22] **[Decide]**
+  Approve round 3 entries W1 to W12, choose download label casing (W11), and decide whether the screen action bar change becomes a follow-up task (W3).
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
