@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 502.2, input: 86, output: 14206, cache_read: 2620710, cache_write: 71660}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-22T22:06:37Z"
 ---
 # T0365: Attach the gallery Column form fields so their help hover preview and click toggle work
 
@@ -37,6 +40,9 @@ Attach the gallery Column form fields so their help hover preview and click togg
 
 - [2026-12-22] **[Doc]**
   Added a Gallery bullet under v0.5.2-pre in CHANGELOG.md; no other documentation describes gallery specimen wiring.
+
+- [2026-12-22] **[Review]**
+  Round 1 requested (mode: agent).
 
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
