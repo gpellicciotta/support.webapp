@@ -12,7 +12,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0319 Draw the help icon of the bright look with its circle, as the other looks do
 - [x] T0320 Add a version filter and text search to the admin Changelog screen
 - [ ] T0367 [owner: @codex] Add a sortable and filterable table to the design system, promoted from modernize.server.
-- [!] T0368 [reason: needs review: Approve the list and map wireframe entries W1 to W8 in the companion review.html before app changes.] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
+- [~] T0368 [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [!] T0369 [reason: needs review: approve the Actions menu wireframe entries W1 to W6 in review.html before changing the library] [owner: @claude] Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
 - [!] T0370 [reason: needs review: approve wireframe entries W1 to W6 in the companion review.html before changing data-loader.js and auto-refresh.js] [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
 - [~] T0371 [owner: @claude] Make the side navigation and side panels resizable, remembering each width per browser.

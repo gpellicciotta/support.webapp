@@ -5,7 +5,7 @@ session: claude-20261222-20831a
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-22T13:15:44Z"
 ended_at: —
 review: agent
@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 320.5, input: 112, output: 32121, cache_read: 4890109, cache_write: 113802}
+review_status: rejected
+review_round: 1
+reviewed_by: "@gpellicciotta"
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
@@ -53,4 +56,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Doc]**
   Expect an add/add conflict with T0367 on docs/design/ui-wireframes.html; merge both screens into one page.
+
+- [2026-12-22] **[Review]**
+  Round 1 rejected by @gpellicciotta: Rejected: long items overflow phones, unknown stored keys display wrong, map rows clip agent names, no read-only state, ignores label-column layout; redo with plan's agent settings.
 
