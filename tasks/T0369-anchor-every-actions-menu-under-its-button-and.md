@@ -49,3 +49,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Verify]**
   Lint and 2757 unit tests passed. Eight pre-existing button-alignment browser failures from commit 97810f0 are tracked as T0373.
 
+- [2026-12-22] **[Doc]**
+  Expect an add/add conflict with T0367 and T0368 on docs/design/ui-wireframes.html; merge the screens into one page.
+
