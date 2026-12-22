@@ -14,7 +14,20 @@ protocol: standard
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
 ## Goals
-Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
+Make the Actions menu open right under its ⋯ button in every app, with downloads as menu actions.
+
+## Source
+Created on 2026-12-22 from the human's review of the plan web UI, which should reuse the Modernize UI's recent improvements.
+
+## Requirements
+- Promote modernize.server's menu anchoring (`modernize.server/src/modernize_server/webapp/app.js`, `align: 'end'`), naming the source commit.
+- The menu opens 4 px below its button, end-aligned, flips up near the bottom, and stays inside the viewport.
+- Add a download action helper on `file-download.js` for actions such as Download Formatted and Download Raw.
+- Update the wireframe first and get it approved before changing the app.
+- Compare app and wireframe side by side at 1280 and 390 px, light and dark, and open every menu, popover and tooltip.
+
+## Verification
+- A Playwright test that measures the menu position next to its button at 1280, 390 and 320 px, top and bottom of the page.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0369.
