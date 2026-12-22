@@ -82,6 +82,12 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Human answered Q1 to Q5: one Sort by select, cards below 48rem, page-sticky header, two-state default column, dates newest first.
 
+- [2026-12-22] **[Implement]**
+  Applied Q1 to Q5 and findings N-01 to N-15 to the #wf-table screen at commit 6919268.
+  - Screen and row Actions menus, CSV in the screen menu.
+  - Sort announcements, loading, error and read-only states.
+  - Total row, header help and Load more moved to T0379.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
