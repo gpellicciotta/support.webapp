@@ -77,3 +77,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 3 rejected by @gpellicciotta: Phone table hides remove, Add, Context and Help off-frame; show plan's settings as phone cards. Keep remove with its row below 16rem; keep removed stored choices re-addable.
 
+- [2026-12-22] **[Decide]**
+  Waits for T0376, a shared wireframe page skeleton; rebase onto it and move this task's screen into its own scoped section.
+
