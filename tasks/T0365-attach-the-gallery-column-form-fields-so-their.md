@@ -5,9 +5,9 @@ session: claude-20261222-3a58b1
 needs: []
 branch: task/T0365-attach-the-gallery-column-form-fields-so-their
 worktree: .plan/work/T0365-attach-the-gallery-column-form-fields-so-their
-status: active
+status: completed
 started_at: "2026-12-22T21:58:08Z"
-ended_at: —
+ended_at: "2026-12-22T22:09:27Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-22T22:06:37Z"
 reviewed_by: "@claude"
 review_session: claude-20261222-fe8811
+completion-commit: f4d09ff27ea1d038740933041f4e9f5f3d56ac98
 ---
 # T0365: Attach the gallery Column form fields so their help hover preview and click toggle work
 
@@ -50,6 +51,9 @@ Attach the gallery Column form fields so their help hover preview and click togg
 - [2026-12-22] **[Review]**
   Round 1 approved by @claude: Approved.
   - Findings: [review-findings-1.md](T0365-attach-the-gallery-column-form-fields-so-their/review-findings-1.md).
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
