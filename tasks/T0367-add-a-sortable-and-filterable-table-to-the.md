@@ -5,7 +5,7 @@ session: claude-20261222-3890a1
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: suspended
+status: active
 started_at: "2026-12-22T19:54:20Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1209.6, input: 20010, output: 69318, cache_read: 7784350, cache_write: 160035}
 review_status: rejected
-review_round: 1
+review_round: 2
 reviewed_by: "@gpellicciotta"
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
@@ -75,6 +75,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Review]**
   Wireframe round 2 awaits approval in review.html, with five questions: single sort select, 40rem cards, bounded sticky header, default-column toggle, ascending dates.
+
+- [2026-12-22] **[Review]**
+  Round 2 rejected by @gpellicciotta: Fix mid-word breaks between 640 and 760 px, show CSV and row actions in Actions menus, announce sorts, hide idle Clear filter, and make review decisions persist. Keep Q1–Q5 open for the human.
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
