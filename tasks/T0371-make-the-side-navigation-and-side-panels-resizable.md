@@ -1,11 +1,11 @@
 ---
 id: T0371
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0371-make-the-side-navigation-and-side-panels-resizable
+worktree: .plan/work/T0371-make-the-side-navigation-and-side-panels-resizable
+status: active
+started_at: "2026-12-22T13:40:01Z"
 ended_at: —
 review: agent
 preview: none
