@@ -14,7 +14,21 @@ protocol: standard
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
 ## Goals
-Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
+Stop components from flickering between their content and a loading state on every refresh.
+
+## Source
+Created on 2026-12-22 from the human's review of the plan web UI, which should reuse the Modernize UI's recent improvements.
+
+## Requirements
+- Change `data-loader.js` and `auto-refresh.js` so a refresh keeps the current content until new data arrives.
+- Show the loading state only for the first load; show a refresh error inline, without removing the content.
+- Never re-render unchanged data, so focus, scroll and selection survive a refresh.
+- Update the wireframe first and get it approved before changing the app.
+- Compare app and wireframe side by side at 1280 and 390 px, light and dark, and open every menu, popover and tooltip.
+
+## Verification
+- Unit tests for first load, refresh success, refresh failure and unchanged data.
+- A Playwright test that samples a refreshing view every 100 ms and never sees the loading state after the first load.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0370.
