@@ -45,3 +45,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Verify]**
   Chromium passed sorting, filtering, reload and overflow checks at 390 and 1280 pixels in both themes. See validation-proof.md. Completion validation remains pending implementation, verification and documentation.
 
+- [2026-12-22] **[Doc]**
+  Prepared review.html comparing the gallery and wireframe at f22077b. Should we approve the three sortable data columns, filter placement and result count before implementation?.
+
