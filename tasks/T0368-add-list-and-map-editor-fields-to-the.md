@@ -4,8 +4,8 @@ owner: "@claude"
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-22T16:40:10Z"
 ended_at: —
 review: agent
 preview: none
