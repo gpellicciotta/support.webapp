@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T0368 · List and map editor fields · Design approval</title>
+<style>
+    body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
+    header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+    .panes { display: flex; gap: 1rem; overflow-x: auto; padding-block: .5rem; }
+    .panes h3 { margin: .25rem 0; font-size: 1rem; }
+    iframe { border: 1px solid #8a94a0; background: #fff; height: 720px; }
+    .entry { border: 1px solid #c8ced6; border-radius: 6px; padding: .75rem 1rem; margin-block: .75rem; }
+    .entry[aria-current="true"] { outline: 3px solid #2f6fe4; }
+    .entry h3 { margin: 0 0 .25rem; }
+    .entry dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .5rem 0; }
+    .entry dt { font-weight: 600; }
+    .entry dd { margin: 0; }
+    .decision { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: start; }
+    textarea { width: min(40rem, 100%); min-height: 3.5rem; }
+    kbd { border: 1px solid #8a94a0; border-radius: 3px; padding: 0 .25rem; }
+</style>
+</head>
+<body>
+<h1>T0368 · List and map editor fields · Design approval</h1>
+<p>Left: the add-one-by-one chip picker of modernize.server <code>profile.js</code> at commit <code>ba7a8ae9</code>, rebuilt with this design system's chips and select.
+Right: the proposed wireframe, live; try adding, removing, duplicates, and the map rows.
+No wireframe screen existed for these fields before, so the old screen is the source pattern.</p>
+<header>
+    <label>Width <select id="width"><option>390</option><option>1280</option></select></label>
+    <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
+    <label>Wireframe start <select id="start"><option>filled</option><option>empty</option></select></label>
+    <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
+</header>
+<section class="panes" aria-label="Side by side">
+    <div><h3>Source pattern (modernize.server, <code>ba7a8ae9</code>)</h3><iframe id="before" title="Source pattern"></iframe></div>
+    <div><h3>Proposed wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
+</section>
+
+<h2>Entries</h2>
+<div id="entries"></div>
+<p><a id="export" download="T0368-review.md" href="#">Export decisions as Markdown</a></p>
+
+<script>
+const root = '../../work/T0368-add-list-and-map-editor-fields-to-the/';
+const ENTRIES = [
+    { id: 'W1', severity: 'major', title: 'List field adds free text',
+      observed: 'The source adds items only from a select of suggested values, so an item outside the suggestions cannot be added.',
+      proposed: 'A text input with an Add button; Enter also adds. Add stays disabled while the input is blank. An optional choices list swaps the input for the source select.' },
+    { id: 'W2', severity: 'major', title: 'List items as removable chips, in order added',
+      observed: 'The source shows each item as a removable chip and appends new items at the end.',
+      proposed: 'Keep removable chips in insertion order, with no drag reordering. Removing moves focus to the next chip, or to the add input when none is left.' },
+    { id: 'W3', severity: 'minor', title: 'List refuses duplicates with an error line',
+      observed: 'The source hides chosen values from its select, so duplicates never arise.',
+      proposed: 'Typing an item already in the list shows “… is already in the list.” under the input and does not add it.' },
+    { id: 'W4', severity: 'major', title: 'Map field rows',
+      observed: 'The source names map edits key = value inside one chip, and its value cannot be edited after adding.',
+      proposed: 'One row per entry: a key select, a value input, and a remove icon button. The select lists only unused keys, so duplicate keys cannot be chosen.' },
+    { id: 'W5', severity: 'minor', title: 'Map Add button',
+      observed: 'There is no add row in the source map editor.',
+      proposed: 'Add unit appends a row with the first unused key and focuses its select. It is disabled once every key has a row.' },
+    { id: 'W6', severity: 'minor', title: 'Muted empty line',
+      observed: 'The source shows a muted “None” when the list is empty.',
+      proposed: 'Each field shows an app-worded muted line, such as “No folders yet.”, aligned with the control text, while it is empty.' },
+    { id: 'W7', severity: 'major', title: 'Emitted value shape',
+      observed: 'Apps that store these settings as JSON text today send an array or an object.',
+      proposed: 'The list emits an array of strings and the map an object of string values; empty fields emit [] and {}. A map row with a blank value emits "".' },
+    { id: 'W8', severity: 'minor', title: 'Names of the new parts',
+      observed: 'The design system has no list or map editor yet.',
+      proposed: 'CSS blocks .list-field and .map-field; modules list-field.js and map-field.js export createListField and createMapField returning node, get, and set.' }
+];
+const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
+const store = JSON.parse(localStorage.getItem('T0368-review') || '{}');
+const box = document.querySelector('#entries');
+let current = 0;
+
+for (const entry of ENTRIES) {
+    const saved = store[entry.id] || { choice: 'Pending', note: '' };
+    const article = document.createElement('article');
+    article.className = 'entry';
+    article.id = entry.id;
+    article.innerHTML = '<h3></h3><dl><dt>Severity</dt><dd class="severity"></dd><dt>Observed</dt><dd class="observed"></dd><dt>Proposed</dt><dd class="proposed"></dd></dl>'
+        + '<div class="decision"><label>Decision <select></select></label><label>Note <textarea></textarea></label></div>';
+    article.querySelector('h3').textContent = entry.id + ' · ' + entry.title;
+    article.querySelector('.severity').textContent = entry.severity;
+    article.querySelector('.observed').textContent = entry.observed;
+    article.querySelector('.proposed').textContent = entry.proposed;
+    const select = article.querySelector('select');
+    for (const choice of CHOICES) {
+        select.append(new Option(choice, choice, false, choice === saved.choice));
+    }
+    const note = article.querySelector('textarea');
+    note.value = saved.note;
+    select.onchange = note.oninput = () => {
+        store[entry.id] = { choice: select.value, note: note.value };
+        save();
+    };
+    article.onfocusin = () => mark(ENTRIES.indexOf(entry));
+    box.append(article);
+}
+
+function mark(index) {
+    current = Math.max(0, Math.min(ENTRIES.length - 1, index));
+    document.querySelectorAll('.entry').forEach((node, at) => node.setAttribute('aria-current', String(at === current)));
+}
+
+function save() {
+    localStorage.setItem('T0368-review', JSON.stringify(store));
+    const lines = ['# T0368 review decisions', ''];
+    for (const entry of ENTRIES) {
+        const saved = store[entry.id] || { choice: 'Pending', note: '' };
+        lines.push('- ' + entry.id + ' ' + entry.title + ': **' + saved.choice + '**' + (saved.note ? ' — ' + saved.note.replace(/\s+/g, ' ') : ''));
+    }
+    document.querySelector('#export').href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(lines.join('\n') + '\n');
+}
+
+document.addEventListener('keydown', event => {
+    if (event.target.matches('textarea, input')) {
+        return;
+    }
+    const nodes = document.querySelectorAll('.entry');
+    if (event.key === 'j' || event.key === 'k') {
+        mark(current + (event.key === 'j' ? 1 : -1));
+        nodes[current].scrollIntoView({ block: 'center' });
+    }
+    else if (/^[1-4]$/.test(event.key)) {
+        const select = nodes[current].querySelector('select');
+        select.value = CHOICES[Number(event.key)];
+        select.dispatchEvent(new Event('change'));
+    }
+});
+
+const [width, theme, start] = ['#width', '#theme', '#start'].map(id => document.querySelector(id));
+const before = document.querySelector('#before');
+const after = document.querySelector('#after');
+const close = '<svg class="icon" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+function chip(text) {
+    return '<button type="button" class="chip chip--removable" aria-label="Remove ' + text + '">' + text + ' <span class="chip__remove" aria-hidden="true">' + close + '</span></button>';
+}
+function show() {
+    before.width = after.width = width.value;
+    before.srcdoc = '<!doctype html><html lang="en" data-theme="' + theme.value + '"><head><link rel="stylesheet" href="' + root + 'src/looks/neutral/index.css">'
+        + '<style>body{margin:0;padding:var(--space-4)}.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}</style></head><body><h1>Analysis settings</h1>'
+        + '<form class="form"><div class="field"><label class="field__label" for="f">Excluded folders</label>'
+        + '<select class="field__control" id="f"><option>Add folder…</option><option>build</option></select>'
+        + '<div class="chips">' + chip('test-data') + chip('old-copies') + '</div></div>'
+        + '<div class="field"><label class="field__label" for="n">Program names</label>'
+        + '<select class="field__control" id="n"><option>Add name…</option><option>PAYROLL-RUN</option></select>'
+        + '<div class="chips">' + chip('CUST-MAINT = CustMaint') + '</div></div>'
+        + '<div class="field"><label class="field__label" for="e">Copybook libraries</label>'
+        + '<select class="field__control" id="e"><option>Add folder…</option></select><div class="chips"><span class="note">None</span></div></div>'
+        + '</form></body></html>';
+    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#list-and-map-editors';
+}
+width.onchange = theme.onchange = start.onchange = show;
+show();
+mark(0);
+save();
+</script>
+</body>
+</html>
