@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1006.6, input: 126, output: 27531, cache_read: 5446774, cache_write: 108758}
 ---
 # T0366: Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement
 
