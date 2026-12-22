@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1006.6, input: 126, output: 27531, cache_read: 5446774, cache_write: 108758}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-22T22:26:35Z"
+reviewed_by: "@claude"
+review_session: claude-20261222-082373
 ---
 # T0366: Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement
 
@@ -26,7 +28,7 @@ Give the field help preview a gap, drop its describedby while expanded, document
 - [x] **[Implement]** Implement required changes for T0366.
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -64,6 +66,10 @@ Give the field help preview a gap, drop its describedby while expanded, document
 
 - [2026-12-22] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-22] **[Review]**
+  Round 1 approved by @claude: Approved.
+  - Findings: [review-findings-1.md](T0366-give-the-field-help-preview-a-gap-drop/review-findings-1.md).
 
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/archived/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
