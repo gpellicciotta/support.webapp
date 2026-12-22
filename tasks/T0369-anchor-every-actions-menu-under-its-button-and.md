@@ -72,6 +72,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Verify]**
   Lint, 66 pytest and 2745 Vitest tests passed; 1204 browser tests passed. The eight button-alignment failures predate this task and are tracked as T0373.
 
+- [2026-12-22] **[Doc]**
+  Size note: the estimate is 10 files and 480 lines, above the typical line, since download states render inside the anchored menus.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
