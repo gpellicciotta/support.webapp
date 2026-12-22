@@ -51,3 +51,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Red phase: unit import failure; 10 browser tests failed.
   - Green phase: 22 unit and 10 browser tests passed.
 
+- [2026-12-22] **[Verify]**
+  Full check passed lint, pytest, and Vitest; nine browser failures are pre-existing button-alignment tests and one flaky timeout that passed on rerun.
+  - Proof: validation-proof.md.
+  - Screenshots: screenshots/ before and after at 1280 and 390 px.
+
