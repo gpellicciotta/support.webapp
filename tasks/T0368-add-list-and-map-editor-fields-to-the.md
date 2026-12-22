@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 320.5, input: 112, output: 32121, cache_read: 4890109, cache_write: 113802}
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
