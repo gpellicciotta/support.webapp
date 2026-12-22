@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1216.5, input: 98, output: 37274, cache_read: 4189505, cache_write: 114659}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-22T19:52:13Z"
 ---
 # T0376: Add a shared ui-wireframes.html skeleton with scoped screen scripts and one theme control, so T0367 to T0370 merge cleanly
 
@@ -69,4 +72,7 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
   Before, the base commit had no page: opening its path failed with ERR_FILE_NOT_FOUND and showed a blank tab.
   - [Before, blank](T0376-add-a-shared-ui-wireframes-html-skeleton-with/before-desktop-light-file.png).
   - [After, phone light from a file](T0376-add-a-shared-ui-wireframes-html-skeleton-with/after-mobile-light-file.png).
+
+- [2026-12-22] **[Review]**
+  Round 1 requested (mode: agent).
 
