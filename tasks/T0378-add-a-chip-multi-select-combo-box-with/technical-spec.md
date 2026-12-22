@@ -33,7 +33,7 @@ We replace the select with a WAI-ARIA combobox that narrows as you type, as T036
 | `disabled`    | Input, chip buttons, and hidden inputs disabled                                                      |
 | `limit`       | Maximum candidates shown, 50 by default; the list says when more match                               |
 | `delay`       | Debounce of async lookups in milliseconds, 200 by default                                            |
-| `messages`    | Texts: `loading`, `empty`, `error`, `more`, `count`, `added`, `removed`, `moved`, `pending`, `none`  |
+| `messages`    | Texts and text functions that replace the English defaults; see `DEFAULT_MESSAGES` in `chip-combo.js` |
 
 The controller holds `element`, `control`, `get()`, `set(values)`, `setChoices(choices)`, `setDisabled(flag)`, `setReadOnly(flag)`, `setError`, `validate()`, `clear()`, `close()`, and `destroy()`.
 - `get()` returns `{value}`, or `{value, error}` while the input holds unadded text, a required field is empty, or `validate` fails.
@@ -52,7 +52,7 @@ The controller holds `element`, `control`, `get()`, `set(values)`, `setChoices(c
 - Async choices: loading, empty, and error lines show in the popup; a newer query aborts the older one.
 - Announcements: the result count, empty and error lines, and each added, removed, or moved chip.
 - Reorderable chips: "Move earlier" and "Move later" buttons, disabled at the ends; focus stays on the pressed direction.
-- A mouse drag drops a chip before the chip it lands on; `get()` keeps chip order.
+- A mouse drag moves a chip into the place of the chip it lands on; `get()` keeps chip order.
 
 ### Declared Files
 - src/css/style.css
@@ -63,6 +63,8 @@ The controller holds `element`, `control`, `get()`, `set(values)`, `setChoices(c
 - docs/specs/components.md
 - docs/specs/visual-style-guide.md
 - tests/e2e/ui-wireframes.spec.js
+- tests/unit/ui-wireframes.test.js
+- src/demo/gallery.css
 
 New files, not counted: `src/js/chip-combo.js`, `src/css/components/chip-combo.css`, `tests/unit/chip-combo.test.js`, `tests/e2e/chip-combo.spec.js`.
 
