@@ -1,6 +1,7 @@
 ---
 id: T0377
 owner: "@claude"
+session: claude-20261222-20d31e
 needs: []
 branch: task/T0377-fix-the-button-alignment-gallery-checks-which-fail
 worktree: .plan/work/T0377-fix-the-button-alignment-gallery-checks-which-fail
