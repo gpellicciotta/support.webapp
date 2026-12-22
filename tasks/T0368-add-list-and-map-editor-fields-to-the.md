@@ -41,7 +41,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [ ] **[Implement]** Implement required changes for T0368.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Decide]**    Get human approval of wireframe entries W1 to W8 in the companion review.html.
+- [ ] **[Decide]**    Get human approval of the latest wireframe round in the companion review.html.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
@@ -68,4 +68,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Review]**
   Round 2 rejected by @gpellicciotta: Omit error when valid; set white-space: normal; canonicalize agent aliases; give stacked values the full row; match plan's limit grammar. See review-findings-wireframe-r2.md.
+
+- [2026-12-22] **[Implement]**
+  Reworked the wireframe at 195e035 for round 2 findings N1 to N15. Checks pass at 1280, 390 and 320 px in both themes; queued T0375 for W13.
 
