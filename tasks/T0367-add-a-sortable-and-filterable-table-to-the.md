@@ -1,6 +1,6 @@
 ---
 id: T0367
-owner: "@codex"
+owner: ~
 session: codex-20261222-84d6b5
 needs: ['T0376']
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the

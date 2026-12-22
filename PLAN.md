@@ -12,7 +12,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0318 Let the admin console frame show the app icon before its title
 - [x] T0319 Draw the help icon of the bright look with its circle, as the other looks do
 - [x] T0320 Add a version filter and text search to the admin Changelog screen
-- [ ] T0367 [needs: T0376] [owner: @codex] Add a sortable and filterable table to the design system, promoted from modernize.server.
+- [ ] T0367 [needs: T0376] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [~] T0368 [needs: T0376] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [~] T0369 [needs: T0376] [owner: @claude] Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
 - [~] T0370 [needs: T0376] [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
