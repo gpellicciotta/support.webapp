@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T0370 · Keep content in place while a view refreshes · Design approval</title>
+<style>
+    body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
+    header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+    .panes { display: flex; gap: 1rem; overflow-x: auto; padding-block: .5rem; }
+    .panes h3 { margin: .25rem 0; font-size: 1rem; }
+    iframe { border: 1px solid #8a94a0; background: #fff; height: 720px; }
+    .entry { border: 1px solid #c8ced6; border-radius: 6px; padding: .75rem 1rem; margin-block: .75rem; }
+    .entry[aria-current="true"] { outline: 3px solid #2f6fe4; }
+    .entry h3 { margin: 0 0 .25rem; }
+    .entry dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .5rem 0; }
+    .entry dt { font-weight: 600; }
+    .entry dd { margin: 0; }
+    .decision { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: start; }
+    textarea { width: min(40rem, 100%); min-height: 3.5rem; }
+    kbd { border: 1px solid #8a94a0; border-radius: 3px; padding: 0 .25rem; }
+    .shots { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .shots img { max-height: 240px; border: 1px solid #c8ced6; }
+</style>
+</head>
+<body>
+<h1>T0370 · Keep content in place while a view refreshes · Design approval</h1>
+<p>Left: today's admin console demo after a failed reload, captured by <code>before.cjs</code> at 1280 px, since the demo targets desktop widths.
+The reload drops the Server status facts for the loading line, then replaces them with the error banner.
+Right: the proposed wireframe, live. Pick the next load outcome in the dashed bar, then press Refresh now, or tick Poll every 2 s.
+Check a row and focus it first: an unchanged refresh keeps the check, the focus and the scroll position.
+The behavior follows modernize.server commit <code>b680f4f2</code>, whose live refresh keeps the view until data arrives.</p>
+<header>
+    <label>Width <select id="width"><option>1280</option><option>390</option></select></label>
+    <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
+    <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
+</header>
+<section class="panes" aria-label="Side by side">
+    <div><h3>Current library demo (<code>src/demo/shell-admin-console.html</code>)</h3><img id="before" alt="Current admin console demo after a failed reload"></div>
+    <div><h3>Proposed wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
+</section>
+
+<h2>Screenshots</h2>
+<p>Taken by <code>preview.cjs</code>: loaded, refresh failed, refresh 401, and first load failed, at 1280 and 390 px.</p>
+<div class="shots" id="shots"></div>
+
+<h2>Entries</h2>
+<div id="entries"></div>
+<p><a id="export" download="T0370-review.md" href="#">Export decisions as Markdown</a></p>
+
+<script>
+const root = '../../work/T0370-keep-content-in-place-while-a-view-refreshes/';
+const ENTRIES = [
+    { id: 'W1', severity: 'major', title: 'Content stays during every reload; the loading line is for the first load only',
+      observed: 'Only quiet loads keep content. Retry, paging, filter changes and every non-quiet load replace the content with the loading line first.',
+      proposed: 'Once a container shows loaded content, every later load keeps it under aria-busy until new data arrives. The loading line shows only while nothing is loaded yet. cancel() or a new reset: true option starts over.' },
+    { id: 'W2', severity: 'major', title: 'A failed refresh shows a warning above the kept content',
+      observed: 'A failed refresh replaces the content with the danger banner, so a brief network error blanks the view.',
+      proposed: 'Prepend a warning banner (role="status") with Retry: "Server status could not be refreshed: {detail}. Showing the last loaded data." A 401 says "Sign in again." with Sign in. A repeated identical failure leaves the banner alone, so it is announced once; the next successful load removes it.' },
+    { id: 'W3', severity: 'major', title: 'Unchanged data is not rendered again',
+      observed: 'Every successful load calls render and replaces the children, so focus, checked rows, scroll position and text selection reset on each poll.',
+      proposed: 'A refresh (quiet: true) whose data equals the shown data touches nothing. Equality compares JSON text by default; an isEqual(previous, next) option overrides it. A non-quiet load always renders, since its render may depend on filters or paging outside the data.' },
+    { id: 'W4', severity: 'major', title: 'Polls never overlap',
+      observed: 'attachAutoRefresh fires onPoll on a fixed interval. When a refresh takes longer than the interval, the next poll aborts it, and the view may never update.',
+      proposed: 'When onPoll returns a promise, the next poll is timed from when it settles, so a slow refresh always completes. Callers that return nothing keep today\'s fixed interval.' },
+    { id: 'W5', severity: 'minor', title: 'Retry is disabled while it runs',
+      observed: 'With the banner kept during a retry, a second click on Retry would give no visible feedback.',
+      proposed: 'The Retry button is disabled until its load settles; the banner then goes away on success or stays on failure.' },
+    { id: 'W6', severity: 'minor', title: 'A failed first load keeps the danger banner',
+      observed: 'With nothing loaded, there is no content to keep.',
+      proposed: 'Keep today\'s danger banner with role="alert" and Retry, or Sign in after a 401, in place of the loading line.' },
+];
+const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
+const store = JSON.parse(localStorage.getItem('T0370-review') || '{}');
+const box = document.querySelector('#entries');
+let current = 0;
+
+for (const entry of ENTRIES) {
+    const saved = store[entry.id] || { choice: 'Pending', note: '' };
+    const article = document.createElement('article');
+    article.className = 'entry';
+    article.id = entry.id;
+    article.innerHTML = '<h3></h3><dl><dt>Severity</dt><dd class="severity"></dd><dt>Observed</dt><dd class="observed"></dd><dt>Proposed</dt><dd class="proposed"></dd></dl>'
+        + '<div class="decision"><label>Decision <select></select></label><label>Note <textarea></textarea></label></div>';
+    article.querySelector('h3').textContent = entry.id + ' · ' + entry.title;
+    article.querySelector('.severity').textContent = entry.severity;
+    article.querySelector('.observed').textContent = entry.observed;
+    article.querySelector('.proposed').textContent = entry.proposed;
+    const select = article.querySelector('select');
+    for (const choice of CHOICES) {
+        select.append(new Option(choice, choice, false, choice === saved.choice));
+    }
+    const note = article.querySelector('textarea');
+    note.value = saved.note;
+    select.onchange = note.oninput = () => {
+        store[entry.id] = { choice: select.value, note: note.value };
+        save();
+    };
+    article.onfocusin = () => mark(ENTRIES.indexOf(entry));
+    box.append(article);
+}
+
+function mark(index) {
+    current = Math.max(0, Math.min(ENTRIES.length - 1, index));
+    document.querySelectorAll('.entry').forEach((node, at) => node.setAttribute('aria-current', String(at === current)));
+}
+
+function save() {
+    localStorage.setItem('T0370-review', JSON.stringify(store));
+    const lines = ['# T0370 review decisions', ''];
+    for (const entry of ENTRIES) {
+        const saved = store[entry.id] || { choice: 'Pending', note: '' };
+        lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
+    }
+    document.querySelector('#export').href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(lines.join('\n') + '\n');
+}
+
+document.addEventListener('keydown', event => {
+    if (event.target.matches('textarea, input, select')) {
+        return;
+    }
+    const nodes = document.querySelectorAll('.entry');
+    if (event.key === 'j' || event.key === 'k') {
+        mark(current + (event.key === 'j' ? 1 : -1));
+        nodes[current].scrollIntoView({ block: 'nearest' });
+    }
+    else if (/^[1-4]$/.test(event.key)) {
+        const select = nodes[current].querySelector('select');
+        select.value = CHOICES[Number(event.key)];
+        select.onchange();
+    }
+});
+
+const shots = document.querySelector('#shots');
+for (const state of ['loaded', 'refresh-failed', 'refresh-401', 'first-failed']) {
+    for (const width of [1280, 390]) {
+        for (const theme of ['light', 'dark']) {
+            const img = document.createElement('img');
+            img.src = `wireframe-${state}-${width}-${theme}.png`;
+            img.alt = `Wireframe, ${state}, ${width} px, ${theme}`;
+            img.loading = 'lazy';
+            shots.append(img);
+        }
+    }
+}
+
+const [width, theme] = ['#width', '#theme'].map(id => document.querySelector(id));
+const before = document.querySelector('#before');
+const after = document.querySelector('#after');
+function show() {
+    after.width = width.value;
+    before.src = 'before-refresh-failed-1280-' + theme.value + '.png';
+    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#refreshing-view';
+}
+width.onchange = theme.onchange = show;
+show();
+mark(0);
+save();
+</script>
+</body>
+</html>
