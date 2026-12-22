@@ -1,6 +1,7 @@
 ---
 id: T0367
 owner: "@claude"
+session: claude-20261222-3890a1
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
