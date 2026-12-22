@@ -78,6 +78,16 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 2 rejected by @gpellicciotta: Fix mid-word breaks between 640 and 760 px, show CSV and row actions in Actions menus, announce sorts, hide idle Clear filter, and make review decisions persist. Keep Q1–Q5 open for the human.
 
+- [2026-12-22] **[Decide]**
+  Human answered Q1 to Q5: one Sort by select, cards below 48rem, page-sticky header, two-state default column, dates newest first.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
+
+## Human Decisions on the Round 2 Questions (2026-12-22)
+- Q1: on phones, one "Sort by" select whose options state column and direction in words; above six sortable columns, group options per column.
+- Q2: tables switch to cards below 48rem (768 px) by default, overridable per table.
+- Q3: keep the header sticky to the page; drop the 32rem scroll frame.
+- Q4: the default sort column toggles between two states only, with no unsorted third state.
+- Q5: date columns sort descending (newest first) on the first click, like numbers.
