@@ -90,6 +90,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Approve round 3 entries W1 to W12, choose download label casing (W11), and decide whether the screen action bar change becomes a follow-up task (W3).
 
+- [2026-12-22] **[Verify]**
+  Lint, 66 pytest and 2759 Vitest tests passed; 1235 browser tests passed. Eight T0373 failures predate this task; one admin-changelog failure passed on three reruns.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
