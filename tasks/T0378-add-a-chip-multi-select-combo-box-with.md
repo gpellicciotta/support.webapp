@@ -62,3 +62,6 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-22] **[Implement]**
   Size note: 10 counted files cross the typical line; gallery.css and ui-wireframes.test.js were undeclared, needed for the static specimens and the screen list.
 
+- [2026-12-22] **[Verify]**
+  Full devops check passed at f6cfb4c; chip-combo unit and browser suites green at 1280, 390, 320 px, light and dark; see validation-proof.md.
+
