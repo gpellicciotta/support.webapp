@@ -5,7 +5,7 @@ session: claude-20261222-d46870
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: suspended
+status: active
 started_at: "2026-12-22T16:48:50Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1523.3, input: 194, output: 71936, cache_read: 12124378, cache_write: 313718}
 review_status: rejected
-review_round: 1
+review_round: 2
 reviewed_by: "@gpellicciotta"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
@@ -74,6 +74,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Doc]**
   Size note: the estimate is 10 files and 480 lines, above the typical line, since download states render inside the anchored menus.
+
+- [2026-12-22] **[Review]**
+  Round 2 rejected by @gpellicciotta: Rule text contradicts visible View/Follow/pager and the library's action bar; wireframe plan's real log places; trigger rule breaks todos status menu; disabled reasons unreachable by keyboard.
 
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.

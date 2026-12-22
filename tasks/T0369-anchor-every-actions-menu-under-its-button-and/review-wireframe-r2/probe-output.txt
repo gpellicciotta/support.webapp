@@ -1,0 +1,92 @@
+1280 light scrollWidth 1280
+1280 light small targets [{"n":"support.webapp","w":168,"h":32},{"n":"","w":40,"h":22}]
+1280 light switcher {"gap":4,"startDiff":0,"ff":0}
+1280 light switcher re-click open? false
+1280 light actions {"open":true,"gap":4,"endDiff":0,"inside":true}
+1280 light keys Copy link | ArrowDown>Open task T0123 | ArrowDown>Download formatted | ArrowDown>Download raw | ArrowDown>Copy link | End>Download raw | Home>Copy link | d>Download formatted | d>Download raw | c>Copy link
+1280 light Tab in menu: open? true focus Open task T0123
+1280 light fast download session-T0123-formatted.txt toast: Downloaded session-T0123-formatted.txt. focus: Actions
+1280 light session 3 raw file session-T0123-raw.log
+1280 light pending {"toast1":"Preparing session-T0123-raw.log… page 3 of 7","rawItem":{"text":"Download rawPreparing the file…","ariaDisabled":"true","h":53},"rowRawDisabledToo":"true","toastAfterSecond":"Preparing session-T0123-formatted.txt… page 2 of 7"}
+1280 light failed {"failText":"Could not download session-T0123-formatted.txt. The server stopped responding.\n\nTry again","toastRole":"status","toast":{"h":98,"w":400},"tryAgain":{"w":61.8,"h":44},"coveredAtBottom":[]} focus after Try again: BODY
+1280 light reader arrow sequence: Copy link > Open task T0123 > Download formatted > Copy link > Open task T0123 {"name":"Download rawOperators and humans only","describedby":null,"color":"rgb(148, 163, 184)","cursor":"not-allowed","hint":"rgb(71, 85, 105)","rawRadioDisabled":true,"hoverBg":"rgba(0, 0, 0, 0)"}
+1280 light row 1 bottom {"above":true,"gap":4,"endDiff":0,"ff":0}
+1280 light rtl {"switcherRightDiff":0,"actionsLeftDiff":0,"inside":true}
+1280 light errors []
+1280 dark scrollWidth 1280
+1280 dark small targets [{"n":"support.webapp","w":168,"h":32},{"n":"","w":40,"h":22}]
+1280 dark switcher {"gap":4,"startDiff":0,"ff":0}
+1280 dark switcher re-click open? false
+1280 dark actions {"open":true,"gap":4,"endDiff":0,"inside":true}
+1280 dark keys Copy link | ArrowDown>Open task T0123 | ArrowDown>Download formatted | ArrowDown>Download raw | ArrowDown>Copy link | End>Download raw | Home>Copy link | d>Download formatted | d>Download raw | c>Copy link
+1280 dark Tab in menu: open? true focus Open task T0123
+1280 dark fast download session-T0123-formatted.txt toast: Downloaded session-T0123-formatted.txt. focus: Actions
+1280 dark session 3 raw file session-T0123-raw.log
+1280 dark pending {"toast1":"Preparing session-T0123-raw.log… page 3 of 7","rawItem":{"text":"Download rawPreparing the file…","ariaDisabled":"true","h":53},"rowRawDisabledToo":"true","toastAfterSecond":"Preparing session-T0123-formatted.txt… page 2 of 7"}
+1280 dark failed {"failText":"Could not download session-T0123-formatted.txt. The server stopped responding.\n\nTry again","toastRole":"status","toast":{"h":98,"w":400},"tryAgain":{"w":61.8,"h":44},"coveredAtBottom":[]} focus after Try again: BODY
+1280 dark reader arrow sequence: Copy link > Open task T0123 > Download formatted > Copy link > Open task T0123 {"name":"Download rawOperators and humans only","describedby":null,"color":"rgb(71, 85, 105)","cursor":"not-allowed","hint":"rgb(148, 163, 184)","rawRadioDisabled":true,"hoverBg":"rgba(0, 0, 0, 0)"}
+1280 dark row 1 bottom {"above":true,"gap":4,"endDiff":0,"ff":0}
+1280 dark rtl {"switcherRightDiff":0,"actionsLeftDiff":0,"inside":true}
+1280 dark errors []
+390 light scrollWidth 390
+390 light small targets [{"n":"support.webapp","w":168,"h":32},{"n":"","w":40,"h":22}]
+390 light switcher {"gap":4,"startDiff":0,"ff":0}
+390 light switcher re-click open? false
+390 light actions {"open":true,"gap":4,"endDiff":0,"inside":true}
+390 light keys Copy link | ArrowDown>Open task T0123 | ArrowDown>Download formatted | ArrowDown>Download raw | ArrowDown>Copy link | End>Download raw | Home>Copy link | d>Download formatted | d>Download raw | c>Copy link
+390 light Tab in menu: open? true focus Open task T0123
+390 light fast download session-T0123-formatted.txt toast: Downloaded session-T0123-formatted.txt. focus: Actions
+390 light session 3 raw file session-T0123-raw.log
+390 light pending {"toast1":"Preparing session-T0123-raw.log… page 3 of 7","rawItem":{"text":"Download rawPreparing the file…","ariaDisabled":"true","h":53},"rowRawDisabledToo":"true","toastAfterSecond":"Preparing session-T0123-formatted.txt… page 2 of 7"}
+390 light failed {"failText":"Could not download session-T0123-formatted.txt. The server stopped responding.\n\nTry again","toastRole":"status","toast":{"h":98,"w":358},"tryAgain":{"w":57.4,"h":44},"coveredAtBottom":["Actions for session 2","Actions for session 1"]} focus after Try again: BODY
+390 light reader arrow sequence: Copy link > Open task T0123 > Download formatted > Copy link > Open task T0123 {"name":"Download rawOperators and humans only","describedby":null,"color":"rgb(148, 163, 184)","cursor":"not-allowed","hint":"rgb(71, 85, 105)","rawRadioDisabled":true,"hoverBg":"rgba(0, 0, 0, 0)"}
+390 light row 1 bottom {"above":true,"gap":4,"endDiff":0,"ff":0}
+390 light rtl {"switcherRightDiff":0,"actionsLeftDiff":0,"inside":true}
+390 light errors []
+390 dark scrollWidth 390
+390 dark small targets [{"n":"support.webapp","w":168,"h":32},{"n":"","w":40,"h":22}]
+390 dark switcher {"gap":4,"startDiff":0,"ff":0}
+390 dark switcher re-click open? false
+390 dark actions {"open":true,"gap":4,"endDiff":0,"inside":true}
+390 dark keys Copy link | ArrowDown>Open task T0123 | ArrowDown>Download formatted | ArrowDown>Download raw | ArrowDown>Copy link | End>Download raw | Home>Copy link | d>Download formatted | d>Download raw | c>Copy link
+390 dark Tab in menu: open? true focus Open task T0123
+390 dark fast download session-T0123-formatted.txt toast: Downloaded session-T0123-formatted.txt. focus: Actions
+390 dark session 3 raw file session-T0123-raw.log
+390 dark pending {"toast1":"Preparing session-T0123-raw.log… page 3 of 7","rawItem":{"text":"Download rawPreparing the file…","ariaDisabled":"true","h":53},"rowRawDisabledToo":"true","toastAfterSecond":"Preparing session-T0123-formatted.txt… page 2 of 7"}
+390 dark failed {"failText":"Could not download session-T0123-formatted.txt. The server stopped responding.\n\nTry again","toastRole":"status","toast":{"h":98,"w":358},"tryAgain":{"w":57.4,"h":44},"coveredAtBottom":["Actions for session 2","Actions for session 1"]} focus after Try again: BODY
+390 dark reader arrow sequence: Copy link > Open task T0123 > Download formatted > Copy link > Open task T0123 {"name":"Download rawOperators and humans only","describedby":null,"color":"rgb(71, 85, 105)","cursor":"not-allowed","hint":"rgb(148, 163, 184)","rawRadioDisabled":true,"hoverBg":"rgba(0, 0, 0, 0)"}
+390 dark row 1 bottom {"above":true,"gap":4,"endDiff":0,"ff":0}
+390 dark rtl {"switcherRightDiff":0,"actionsLeftDiff":0,"inside":true}
+390 dark errors []
+320 light scrollWidth 320
+320 light small targets [{"n":"support.webapp","w":168,"h":32},{"n":"","w":40,"h":22}]
+320 light switcher {"gap":4,"startDiff":0,"ff":0}
+320 light switcher re-click open? false
+320 light actions {"open":true,"gap":4,"endDiff":0,"inside":true}
+320 light keys Copy link | ArrowDown>Open task T0123 | ArrowDown>Download formatted | ArrowDown>Download raw | ArrowDown>Copy link | End>Download raw | Home>Copy link | d>Download formatted | d>Download raw | c>Copy link
+320 light Tab in menu: open? true focus Open task T0123
+320 light fast download session-T0123-formatted.txt toast: Downloaded session-T0123-formatted.txt. focus: Actions
+320 light session 3 raw file session-T0123-raw.log
+320 light pending {"toast1":"Preparing session-T0123-raw.log… page 3 of 7","rawItem":{"text":"Download rawPreparing the file…","ariaDisabled":"true","h":53},"rowRawDisabledToo":"true","toastAfterSecond":"Preparing session-T0123-formatted.txt… page 2 of 7"}
+320 light failed {"failText":"Could not download session-T0123-formatted.txt. The server stopped responding.\n\nTry again","toastRole":"status","toast":{"h":122,"w":288},"tryAgain":{"w":50,"h":44},"coveredAtBottom":["Actions for session 2","Actions for session 1"]} focus after Try again: BODY
+320 light reader arrow sequence: Copy link > Open task T0123 > Download formatted > Copy link > Open task T0123 {"name":"Download rawOperators and humans only","describedby":null,"color":"rgb(148, 163, 184)","cursor":"not-allowed","hint":"rgb(71, 85, 105)","rawRadioDisabled":true,"hoverBg":"rgba(0, 0, 0, 0)"}
+320 light row 1 bottom {"above":true,"gap":4,"endDiff":0,"ff":0}
+320 light rtl {"switcherRightDiff":0,"actionsLeftDiff":0,"inside":true}
+320 light errors []
+320 dark scrollWidth 320
+320 dark small targets [{"n":"support.webapp","w":168,"h":32},{"n":"","w":40,"h":22}]
+320 dark switcher {"gap":4,"startDiff":0,"ff":0}
+320 dark switcher re-click open? false
+320 dark actions {"open":true,"gap":4,"endDiff":0,"inside":true}
+320 dark keys Copy link | ArrowDown>Open task T0123 | ArrowDown>Download formatted | ArrowDown>Download raw | ArrowDown>Copy link | End>Download raw | Home>Copy link | d>Download formatted | d>Download raw | c>Copy link
+320 dark Tab in menu: open? true focus Open task T0123
+320 dark fast download session-T0123-formatted.txt toast: Downloaded session-T0123-formatted.txt. focus: Actions
+320 dark session 3 raw file session-T0123-raw.log
+320 dark pending {"toast1":"Preparing session-T0123-raw.log… page 3 of 7","rawItem":{"text":"Download rawPreparing the file…","ariaDisabled":"true","h":53},"rowRawDisabledToo":"true","toastAfterSecond":"Preparing session-T0123-formatted.txt… page 2 of 7"}
+320 dark failed {"failText":"Could not download session-T0123-formatted.txt. The server stopped responding.\n\nTry again","toastRole":"status","toast":{"h":122,"w":288},"tryAgain":{"w":50,"h":44},"coveredAtBottom":["Actions for session 2","Actions for session 1"]} focus after Try again: BODY
+320 dark reader arrow sequence: Copy link > Open task T0123 > Download formatted > Copy link > Open task T0123 {"name":"Download rawOperators and humans only","describedby":null,"color":"rgb(71, 85, 105)","cursor":"not-allowed","hint":"rgb(148, 163, 184)","rawRadioDisabled":true,"hoverBg":"rgba(0, 0, 0, 0)"}
+320 dark row 1 bottom {"above":true,"gap":4,"endDiff":0,"ff":0}
+320 dark rtl {"switcherRightDiff":0,"actionsLeftDiff":0,"inside":true}
+320 dark errors []
+150px tall {"top":56,"bottom":146,"h":90,"vh":150,"scrollable":true,"gap":4}
+260px tall {"top":56,"bottom":251,"h":195,"vh":260,"scrollable":false,"gap":4}

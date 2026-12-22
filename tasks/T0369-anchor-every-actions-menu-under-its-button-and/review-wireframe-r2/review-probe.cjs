@@ -1,0 +1,32 @@
+// Reviewer probe for review.html: loads, panes, keys, persistence, export. Run: node review-probe.cjs <worktree>
+const path = require('node:path');
+const { chromium } = require(require.resolve('playwright', { paths: [process.argv[2]] }));
+(async () => {
+    const browser = await chromium.launch();
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); } });
+    page.on('requestfailed', q => errors.push('failed ' + q.url()));
+    const file = 'file://' + path.resolve(__dirname, '../review.html');
+    await page.goto(file);
+    await page.waitForTimeout(800);
+    const frame = page.frames().find(f => f.url().includes('ui-wireframes.html'));
+    console.log('iframe loaded:', Boolean(frame), frame && await frame.evaluate(() => Boolean(document.querySelector('#actions-menu'))));
+    console.log('before img loaded:', await page.evaluate(() => document.querySelector('#before').naturalWidth));
+    const broken = await page.evaluate(() => [...document.querySelectorAll('#shots img')].map(i => { i.loading = 'eager'; return i; }).length);
+    await page.waitForTimeout(800);
+    console.log('shots', broken, 'broken:', await page.evaluate(() => [...document.querySelectorAll('#shots img')].filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src'))));
+    await page.keyboard.press('j'); await page.keyboard.press('j'); await page.keyboard.press('1');
+    await page.keyboard.press('k'); await page.keyboard.press('4');
+    await page.reload(); await page.waitForTimeout(300);
+    console.log('persisted:', await page.evaluate(() => [...document.querySelectorAll('.entry select')].slice(0, 3).map(s => s.value).join(',')));
+    console.log('export:', decodeURIComponent(await page.getAttribute('#export', 'href')).split('\n').slice(0, 5).join(' / '));
+    await page.selectOption('#width', '390'); await page.selectOption('#theme', 'dark'); await page.waitForTimeout(500);
+    console.log('iframe width 390:', await page.evaluate(() => document.querySelector('#after').width), 'before:', await page.getAttribute('#before', 'src'));
+    await page.evaluate(() => localStorage.removeItem('T0369-review-r2'));
+    await page.screenshot({ path: path.join(__dirname, 'review-page-1440.png') });
+    console.log('errors', JSON.stringify(errors));
+    await browser.close();
+})();
