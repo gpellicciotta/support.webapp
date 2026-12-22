@@ -41,3 +41,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Doc]**
+  Added the list and map wireframe at 9732939, promoted from modernize.server ba7a8ae9. Preview checks passed at 390 and 1280 px in both themes; see validation-proof.md.
+
