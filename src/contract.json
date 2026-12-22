@@ -125,7 +125,35 @@
       "required": true
     },
     {
+      "name": "--width-sidebar-min",
+      "category": "Widths",
+      "group": "width",
+      "owner": "base",
+      "required": true
+    },
+    {
+      "name": "--width-sidebar-max",
+      "category": "Widths",
+      "group": "width",
+      "owner": "base",
+      "required": true
+    },
+    {
       "name": "--width-side-panel",
+      "category": "Widths",
+      "group": "width",
+      "owner": "base",
+      "required": true
+    },
+    {
+      "name": "--width-side-panel-min",
+      "category": "Widths",
+      "group": "width",
+      "owner": "base",
+      "required": true
+    },
+    {
+      "name": "--width-side-panel-max",
       "category": "Widths",
       "group": "width",
       "owner": "base",

@@ -20,7 +20,11 @@
   --field-text-inset: calc(var(--space-3) + var(--border-width));
   --width-main: 45rem;
   --width-sidebar: 16rem;
+  --width-sidebar-min: 12rem;
+  --width-sidebar-max: 24rem;
   --width-side-panel: 25rem;
+  --width-side-panel-min: 20rem;
+  --width-side-panel-max: 40rem;
   --width-menu: 12rem;
   --width-field-label: 10rem;
   --width-field-label-min: 6rem;

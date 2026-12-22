@@ -388,7 +388,11 @@
 .token--icon-stroke-thin { --specimen: var(--icon-stroke-thin); }
 .token--width-main { --specimen: var(--width-main); }
 .token--width-sidebar { --specimen: var(--width-sidebar); }
+.token--width-sidebar-min { --specimen: var(--width-sidebar-min); }
+.token--width-sidebar-max { --specimen: var(--width-sidebar-max); }
 .token--width-side-panel { --specimen: var(--width-side-panel); }
+.token--width-side-panel-min { --specimen: var(--width-side-panel-min); }
+.token--width-side-panel-max { --specimen: var(--width-side-panel-max); }
 .token--width-menu { --specimen: var(--width-menu); }
 .token--width-content { --specimen: var(--width-content); }
 .token--width-narrow { --specimen: var(--width-narrow); }

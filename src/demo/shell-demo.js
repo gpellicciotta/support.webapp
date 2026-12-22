@@ -9,6 +9,7 @@ import { attachInstallPrompt } from '../js/install-prompt.js';
 import { attachMenu } from '../js/menu.js';
 import { createLiveRegion } from '../js/live-region.js';
 import { attachNotices } from '../js/notices.js';
+import { attachPaneResizer } from '../js/pane-resizer.js';
 import { attachPullRefresh } from '../js/pull-refresh.js';
 import { attachScreenActionBar } from '../js/screen-action-bar.js';
 import { createToast } from '../js/toast.js';
@@ -169,7 +170,7 @@ function mountSampleView(host, toaster) {
 }
 
 /**
- * Wire the switchers, the nav toggle, the sample toast and menu, the side panel, and the screen toggle of one shell demo page.
+ * Wire the switchers, the nav toggle, the resize handles, the sample toast and menu, the side panel, and the screen toggle of one shell demo page.
  * @param {Document} doc demo document
  * @param {Window} view window that computes styles
  */
@@ -179,6 +180,9 @@ export function initShellDemo(doc, view) {
     const navToggle = doc.querySelector('[data-app-nav-toggle]');
     if (navToggle) {
         attachAppNav(navToggle, doc.getElementById(navToggle.getAttribute('aria-controls')));
+    }
+    for (const pane of doc.querySelectorAll('body > :is(.app__sidebar, .app__side-panel)')) {
+        attachPaneResizer(pane, { appName: 'support-webapp-demo' });
     }
     const toaster = createToast({ document: doc, region: doc.querySelector('.app__overlays > .toast-region'), liveRegion: createLiveRegion({ document: doc }) });
     for (const button of doc.querySelectorAll('[data-demo-toast]')) {

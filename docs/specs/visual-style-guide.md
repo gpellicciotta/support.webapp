@@ -632,6 +632,24 @@ Pull-to-refresh:
 - Reduced motion stops the spin; the "Refreshing" announcement reaches screen readers.
 - The [portal demo](../../src/demo/shell-portal.html) runs a sample refresh when installed.
 
+Resize handles:
+- Call `attachPaneResizer(pane, { appName })` from [pane-resizer.js](../../src/js/pane-resizer.js) for the sidebar and the side panel.
+- The module inserts an `app__resizer` separator on the pane's inner edge, as a sibling in the shell grid.
+- Dragging the handle sets the width; a double-click restores the default and forgets the stored width.
+- The focusable handle takes arrow keys in 16 px steps, and Home and End jump to the limits.
+- Its accessible name is "Resize navigation" or "Resize side panel"; pass `label` to change it.
+- `--width-sidebar-min`, `--width-sidebar-max`, `--width-side-panel-min`, and `--width-side-panel-max` bound the widths.
+  Dragging also leaves the main column at least 20rem wide.
+- Each width persists in local storage as `{{app-name}}.sidebar-width` or `{{app-name}}.side-panel-width`.
+- The handles show from 64rem only; phones keep the drawer and the full-window sheet.
+  They also hide beside a hidden pane and in the icon rail.
+- The [list editor demo](../../src/demo/shell-list-editor.html) resizes both panes.
+
+**[Decided]** The handle is an 8 px grid sibling over the pane's inner edge, drawing a primary line on hover.
+**[Why]** A strip within the pane's track never covers the main column, and the sidebar padding leaves that room.
+- A 44 px touch target: rejected, because handles show only in the wide, pointer-driven layout and would cover content.
+- Handles as children of the panes: rejected, because the panes scroll, and the handle would scroll away.
+
 `shell.css` is the only package stylesheet with fixed or sticky positions; it also pins the toast region and pull indicator.
 The `.skip-link` sits above the top edge until focused, keeping its 44 px target.
 
@@ -689,6 +707,8 @@ Text checks compare rendered message contents with the control’s inner edge af
 - [collapsible.spec.js](../../tests/e2e/collapsible.spec.js) and [account-menu.spec.js](../../tests/e2e/account-menu.spec.js) drive both by pointer and keyboard.
 - [app-nav.test.js](../../tests/unit/app-nav.test.js) checks the nav toggle's states, labels, drawer, and focus in happy-dom.
 - [pull-refresh.test.js](../../tests/unit/pull-refresh.test.js) checks the pull gesture, threshold, indicator, and inactive cases.
+- [pane-resizer.test.js](../../tests/unit/pane-resizer.test.js) checks the resize limits, storage, pointer, keyboard, and reset in happy-dom.
+- [pane-resizer.spec.js](../../tests/e2e/pane-resizer.spec.js) drags, reloads, and resizes by keyboard in the list editor demo.
 - [pull-refresh.spec.js](../../tests/e2e/pull-refresh.spec.js) pulls the portal demo as an installed app and as a browser tab.
 - [shell.spec.js](../../tests/e2e/shell.spec.js) checks areas, scroll owners, sticky bars, widths, the nav toggle, and the side panel on each demo page.
 - [verify-ui.spec.js](../../tests/e2e/verify-ui.spec.js) is the browser verifier for contrast, layout, focus, and runtime failures.

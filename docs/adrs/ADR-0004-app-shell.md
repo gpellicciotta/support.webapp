@@ -22,6 +22,7 @@ The shell is documented markup plus one `shell.css`, with no shell script and no
 Optional modules enhance the shell, and the areas never depend on them:
 - [app-nav.js](../../src/js/app-nav.js) drives the nav toggle.
 - [pull-refresh.js](../../src/js/pull-refresh.js) adds pull-to-refresh to installed apps, with the `app__pull-indicator` overlay part.
+- [pane-resizer.js](../../src/js/pane-resizer.js) adds `app__resizer` drag handles to the sidebar and side panel in the wide layout.
 - [view.js](../../src/js/view.js) is the base of views that load their own data, with a wait status and an error page.
 - [screen-action-bar.js](../../src/js/screen-action-bar.js) renders the screen actions of routed views in `.app__action-bar` and removes empty bars.
 - [action-registry.js](../../src/js/action-registry.js) manages app and view actions with enabled state, disabled reasons, events, and `data-action` click delegation.

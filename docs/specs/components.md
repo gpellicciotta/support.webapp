@@ -1725,6 +1725,25 @@ Installed apps add it to any setup with `attachPullRefresh(root, { onRefresh, co
 - `data-state` is `pulling`, `armed`, or `refreshing`, and `hidden` hides the idle indicator.
 - The module moves the indicator through `--_app-pull-travel` and `--_app-pull-progress`.
 
+### Resizable sidebar and side panel
+Wide layouts make the sidebar or the side panel resizable with `attachPaneResizer(pane, options)` from `pane-resizer.js`.
+- Options: `appName` (required), `label`, `step` (16 px), `mainMin` (20rem), `limits`, `getStorage`, and `onChange(width)`.
+- It inserts an `app__resizer` separator after the sidebar or before the side panel, labeled "Resize navigation" or "Resize side panel".
+- Dragging, arrow keys, Home, and End set the width; a double-click restores the default.
+- The width tokens bound it: `--width-sidebar-min` to `--width-sidebar-max`, and `--width-side-panel-min` to `--width-side-panel-max`.
+- It stores the width as `{{app-name}}.sidebar-width` or `{{app-name}}.side-panel-width` in local storage.
+- The controller offers `handle`, `width()`, `setWidth(width)`, `reset()`, and `destroy()`.
+
+```html
+<nav class="app__sidebar" id="app-nav" aria-label="Main" popover>...</nav>
+<div class="app__resizer app__resizer--sidebar" role="separator" aria-orientation="vertical" tabindex="0"
+     aria-controls="app-nav" aria-label="Resize navigation" aria-valuemin="192" aria-valuemax="384" aria-valuenow="256"></div>
+```
+
+- The module writes the handle and `--_app-sidebar-width` or `--_app-side-panel-width` on the shell; apps never write them.
+- `data-app-resizing` marks the shell during a drag, which keeps the resize cursor and stops text selection.
+- Below 64rem, in the icon rail, and beside a hidden pane, the handle hides.
+
 ### View lifecycle
 Views that load their own data extend `View`, or `RoutedView` when a router selects them, from `view.js`.
 It replaces `Component` and `AppView` of support.js v3, which v4.0.0 removed; member names stay the same.

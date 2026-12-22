@@ -11,6 +11,7 @@
  *   `app--scroll-page` scrolls the document with sticky bars.
  * Width options: `app--width-reading`, `app--width-narrow`, and `app--width-content` center the main column at that width token.
  * Installed apps add the pull-to-refresh indicator to the overlay layer (pull-refresh.js).
+ * Wide layouts can add resize handles on the inner edges of the sidebar and the side panel (pane-resizer.js).
  * This is the only package stylesheet that sets fixed or sticky positions; bars pad themselves with the safe-area insets.
  */
 
@@ -50,8 +51,14 @@
 .app--width-narrow { --_app-width: var(--width-narrow); }
 .app--width-content { --_app-width: var(--width-content); }
 
-.app:has(> .app__sidebar:not([hidden])) { --_app-sidebar-track: var(--width-sidebar); }
-.app:has(> .app__side-panel:not([hidden])) { --_app-panel-track: var(--width-side-panel); }
+/* pane-resizer.js sets the dragged widths as --_app-sidebar-width and --_app-side-panel-width; the tracks clamp them. */
+.app:has(> .app__sidebar:not([hidden])) {
+  --_app-sidebar-track: clamp(var(--width-sidebar-min), var(--_app-sidebar-width, var(--width-sidebar)), var(--width-sidebar-max));
+}
+
+.app:has(> .app__side-panel:not([hidden])) {
+  --_app-panel-track: clamp(var(--width-side-panel-min), var(--_app-side-panel-width, var(--width-side-panel)), var(--width-side-panel-max));
+}
 .app:has(> .app__action-bar) { --_app-action-offset: var(--_app-bar-size); }
 .app:has(> .app__top-bar) { --_app-top-offset: calc(var(--_app-bar-size) + env(safe-area-inset-top)); }
 .app:has(> .app__bottom-nav) { --_app-nav-offset: calc(var(--_app-bar-size) + env(safe-area-inset-bottom)); }
@@ -406,6 +413,11 @@
   padding-block-end: var(--space-1);
 }
 
+/* Resize handles (pane-resizer.js): shown in the wide layout only, so phones keep the drawer and the sheet. */
+.app__resizer {
+  display: none;
+}
+
 /* Side panel: a full-window sheet in the narrow layout. */
 .app__side-panel:not([hidden]) {
   position: fixed;
@@ -611,8 +623,68 @@ html[data-pull-refresh] {
     border-inline-start: var(--border-width) solid var(--color-border);
   }
 
+  /*
+   * Resize handles: a thin separator over the inner edge of the sidebar and the side panel, inside the pane's box.
+   * A line in the primary color marks the edge on hover and while dragging; focus adds the inset focus glow.
+   * The handles hide beside a hidden pane and in the icon rail.
+   */
+  .app > .app__resizer {
+    position: relative;
+    z-index: var(--layer-sticky);
+    display: block;
+    inline-size: var(--space-2);
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .app > .app__resizer--sidebar {
+    grid-area: sidebar;
+    justify-self: end;
+  }
+
+  .app > .app__resizer--side-panel {
+    grid-area: panel;
+    justify-self: start;
+  }
+
+  .app__resizer::after {
+    position: absolute;
+    inset-block: 0;
+    inline-size: var(--border-width-strong);
+    content: '';
+  }
+
+  .app__resizer--sidebar::after {
+    inset-inline-end: 0;
+  }
+
+  .app__resizer--side-panel::after {
+    inset-inline-start: 0;
+  }
+
+  .app__resizer:hover::after,
+  .app[data-app-resizing] > .app__resizer:focus::after {
+    background-color: var(--color-primary);
+  }
+
+  .app__resizer:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-glow-inset);
+  }
+
+  .app:has(> .app__sidebar[hidden]) > .app__resizer--sidebar,
+  .app:has(> .app__top-bar > .app__nav-toggle[aria-expanded='false']) > .app__resizer--sidebar,
+  .app:has(> .app__side-panel[hidden]) > .app__resizer--side-panel {
+    display: none;
+  }
+
+  .app[data-app-resizing] {
+    cursor: col-resize;
+    user-select: none;
+  }
+
   /* In the page scroll mode, the side columns stay in view between the sticky bars while the document scrolls. */
-  .app--scroll-page > :is(.app__sidebar:not([hidden]), .app__side-panel:not([hidden])) {
+  .app--scroll-page > :is(.app__sidebar:not([hidden]), .app__side-panel:not([hidden]), .app__resizer) {
     position: sticky;
     inset-block-start: var(--_app-top-offset);
     align-self: start;

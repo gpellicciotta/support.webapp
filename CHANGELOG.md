@@ -21,6 +21,8 @@ All notable changes to this project are documented here.
 - Shell: Added `brandLogo` to show the app icon before the admin console title.
 - Modules: Added a version filter and text search toolbar with URL hash state to [admin-changelog.js](src/js/admin-changelog.js).
 - Components: Hovering a field help button now previews collapsed help. Clicking still toggles inline help.
+- Shell: Added [pane-resizer.js](src/js/pane-resizer.js) drag handles that resize the sidebar and side panel and remember each width per app.
+- Tokens: Added `--width-sidebar-min`, `--width-sidebar-max`, `--width-side-panel-min`, and `--width-side-panel-max` to bound the resizable panes.
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.
