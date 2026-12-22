@@ -58,3 +58,8 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
   - Lines touched: 1.
   - Reopenings: 0.
 
+- [2026-12-22] **[Visual]**
+  Checked the page in both themes at 390 and 1440 px; see the screenshots.
+  - [Desktop light](T0376-add-a-shared-ui-wireframes-html-skeleton-with/after-desktop-light-http.png).
+  - [Phone dark](T0376-add-a-shared-ui-wireframes-html-skeleton-with/after-mobile-dark-http.png).
+
