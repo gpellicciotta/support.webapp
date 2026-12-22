@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 493.4, input: 130, output: 40720, cache_read: 7067594, cache_write: 145825}
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
