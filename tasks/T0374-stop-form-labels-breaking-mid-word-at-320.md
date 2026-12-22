@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1272.8, input: 124, output: 39992, cache_read: 5518479, cache_write: 111774}
 ---
 # T0374: Stop form labels breaking mid-word at 320 px in the label-column layout
 
