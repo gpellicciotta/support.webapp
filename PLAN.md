@@ -11,7 +11,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0318 Let the admin console frame show the app icon before its title
 - [x] T0319 Draw the help icon of the bright look with its circle, as the other looks do
 - [x] T0320 Add a version filter and text search to the admin Changelog screen
-- [ ] T0367 Add a sortable and filterable table to the design system, promoted from modernize.server.
+- [~] T0367 [owner: @codex] Add a sortable and filterable table to the design system, promoted from modernize.server.
 
 ## Backlog
 - [ ] T0366 Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement.

@@ -1,11 +1,11 @@
 ---
 id: T0367
-owner: ~
+owner: "@codex"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0367-add-a-sortable-and-filterable-table-to-the
+worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
+status: active
+started_at: "2026-12-22T13:13:32Z"
 ended_at: —
 review: agent
 preview: none
@@ -14,7 +14,22 @@ protocol: standard
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
 ## Goals
-Add a sortable and filterable table to the design system, promoted from modernize.server.
+Give every app one table that filters by text and sorts on each column, so plan and modernize.server stop diverging.
+
+## Source
+Created on 2026-12-22 from the human's review of the plan web UI, which should reuse the Modernize UI's recent improvements.
+
+## Requirements
+- Start from modernize.server's sortable headers (`modernize.server/src/modernize_server/webapp/dom.js`, `aria-sort`) and extend `table-state.js`, which already keeps filters and paging in the URL.
+- A filter box above the table; every column header sorts ascending, descending, then default, with `aria-sort` and a keyboard path.
+- Sort and filter state lives in the URL hash query like the existing paging state.
+- Document it in the visual style gallery and guide; name the modernize.server source commit.
+- Update the wireframe first and get it approved before changing the app.
+- Compare app and wireframe side by side at 1280 and 390 px, light and dark, and open every menu, popover and tooltip.
+
+## Verification
+- Unit tests for sort order per data type, filter matching and URL state.
+- A Playwright test of keyboard sorting and filtering in the gallery.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0367.
