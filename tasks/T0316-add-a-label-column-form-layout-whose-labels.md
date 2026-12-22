@@ -5,7 +5,7 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: suspended
+status: active
 started_at: —
 ended_at: —
 review: human
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 6, duration_s: 773.0, input: 594422, output: 91203, cache_read: 15565025}
 review_status: rejected
-review_round: 5
+review_round: 6
 review_requested_at: "2026-12-21T20:59:11Z"
 reviewed_by: "@gpellicciotta"
 ---
@@ -96,4 +96,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-21] **[Implement]**
   Spanned labels across all message rows and fitted segmented option text at 390 px.
+
+- [2026-12-22] **[Review]**
+  Round 6 rejected by @gpellicciotta: Show one Column form field with its help open. In the Form section, place the help button right after the label text, not at the far right of the label line.
 
