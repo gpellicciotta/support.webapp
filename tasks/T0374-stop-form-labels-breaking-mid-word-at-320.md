@@ -32,7 +32,7 @@ support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0374.
 - [x] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
