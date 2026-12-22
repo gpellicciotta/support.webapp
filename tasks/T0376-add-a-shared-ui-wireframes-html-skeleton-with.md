@@ -1,11 +1,11 @@
 ---
 id: T0376
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0376-add-a-shared-ui-wireframes-html-skeleton-with
+worktree: .plan/work/T0376-add-a-shared-ui-wireframes-html-skeleton-with
+status: active
+started_at: "2026-12-22T19:31:48Z"
 ended_at: —
 review: agent
 preview: none
