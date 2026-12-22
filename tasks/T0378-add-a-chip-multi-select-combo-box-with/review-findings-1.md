@@ -4,10 +4,13 @@ round: 1
 verdict: rejected
 blocking: 1
 reviewer: "@claude"
-reviewed_at: 2026-12-22T23:51:13Z
+reviewed_at: 2026-12-22T23:55:31Z
 reviewed_commit: "f6cfb4c"
 base_commit: "1e5f51d"
 branch: task/T0378-add-a-chip-multi-select-combo-box-with
+session: claude-20261222-6d5ad0
+session_agent: claude-code
+session_created_at: 2026-12-22T23:51:13Z
 ---
 # Review Findings: Task T0378 (Round 1)
 

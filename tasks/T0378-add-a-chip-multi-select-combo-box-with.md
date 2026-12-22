@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 2838.7, input: 72, output: 15854, cache_read: 8657652, cache_write: 40073}
 work_duration: 2148.2
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-22T23:51:13Z"
+reviewed_by: "@claude"
+review_session: claude-20261222-6d5ad0
 ---
 # T0378: Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view
 
@@ -76,4 +78,8 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 
 - [2026-12-22] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-22] **[Review]**
+  Round 1 rejected by @claude: Rejected for one blocking defect: async choices can show stale results, and Enter then adds the wrong value.
+  - Findings: [review-findings-1.md](T0378-add-a-chip-multi-select-combo-box-with/review-findings-1.md).
 
