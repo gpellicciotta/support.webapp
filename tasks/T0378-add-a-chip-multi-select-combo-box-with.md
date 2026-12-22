@@ -34,11 +34,19 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - Browser tests at 1280, 390 and 320 px, light and dark; screen reader names and announcements.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0378.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Implement]** Draw the `wf-chip-combo` wireframe screen with plan's three uses and modernize's profile.
+- [ ] **[Implement]** Author the chip combo unit and browser tests from technical-spec.md.
+- [ ] **[Verify]**    Run the new tests and record their failing output.
+- [ ] **[Implement]** Build `chip-combo.js`, its partial, and the gallery section.
+- [ ] **[Verify]**    Run the new and affected tests, lint, and the full check; record output.
+- [ ] **[Visual]**    Screenshot the gallery and wireframe at 1280, 390 and 320 px, light and dark.
+- [ ] **[Doc]**       Update the catalog, the style guide, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Decide]**
+  Chose key chip-combo, reused the chevron icon for move buttons, and a manual popover listbox; see technical-spec.md.
+
