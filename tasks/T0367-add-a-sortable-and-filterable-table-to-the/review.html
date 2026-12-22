@@ -3,60 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0367 wireframe review, round 2</title>
+<title>T0367 wireframe review, round 3</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; max-width: 1340px; }
     table { border-collapse: collapse; width: 100%; margin-block: .5rem 1.5rem; }
     th, td { border: 1px solid #bbb; padding: .4rem .6rem; text-align: start; vertical-align: top; }
     th { background: #f1f1f1; }
+    tr.current { outline: 3px solid #1a5fd0; outline-offset: -3px; }
+    td select { min-height: 44px; font: inherit; }
+    td textarea { display: block; width: 100%; min-height: 2.5rem; margin-top: .3rem; font: inherit; }
     .compare { display: grid; gap: 1rem; }
     .compare img { max-width: 100%; border: 1px solid #bbb; }
     iframe { border: 1px solid #888; height: 900px; display: block; max-width: 100%; }
     .controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-block: .5rem 1rem; }
-    select, button { font: inherit; min-height: 44px; }
-    textarea { display: block; width: 100%; min-height: 4rem; font: inherit; }
-    .question { border: 1px solid #bbb; padding: .75rem 1rem; margin-block: .75rem; }
+    .controls select, button { font: inherit; min-height: 44px; }
+    #help[hidden] { display: none; }
+    #help { border: 1px solid #888; padding: .5rem 1rem; background: #fafafa; }
     code { font-size: .9em; }
 </style>
 </head>
 <body>
-<h1>T0367 · Sortable and filterable table · Wireframe review, round 2</h1>
+<h1>T0367 · Sortable and filterable table · Wireframe review, round 3</h1>
 <p>
-    The wireframe now sits in the shared <code>#wf-table</code> screen of <code>docs/design/ui-wireframes.html</code> (T0376).
-    It answers the 14 round 1 findings and applies the two decisions of 2026-12-22: cards with a Sort by select on phones,
-    and numeric columns sorting descending first.
-    Decide the five questions at the end, then export your notes.
+    The <code>#wf-table</code> screen of <code>docs/design/ui-wireframes.html</code> now applies your Q1–Q5 answers and answers findings N-01 to N-15.
+    Decide each row; decisions and notes are kept in this browser. Press <kbd>?</kbd> for shortcuts.
 </p>
+<div id="help" hidden>
+    <p><strong>Shortcuts</strong> (outside text fields): <kbd>j</kbd> next row, <kbd>k</kbd> previous row,
+    <kbd>a</kbd> Accept, <kbd>c</kbd> Change, <kbd>d</kbd> Drop, <kbd>x</kbd> Discuss, <kbd>?</kbd> show or hide this help.</p>
+</div>
+<p><span id="progress"></span> · <button type="button" id="export">Export Markdown</button> <button type="button" id="reset">Reset decisions</button></p>
 
-<h2>Round 1 findings and how the proposal answers them</h2>
-<table>
-    <thead><tr><th>ID</th><th>Severity</th><th>Resolution in round 2</th><th>Evidence</th></tr></thead>
+<h2>Your answers to Q1–Q5, as applied</h2>
+<table id="questions">
+    <thead><tr><th>ID</th><th>Your answer</th><th>How the wireframe applies it</th><th>Decision</th></tr></thead>
     <tbody>
-        <tr><td>WF-01</td><td>High</td><td>A plain, unsortable Actions column with View buttons. The filter reads declared columns only (Session, Status, Task), so "View" finds nothing.</td><td><a href="review-wireframe-r2/no-match-1280-light.png">no match</a></td></tr>
-        <tr><td>WF-02</td><td>High</td><td><code>.toolbar role="search"</code> with a stacked <code>.field</code>, a 44 px <code>.field__control</code> search input, and a Clear filter button.</td><td><a href="review-wireframe-r2/default-1280-light.png">1280</a></td></tr>
-        <tr><td>WF-03</td><td>High</td><td>Alignment keys on <code>.table__numeric &gt; .table__sort</code>; headers use <code>text-align: start</code>. Log size, the numeric column, is fourth of six. Its label ends exactly where its values end; the indicator sits before the label.</td><td><a href="review-wireframe-r2/focus-size-1280-light.png">sorted and focused</a></td></tr>
-        <tr><td>WF-04</td><td>High</td><td>Below 40rem of table width, rows become <code>data-label</code> cards and a Sort by select replaces the hidden headers. No sideways scroll at 390 or 320 px.</td><td><a href="review-wireframe-r2/default-390-light.png">390</a>, <a href="review-wireframe-r2/default-320-dark.png">320</a></td></tr>
-        <tr><td>WF-05</td><td>Medium</td><td>Twelve example sessions: a link, a status badge, a date, byte sizes (980 KiB below 1.2 MiB), missing values (—), and declared sort keys.</td><td><a href="review-wireframe-r2/sorted-size-desc-1280-light.png">size, largest first</a></td></tr>
-        <tr><td>WF-06</td><td>Medium</td><td>The count is a polite status at the toolbar's end: "12 sessions", or "2 of 12 sessions" when filtered. Paged tables move it into the <code>table-state</code> pager text.</td><td><a href="review-wireframe-r2/filtered-1280-light.png">filtered</a>, <a href="review-wireframe-r2/client-pages-1280-light.png">client pages</a></td></tr>
-        <tr><td>WF-07</td><td>Medium</td><td>No matches replaces the table with <code>.empty-state</code>, titled "No sessions match", with a Clear filter action. No data at all shows "No sessions yet" without a toolbar.</td><td><a href="review-wireframe-r2/no-match-390-dark.png">no match</a>, <a href="review-wireframe-r2/no-data-390-light.png">no data</a></td></tr>
-        <tr><td>WF-08</td><td>Medium</td><td>The hash keeps <code>q</code>, one <code>sort</code> with a <code>-</code> prefix for descending, and <code>page</code>: <code>#wf-table?q=fail&amp;sort=-size</code>.</td><td>Playwright spec</td></tr>
-        <tr><td>WF-09</td><td>Medium</td><td>"Default" restores the declared sort, Started newest first. The hash drops a sort equal to the default.</td><td>Playwright spec</td></tr>
-        <tr><td>WF-10</td><td>Medium</td><td>The Paging control shows client pages and server pages of 5. Server pages delegate sort and filter, as modernize's <code>onSort</code> does; the log shows the request.</td><td><a href="review-wireframe-r2/server-pages-390-light.png">server pages</a></td></tr>
-        <tr><td>WF-11</td><td>Medium</td><td>Unpaged tables keep a sticky header inside a frame bounded to 32rem. See question Q3.</td><td><a href="review-wireframe-r2/default-1280-dark.png">1280 dark</a></td></tr>
-        <tr><td>WF-12</td><td>Low</td><td>The draft <code>.table__sort</code> uses modernize's tokens: a muted <code>--text-xs</code> ↕, a primary ▲ or ▼, no underline, and a hover ground. Indicators carry empty alternative text.</td><td><a href="review-wireframe-r2/hover-status-1280-light.png">hover</a></td></tr>
-        <tr><td>WF-13</td><td>Low</td><td>The caption "Example agent sessions" stays and names the region.</td><td>Playwright spec</td></tr>
-        <tr><td>WF-14</td><td>Low</td><td>This page: one row per finding, stacked comparisons, and real gallery captures. The proof names commands and exit codes, and covers 320 px and 200% text. The screen names modernize.server <code>e1f28122</code>, its current commit.</td><td><a href="review-wireframe-r2/text-200-640-light.png">200% text</a></td></tr>
+        <tr data-id="Q1"><td>Q1</td><td>One Sort by select with column and direction in words; group per column above six sortable columns.</td><td>Ten options for five columns. The script switches to one <code>optgroup</code> per column above six.</td></tr>
+        <tr data-id="Q2"><td>Q2</td><td>Cards below 48rem by default, overridable per table.</td><td><code>data-cards-below="48rem"</code> on the table view; the screen's "Cards below" control tries 40rem and 64rem.</td></tr>
+        <tr data-id="Q3"><td>Q3</td><td>Header sticky to the page; no 32rem frame.</td><td>The frame never scrolls; the header sticks under <code>--table-sticky-offset</code>. See <a href="review-wireframe-r3/sticky-1280-light.png">sticky</a>.</td></tr>
+        <tr data-id="Q4"><td>Q4</td><td>The default column toggles two states.</td><td>Started: newest first, then oldest first, then back.</td></tr>
+        <tr data-id="Q5"><td>Q5</td><td>Dates descending first, like numbers.</td><td>Text starts A to Z; numbers, sizes and dates start descending.</td></tr>
+    </tbody>
+</table>
+
+<h2>Round 2 findings</h2>
+<table id="findings">
+    <thead><tr><th>ID</th><th>Severity</th><th>Resolution in round 3</th><th>Evidence</th><th>Decision</th></tr></thead>
+    <tbody>
+        <tr data-id="N-01"><td>N-01</td><td>High</td><td>Cards below 48rem. Status and Started never wrap; cells use <code>overflow-wrap: normal</code>. A check finds no wrapped cell text at 820, 1024 and 1280 px.</td><td><a href="review-wireframe-r3/default-820-light.png">820</a>, <a href="review-wireframe-r3/default-767-light.png">767 cards</a></td></tr>
+        <tr data-id="N-02"><td>N-02</td><td>High</td><td>The screen's ⋯ "Session actions" menu, anchored under its button, holds Refresh and Download CSV. CSV writes every filtered row in the shown order. No visible CSV button.</td><td><a href="review-wireframe-r3/screen-menu-1280-light.png">1280</a>, <a href="review-wireframe-r3/screen-menu-390-light.png">390</a></td></tr>
+        <tr data-id="N-03"><td>N-03</td><td>Medium</td><td>View is gone; the name link opens the row. Each row has a ⋯ menu: Open log, then Stop or Delete session, destructive last. In cards the ⋯ shares the title row.</td><td><a href="review-wireframe-r3/row-menu-1280-light.png">1280</a>, <a href="review-wireframe-r3/row-menu-390-dark.png">390</a></td></tr>
+        <tr data-id="N-04"><td>N-04</td><td>Medium</td><td>Header clicks and Sort by both announce "Sorted by Log size, largest first." in the component's polite status.</td><td>Playwright spec</td></tr>
+        <tr data-id="N-05"><td>N-05</td><td>Medium</td><td>Paged modes make the pager text the polite status, so filtering is announced in every mode.</td><td><a href="review-wireframe-r3/client-pages-1280-light.png">client pages</a></td></tr>
+        <tr data-id="N-06"><td>N-06</td><td>Medium</td><td>"Clear filters" shows only while a filter is active and rows remain. On no match only the empty state's button shows.</td><td><a href="review-wireframe-r3/no-match-390-light.png">no match</a></td></tr>
+        <tr data-id="N-07"><td>N-07</td><td>Medium</td><td>Added a Status select as a second filter, kept as <code>status</code> in the hash. Total row, header help or links, and Load more move to follow-up task T0379.</td><td><a href="review-wireframe-r3/filtered-1280-light.png">filtered</a></td></tr>
+        <tr data-id="N-08"><td>N-08</td><td>Medium</td><td>Loading shows the <code>.loading</code> placeholder with "Loading sessions…". Error shows "Sessions did not load" with Retry. Read-only shows one plain Open log button per row.</td><td><a href="review-wireframe-r3/start-loading-390-light.png">loading</a>, <a href="review-wireframe-r3/start-error-390-light.png">error</a>, <a href="review-wireframe-r3/start-readonly-1280-light.png">read-only</a></td></tr>
+        <tr data-id="N-09"><td>N-09</td><td>Medium</td><td>Row links reach 48 px through the cell padding, so rows keep their height.</td><td>Playwright spec</td></tr>
+        <tr data-id="N-10"><td>N-10</td><td>Low</td><td>No nested scroll: Q3 removed the bounded frame.</td><td><a href="review-wireframe-r3/default-1280-light.png">1280</a></td></tr>
+        <tr data-id="N-11"><td>N-11</td><td>Low</td><td>In cards every field takes the full width; Clear filters and the count share the last row.</td><td><a href="review-wireframe-r3/default-320-dark.png">320</a></td></tr>
+        <tr data-id="N-12"><td>N-12</td><td>Low</td><td>The screen's controls sit in a dashed, sunken frame and their labels wrap. Intro code paths wrap. No page overflow at 320 px with 200% text.</td><td><a href="review-wireframe-r3/text-200-320-light.png">200% at 320</a></td></tr>
+        <tr data-id="N-13"><td>N-13</td><td>Low</td><td>The count uses <code>margin-inline-start: auto</code>.</td><td>Source</td></tr>
+        <tr data-id="N-14"><td>N-14</td><td>Low</td><td>The intro states that server pages restart at page 1 on reload, since bookmarks expire.</td><td>Source</td></tr>
+        <tr data-id="N-15"><td>N-15</td><td>Medium</td><td>This page: decisions per row, kept in <code>localStorage</code>, with keyboard shortcuts. The 320 option says it shows the 390 gallery capture.</td><td>This page</td></tr>
     </tbody>
 </table>
 
 <h2>Current gallery and proposal, stacked</h2>
 <div class="controls">
-    <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
+    <label>Width <select id="width"><option>1280</option><option>820</option><option>390</option><option value="320">320 (gallery capture at 390)</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
 </div>
 <div class="compare">
     <section>
         <h3>Current gallery: Toolbar and Data table (captured from <code>src/demo/visual-style-gallery.html</code>)</h3>
+        <p id="capture-note"></p>
         <img id="current-toolbar" alt="Current gallery toolbar">
         <img id="current-table" alt="Current gallery data table">
     </section>
@@ -65,29 +85,96 @@
         <iframe id="proposal" title="Proposed table wireframe"></iframe>
     </section>
 </div>
-
-<h2>Questions</h2>
-<div id="questions"></div>
-<p><button type="button" id="export">Export Markdown</button> <a id="download" download="T0367-wireframe-review-r2.md" hidden>Download</a></p>
 <script>
     const worktree = '../../work/T0367-add-a-sortable-and-filterable-table-to-the/';
-    const questions = [
-        ['Q1', 'On phones, one Sort by select lists each column with both directions, such as "Log size, largest first". It replaces the select plus a direction button. Accept the single select?'],
-        ['Q2', 'Cards start below 40rem of table-view width, through a container query, not a viewport media query. Accept 40rem?'],
-        ['Q3', 'Unpaged tables keep a sticky header inside a frame bounded to 32rem, which scrolls on its own. Keep it, or drop sticky headers?'],
-        ['Q4', 'The default column toggles between its two directions instead of three states. Accept?'],
-        ['Q5', 'Dates start ascending, following the numeric-only rule for descending first. Should dates start descending too?']
-    ];
-    const host = document.querySelector('#questions');
-    for (const [id, text] of questions) {
-        host.insertAdjacentHTML('beforeend', `<div class="question" data-id="${id}"><p><strong>${id}.</strong> ${text}</p>
-            <label>Decision <select><option>Pending</option><option>Accept</option><option>Change</option><option>Drop</option><option>Discuss</option></select></label>
-            <textarea aria-label="${id} notes" placeholder="Notes"></textarea></div>`);
+    const storageKey = 'T0367-wireframe-review-r3';
+    const choices = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    const rows = [...document.querySelectorAll('tr[data-id]')];
+    let current = 0;
+
+    function save() {
+        const data = {};
+        for (const row of rows) {
+            data[row.dataset.id] = { decision: row.querySelector('select').value, notes: row.querySelector('textarea').value };
+        }
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        const done = Object.values(data).filter(item => item.decision !== 'Pending').length;
+        document.querySelector('#progress').textContent = `${done} of ${rows.length} decided`;
     }
+
+    for (const row of rows) {
+        const cell = document.createElement('td');
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', `Decision on ${row.dataset.id}`);
+        select.append(...choices.map(choice => new Option(choice, choice)));
+        const notes = document.createElement('textarea');
+        notes.setAttribute('aria-label', `Notes on ${row.dataset.id}`);
+        notes.placeholder = 'Notes';
+        select.value = saved[row.dataset.id]?.decision ?? 'Pending';
+        notes.value = saved[row.dataset.id]?.notes ?? '';
+        select.addEventListener('change', save);
+        notes.addEventListener('input', save);
+        cell.append(select, notes);
+        row.append(cell);
+        row.addEventListener('focusin', () => select_(rows.indexOf(row)));
+    }
+
+    function select_(index) {
+        current = Math.max(0, Math.min(rows.length - 1, index));
+        rows.forEach((row, at) => row.classList.toggle('current', at === current));
+    }
+
+    document.addEventListener('keydown', event => {
+        if (event.target.closest('textarea, input') || event.altKey || event.ctrlKey || event.metaKey) {
+            return;
+        }
+        const decisions = { a: 'Accept', c: 'Change', d: 'Drop', x: 'Discuss' };
+        if (event.key === 'j' || event.key === 'k') {
+            select_(current + (event.key === 'j' ? 1 : -1));
+            rows[current].scrollIntoView({ block: 'center' });
+        }
+        else if (event.key in decisions) {
+            rows[current].querySelector('select').value = decisions[event.key];
+            save();
+        }
+        else if (event.key === '?') {
+            const help = document.querySelector('#help');
+            help.hidden = !help.hidden;
+        }
+        else {
+            return;
+        }
+        event.preventDefault();
+    });
+
+    document.querySelector('#reset').addEventListener('click', () => {
+        for (const row of rows) {
+            row.querySelector('select').value = 'Pending';
+            row.querySelector('textarea').value = '';
+        }
+        save();
+    });
+
+    document.querySelector('#export').addEventListener('click', () => {
+        const lines = ['# T0367 Wireframe Review, Round 3', ''];
+        for (const row of rows) {
+            const notes = row.querySelector('textarea').value.trim();
+            lines.push(`- ${row.dataset.id}: ${row.querySelector('select').value}.${notes ? ` ${notes}` : ''}`);
+        }
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([`${lines.join('\n')}\n`], { type: 'text/markdown' }));
+        link.download = 'T0367-wireframe-review-r3.md';
+        link.click();
+    });
+
     const width = document.querySelector('#width');
     const theme = document.querySelector('#theme');
     function show() {
-        const galleryWidth = width.value === '320' ? '390' : width.value;
+        const galleryWidth = width.value === '1280' ? '1280' : '390';
+        document.querySelector('#capture-note').textContent = width.value === galleryWidth
+            ? ''
+            : `The gallery was captured at ${galleryWidth} px; this capture stands in for ${width.value} px.`;
         document.querySelector('#current-toolbar').src = `review-wireframe-r2/gallery-toolbar-${galleryWidth}-${theme.value}.png`;
         document.querySelector('#current-table').src = `review-wireframe-r2/gallery-table-${galleryWidth}-${theme.value}.png`;
         const frame = document.querySelector('#proposal');
@@ -96,17 +183,9 @@
     }
     width.addEventListener('change', show);
     theme.addEventListener('change', show);
+    select_(0);
+    save();
     show();
-    document.querySelector('#export').addEventListener('click', () => {
-        const lines = ['# T0367 Wireframe Review, Round 2', ''];
-        for (const node of document.querySelectorAll('.question')) {
-            lines.push(`- ${node.dataset.id}: ${node.querySelector('select').value}. ${node.querySelector('textarea').value.trim()}`.trim());
-        }
-        const link = document.querySelector('#download');
-        link.href = URL.createObjectURL(new Blob([`${lines.join('\n')}\n`], { type: 'text/markdown' }));
-        link.hidden = false;
-        link.click();
-    });
 </script>
 </body>
 </html>

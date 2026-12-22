@@ -1,5 +1,65 @@
 ## Walkthrough & Validation
 
+### Wireframe Round 3 (2026-12-22)
+The `#wf-table` screen applies the human's Q1–Q5 answers and round 2 findings N-01 to N-15.
+Screenshots: [review-wireframe-r3/](review-wireframe-r3/). Review page: [review.html](review.html).
+The app, gallery, guide and `table-state.js` stay unchanged until the wireframe is approved.
+
+#### Failing Spec First
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js --project desktop-light --reporter=line`
+Exit code: 1, against the round 2 screen.
+
+```text
+  20 failed
+  5 passed (2.2m)
+```
+
+#### Passing Wireframe Checks
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js tests/e2e/ui-wireframes.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+[132/132] [mobile-dark] › tests/e2e/ui-wireframes.spec.js:122:1 › scopes the shared screen helpers to one section
+  50 skipped
+  82 passed (16.4s)
+```
+
+#### Screenshot Pass
+A Playwright script captured 43 views from `file://`: 1280, 820, 767, 390 and 320 px in both themes.
+They include open row and screen menus, sticky header, all five start states, paging, and 200% text at 320 px.
+Every line reported `errors 0` and a `scrollWidth` equal to the viewport width.
+
+```text
+$ grep -v "errors 0" shots.txt   # no output
+$ wc -l < shots.txt
+43
+```
+
+#### Review Page
+A Playwright script decided two rows by keyboard, typed a note, and reloaded.
+
+```text
+{"values":{"q2":"Accept","q3":"Discuss","n03":"Looks right","progress":"2 of 20 decided","rows":20},"imgs":[1136,1136],"frameRows":12,"helpShown":true,"errors":[]}
+```
+
+#### Full Check
+Command: `python scripts/devops.py check`
+Exit code: 1. Only T0373's pre-existing `button-alignment.spec.js` failures remain; this branch changes no `src/` file.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+ Test Files  66 passed (66)
+      Tests  2759 passed (2759)
+  8 failed
+    [desktop-light] › tests/e2e/button-alignment.spec.js:142:1 › form and card buttons flow to the end edge 
+    [desktop-light] › tests/e2e/button-alignment.spec.js:179:1 › separate bordered controls and containers in the gallery never touch borders 
+[... 6 lines omitted: the same two checks in desktop-dark, mobile-light and mobile-dark ...]
+  110 skipped
+  1286 passed (6.0m)
+**[ERROR]** Finished devops check in 375.5s with status: failed
+```
+
 ### Wireframe Round 2 (2026-12-22)
 The branch was rebased onto `2b80327` (T0376). The `#wf-table` screen of `docs/design/ui-wireframes.html` was rebuilt for round 1 findings WF-01 to WF-14.
 Screenshots: [review-wireframe-r2/](review-wireframe-r2/). Review page: [review.html](review.html).
