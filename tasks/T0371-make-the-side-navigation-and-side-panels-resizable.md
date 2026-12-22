@@ -14,7 +14,21 @@ protocol: standard
 # T0371: Make the side navigation and side panels resizable, remembering each width per browser
 
 ## Goals
-Make the side navigation and side panels resizable, remembering each width per browser.
+Let people widen or narrow the left navigation and the right side panels.
+
+## Source
+Created on 2026-12-22 from the human's review of the plan web UI, which should reuse the Modernize UI's recent improvements.
+
+## Requirements
+- A drag handle on the inner edge, with minimum and maximum widths; double-click resets the default.
+- Keyboard: the handle is focusable and arrow keys resize it; it has an accessible name.
+- Remember each width in local storage per app; phones keep today's drawer behavior.
+- Update the wireframe first and get it approved before changing the app.
+- Compare app and wireframe side by side at 1280 and 390 px, light and dark, and open every menu, popover and tooltip.
+
+## Verification
+- Unit tests for limits and storage.
+- A Playwright test that drags, reloads and keeps the width, and resizes by keyboard.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0371.
