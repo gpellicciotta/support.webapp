@@ -49,3 +49,6 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
   - Full check fails only on T0373's button-alignment tests.
   - Four-branch merge simulation produced no conflicts.
 
+- [2026-12-22] **[Doc]**
+  Linked the page from docs/index.md and added one CHANGELOG Docs line; the file's top comment documents the screen convention.
+
