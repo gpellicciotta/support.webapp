@@ -10,6 +10,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370, T0378] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 
 ## Backlog
+- [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [ ] T0375 Stack label-column form labels above their controls below a container width, so labels never break mid-word.
 - [ ] T0374 Stop form labels breaking mid-word at 320 px in the label-column layout.
 - [ ] T0373 Fix the button alignment browser tests that the second gallery form from commit 97810f0 broke.

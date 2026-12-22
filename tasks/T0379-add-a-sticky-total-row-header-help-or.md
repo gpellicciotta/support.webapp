@@ -1,0 +1,27 @@
+---
+id: T0379
+owner: ~
+needs: [T0367]
+branch: —
+worktree: —
+status: ready
+started_at: —
+ended_at: —
+review: agent
+preview: none
+protocol: standard
+---
+# T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
+
+## Goals
+Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
+
+## Task Execution Steps
+- [ ] **[Implement]** Implement required changes for T0379.
+- [ ] **[Verify]**    Verify implementation with automated test suites.
+- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+
+## Execution Log
+- [2026-12-22] **[Doc]**
+  Companion task file scaffolded at task creation.
