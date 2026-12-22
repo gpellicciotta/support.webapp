@@ -2,7 +2,7 @@
 id: T0369
 owner: "@claude"
 session: claude-20261222-d46870
-needs: []
+needs: ['T0376']
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
 status: active
