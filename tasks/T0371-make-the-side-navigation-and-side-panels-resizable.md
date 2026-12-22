@@ -59,3 +59,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Doc]**
   Documented resize handles in the style guide, components spec, and ADR-0004, and added Shell and Tokens bullets to CHANGELOG.md.
 
+- [2026-12-22] **[Implement]**
+  Size note: nine counted files cross the typical line, since the new width tokens must register in base.css, contract.json, and the gallery.
+  - Files touched: 9.
+  - Lines touched: 164.
+  - Reopenings: 0.
+
