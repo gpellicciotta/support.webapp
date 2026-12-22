@@ -26,3 +26,7 @@ Fix the button-alignment gallery checks, which fail on main since the gallery's 
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Implement]**
+  Scoped the form end-edge checks to each gallery form and raised the action-container count to 7.
+
