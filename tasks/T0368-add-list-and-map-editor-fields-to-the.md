@@ -48,3 +48,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Approve review.html entries W1 to W8 before implementation: free-text list add, chips in order, duplicate errors, map rows, Add focus, empty lines, value shape, names.
 
+- [2026-12-22] **[Doc]**
+  Expect an add/add conflict with T0367 on docs/design/ui-wireframes.html; merge both screens into one page.
+
