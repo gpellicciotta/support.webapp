@@ -5,9 +5,9 @@ session: claude-20261222-7c7c31
 needs: []
 branch: task/T0371-make-the-side-navigation-and-side-panels-resizable
 worktree: .plan/work/T0371-make-the-side-navigation-and-side-panels-resizable
-status: active
+status: completed
 started_at: "2026-12-22T13:40:01Z"
-ended_at: —
+ended_at: "2026-12-22T14:06:10Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-22T14:03:04Z"
 reviewed_by: "@claude"
 review_session: claude-20261222-8cb7fe
+completion-commit: 42b2f75c0532cb416e78bae82e5fb857ed207417
 ---
 # T0371: Make the side navigation and side panels resizable, remembering each width per browser
 
@@ -79,4 +80,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 1 approved by @claude: Approved: the work meets every requirement and verification item, and no blocking defect remains.
   - Findings: [review-findings-1.md](T0371-make-the-side-navigation-and-side-panels-resizable/review-findings-1.md).
+
+- [2026-12-22] **[Complete]**
+  Task completed successfully.
 
