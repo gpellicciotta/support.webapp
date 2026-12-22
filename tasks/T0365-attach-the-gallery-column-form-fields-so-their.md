@@ -33,6 +33,9 @@ Attach the gallery Column form fields so their help hover preview and click togg
 - [2026-12-22] **[Verify]**
   Added a failing Playwright test, saw it fail in all four projects, then pass after the fix; devops.py check passed. Evidence and before/after screenshots are in validation-proof.md.
 
+- [2026-12-22] **[Doc]**
+  Added a Gallery bullet under v0.5.2-pre in CHANGELOG.md; no other documentation describes gallery specimen wiring.
+
 ## Source
 - Post-merge review of T0364 on 2026-12-22: `.plan/tasks/T0364-show-a-field-s-help-text-as-a/review-findings-post-merge.md`.
 - Finding PM1: `initSpecimens` wires only `#field` and `#form form[data-form]`, so the T0316 Column form help button does nothing.
