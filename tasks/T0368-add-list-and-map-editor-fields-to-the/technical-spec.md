@@ -1,9 +1,9 @@
 ## Technical Specifications
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
-The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#list-and-map-editors).
+The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
 Rounds 1 to 3 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), and [round 3](review-findings-wireframe-r3.md).
-The round 4 decisions awaiting approval are in [review.html](review.html), entries P1 to P11 and L1.
+The round 4 decisions awaiting approval are in [review.html](review.html), entries P1 to P11, L1, and M1.
 The consumers are plan `views/config.js` and modernize.server `views/profile.js`.
 
 ### Proposed Behavior

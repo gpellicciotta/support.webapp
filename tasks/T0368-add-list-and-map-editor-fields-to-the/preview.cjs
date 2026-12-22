@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 
 const shots = __dirname;
-const url = (theme, start) => 'file://' + process.cwd() + '/docs/design/ui-wireframes.html?theme=' + theme + '&start=' + start + '#list-and-map-editors';
+const url = (theme, start) => 'file://' + process.cwd() + '/docs/design/ui-wireframes.html?theme=' + theme + '&start=' + start + '#wf-list-map';
 
 // Fails when the page scrolls sideways, or any element inside an editor ends past the editor, in forms and table cells.
 async function assertNoOverflow(page, width, label) {
@@ -23,7 +23,7 @@ async function assertNoOverlap(page, label) {
     const overlaps = await page.evaluate(() => {
         const hit = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
         // Table rows compare what their cells hold, since content can spill out of a fixed-height cell.
-        const cells = [...document.querySelectorAll('#editors-table-body > tr')].map(row => [...row.querySelectorAll(':scope > td > *')]);
+        const cells = [...document.querySelectorAll('#wf-list-map-table-body > tr')].map(row => [...row.querySelectorAll(':scope > td > *')]);
         const rows = [...document.querySelectorAll('.map-field__row, .list-field__item, .list-field__add')].map(row => [...row.children]);
         const groups = [...cells, ...rows].map(parts => parts.filter(node => node.getClientRects().length && !node.matches('datalist, input[type=hidden]')));
         return groups.flatMap(parts => parts.flatMap((part, at) => parts.slice(at + 1)
@@ -36,7 +36,7 @@ async function assertNoOverlap(page, label) {
 // Fails when the text of a key select or a value input is wider than the space inside it.
 // At 320 px the label column leaves label-column value inputs 130 px of text, as for any text input there; W13 and T0375 cover it.
 async function assertTextFits(page, label, width) {
-    const skip = width <= 320 ? '#editors-form input.map-field__value' : ':not(*)';
+    const skip = width <= 320 ? '#wf-list-map-form input.map-field__value' : ':not(*)';
     const clipped = await page.evaluate(skip => [...document.querySelectorAll('select.map-field__key, input.map-field__value')].filter(control => !control.matches(skip)).filter(control => {
         const text = control.matches('select') ? control.selectedOptions[0].textContent : control.value;
         if (!text) {
@@ -60,7 +60,7 @@ async function assertTextFits(page, label, width) {
 // The harness panel refreshes one task after each event, so reads wait for it.
 const panel = async page => {
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 0)));
-    return page.locator('#wireframe-value').innerText();
+    return page.locator('#wf-list-map-value').innerText();
 };
 const lineOf = async (page, prefix) => JSON.parse((await panel(page))
     .split('\n').find(line => line.startsWith(prefix + ': ')).slice(prefix.length + 2));
@@ -78,7 +78,7 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 page.on('requestfailed', r => errors.push('failed ' + r.url()));
                 page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); } });
                 const label = width + ' ' + theme;
-                const form = page.locator('#editors-form');
+                const form = page.locator('#wf-list-map-form');
 
                 // Empty start: muted lines and empty values without an error key.
                 await page.goto(url(theme, 'empty'));
@@ -97,9 +97,9 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.ok(await page.getByRole('button', { name: 'Save' }).isDisabled());
                 assert.ok(await form.getByText('old-agent is not a configured agent; plan keeps its value.').isVisible());
                 const edges = await page.evaluate(() => {
-                    const row = document.querySelector('#editors-form .list-field__item');
+                    const row = document.querySelector('#wf-list-map-form .list-field__item');
                     const text = row.querySelector('.list-field__text');
-                    const value = document.querySelector('#editors-form .map-field__value');
+                    const value = document.querySelector('#wf-list-map-form .map-field__value');
                     return { gap: row.getBoundingClientRect().right - text.getBoundingClientRect().right, rowEnd: row.getBoundingClientRect().right, valueEnd: value.getBoundingClientRect().right };
                 });
                 assert.ok(edges.gap >= 12, label + ': read-only text touches its row end, gap ' + edges.gap);
@@ -120,18 +120,18 @@ const changes = async page => Number((await panel(page)).match(/form change even
 
                 // The table copies plan's nowrap cells on wide frames, and the editors still wrap.
                 if (width === 1280) {
-                    assert.equal(await page.locator('.wireframe-table td').first().evaluate(node => getComputedStyle(node).whiteSpace), 'nowrap');
+                    assert.equal(await page.locator('.wf-list-map-table td').first().evaluate(node => getComputedStyle(node).whiteSpace), 'nowrap');
                 }
-                assert.equal(await page.locator('.wireframe-table .list-field__text').first().evaluate(node => getComputedStyle(node).whiteSpace), 'normal');
+                assert.equal(await page.locator('.wf-list-map-table .list-field__text').first().evaluate(node => getComputedStyle(node).whiteSpace), 'normal');
 
                 // Groups are described by their hint and help.
-                const described = await page.evaluate(() => [...document.querySelectorAll('#editors-form [role="group"]')].map(group =>
+                const described = await page.evaluate(() => [...document.querySelectorAll('#wf-list-map-form [role="group"]')].map(group =>
                     group.getAttribute('aria-describedby').split(' ').every(id => document.getElementById(id))));
                 assert.deepEqual(described, [true, true, true, true]);
 
                 // Label column: each label's first line sits level with the first text line of its editor.
                 if (width === 1280) {
-                    const offsets = await page.evaluate(() => [...document.querySelectorAll('#editors-form .field')].map(field => {
+                    const offsets = await page.evaluate(() => [...document.querySelectorAll('#wf-list-map-form .field')].map(field => {
                         const labelBox = field.querySelector('.field__label');
                         const first = field.querySelector('.list-field__text, .map-field__key, .list-field__empty, .map-field__empty:not([hidden])');
                         const style = getComputedStyle(first);
@@ -279,7 +279,7 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.ok(glow.includes('inset'), label + ': remove focus glow is not inset');
 
                 // Modernize: a choices list and a map whose Add fills a default value.
-                const modernize = page.locator('#modernize-form');
+                const modernize = page.locator('#wf-list-map-modernize-form');
                 await modernize.getByRole('combobox', { name: 'New copybook library' }).selectOption('copybooks/shared');
                 await modernize.getByRole('button', { name: 'Add copybook library' }).click();
                 assert.deepEqual((await lineOf(page, 'modernize source-copybook-libraries')).value, ['copybooks', 'old/removed-folder', 'copybooks/shared']);
@@ -294,12 +294,12 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 await page.screenshot({ path: path.join(shots, `wireframe-filled-${width}-${theme}.png`), fullPage: true });
 
                 // Table: the frame stays inside the page; on phones it shows cards, so nothing scrolls inside it.
-                const frame = await page.locator('.wireframe-table').boundingBox();
+                const frame = await page.locator('.wf-list-map-table').boundingBox();
                 assert.ok(frame.x + frame.width <= width + 0.5, label + ': table frame wider than the page');
                 if (width < 600) {
-                    const scroll = await page.locator('.wireframe-table').evaluate(node => [node.scrollWidth, node.clientWidth]);
+                    const scroll = await page.locator('.wf-list-map-table').evaluate(node => [node.scrollWidth, node.clientWidth]);
                     assert.ok(scroll[0] <= scroll[1], label + ': table frame scrolls sideways ' + scroll);
-                    const outside = await page.locator('.wireframe-table').evaluate(node => {
+                    const outside = await page.locator('.wf-list-map-table').evaluate(node => {
                         const box = node.getBoundingClientRect();
                         return [...node.querySelectorAll('button, select, input:not([type=hidden])')]
                             .filter(control => control.getClientRects().length && (control.getBoundingClientRect().right > box.right + 0.5 || control.getBoundingClientRect().left < box.left - 0.5))
@@ -308,7 +308,7 @@ const changes = async page => Number((await panel(page)).match(/form change even
                     assert.deepEqual(outside, [], label + ': table controls outside the frame');
                 }
                 await page.getByRole('button', { name: 'Help for work-agent-max-usage' }).click();
-                assert.ok(await page.locator('#table-work-agent-max-usage-help').isVisible());
+                assert.ok(await page.locator('#wf-list-map-table-work-agent-max-usage-help').isVisible());
 
                 assert.deepEqual(errors, []);
                 console.log(label, 'passed');

@@ -25,7 +25,7 @@
 </head>
 <body>
 <h1>T0368 · List and map editor fields · Design approval, round 4</h1>
-<p>Left: the round 3 wireframe you rejected. Right: the round 4 wireframe, live, in plan's label-column form, plan's settings table, and the modernize.server profile form.
+<p>Left: the round 3 wireframe you rejected. Right: the round 4 wireframe, live in the shared wireframe page's List and map screen, in plan's label-column form, plan's settings table, and the modernize.server profile form.
 Each entry answers one finding of <a href="review-findings-wireframe-r3.md">round 3</a>. The panes stay in view, and scale down to fit side by side at 1280 px.</p>
 <header>
     <label>Width <select id="width"><option>390</option><option>320</option><option>1280</option></select></label>
@@ -80,7 +80,10 @@ const ENTRIES = [
       proposed: 'Panes scale down to fit side by side.' },
     { id: 'L1', severity: 'minor', title: 'Known limit: label-column inputs at 320 px',
       observed: 'At 320 px the label column leaves 130 px of input text, so claude-sonnet-4-5 scrolls inside its input.',
-      proposed: 'Unchanged; T0375 stacks label-column labels below a container width. Phone cards now give table editors the full card width.' }
+      proposed: 'Unchanged; T0375 stacks label-column labels below a container width. Phone cards now give table editors the full card width.' },
+    { id: 'M1', severity: 'minor', title: 'Moved into the shared wireframe page',
+      observed: 'T0376 merged one shared ui-wireframes.html; round 4 had its own page there.',
+      proposed: 'The screen now sits in #wf-list-map, with prefixed ids, one scoped style block and one scoped script. The page header holds theme and start; the harness buttons moved into the screen, and its status line reports Save and server errors.' }
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
 const store = JSON.parse(localStorage.getItem('T0368-review-r4') || '{}');
@@ -166,7 +169,7 @@ function show() {
     fit();
     const oldStart = start.value;
     before.src = 'wireframe-r3.html?theme=' + theme.value + '&start=' + oldStart + '#list-and-map-editors';
-    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#list-and-map-editors';
+    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#wf-list-map';
 }
 width.onchange = theme.onchange = start.onchange = show;
 show();
