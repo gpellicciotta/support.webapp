@@ -64,6 +64,72 @@ test('mouse hover previews field help without changing the inline toggle', async
     expect([...problems, ...failures]).toEqual([]);
 });
 
+test('the help preview opens a gap below its button, inside the viewport, and leaves the description once expanded', async ({ page }) => {
+    const problems = await openGallery(page);
+    const viewport = page.viewportSize();
+    for (const id of ['field-live', 'form-name', 'form-columns-title-input']) {
+        const field = page.locator(`.field[data-field]:has(> #${id})`);
+        const toggle = field.locator('.field__help-toggle');
+        const help = field.locator('.field__help');
+        const text = (await help.textContent()).trim();
+        const preview = page.getByRole('tooltip').filter({ hasText: text });
+        const previewId = await page.locator('body > .tooltip').filter({ hasText: text }).getAttribute('id');
+        await toggle.evaluate(button => button.scrollIntoView({ block: 'center' }));
+        // The Column form specimen starts with its help expanded, which describes nothing extra and shows no preview.
+        if (await toggle.getAttribute('aria-expanded') === 'true') {
+            expect(await describedBy(toggle), id).not.toContain(previewId);
+            await toggle.click();
+            await page.mouse.move(0, 0);
+        }
+        await toggle.hover();
+        await expect(preview, id).toBeVisible();
+        const button = await toggle.boundingBox();
+        const tip = await preview.boundingBox();
+        const gap = tip.y - (button.y + button.height);
+        expect(gap, `${id} gap below the button`).toBeGreaterThanOrEqual(3.5);
+        expect(gap, `${id} gap below the button`).toBeLessThanOrEqual(4.5);
+        expect(tip.x, `${id} inside the viewport`).toBeGreaterThanOrEqual(0);
+        expect(tip.x + tip.width, `${id} inside the viewport`).toBeLessThanOrEqual(viewport.width);
+        expect(tip.y + tip.height, `${id} inside the viewport`).toBeLessThanOrEqual(viewport.height);
+        if (button.x + tip.width <= viewport.width) {
+            expect(Math.abs(tip.x - button.x), `${id} aligned with the button start`).toBeLessThanOrEqual(1);
+        }
+        expect(await describedBy(toggle), id).toContain(previewId);
+        await toggle.click();
+        await expect(help, id).toBeVisible();
+        expect(await describedBy(toggle), id).not.toContain(previewId);
+        await toggle.click();
+        await expect(help, id).toBeHidden();
+        expect(await describedBy(toggle), id).toContain(previewId);
+        await page.mouse.move(0, 0);
+        await expect(preview, id).toBeHidden();
+    }
+    expect(problems).toEqual([]);
+});
+
+test.describe('on a touch screen', () => {
+    test.use({ hasTouch: true, isMobile: true });
+
+    test('tapping the help button toggles inline help and never shows the preview', async ({ page }) => {
+        const problems = await openGallery(page);
+        for (const id of ['field-live', 'form-name', 'form-columns-title-input']) {
+            const field = page.locator(`.field[data-field]:has(> #${id})`);
+            const toggle = field.locator('.field__help-toggle');
+            const help = field.locator('.field__help');
+            const preview = page.locator('.tooltip:visible').filter({ hasText: (await help.textContent()).trim() });
+            await toggle.evaluate(button => button.scrollIntoView({ block: 'center' }));
+            const expanded = await toggle.getAttribute('aria-expanded') === 'true';
+            for (const state of [!expanded, expanded]) {
+                await toggle.tap();
+                await expect(toggle, id).toHaveAttribute('aria-expanded', String(state));
+                await (state ? expect(help, id).toBeVisible() : expect(help, id).toBeHidden());
+                await expect(preview, id).toHaveCount(0);
+            }
+        }
+        expect(problems).toEqual([]);
+    });
+});
+
 test('the help toggle works by keyboard and keeps the help text described', async ({ page }) => {
     const problems = await openGallery(page);
     const field = page.locator('#field .field[data-field]').first();

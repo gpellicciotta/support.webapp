@@ -63,6 +63,19 @@ it('keeps a focused tooltip open when the pointer leaves and closes on blur', ()
     expect(controller.isOpen()).toBe(false);
 });
 
+it('anchors the tooltip flush below its trigger by default, or a given gap below it', () => {
+    const trigger = document.createElement('button');
+    document.body.append(trigger);
+    trigger.getBoundingClientRect = () => ({ left: 10, right: 42, top: 8, bottom: 40, width: 32, height: 32 });
+    controller = createTooltip(document, { trigger, text: 'Details' });
+    controller.open();
+    expect(controller.element.style.top).toBe('40px');
+    controller.destroy();
+    controller = createTooltip(document, { trigger, text: 'Details', gap: 4 });
+    controller.open();
+    expect(controller.element.style.top).toBe('44px');
+});
+
 it('generates unique references, avoids duplicates, and ignores disabled triggers', () => {
     document.body.innerHTML = '<span id="tooltip-1"></span><button disabled>Refresh</button>';
     const trigger = document.querySelector('button');

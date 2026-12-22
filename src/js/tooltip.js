@@ -1,8 +1,11 @@
 /** Noninteractive descriptions, shown on focus or mouse hover without moving focus. */
 import { anchorPanel } from './anchor.js';
 
-/** Enhance an authored trigger and text-only tooltip. Returns reversible lifecycle methods. */
-export function attachTooltip(trigger, element, { showOnFocus = true, getText } = {}) {
+/**
+ * Enhance an authored trigger and text-only tooltip. Returns reversible lifecycle methods.
+ * The tooltip sits flush below the trigger, or `gap` pixels below it, flipping above when it lacks room.
+ */
+export function attachTooltip(trigger, element, { showOnFocus = true, getText, gap = 0 } = {}) {
     const doc = trigger.ownerDocument;
     const view = doc.defaultView;
     const nativePopover = typeof element.showPopover === 'function' && typeof element.hidePopover === 'function';
@@ -41,7 +44,7 @@ export function attachTooltip(trigger, element, { showOnFocus = true, getText } 
     };
     const reposition = () => {
         if (opened) {
-            anchorPanel(element, trigger, 0);
+            anchorPanel(element, trigger, gap);
         }
     };
     const close = () => {
@@ -140,12 +143,12 @@ export function attachTooltip(trigger, element, { showOnFocus = true, getText } 
 }
 
 /** Build plain tooltip text in the supplied document, then enhance its trigger. */
-export function createTooltip(doc, { trigger, text, showOnFocus, getText }) {
+export function createTooltip(doc, { trigger, text, showOnFocus, getText, gap }) {
     const element = doc.createElement('span');
     element.className = 'tooltip';
     element.textContent = text;
     doc.body.append(element);
-    const controller = attachTooltip(trigger, element, { showOnFocus, getText });
+    const controller = attachTooltip(trigger, element, { showOnFocus, getText, gap });
     return { ...controller, destroy() {
         controller.destroy(); element.remove();
     } };

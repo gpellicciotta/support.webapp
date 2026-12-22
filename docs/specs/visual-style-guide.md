@@ -336,6 +336,7 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 - `createField` returns the field element, control, and validation methods; its help toggle enhances the markup.
 - The help toggle is a real button with `aria-expanded` and `aria-controls`; collapsed help stays described.
 - Hover the button with a mouse to preview collapsed help. Click or use the keyboard to toggle inline help.
+- The button names the preview in `aria-describedby` only while help is collapsed.
 - The counter shows the length against `maxlength` and joins `aria-describedby`.
 - Invalid: `aria-invalid` on the control, a danger border, and an error line with the alert icon.
 - Pending: `aria-busy` on the field, and a muted status line with the more icon.
@@ -785,6 +786,9 @@ Use the [catalog skeleton](components.md#tooltip) and enhance it with `attachToo
 **[Decided]** Explicit tooltip text and `aria-describedby` expose descriptions to assistive technology without duplicate native titles.
 Keep an independent accessible name on the trigger and unique IDs on descriptions.
 Keyboard focus and mouse hover reveal the tooltip; Escape closes it while focus stays on the trigger.
+The field help preview is the one exception: only mouse hover reveals it, never keyboard focus.
+**[Decided]** The help button shows its preview on mouse hover only, a 4 px gap below the button.
+**[Why]** Keyboard and touch users open the same text inline with the toggle, so a focus tooltip would repeat it.
 Hover persists over the tooltip, and scrolling or resizing repositions the open panel.
 Native mode requires both popover methods; otherwise, attachment removes `popover` and uses hidden-state positioning.
 The tooltip uses surface, text, border, spacing, and elevation tokens across every look and theme.

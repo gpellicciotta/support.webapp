@@ -153,6 +153,43 @@ describe('attachField', () => {
         expect(doc.querySelector('.tooltip')).toBeNull();
     });
 
+    it('anchors the help preview a 4 px gap below the help button', () => {
+        const element = mount(SKELETON);
+        attachField(element);
+        const toggle = element.querySelector('.field__help-toggle');
+        toggle.getBoundingClientRect = () => ({ left: 80, right: 124, top: 20, bottom: 64, width: 44, height: 44 });
+        toggle.dispatchEvent(new window.PointerEvent('pointerenter', { pointerType: 'mouse' }));
+        const preview = doc.querySelector('.tooltip:not([hidden])');
+        expect(preview.style.top).toBe('68px');
+    });
+
+    it('drops the help preview from the button description while inline help is expanded', () => {
+        const element = mount(SKELETON);
+        const field = attachField(element);
+        const toggle = element.querySelector('.field__help-toggle');
+        const preview = doc.querySelector('.tooltip');
+        expect(describedBy(toggle)).toEqual([preview.id]);
+        toggle.click();
+        expect(toggle.hasAttribute('aria-describedby')).toBe(false);
+        toggle.click();
+        expect(describedBy(toggle)).toEqual([preview.id]);
+        field.destroy();
+        expect(toggle.hasAttribute('aria-describedby')).toBe(false);
+    });
+
+    it('keeps an authored button description and leaves out the preview when help starts expanded', () => {
+        const element = mount(SKELETON.replace('aria-expanded="false"', 'aria-expanded="true" aria-describedby="name-hint"')
+            .replace('id="name-help" hidden', 'id="name-help"'));
+        attachField(element);
+        const toggle = element.querySelector('.field__help-toggle');
+        const preview = doc.querySelector('.tooltip');
+        expect(describedBy(toggle)).toEqual(['name-hint']);
+        toggle.click();
+        expect(describedBy(toggle)).toEqual(['name-hint', preview.id]);
+        toggle.click();
+        expect(describedBy(toggle)).toEqual(['name-hint']);
+    });
+
     it('toggles the help text with its button and keeps it described while collapsed', () => {
         const element = mount(SKELETON);
         attachField(element, { document: doc });

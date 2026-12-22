@@ -273,11 +273,25 @@ export function attachField(element, options = {}) {
     }
 
     let preview;
+    // Expanded help is already on screen, so the button stops naming the preview as its description.
+    const describeToggle = () => {
+        const ids = (toggle.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && id !== preview.element.id);
+        if (toggle.getAttribute('aria-expanded') !== 'true') {
+            ids.push(preview.element.id);
+        }
+        if (ids.length) {
+            toggle.setAttribute('aria-describedby', ids.join(' '));
+        }
+        else {
+            toggle.removeAttribute('aria-describedby');
+        }
+    };
     const onToggle = () => {
         preview.close();
         const expanded = toggle.getAttribute('aria-expanded') !== 'true';
         toggle.setAttribute('aria-expanded', String(expanded));
         parts.help.hidden = !expanded;
+        describeToggle();
     };
     const onInput = () => {
         dropHeld();
@@ -317,8 +331,11 @@ export function attachField(element, options = {}) {
             trigger: toggle,
             text: parts.help.textContent,
             showOnFocus: false,
-            getText: () => parts.help.hidden ? parts.help.textContent : ''
+            getText: () => parts.help.hidden ? parts.help.textContent : '',
+            // 4 px, the --space-1 token, keeps the preview off the button's hover surface.
+            gap: 4
         });
+        describeToggle();
         toggle.addEventListener('click', onToggle);
     }
     control.addEventListener('input', onInput);
