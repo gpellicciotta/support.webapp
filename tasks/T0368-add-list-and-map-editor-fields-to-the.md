@@ -2,7 +2,7 @@
 id: T0368
 owner: "@claude"
 session: claude-20261222-20831a
-needs: []
+needs: ['T0376']
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
 status: active
