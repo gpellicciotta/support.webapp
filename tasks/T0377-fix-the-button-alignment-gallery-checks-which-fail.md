@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 869.8, input: 60, output: 8834, cache_read: 1563697, cache_write: 68687}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-22T21:57:05Z"
 ---
 # T0377: Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms
 
@@ -41,4 +44,7 @@ Fix the button-alignment gallery checks, which fail on main since the gallery's 
   - Files touched: 1.
   - Lines touched: 14.
   - Reopenings: 0.
+
+- [2026-12-22] **[Review]**
+  Round 1 requested (mode: agent).
 
