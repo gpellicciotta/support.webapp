@@ -20,7 +20,7 @@ Running 4 tests using 4 workers
 ```
 
 ### Final verification (green phase)
-Command: `npm run lint && npm test && npx playwright test tests/e2e/form.spec.js` (exit code 0)
+Command: `npm run lint && npm test && npx playwright test tests/e2e/form.spec.js tests/e2e/field.spec.js tests/e2e/field-polish.spec.js` (exit code 0)
 ```text
 > @gpellicciotta/support.webapp@0.5.2-pre lint
 > eslint .
@@ -35,16 +35,16 @@ Command: `npm run lint && npm test && npx playwright test tests/e2e/form.spec.js
 
  Test Files  63 passed (63)
       Tests  2658 passed (2658)
-   Start at  23:50:20
-   Duration  3.16s (environment 43%, tests 32%, import 22%, transform 3%, worker 1%)
+   Start at  07:09:45
+   Duration  4.02s (environment 44%, tests 29%, import 21%, transform 4%, worker 1%)
 
-    Isolate  63 workers spawned · ~287ms startup each (spawn + environment, per file)
-             at least ~1.36s faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  63 workers spawned · ~368ms startup each (spawn + environment, per file)
+             at least ~1.74s faster with isolate: false — reuses workers across files instead of one per file
 
 
-Running 36 tests using 6 workers
-[... 36 lines omitted ...]
-  36 passed (8.8s)
+Running 96 tests using 6 workers
+[... 96 lines omitted ...]
+  96 passed (20.7s)
 ```
 
 ### Screenshots
