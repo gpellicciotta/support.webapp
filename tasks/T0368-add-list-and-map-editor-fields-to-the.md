@@ -5,7 +5,7 @@ session: claude-20261222-20831a
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-22T14:06:23Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 743.6, input: 190, output: 78046, cache_read: 10798143, cache_write: 201695}
 review_status: rejected
-review_round: 1
+review_round: 2
 reviewed_by: "@gpellicciotta"
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
@@ -65,4 +65,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Decide]**
   Approve review.html round 2 entries W1 to W13 before implementation. W13 proposes a separate task for label-column labels breaking mid-word at 320 px.
+
+- [2026-12-22] **[Review]**
+  Round 2 rejected by @gpellicciotta: Omit error when valid; set white-space: normal; canonicalize agent aliases; give stacked values the full row; match plan's limit grammar. See review-findings-wireframe-r2.md.
 

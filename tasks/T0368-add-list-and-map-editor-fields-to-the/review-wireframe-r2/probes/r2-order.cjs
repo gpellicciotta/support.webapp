@@ -1,0 +1,25 @@
+const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
+const base = 'file://' + process.cwd() + '/docs/design/ui-wireframes.html';
+const read = async (page, key) => JSON.parse((await page.locator('#wireframe-value').innerText()).split('\n').find(l => l.startsWith('form ' + key + ': ')).slice(('form ' + key + ': ').length));
+(async () => {
+    const browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+    await page.goto(base + '?theme=light&start=filled#list-and-map-editors');
+    const form = page.locator('#editors-form');
+    const usage = form.getByRole('group', { name: 'Agent usage limits' });
+    await usage.getByRole('button', { name: 'Remove codex' }).click();
+    await usage.getByRole('button', { name: 'Add agent' }).click();
+    await page.keyboard.press('Tab');
+    const sel = usage.getByRole('combobox', { name: 'Agent 3' });
+    await sel.selectOption('codex');
+    await usage.getByRole('textbox', { name: 'Usage limit for codex' }).fill('100%');
+    await usage.getByRole('textbox', { name: 'Usage limit for codex' }).press('Tab');
+    console.log('re-add', JSON.stringify(await read(page, 'work-agent-max-usage')));
+    const v = usage.getByRole('textbox', { name: 'Usage limit for antigravity' });
+    await v.focus(); await v.fill('50%'); await v.press('Escape');
+    console.log('escape', await v.inputValue());
+    const add = form.getByRole('textbox', { name: 'New origin' });
+    await add.focus(); await add.fill('https://x.example'); await add.press('Escape');
+    console.log('escape add', JSON.stringify(await add.inputValue()));
+    await browser.close();
+})();

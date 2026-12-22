@@ -1,0 +1,23 @@
+const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
+const page_url = 'file://' + process.argv[2] + '/review.html';
+(async () => {
+    const browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); } });
+    page.on('requestfailed', r => errors.push('failed ' + r.url()));
+    await page.goto(page_url);
+    await page.waitForTimeout(1500);
+    const frames = await page.evaluate(() => [...document.querySelectorAll('iframe')].map(f => ({ src: f.src.split('/').slice(-3).join('/'), title: f.contentDocument?.title, h1: f.contentDocument?.querySelector('h1')?.textContent })));
+    await page.keyboard.press('j'); await page.keyboard.press('j'); await page.keyboard.press('1');
+    const cur = await page.evaluate(() => document.querySelector('[aria-current=true]').id);
+    await page.reload(); await page.waitForTimeout(800);
+    const kept = await page.evaluate(() => document.querySelector('#W3 select').value);
+    const exp = await page.evaluate(() => decodeURIComponent(document.querySelector('#export').href).split('\n').slice(0, 5));
+    await page.selectOption('#start', 'readonly'); await page.selectOption('#width', '320'); await page.waitForTimeout(800);
+    const before = await page.evaluate(() => document.querySelector('#before').src.split('?')[1]);
+    await page.screenshot({ path: process.argv[3] + '/review-page-1440.png' });
+    console.log(JSON.stringify({ frames, cur, kept, exp, before, errors }, null, 1));
+    await browser.close();
+})();
