@@ -43,7 +43,7 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [x] **[Implement]** Build `chip-combo.js`, its partial, and the gallery section.
 - [x] **[Verify]**    Run the new and affected tests, lint, and the full check; record output.
 - [x] **[Visual]**    Screenshot the gallery and wireframe at 1280, 390 and 320 px, light and dark.
-- [ ] **[Doc]**       Update the catalog, the style guide, and CHANGELOG.md.
+- [x] **[Doc]**       Update the catalog, the style guide, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
