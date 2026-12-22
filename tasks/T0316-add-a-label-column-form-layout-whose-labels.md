@@ -5,7 +5,7 @@ session: antigravity-20261221-8716fd
 needs: []
 branch: task/T0316-add-a-label-column-form-layout-whose-labels
 worktree: .plan/work/T0316-add-a-label-column-form-layout-whose-labels
-status: suspended
+status: active
 started_at: —
 ended_at: —
 review: human
@@ -13,8 +13,8 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 7, duration_s: 884.6, input: 872183, output: 101047, cache_read: 18815946}
-review_status: rejected
-review_round: 6
+review_status: approved
+review_round: 7
 review_requested_at: "2026-12-21T20:59:11Z"
 reviewed_by: "@gpellicciotta"
 ---
@@ -34,7 +34,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 - [x] **[Verify]**    Run lint, unit tests, and the form browser tests until all pass.
 - [x] **[Doc]**       Add a gallery specimen, the guide entry, and the CHANGELOG.md line.
 - [x] **[Visual]**    Capture gallery screenshots in light and dark themes at both widths.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-12] **[Doc]**
@@ -102,4 +102,7 @@ See [technical-spec.md](T0316-add-a-label-column-form-layout-whose-labels/techni
 
 - [2026-12-22] **[Implement]**
   Placed help toggle directly after label text in field.css and opened Column form help in gallery.
+
+- [2026-12-22] **[Review]**
+  Round 7 approved by @gpellicciotta.
 
