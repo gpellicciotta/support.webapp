@@ -5,7 +5,7 @@ session: codex-20261222-84d6b5
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: suspended
+status: active
 started_at: "2026-12-22T13:13:32Z"
 ended_at: —
 review: agent
@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 112.7, input: 19878, output: 3848, cache_read: 328559, cache_write: 0}
+review_status: rejected
+review_round: 1
+reviewed_by: "@gpellicciotta"
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
@@ -49,4 +52,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Doc]**
   Prepared review.html comparing the gallery and wireframe at f22077b. Should we approve the three sortable data columns, filter placement and result count before implementation?.
+
+- [2026-12-22] **[Review]**
+  Round 1 rejected by @gpellicciotta: Rebuild on .toolbar, .field, .empty-state and table-state. Add a non-sortable Actions column, a mid-table numeric column, and consumer-like data. Resolve mobile cards versus scrolling first.
 
