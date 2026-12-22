@@ -361,6 +361,9 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 - Like a danger banner, the error summary uses the danger color for its edge and title.
   Its links use the text color.
 - The form actions row flows its buttons to the end edge and puts the main action last.
+- Use `.form--columns` in editor panels and settings to place labels in a shared start column level with each control's first text line.
+  Place segmented controls and radio or checkbox groups inside `.field` with `.field-group` so their labels share the start column.
+  Avoid `.form--columns` in narrow dialogs and single-field forms, where stacked labels give controls more room.
 - The static error summary specimen omits `role="alert"`, so the gallery announces nothing on load.
 
 **[Decided]** The pending state uses the `icon-more` glyph, because the core glyph contract has no progress glyph.

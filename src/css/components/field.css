@@ -19,6 +19,10 @@
   min-inline-size: 0;
 }
 
+.field:has(> .field__help-toggle) {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+}
+
 .field > * {
   grid-column: 1 / -1;
 }
@@ -44,6 +48,7 @@
 
 .field > .field__help-toggle {
   grid-column: 2;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -279,10 +284,18 @@ select.field__control:not([multiple], [size]:not([size='1'])):disabled {
   grid-column: 1;
 }
 
+.field:has(> .field__help-toggle) > .field__hint {
+  grid-column: 1 / 3;
+}
+
 .field > .field__counter {
   grid-column: 2;
   justify-self: end;
   font-variant-numeric: tabular-nums;
+}
+
+.field:has(> .field__help-toggle) > .field__counter {
+  grid-column: 3;
 }
 
 .field__status,

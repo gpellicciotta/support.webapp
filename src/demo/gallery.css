@@ -393,6 +393,9 @@
 .token--width-content { --specimen: var(--width-content); }
 .token--width-narrow { --specimen: var(--width-narrow); }
 .token--width-reading { --specimen: var(--width-reading); }
+.token--width-field-label { --specimen: var(--width-field-label); }
+.token--width-field-label-min { --specimen: var(--width-field-label-min); }
+.token--width-text-min { --specimen: var(--width-text-min); }
 .token--gutter { --specimen: var(--gutter); }
 
 /* Icon section: one card per glyph or size, with its name. */

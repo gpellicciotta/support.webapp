@@ -331,6 +331,9 @@
                 <li class="token token--width-content" data-token="--width-content"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--width-content</code><span class="token__value"></span></li>
                 <li class="token token--width-narrow" data-token="--width-narrow"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--width-narrow</code><span class="token__value"></span></li>
                 <li class="token token--width-reading" data-token="--width-reading"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--width-reading</code><span class="token__value"></span></li>
+                <li class="token token--width-field-label" data-token="--width-field-label"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--width-field-label</code><span class="token__value"></span></li>
+                <li class="token token--width-field-label-min" data-token="--width-field-label-min"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--width-field-label-min</code><span class="token__value"></span></li>
+                <li class="token token--width-text-min" data-token="--width-text-min"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--width-text-min</code><span class="token__value"></span></li>
                 <li class="token token--gutter" data-token="--gutter"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--gutter</code><span class="token__value"></span></li>
             </ul>
         </section>
@@ -857,6 +860,63 @@
                     <label class="radio"><input class="radio__control" type="radio" name="visibility" value="shared"><span class="radio__label">Everyone with the link</span></label>
                 </fieldset>
                 <label class="checkbox"><input class="checkbox__control" type="checkbox" name="notify"><span class="checkbox__label">Notify me of changes</span></label>
+                <div class="form__actions">
+                    <button class="button button--secondary" type="reset">Cancel</button>
+                    <button class="button" type="submit">Save</button>
+                </div>
+            </form>
+            <h3 id="form-columns-title">Column form</h3>
+            <p>Labels sit in a shared start column, level with the first text line of each control, for editor panels and settings.</p>
+            <form class="form form--columns" aria-labelledby="form-columns-title">
+                <div class="field" data-field>
+                    <label class="field__label" for="form-columns-title-input">Title</label>
+                    <button class="field__help-toggle" type="button" aria-expanded="true" aria-controls="form-columns-title-help" aria-label="Help for Title"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-help"/></svg></button>
+                    <p class="field__help" id="form-columns-title-help">Shown as the heading in weekly summary emails.</p>
+                    <input class="field__control" id="form-columns-title-input" name="title" maxlength="40" value="Weekly summary" aria-describedby="form-columns-title-hint form-columns-title-help">
+                    <p class="field__hint" id="form-columns-title-hint">Up to 40 characters.</p>
+                    <p class="field__counter" id="form-columns-title-counter">14 / 40</p>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="form-columns-priority">Priority</label>
+                    <select class="field__control" id="form-columns-priority" name="priority">
+                        <option value="normal" selected>Normal</option>
+                        <option value="high">High</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="form-columns-notes">Delivery notes and summary</label>
+                    <textarea class="field__control" id="form-columns-notes" name="notes">Review open items before Friday.</textarea>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="form-columns-email">Primary notification email address for weekly digests</label>
+                    <input class="field__control" id="form-columns-email" name="email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="form-columns-email-error">
+                    <p class="field__error" id="form-columns-email-error"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-alert"/></svg>Enter a valid email address.</p>
+                </div>
+                <div class="field">
+                    <span class="field__label" id="form-columns-view-label">View</span>
+                    <div class="segmented" role="radiogroup" aria-labelledby="form-columns-view-label">
+                        <div class="segmented__options">
+                            <label class="segmented__option"><input type="radio" name="columns-view" value="list" checked>List</label>
+                            <label class="segmented__option"><input type="radio" name="columns-view" value="board">Board</label>
+                            <label class="segmented__option"><input type="radio" name="columns-view" value="calendar">Calendar</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <span class="field__label" id="form-columns-visibility-label">Visibility</span>
+                    <div class="field-group" role="radiogroup" aria-labelledby="form-columns-visibility-label">
+                        <label class="radio"><input class="radio__control" type="radio" name="columns-visibility" value="private" checked><span class="radio__label">Only me</span></label>
+                        <label class="radio"><input class="radio__control" type="radio" name="columns-visibility" value="shared"><span class="radio__label">Everyone with the link</span></label>
+                    </div>
+                </div>
+                <div class="field">
+                    <span class="field__label" id="form-columns-alerts-label">Alerts</span>
+                    <div class="field-group" role="group" aria-labelledby="form-columns-alerts-label">
+                        <label class="checkbox"><input class="checkbox__control" type="checkbox" name="columns-alerts" value="email" checked><span class="checkbox__label">Email</span></label>
+                        <label class="checkbox"><input class="checkbox__control" type="checkbox" name="columns-alerts" value="push"><span class="checkbox__label">Push</span></label>
+                    </div>
+                </div>
                 <div class="form__actions">
                     <button class="button button--secondary" type="reset">Cancel</button>
                     <button class="button" type="submit">Save</button>

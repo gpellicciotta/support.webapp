@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectRing, forcedRing, openGallery, styles, tokenColor } from './gallery-helpers.js';
+import { expectRing, forcedRing, openGallery, styles, tokenColor, tokenLength } from './gallery-helpers.js';
 
 /**
  * Open the gallery on a paused page clock, so a slow run cannot settle the 600 ms name check or 800 ms save early.
@@ -153,5 +153,185 @@ test('clearing the address while the name check runs during submit blocks the se
     await expect(summary.locator('.error-summary__link')).toHaveText(['Enter an address.']);
     await expect(form.locator('#form-url')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#form .banner--success')).toBeHidden();
+    expect(problems).toEqual([]);
+});
+
+test('column form layout aligns labels with the first text line and starts every control in one column', async ({ page }) => {
+    const problems = await openGallery(page);
+    const form = page.locator('#form .form--columns');
+    await expect(form).toBeVisible();
+    const metrics = await form.evaluate((root) => {
+        const lineCenter = (node) => {
+            const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+            let text = walker.nextNode();
+            while (text && !text.textContent.trim()) {
+                text = walker.nextNode();
+            }
+            const range = document.createRange();
+            range.setStart(text, 0);
+            range.setEnd(text, 1);
+            const rect = range.getBoundingClientRect();
+            return (rect.top + rect.bottom) / 2;
+        };
+        const controlLineCenter = (control) => {
+            if (control.classList.contains('segmented')) {
+                return lineCenter(control.querySelector('.segmented__option'));
+            }
+            if (control.classList.contains('field-group')) {
+                return lineCenter(control.querySelector('.radio__label, .checkbox__label'));
+            }
+            const box = control.getBoundingClientRect();
+            const style = getComputedStyle(control);
+            const lineHeight = Number.parseFloat(style.lineHeight);
+            if (control.tagName === 'TEXTAREA') {
+                return box.top + Number.parseFloat(style.borderTopWidth) + Number.parseFloat(style.paddingTop) + lineHeight / 2;
+            }
+            return box.top + box.height / 2;
+        };
+        const rows = [...root.querySelectorAll(':scope > .field')].map((field) => {
+            const label = field.querySelector(':scope > .field__label');
+            const control = field.querySelector(':scope > .field__control, :scope > .segmented, :scope > .field-group');
+            const helpToggle = field.querySelector(':scope > .field__help-toggle');
+            const hint = field.querySelector(':scope > .field__hint');
+            const counter = field.querySelector(':scope > .field__counter');
+            const error = field.querySelector(':scope > .field__error:not([hidden])');
+            const labelBox = label.getBoundingClientRect();
+            const controlBox = control.getBoundingClientRect();
+            const helpBox = helpToggle ? helpToggle.getBoundingClientRect() : null;
+            const hintBox = hint ? hint.getBoundingClientRect() : null;
+            const counterBox = counter ? counter.getBoundingClientRect() : null;
+            const segmentedOptions = control.classList.contains('segmented')
+                ? [...control.querySelectorAll('.segmented__option')].map((option) => {
+                    const optionBox = option.getBoundingClientRect();
+                    const walker = document.createTreeWalker(option, NodeFilter.SHOW_TEXT);
+                    let text = walker.nextNode();
+                    while (text && !text.textContent.trim()) {
+                        text = walker.nextNode();
+                    }
+                    const range = document.createRange();
+                    range.selectNodeContents(text);
+                    const textBox = range.getBoundingClientRect();
+                    return {
+                        top: optionBox.top,
+                        width: optionBox.width,
+                        textFits: textBox.left >= optionBox.left + 2 && textBox.right <= optionBox.right - 2
+                    };
+                })
+                : null;
+            const messageBoxes = [...field.querySelectorAll(':scope > :is(.field__help, .field__hint, .field__status, .field__error):not([hidden])')]
+                .map((item) => ({ top: item.getBoundingClientRect().top, bottom: item.getBoundingClientRect().bottom }));
+            const labelStyle = getComputedStyle(label);
+            const labelContentHeight = labelBox.height - Number.parseFloat(labelStyle.paddingTop);
+            const labelLines = Math.round(labelContentHeight / Number.parseFloat(labelStyle.lineHeight));
+            return {
+                id: control.id || control.getAttribute('aria-labelledby') || control.className,
+                isFieldControl: control.classList.contains('field__control'),
+                labelX: labelBox.left,
+                labelRight: labelBox.right,
+                labelLines,
+                labelCenter: lineCenter(label),
+                controlX: controlBox.left,
+                controlRight: controlBox.right,
+                controlWidth: controlBox.width,
+                controlTop: controlBox.top,
+                controlBottom: controlBox.bottom,
+                controlCenter: controlLineCenter(control),
+                helpX: helpBox ? helpBox.left : null,
+                helpRight: helpBox ? helpBox.right : null,
+                helpTop: helpBox ? helpBox.top : null,
+                hintTop: hintBox ? hintBox.top : null,
+                counterTop: counterBox ? counterBox.top : null,
+                counterX: counterBox ? counterBox.left : null,
+                hintRight: hintBox ? hintBox.right : null,
+                segmentedOptions,
+                messageBoxes,
+                errorX: error ? error.getBoundingClientRect().left : null
+            };
+        });
+        return {
+            overflow: root.scrollWidth > root.clientWidth,
+            rows
+        };
+    });
+    const step = Number.parseFloat(await tokenLength(page, '--space-1'));
+    expect(metrics.overflow).toBe(false);
+    expect(metrics.rows.length).toBeGreaterThanOrEqual(7);
+    expect(metrics.rows.some((row) => row.labelLines >= 3), 'at least one label wraps beyond two lines').toBe(true);
+    const controlXs = metrics.rows.map((row) => row.controlX);
+    const fieldControlWidths = metrics.rows.filter((row) => row.isFieldControl).map((row) => row.controlWidth);
+    for (const row of metrics.rows) {
+        expect(row.controlX, `${row.id}: control starts to the right of its label`).toBeGreaterThanOrEqual(row.labelRight);
+        expect(Math.abs(row.controlX - controlXs[0]), `${row.id}: control shares column x`).toBeLessThanOrEqual(1);
+        expect(Math.abs(row.labelCenter - row.controlCenter), `${row.id}: label first line matches control`).toBeLessThanOrEqual(1);
+        if (row.isFieldControl) {
+            expect(Math.abs(row.controlWidth - fieldControlWidths[0]), `${row.id}: control keeps full column width`).toBeLessThanOrEqual(1);
+        }
+        if (row.helpX !== null) {
+            expect(row.helpRight, `${row.id}: help toggle stays in label column`).toBeLessThanOrEqual(row.controlX);
+            expect(Math.abs(row.helpTop - row.controlTop), `${row.id}: help toggle aligns with control top`).toBeLessThanOrEqual(1);
+        }
+        if (row.messageBoxes.length > 0) {
+            expect(row.messageBoxes[0].top - row.controlBottom, `${row.id}: message sits one small step below control`).toBeLessThanOrEqual(step + 0.5);
+            for (let i = 1; i < row.messageBoxes.length; i++) {
+                expect(row.messageBoxes[i].top - row.messageBoxes[i - 1].bottom, `${row.id}: consecutive messages stay one small step apart`).toBeLessThanOrEqual(step + 0.5);
+            }
+        }
+        if (row.hintTop !== null && row.counterTop !== null) {
+            expect(Math.abs(row.hintTop - row.counterTop), `${row.id}: hint and counter share one row`).toBeLessThanOrEqual(1);
+            expect(row.counterX, `${row.id}: counter sits after hint`).toBeGreaterThanOrEqual(row.hintRight);
+        }
+        if (row.segmentedOptions !== null) {
+            for (const option of row.segmentedOptions) {
+                expect(Math.abs(option.top - row.segmentedOptions[0].top), `${row.id}: segmented options share one row`).toBeLessThanOrEqual(1);
+                expect(Math.abs(option.width - row.segmentedOptions[0].width), `${row.id}: segmented options share equal width`).toBeLessThanOrEqual(1);
+                expect(option.textFits, `${row.id}: segmented option text fits inside its box`).toBe(true);
+            }
+        }
+        if (row.errorX !== null) {
+            expect(Math.abs(row.errorX - controlXs[0]), `${row.id}: error stays in column 2`).toBeLessThanOrEqual(1);
+        }
+    }
+    expect(problems).toEqual([]);
+});
+
+test('column form keeps help, hint, and error tight below the control under a tall label', async ({ page }) => {
+    const problems = await openGallery(page);
+    const form = page.locator('#form .form--columns');
+    const step = Number.parseFloat(await tokenLength(page, '--space-1'));
+    const gaps = await form.evaluate((root) => {
+        const field = root.querySelector('.field:has(#form-columns-email)');
+        field.querySelector('.field__label').textContent = 'Primary notification email address for weekly digests, status reports, and urgent security alerts';
+        const control = field.querySelector('.field__control');
+        const help = document.createElement('p');
+        help.className = 'field__help';
+        help.textContent = 'Used for weekly summary notifications.';
+        const hint = document.createElement('p');
+        hint.className = 'field__hint';
+        hint.textContent = 'Use a monitored inbox.';
+        field.insertBefore(help, control);
+        field.insertBefore(hint, field.querySelector('.field__error'));
+        const boxes = [control, help, hint, field.querySelector('.field__error')].map((el) => {
+            const box = el.getBoundingClientRect();
+            return { top: box.top, bottom: box.bottom };
+        });
+        return boxes.slice(1).map((box, index) => box.top - boxes[index].bottom);
+    });
+    for (const gap of gaps) {
+        expect(gap, 'consecutive message gaps stay within one small step').toBeLessThanOrEqual(step + 0.5);
+    }
+    expect(problems).toEqual([]);
+});
+
+test('form help toggle sits directly after its label text and column form shows open help', async ({ page }) => {
+    const problems = await openGallery(page);
+    const stackedField = page.locator('#form form[data-form] .field:has(> .field__help-toggle)');
+    const gap = await stackedField.evaluate((field) => {
+        const label = field.querySelector(':scope > .field__label').getBoundingClientRect();
+        const toggle = field.querySelector(':scope > .field__help-toggle').getBoundingClientRect();
+        return toggle.left - label.right;
+    });
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(24);
+    await expect(page.locator('#form .form--columns #form-columns-title-help')).toBeVisible();
     expect(problems).toEqual([]);
 });

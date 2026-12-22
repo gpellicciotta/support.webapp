@@ -139,6 +139,27 @@
       "required": true
     },
     {
+      "name": "--width-field-label",
+      "category": "Widths",
+      "group": "width",
+      "owner": "base",
+      "required": true
+    },
+    {
+      "name": "--width-field-label-min",
+      "category": "Widths",
+      "group": "width",
+      "owner": "base",
+      "required": true
+    },
+    {
+      "name": "--width-text-min",
+      "category": "Widths",
+      "group": "width",
+      "owner": "base",
+      "required": true
+    },
+    {
       "name": "--layer-base",
       "category": "Layers",
       "group": "layer",

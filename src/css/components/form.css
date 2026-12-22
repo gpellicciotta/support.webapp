@@ -19,3 +19,108 @@
 .form[aria-busy='true'] {
   cursor: progress;
 }
+
+/*
+ * Column layout: each field puts its label in a shared start column and its control and messages in column 2.
+ * Controls and labels align to start so multi-line labels keep the first text line level; help toggles share column 1.
+ * Hint and counter share one row below the control without narrowing the control column.
+ */
+.form--columns .field {
+  grid-template-columns: clamp(var(--width-field-label-min), calc(100% - var(--width-text-min) - var(--space-3)), var(--width-field-label)) minmax(0, 1fr);
+  align-items: start;
+}
+
+.form--columns .field:has(> .field__counter) {
+  grid-template-columns: clamp(var(--width-field-label-min), calc(100% - var(--width-text-min) - var(--space-3)), var(--width-field-label)) minmax(0, 1fr) auto;
+}
+
+.form--columns .field > :not(.field__label, .field__help-toggle) {
+  grid-column: 2 / -1;
+}
+
+.form--columns .field > .field__label {
+  grid-column: 1;
+  grid-row: 1;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+  padding-block-start: calc(var(--space-2) + var(--border-width));
+}
+
+.form--columns .field:has(> :is(.field__hint, .field__counter, .field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))) {
+  grid-template-rows: auto 1fr;
+}
+
+.form--columns .field:has(> :is(.field__hint, .field__counter, .field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))) > .field__label {
+  grid-row: 1 / span 2;
+}
+
+.form--columns .field:has(> :is(.field__hint, .field__counter)):has(> :is(.field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))),
+.form--columns .field:has(> .field__help:not([hidden])):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))),
+.form--columns .field:has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) {
+  grid-template-rows: auto auto 1fr;
+}
+
+.form--columns .field:has(> :is(.field__hint, .field__counter)):has(> :is(.field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))) > .field__label,
+.form--columns .field:has(> .field__help:not([hidden])):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))) > .field__label,
+.form--columns .field:has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) > .field__label {
+  grid-row: 1 / span 3;
+}
+
+.form--columns .field:has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))) {
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.form--columns .field:has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))) > .field__label {
+  grid-row: 1 / span 4;
+}
+
+.form--columns .field:has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) {
+  grid-template-rows: auto auto auto auto 1fr;
+}
+
+.form--columns .field:has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) > .field__label {
+  grid-row: 1 / span 5;
+}
+
+.form--columns .field:has(> .field__help-toggle) > .field__label {
+  padding-inline-end: calc(var(--target-min) + var(--space-1));
+}
+
+.form--columns .field:has(> .segmented) > .field__label {
+  padding-block-start: calc(var(--space-1) + var(--space-2) + var(--border-width));
+}
+
+.form--columns .field > :is(.field__control, .segmented, .field-group) {
+  grid-row: 1;
+}
+
+.form--columns .field > .field__help-toggle {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.form--columns .field > .field__hint:has(~ .field__counter) {
+  grid-column: 2;
+}
+
+.form--columns .field > .field__counter {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.form--columns .field > .field-group {
+  padding-inline-start: 0;
+}
+
+.form--columns .segmented__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.form--columns .segmented__option {
+  flex: 1 1 0;
+  padding-inline: var(--space-1);
+  font-size: var(--text-xs);
+}

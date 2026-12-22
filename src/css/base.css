@@ -22,6 +22,9 @@
   --width-sidebar: 16rem;
   --width-side-panel: 25rem;
   --width-menu: 12rem;
+  --width-field-label: 10rem;
+  --width-field-label-min: 6rem;
+  --width-text-min: 12rem;
   --layer-base: 0;
   --layer-sticky: 10;
   --layer-float: 20;
