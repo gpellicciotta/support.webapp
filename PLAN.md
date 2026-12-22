@@ -14,7 +14,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0367 [owner: @codex] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [!] T0368 [reason: needs review: Approve round 3 of the list and map wireframe, entries N1 to N15 and L1 in the companion review.html, before app changes.] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [!] T0369 [reason: needs review: approve round 2 wireframe entries W1 to W10 in review.html before changing the library] [owner: @claude] Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
-- [~] T0370 [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
+- [!] T0370 [reason: needs review: approve round 2 wireframe entries W1 to W9 in the companion review.html before changing the library] [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
 - [x] T0371 Make the side navigation and side panels resizable, remembering each width per browser.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 

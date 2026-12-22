@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0370 · Keep content in place while a view refreshes · Design approval</title>
+<title>T0370 · Keep content in place while a view refreshes · Design approval, round 2</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,54 +24,64 @@
 </style>
 </head>
 <body>
-<h1>T0370 · Keep content in place while a view refreshes · Design approval</h1>
-<p>Left: today's admin console demo after a failed reload, captured by <code>before.cjs</code> at 1280 px, since the demo targets desktop widths.
-The reload drops the Server status facts for the loading line, then replaces them with the error banner.
-Right: the proposed wireframe, live. Pick the next load outcome in the dashed bar, then press Refresh now, or tick Poll every 2 s.
-Check a row and focus it first: an unchanged refresh keeps the check, the focus and the scroll position.
-The behavior follows modernize.server commit <code>b680f4f2</code>, whose live refresh keeps the view until data arrives.</p>
+<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 2</h1>
+<p>Round 1 was rejected with findings F1 to F9 in <a href="review-findings-wireframe-r1.md">review-findings-wireframe-r1.md</a>.
+Left: the round 1 wireframe, an admin Server status list, after a failed refresh.
+Right: the round 2 wireframe, live: a plan task detail on its Execution Log tab, plan's Not signed in notice, and plan's sign-in page.
+Type a draft in Append execution log entry, then pick New log entry, Turn advances, Fails or 401 in the dashed bar and press Refresh now.
+On Overview &amp; Steps, check a step and refresh before its one-second save completes.
+Tick Poll every 2 s after a 401: the request count in the dashed bar stops.</p>
 <header>
-    <label>Width <select id="width"><option>1280</option><option>390</option></select></label>
+    <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Current library demo (<code>src/demo/shell-admin-console.html</code>)</h3><img id="before" alt="Current admin console demo after a failed reload"></div>
-    <div><h3>Proposed wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
+    <div><h3>Round 1 wireframe, refresh failed</h3><img id="before" alt="Round 1 wireframe after a failed refresh"></div>
+    <div><h3>Round 2 wireframe</h3><iframe id="after" title="Round 2 wireframe"></iframe></div>
 </section>
 
 <h2>Screenshots</h2>
-<p>Taken by <code>preview.cjs</code>: loaded, refresh failed, refresh 401, and first load failed, at 1280 and 390 px.</p>
+<p>Taken by <code>preview.cjs</code> into <code>round-2/</code> at 1280, 390 and 320 px.</p>
 <div class="shots" id="shots"></div>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0370-review.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0370-review-r2.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0370-keep-content-in-place-while-a-view-refreshes/';
 const ENTRIES = [
-    { id: 'W1', severity: 'major', title: 'Content stays during every reload; the loading line is for the first load only',
-      observed: 'Only quiet loads keep content. Retry, paging, filter changes and every non-quiet load replace the content with the loading line first.',
-      proposed: 'Once a container shows loaded content, every later load keeps it under aria-busy until new data arrives. The loading line shows only while nothing is loaded yet. cancel() or a new reset: true option starts over.' },
-    { id: 'W2', severity: 'major', title: 'A failed refresh shows a warning above the kept content',
-      observed: 'A failed refresh replaces the content with the danger banner, so a brief network error blanks the view.',
-      proposed: 'Prepend a warning banner (role="status") with Retry: "Server status could not be refreshed: {detail}. Showing the last loaded data." A 401 says "Sign in again." with Sign in. A repeated identical failure leaves the banner alone, so it is announced once; the next successful load removes it.' },
-    { id: 'W3', severity: 'major', title: 'Unchanged data is not rendered again',
-      observed: 'Every successful load calls render and replaces the children, so focus, checked rows, scroll position and text selection reset on each poll.',
-      proposed: 'A refresh (quiet: true) whose data equals the shown data touches nothing. Equality compares JSON text by default; an isEqual(previous, next) option overrides it. A non-quiet load always renders, since its render may depend on filters or paging outside the data.' },
-    { id: 'W4', severity: 'major', title: 'Polls never overlap',
-      observed: 'attachAutoRefresh fires onPoll on a fixed interval. When a refresh takes longer than the interval, the next poll aborts it, and the view may never update.',
-      proposed: 'When onPoll returns a promise, the next poll is timed from when it settles, so a slow refresh always completes. Callers that return nothing keep today\'s fixed interval.' },
-    { id: 'W5', severity: 'minor', title: 'Retry is disabled while it runs',
-      observed: 'With the banner kept during a retry, a second click on Retry would give no visible feedback.',
-      proposed: 'The Retry button is disabled until its load settles; the banner then goes away on success or stays on failure.' },
-    { id: 'W6', severity: 'minor', title: 'A failed first load keeps the danger banner',
-      observed: 'With nothing loaded, there is no content to keep.',
-      proposed: 'Keep today\'s danger banner with role="alert" and Retry, or Sign in after a 401, in place of the loading line.' },
+    { id: 'W1', severity: 'major', title: 'Changed data patches in place (F1)',
+      observed: 'Round 1 replaced the whole view on changed data, so the checked row unchecked and focus fell to BODY.',
+      proposed: 'A new dom-patch.js exports patchChildren(container, nodes). It reuses nodes matched by data-key, else by position and tag. Focus, scroll, text selection and typed drafts survive. A control keeps its live value or check unless the rendered value changed. data-loader patches every refresh.' },
+    { id: 'W2', severity: 'major', title: 'Reused nodes get the new listeners (F1)',
+      observed: 'A patch that keeps an old node would keep handlers that close over old data.',
+      proposed: 'dom-builders h() records the on* listeners it adds; patchChildren swaps them onto the reused node. Listeners added by hand stay as they are; the docs say to read state at event time there.' },
+    { id: 'W3', severity: 'major', title: 'Nested loaders keep their own content (F3)',
+      observed: 'plan rebuilds its Execution Log viewer, with its own loading state, on every task refresh.',
+      proposed: 'A [data-patch-keep] subtree is left alone by the outer patch. The nested loader refreshes itself after the outer one succeeds. Only the outer loader shows a refresh warning.' },
+    { id: 'W4', severity: 'major', title: 'A 401 pauses refreshes until sign-in (F4)',
+      observed: 'Round 1 kept polling every 2 s after a 401; plan re-shows its Not signed in notice on every poll.',
+      proposed: 'data-loader calls onUnauthorized(error) and keeps the content. attachAutoRefresh gains pause() and resume(). The shell notice says "Not signed in." and "Updates are paused until you sign in." once. No request goes out until sign-in; the sign-in page never polls.' },
+    { id: 'W5', severity: 'major', title: 'plan adoption path (F2)',
+      observed: 'plan uses neither data-loader.js nor auto-refresh.js; it reloads from Server-Sent Events in events.js.',
+      proposed: 'plan calls attachDataLoader(host, options).reload({ quiet: true }) from its stream handlers, or patchChildren in its own render code. After approval, we queue a plan Backlog task: refresh task detail and the Execution Log in place, and pause the stream after a 401.' },
+    { id: 'W6', severity: 'minor', title: 'Refresh warning wording, age and announcement (F6, F7, F8)',
+      observed: 'Round 1 put both sentences on one line, gave no data age, and relied on a role="status" banner appearing with its text.',
+      proposed: 'Two lines: "{what} could not be refreshed: {detail}." and "Showing data from {time}.", with the time in the reader\'s locale. The banner has no live role; live-region.js announces the text once. A repeated failure keeps the same banner node.' },
+    { id: 'W7', severity: 'minor', title: 'Focus after a successful Retry (F5)',
+      observed: 'When the Retry button disappeared with its banner, focus fell to BODY.',
+      proposed: 'Focus moves to the view heading, which gets tabindex="-1", or to the container when there is none. Retry stays disabled while it runs.' },
+    { id: 'W8', severity: 'minor', title: 'Delayed loading line (F9)',
+      observed: 'Fast first loads flashed the loading line.',
+      proposed: 'The loading line shows only when the first load takes longer than 300 ms. Later loads never show it.' },
+    { id: 'W9', severity: 'minor', title: 'Kept from round 1',
+      observed: 'The round 1 review passed these.',
+      proposed: 'Unchanged data touches nothing. Polls never overlap: the next poll is timed from when the previous one settles. A failed first load keeps the danger banner with Retry.' },
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0370-review') || '{}');
+const store = JSON.parse(localStorage.getItem('T0370-review-r2') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -106,8 +116,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0370-review', JSON.stringify(store));
-    const lines = ['# T0370 review decisions', ''];
+    localStorage.setItem('T0370-review-r2', JSON.stringify(store));
+    const lines = ['# T0370 review decisions, round 2', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
@@ -132,12 +142,12 @@ document.addEventListener('keydown', event => {
 });
 
 const shots = document.querySelector('#shots');
-for (const state of ['loaded', 'refresh-failed', 'refresh-401', 'first-failed']) {
-    for (const width of [1280, 390]) {
+for (const state of ['first-load-slow', 'log-patched', 'overview-patched', 'refresh-failed', 'signed-out', 'sign-in']) {
+    for (const width of [1280, 390, 320]) {
         for (const theme of ['light', 'dark']) {
             const img = document.createElement('img');
-            img.src = `wireframe-${state}-${width}-${theme}.png`;
-            img.alt = `Wireframe, ${state}, ${width} px, ${theme}`;
+            img.src = `round-2/${state}-${width}-${theme}.png`;
+            img.alt = `Round 2 wireframe, ${state}, ${width} px, ${theme}`;
             img.loading = 'lazy';
             shots.append(img);
         }
@@ -149,8 +159,8 @@ const before = document.querySelector('#before');
 const after = document.querySelector('#after');
 function show() {
     after.width = width.value;
-    before.src = 'before-refresh-failed-1280-' + theme.value + '.png';
-    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#refreshing-view';
+    before.src = 'wireframe-refresh-failed-' + (width.value === '1280' ? '1280' : '390') + '-' + theme.value + '.png';
+    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#refresh-execution-log';
 }
 width.onchange = theme.onchange = show;
 show();
