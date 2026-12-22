@@ -4,6 +4,7 @@
  * After a failed submit, the error summary lists every invalid field as a link, and focus moves to it.
  * A link click moves focus to its field's control. Server errors from `onSubmit` reach the fields the same way.
  * While sending, the form carries `aria-busy` and its submit buttons `aria-disabled`, and the busy message is announced.
+ * In a `.form--columns` form, a field stacks its label above the control when a label word does not fit the label column.
  * Uses `field.js`, the module of the fields it holds.
  */
 
@@ -11,6 +12,128 @@ import { attachField } from './field.js';
 import { announce as announceInRegion } from './live-region.js';
 
 let instances = 0;
+
+const STACKED = 'field--stacked';
+
+/**
+ * Read a computed length in pixels, or 0 when the style has none.
+ * @param {string} value computed length, such as `12px`
+ * @returns {number} the length
+ */
+function pixels(value) {
+    return Number.parseFloat(value) || 0;
+}
+
+/**
+ * Tell whether every word of a label stays inside its content box, so no word overflows or would break.
+ * @param {HTMLElement} label the field label, laid out without breaking inside words
+ * @returns {boolean} whether the label fits
+ */
+function labelFits(label) {
+    const doc = label.ownerDocument;
+    const style = doc.defaultView.getComputedStyle(label);
+    const box = label.getBoundingClientRect();
+    const start = box.left + pixels(style.borderLeftWidth) + pixels(style.paddingLeft);
+    const end = box.right - pixels(style.borderRightWidth) - pixels(style.paddingRight);
+    const range = doc.createRange();
+    range.selectNodeContents(label);
+    // Half a pixel absorbs subpixel rounding between text and box edges.
+    return [...range.getClientRects()].every((rect) => rect.width === 0 || (rect.left >= start - 0.5 && rect.right <= end + 0.5));
+}
+
+/**
+ * Fit the labels of a `.form--columns` form: a field whose label has a word wider than the label column
+ * takes the `field--stacked` class, which puts its label above the control instead of breaking the word.
+ * Measures at once, and again on the next frame after the form or a field changes width, a label or field
+ * is added or edited, or a web font loads. `attachForm` calls this for column forms.
+ * @param {HTMLFormElement} form the column form
+ * @returns {{update: () => void, destroy: () => void}} the controller; `update` measures again at once
+ */
+export function fitColumnLabels(form) {
+    const doc = form.ownerDocument;
+    const view = doc.defaultView;
+    const widths = new WeakMap();
+    let frame = 0;
+    let stopped = false;
+
+    const fields = () => [...form.querySelectorAll('.field')].filter((field) => {
+        const label = field.querySelector(':scope > .field__label');
+        return label && !label.classList.contains('field__label--hidden');
+    });
+
+    function update() {
+        view.cancelAnimationFrame(frame);
+        frame = 0;
+        const targets = fields();
+        for (const field of targets) {
+            field.classList.remove(STACKED);
+        }
+        const stacked = targets.filter((field) => !labelFits(field.querySelector(':scope > .field__label')));
+        for (const field of stacked) {
+            field.classList.add(STACKED);
+        }
+        for (const field of targets) {
+            if (!widths.has(field)) {
+                widths.set(field, null);
+                resizes?.observe(field);
+            }
+        }
+    }
+
+    function schedule() {
+        if (!frame && !stopped) {
+            frame = view.requestAnimationFrame(update);
+        }
+    }
+
+    // Stacking changes heights only, so width changes alone trigger a new measure, and no resize loop starts.
+    const resizes = view.ResizeObserver ? new view.ResizeObserver((entries) => {
+        let changed = false;
+        for (const entry of entries) {
+            if (widths.get(entry.target) !== entry.contentRect.width) {
+                widths.set(entry.target, entry.contentRect.width);
+                changed = true;
+            }
+        }
+        if (changed) {
+            schedule();
+        }
+    }) : null;
+    const isLabelText = (node) => Boolean((node.nodeType === 1 ? node : node.parentElement)?.closest?.('.field__label'));
+    const hasField = (node) => node.nodeType === 1 && (node.matches('.field, .field__label') || Boolean(node.querySelector('.field')));
+    const mutations = new view.MutationObserver((records) => {
+        if (records.some((record) => isLabelText(record.target) || [...record.addedNodes].some(hasField))) {
+            schedule();
+        }
+    });
+    const fonts = doc.fonts;
+
+    form.setAttribute('data-label-fit', '');
+    widths.set(form, null);
+    resizes?.observe(form);
+    mutations.observe(form, { childList: true, subtree: true, characterData: true });
+    fonts?.addEventListener?.('loadingdone', schedule);
+    fonts?.ready?.then(schedule);
+    update();
+
+    return {
+        update,
+
+        /** Stop measuring and return every field to the column layout. */
+        destroy() {
+            stopped = true;
+            view.cancelAnimationFrame(frame);
+            frame = 0;
+            resizes?.disconnect();
+            mutations.disconnect();
+            fonts?.removeEventListener?.('loadingdone', schedule);
+            form.removeAttribute('data-label-fit');
+            for (const field of form.querySelectorAll(`.${STACKED}`)) {
+                field.classList.remove(STACKED);
+            }
+        }
+    };
+}
 
 /**
  * Enhance a `form[data-form]`: attach its `[data-field]` fields and handle submit.
@@ -170,6 +293,7 @@ export function attachForm(form, options = {}) {
     };
     form.addEventListener('submit', onSubmitEvent);
     summary.addEventListener('click', onClick);
+    const labels = form.classList.contains('form--columns') ? fitColumnLabels(form) : null;
 
     return {
         element: form, fields, submit, setErrors,
@@ -178,6 +302,7 @@ export function attachForm(form, options = {}) {
         destroy() {
             form.removeEventListener('submit', onSubmitEvent);
             summary.removeEventListener('click', onClick);
+            labels?.destroy();
             for (const field of fields.values()) {
                 field.destroy();
             }

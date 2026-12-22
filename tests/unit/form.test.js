@@ -1,6 +1,6 @@
 import { Window } from 'happy-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { attachForm } from '../../src/js/form.js';
+import { attachForm, fitColumnLabels } from '../../src/js/form.js';
 import { setSpriteUrl } from '../../src/js/icon.js';
 import { createLiveRegion } from '../../src/js/live-region.js';
 
@@ -267,5 +267,124 @@ describe('review round 2 regressions', () => {
         expect(await result).toBe(true);
         expect(checked).toEqual(['Steps', 'Steps']);
         expect(onSubmit.mock.calls[0][0].data.get('url')).toBe('https://other.test');
+    });
+});
+
+describe('fitColumnLabels', () => {
+    const COLUMNS = `<form class="form form--columns" novalidate>
+  <div class="field" data-field>
+    <label class="field__label" for="short">Priority</label>
+    <input class="field__control" id="short" name="short">
+  </div>
+  <div class="field" data-field>
+    <label class="field__label" for="long" style="padding-right: 48px">Project roots</label>
+    <input class="field__control" id="long" name="long">
+  </div>
+  <div class="field">
+    <label class="field__label field__label--hidden" for="quiet">Search everything everywhere</label>
+    <input class="field__control" id="quiet" name="quiet">
+  </div>
+</form>`;
+    // Every label box spans 0 to 96 px; each label reports one text rect per word, as wide as the map says.
+    const widths = new Map();
+
+    /**
+     * Parse the column form and stub layout: label boxes are 96 px wide, and label text rects follow `widths`.
+     * @returns {{form: HTMLFormElement, fields: HTMLElement[], labels: HTMLElement[]}} the parts
+     */
+    function mountColumns() {
+        doc.body.innerHTML = COLUMNS;
+        const form = doc.querySelector('form');
+        const labels = [...form.querySelectorAll('.field__label')];
+        for (const label of labels) {
+            label.getBoundingClientRect = () => ({ left: 0, right: 96, top: 0, bottom: 20, width: 96, height: 20 });
+        }
+        window.Range.prototype.getClientRects = function getClientRects() {
+            const words = widths.get(this.startContainer.textContent) ?? [];
+            let left = 0;
+            return words.map((width) => {
+                const rect = { left, right: left + width, top: 0, bottom: 20, width, height: 20 };
+                left += width + 4;
+                return rect;
+            });
+        };
+        return { form, fields: labels.map((label) => label.closest('.field')), labels };
+    }
+
+    beforeEach(() => {
+        widths.clear();
+        widths.set('Priority', [55]);
+        widths.set('Project roots', [55, 40]);
+        widths.set('Search everything everywhere', [300]);
+    });
+
+    it('L1: stacks a field whose label word reaches into the padding kept for the help toggle', () => {
+        const { form, fields } = mountColumns();
+        fitColumnLabels(form);
+        expect(form.hasAttribute('data-label-fit')).toBe(true);
+        expect(fields[0].classList.contains('field--stacked')).toBe(false);
+        expect(fields[1].classList.contains('field--stacked')).toBe(true);
+    });
+
+    it('L2: skips visually hidden labels', () => {
+        const { form, fields } = mountColumns();
+        fitColumnLabels(form);
+        expect(fields[2].classList.contains('field--stacked')).toBe(false);
+    });
+
+    it('L3: update measures again and returns a label to the column once its words fit', () => {
+        const { form, fields } = mountColumns();
+        const fit = fitColumnLabels(form);
+        widths.set('Project roots', [20, 20]);
+        fit.update();
+        expect(fields[1].classList.contains('field--stacked')).toBe(false);
+    });
+
+    it('L4: a label text change measures again on the next frame', async () => {
+        const { form, fields, labels } = mountColumns();
+        fitColumnLabels(form);
+        widths.set('Benachrichtigungseinstellungen', [210]);
+        labels[0].textContent = 'Benachrichtigungseinstellungen';
+        await window.happyDOM.waitUntilComplete();
+        expect(fields[0].classList.contains('field--stacked')).toBe(true);
+    });
+
+    it('L5: a field added later is measured on the next frame', async () => {
+        const { form } = mountColumns();
+        fitColumnLabels(form);
+        widths.set('Benachrichtigungseinstellungen', [210]);
+        const field = form.querySelector('.field').cloneNode(true);
+        field.querySelector('.field__label').textContent = 'Benachrichtigungseinstellungen';
+        field.querySelector('.field__label').getBoundingClientRect = () => ({ left: 0, right: 96, top: 0, bottom: 20, width: 96, height: 20 });
+        form.append(field);
+        await window.happyDOM.waitUntilComplete();
+        expect(field.classList.contains('field--stacked')).toBe(true);
+    });
+
+    it('L6: destroy restores the column markup and stops reacting to changes', async () => {
+        const { form, fields, labels } = mountColumns();
+        const fit = fitColumnLabels(form);
+        fit.destroy();
+        expect(form.hasAttribute('data-label-fit')).toBe(false);
+        expect(fields[1].classList.contains('field--stacked')).toBe(false);
+        widths.set('Benachrichtigungseinstellungen', [210]);
+        labels[0].textContent = 'Benachrichtigungseinstellungen';
+        await window.happyDOM.waitUntilComplete();
+        expect(fields[0].classList.contains('field--stacked')).toBe(false);
+    });
+
+    it('L7: attachForm fits the labels of a column form and its destroy stops fitting', () => {
+        const { form, fields } = mountColumns();
+        const controller = attachForm(form, { document: doc, announce: () => {} });
+        expect(fields[1].classList.contains('field--stacked')).toBe(true);
+        controller.destroy();
+        expect(fields[1].classList.contains('field--stacked')).toBe(false);
+    });
+
+    it('L8: attachForm leaves a form without the column layout alone', () => {
+        const { form } = mountColumns();
+        form.classList.remove('form--columns');
+        attachForm(form, { document: doc, announce: () => {} });
+        expect(form.hasAttribute('data-label-fit')).toBe(false);
     });
 });

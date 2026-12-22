@@ -1,7 +1,7 @@
 /* Look and theme switchers, live token values, and live field and form specimens of the visual style gallery. */
 
 import { attachField } from '../js/field.js';
-import { attachForm } from '../js/form.js';
+import { attachForm, fitColumnLabels } from '../js/form.js';
 import { setSpriteUrl } from '../js/icon.js';
 import { attachAccountMenu } from '../js/account-menu.js';
 import { attachCollapsible } from '../js/collapsible.js';
@@ -108,6 +108,9 @@ export function initSpecimens(doc, view) {
     // The column form stays a static layout specimen, so only its live fields get attached.
     for (const element of doc.querySelectorAll('#form .form--columns [data-field]')) {
         attachField(element, { document: doc });
+    }
+    for (const columns of doc.querySelectorAll('#form .form--columns')) {
+        fitColumnLabels(columns);
     }
     const form = doc.querySelector('#form form[data-form]');
     if (!form) {

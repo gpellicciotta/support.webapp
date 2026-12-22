@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.5.2-pre
+- Components: Made `.form--columns` labels wrap only between words, stacking a label above its control when a word does not fit.
 - Components: Added `.form--columns` to align field labels in a start column with each control's first text line.
 - Looks: Drew the bright look `icon-help` with its circle, as the neutral and warm looks do.
 - Docs: Normalized LICENSE.md to the shared MIT text and added THIRD-PARTY-NOTICES.md.

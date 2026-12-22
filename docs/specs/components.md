@@ -271,6 +271,8 @@ See the [gallery](../../src/demo/visual-style-gallery.html#badge) for all varian
 
 ### form
 Form. `attachForm` validates on blur and on submit, and sets `aria-busy` while sending.
+In a `.form--columns` form, `attachForm` also calls `fitColumnLabels`, which stacks a field whose label word does not fit the label column.
+Call `fitColumnLabels(form)` directly for a column form without `attachForm`.
 
 ```html
 <form class="form" data-form novalidate>

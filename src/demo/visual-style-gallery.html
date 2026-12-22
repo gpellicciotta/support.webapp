@@ -888,6 +888,12 @@
                         <option value="low">Low</option>
                     </select>
                 </div>
+                <div class="field" data-field>
+                    <label class="field__label" for="form-columns-roots">Project roots</label>
+                    <button class="field__help-toggle" type="button" aria-expanded="false" aria-controls="form-columns-roots-help" aria-label="Help for Project roots"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-help"/></svg></button>
+                    <p class="field__help" id="form-columns-roots-help" hidden>Folders the server scans for projects.</p>
+                    <input class="field__control" id="form-columns-roots" name="roots" value="~/projects" aria-describedby="form-columns-roots-help">
+                </div>
                 <div class="field">
                     <label class="field__label" for="form-columns-notes">Delivery notes and summary</label>
                     <textarea class="field__control" id="form-columns-notes" name="notes">Review open items before Friday.</textarea>

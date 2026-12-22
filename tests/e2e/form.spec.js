@@ -322,6 +322,71 @@ test('column form keeps help, hint, and error tight below the control under a ta
     expect(problems).toEqual([]);
 });
 
+/**
+ * Measure every column form label: words that break across lines or leave the label's content box, and where it sits.
+ * @param {import('@playwright/test').Locator} form the column form
+ * @returns {Promise<Array<{label: string, broken: string[], stacked: boolean, inColumn: boolean}>>} one entry per label
+ */
+function measureColumnLabels(form) {
+    return form.evaluate((root) => [...root.querySelectorAll(':scope > .field')].map((field) => {
+        const label = field.querySelector(':scope > .field__label');
+        const control = field.querySelector(':scope > :is(.field__control, .segmented, .field-group)');
+        const style = getComputedStyle(label);
+        const box = label.getBoundingClientRect();
+        const contentLeft = box.left + Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.paddingLeft);
+        const contentRight = box.right - Number.parseFloat(style.borderRightWidth) - Number.parseFloat(style.paddingRight);
+        const broken = [];
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            for (const match of text.data.matchAll(/\S+/gu)) {
+                const range = document.createRange();
+                range.setStart(text, match.index);
+                range.setEnd(text, match.index + match[0].length);
+                const rects = [...range.getClientRects()].filter((rect) => rect.width > 0);
+                const lines = new Set(rects.map((rect) => Math.round(rect.top)));
+                const outside = rects.some((rect) => rect.left < contentLeft - 0.5 || rect.right > contentRight + 0.5);
+                if (lines.size > 1 || outside) {
+                    broken.push(match[0]);
+                }
+            }
+        }
+        const controlBox = control.getBoundingClientRect();
+        return {
+            label: label.textContent.trim(),
+            broken,
+            stacked: box.bottom <= controlBox.top + 0.5,
+            inColumn: box.right <= controlBox.left + 0.5 && box.top < controlBox.bottom
+        };
+    }));
+}
+
+test('column form labels wrap only between words and stack when a word does not fit, at 320 to 390 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    const problems = await openGallery(page);
+    const form = page.locator('#form .form--columns');
+    // A long single-word label, as translations produce, added after load so the layout must react to new fields.
+    await form.evaluate((root) => {
+        const field = root.querySelector('.field:has(#form-columns-priority)').cloneNode(true);
+        field.querySelector('.field__label').textContent = 'Benachrichtigungseinstellungen';
+        field.querySelector('.field__label').htmlFor = 'form-columns-long';
+        field.querySelector('.field__control').id = 'form-columns-long';
+        root.querySelector('.field:has(#form-columns-notes)').before(field);
+    });
+    for (const width of [320, 360, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect.poll(async () => (await measureColumnLabels(form)).filter((row) => row.broken.length > 0),
+            `${width} px: no label word breaks or overflows`).toEqual([]);
+        const rows = await measureColumnLabels(form);
+        for (const row of rows) {
+            expect(row.stacked || row.inColumn, `${width} px: ${row.label} sits in the label column or above its control`).toBe(true);
+        }
+        expect(rows.find((row) => row.label === 'Benachrichtigungseinstellungen').stacked, `${width} px: the long word stacks`).toBe(true);
+        expect(rows.find((row) => row.label === 'Project roots').stacked, `${width} px: Project roots stacks only at 320 px`).toBe(width === 320);
+        expect(rows.find((row) => row.label === 'Priority').inColumn, `${width} px: short labels keep the column`).toBe(true);
+    }
+    expect(problems).toEqual([]);
+});
+
 test('form help toggle sits directly after its label text and column form shows open help', async ({ page }) => {
     const problems = await openGallery(page);
     const stackedField = page.locator('#form form[data-form] .field:has(> .field__help-toggle)');
