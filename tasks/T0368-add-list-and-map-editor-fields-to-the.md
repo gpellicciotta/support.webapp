@@ -63,3 +63,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Implement]**
   Reworked the wireframe at 45c4d3f for round 1 findings F1 to F12, rebased on main. Checks pass at 1280, 390 and 320 px in both themes.
 
+- [2026-12-22] **[Decide]**
+  Approve review.html round 2 entries W1 to W13 before implementation. W13 proposes a separate task for label-column labels breaking mid-word at 320 px.
+
