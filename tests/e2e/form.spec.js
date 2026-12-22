@@ -335,3 +335,28 @@ test('form help toggle sits directly after its label text and column form shows 
     await expect(page.locator('#form .form--columns #form-columns-title-help')).toBeVisible();
     expect(problems).toEqual([]);
 });
+
+test('column form help toggle collapses on click and previews its help on hover', async ({ page }) => {
+    const problems = await openGallery(page);
+    const field = page.locator('#form .form--columns .field[data-field]').first();
+    const toggle = field.locator('.field__help-toggle');
+    const help = field.locator('.field__help');
+    const preview = page.getByRole('tooltip').filter({ hasText: await help.textContent() });
+    await toggle.evaluate(button => button.scrollIntoView({ block: 'center' }));
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(help).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(help).toBeHidden();
+    await page.mouse.move(0, 0);
+    await toggle.hover();
+    await expect(preview).toBeVisible();
+    const [toggleBox, previewBox] = [await toggle.boundingBox(), await preview.boundingBox()];
+    expect(Math.abs((previewBox.x + previewBox.width / 2) - (toggleBox.x + toggleBox.width / 2)), 'preview centers on its toggle').toBeLessThanOrEqual(previewBox.width / 2);
+    expect(Math.min(Math.abs(previewBox.y - (toggleBox.y + toggleBox.height)), Math.abs(toggleBox.y - (previewBox.y + previewBox.height))), 'preview sits next to its toggle').toBeLessThanOrEqual(16);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(help).toBeVisible();
+    await expect(preview).toBeHidden();
+    expect(problems).toEqual([]);
+});

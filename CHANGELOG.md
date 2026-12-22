@@ -25,6 +25,7 @@ All notable changes to this project are documented here.
 - Tokens: Added `--width-sidebar-min`, `--width-sidebar-max`, `--width-side-panel-min`, and `--width-side-panel-max` to bound the resizable panes.
 - Docs: Added a shared [ui-wireframes.html](docs/design/ui-wireframes.html) page with one theme and start-state control, a screen index, and scoped screen scripts.
 - DevEx: Fixed the gallery button-alignment checks to cover both the stacked form and the column form.
+- Gallery: Attached the column form Title field, so its help toggle collapses on click and previews its help on hover.
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.

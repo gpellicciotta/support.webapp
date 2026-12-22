@@ -93,7 +93,7 @@ export function showTokenValues(doc, view) {
 }
 
 /**
- * Attach the live field and form specimens, and set the states that markup cannot express.
+ * Attach the live field, form, and column form field specimens, and set the states that markup cannot express.
  * The form fakes a unique-name check and a slow save, so its pending and busy states stay visible.
  * @param {Document} doc gallery document
  * @param {Window} view window whose timers the fake checks use
@@ -104,6 +104,10 @@ export function initSpecimens(doc, view) {
     }
     for (const element of doc.querySelectorAll('#field [data-field]')) {
         attachField(element, { document: doc, messages: { valueMissing: 'Enter a name.' } });
+    }
+    // The column form stays a static layout specimen, so only its live fields get attached.
+    for (const element of doc.querySelectorAll('#form .form--columns [data-field]')) {
+        attachField(element, { document: doc });
     }
     const form = doc.querySelector('#form form[data-form]');
     if (!form) {
