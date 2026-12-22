@@ -1,4 +1,91 @@
+## Walkthrough & Validation
+
+### Wireframe Round 2 (2026-12-22)
+The branch was rebased onto `2b80327` (T0376). The `#wf-table` screen of `docs/design/ui-wireframes.html` was rebuilt for round 1 findings WF-01 to WF-14.
+Screenshots: [review-wireframe-r2/](review-wireframe-r2/). Review page: [review.html](review.html).
+The app, gallery, guide and `table-state.js` are unchanged until the wireframe is approved.
+
+#### Failing Spec First
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js --project desktop-light --reporter=line`
+Exit code: 1, before the screen existed.
+
+```text
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#wf-table').locator('.toolbar[role="search"]')
+    Expected: visible
+[... 300 lines omitted ...]
+  13 failed
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:44:1 › composes the filter from the toolbar, a stacked field, and a clear button 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:74:1 › sorts a mid-table byte column descending first by keyboard, keeping missing values last 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:167:5 › shows cards with a Sort by select at 390 px 
+[... 10 lines omitted ...]
+```
+
+#### Passing Wireframe Checks
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js tests/e2e/ui-wireframes.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+[83/84] [mobile-dark] › tests/e2e/ui-wireframes.spec.js:59:9 › shows every screen in the dark theme over http
+[84/84] [mobile-dark] › tests/e2e/ui-wireframes.spec.js:122:1 › scopes the shared screen helpers to one section
+  26 skipped
+  58 passed (8.3s)
+```
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js`
+Exit code: 0.
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+```
+
+Command: `npx eslint tests/e2e/ui-wireframes-table.spec.js tests/unit/ui-wireframes.test.js`
+Exit code: 0, no output.
+
+#### Screenshot Pass
+A Playwright script captured the screen from `file://` at 1280, 390 and 320 px, light and dark.
+It also captured sorted, focused, hovered, filtered, no-match, no-data, client-paged, server-paged and 200% text states.
+
+```text
+default-1280-light scrollWidth 1280 errors 0
+default-390-light scrollWidth 390 errors 0
+default-320-light scrollWidth 320 errors 0
+no-match-390-dark scrollWidth 390 errors 0
+server-pages-390-dark scrollWidth 390 errors 0
+hover-status-1280-light scrollWidth 1280 errors 0
+text-200-640-light scrollWidth 640 errors 0
+text-200-1280-light scrollWidth 1280 errors 0
+[... 17 more lines, all with errors 0 and no page overflow ...]
+```
+
+The screen has no menus, popovers or tooltips, so none needed placement checks.
+
+#### Full Check
+Command: `python scripts/bootstrap-dev-environment.py`, which ends with `python scripts/devops.py check`.
+Exit code: 1. Markdown lint, ESLint, Ruff and 2759 Vitest tests passed.
+The only failures are in `button-alignment.spec.js`, from main's second gallery form (`97810f0`). T0373 tracks them; this branch changes no `src/` file.
+
+```text
+All 29 markdown files passed linting.
+ Test Files  66 passed (66)
+      Tests  2759 passed (2759)
+  8 failed
+    [desktop-light] › tests/e2e/button-alignment.spec.js:142:1 › form and card buttons flow to the end edge 
+    [desktop-light] › tests/e2e/button-alignment.spec.js:179:1 › separate bordered controls and containers in the gallery never touch borders 
+[... 6 lines omitted: the same two checks in desktop-dark, mobile-light and mobile-dark ...]
+  86 skipped
+  1262 passed (4.9m)
+**[ERROR]** Finished devops check in 305.0s with status: failed
+```
+
+### Wireframe Round 1 (2026-12-22)
+A preview script checked the first proposal at 390 and 1280 px in both themes.
+
+```text
 390 light passed
 390 dark passed
 1280 light passed
 1280 dark passed
+```
