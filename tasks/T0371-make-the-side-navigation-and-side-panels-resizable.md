@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1376.9, input: 138, output: 55661, cache_read: 8427456, cache_write: 170934}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-22T14:03:04Z"
 ---
 # T0371: Make the side navigation and side panels resizable, remembering each width per browser
 
@@ -66,4 +69,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Files touched: 9.
   - Lines touched: 164.
   - Reopenings: 0.
+
+- [2026-12-22] **[Review]**
+  Round 1 requested (mode: agent).
 
