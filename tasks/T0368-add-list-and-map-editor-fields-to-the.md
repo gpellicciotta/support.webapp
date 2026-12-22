@@ -90,3 +90,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Round 4 review deferred: rebase onto T0376's shared wireframe page first, then request review once on the merged page.
 
+- [2026-12-22] **[Implement]**
+  Rebased onto main with T0376 and moved the round 4 screen into the shared page's #wf-list-map section (ed0b998); skeleton unit 14/14, e2e 32/32, preview.cjs all six passes. devops check fails only in button-alignment.spec.js, which predates this branch; queued T0377.
+
