@@ -1,17 +1,19 @@
 ## Walkthrough & Validation
-The round 3 wireframe is verified at commit `195e035`.
-Implementation waits for approval of [review.html](review.html), entries N1 to N15 and L1.
+The round 4 wireframe is verified at commit `eb23a1b`.
+Implementation waits for approval of [review.html](review.html), entries P1 to P11 and L1.
 
-### Wireframe check, round 3
+### Wireframe check, round 4
 Command, run from the task worktree: `node {{companion-dir}}/preview.cjs`.
 It runs at 1280, 390, and 320 px, in light and dark, and checks:
 - empty, read-only, and filled starts, with no page overflow and no editor spill, also in nowrap table cells;
+- no overlapping parts in table rows, cards, and editor rows; it fails on the round 4 card height bug;
+- phone table cards: no sideways frame scroll and every control inside the frame below 600 px;
+- divided narrow map rows, with each remove ending above the next row;
 - key select and value text fit, except label-column inputs at 320 px, the known limit L1 that T0375 covers;
-- read-only row end insets, label alignment at 1280 px, `aria-describedby`, and help toggles;
-- remove hover grounds, one change per edit, and no change from typing in an add input;
-- `get()` without `error` when valid, duplicates by `keyOf`, origin validation, and Escape after an add;
-- agent aliases and case variants, unknown keys, plan's limit grammar on ten specs, and stored key order;
-- server row errors, Save focusing the first invalid row, `FormData` hidden inputs, and the modernize form.
+- read-only insets, label alignment, `aria-describedby`, help toggles, scoped screen scripts, and inset focus glow;
+- one change per edit, no change from add-input typing or Escape, and `get()` without `error` when valid;
+- aliases in default models, model suggestions, unknown keys, plan's grammar on twelve specs, and key order;
+- server row errors, the banner for errors without a row, Save focus, `FormData`, and re-addable stored choices.
 
 Exit code: 0.
 
@@ -47,5 +49,5 @@ Command: `.venv/bin/python -m pytest -q tests/test_markdown_links.py`.
 Exit code: 0.
 
 ```text
-3 passed in 0.39s
+3 passed in 0.77s
 ```

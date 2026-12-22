@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../work/T0368-add-list-and-map-editor-fields-to-the/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed, sunken, and set apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-sprite { display: none; }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+            font-size: var(--text-sm);
+        }
+        .wireframe-screen {
+            max-inline-size: 56rem;
+            margin-inline: auto;
+            padding: var(--space-4);
+        }
+        .wireframe-screen > :is(.form, .table__frame) { margin-block: var(--space-4); }
+        .wireframe-value {
+            margin: 0;
+            padding: var(--space-3);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* Plan's settings table cell rules, copied so the editors are shown where plan puts them. */
+        .wireframe-table :is(th, td) {
+            white-space: nowrap;
+            vertical-align: baseline;
+        }
+        /* In a table cell the editors need a minimum width, since their text wraps anywhere; the Context select keeps its own width. */
+        .wireframe-table .wireframe-value-cell { inline-size: 100%; }
+        .wireframe-table .wireframe-value-cell > :is(.list-field, .map-field) { min-inline-size: var(--width-text-min); }
+        .wireframe-table td:nth-child(3) > .field__control { inline-size: auto; }
+
+        /*
+         * Proposed list field: one row per item in the order added, then an add row ending in Add.
+         * Item text wraps anywhere, so long paths and origins never widen the page, even in a nowrap table cell.
+         * Rows start their text where a control's text starts, so a column label stays level with the first row.
+         */
+        .list-field,
+        .map-field {
+            container-type: inline-size;
+            display: grid;
+            gap: var(--space-2);
+            min-inline-size: 0;
+            white-space: normal;
+        }
+        .list-field__items {
+            display: grid;
+            gap: var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .list-field__items:empty { display: none; }
+        .list-field__item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1);
+            min-inline-size: 0;
+            min-block-size: var(--target-min);
+            padding-inline: var(--field-text-inset);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+        }
+        .list-field__item:has(> .icon-button) { padding-inline-end: 0; }
+        /* The row is sunken, so hover raises the remove button to the surface, as the removable chip does. */
+        .list-field__item > .icon-button:is(:hover, .is-hover) { background-color: var(--color-surface); }
+        .list-field__item > .icon-button:is(:active, .is-active) { background-color: var(--color-surface-active); }
+        .list-field__text,
+        .map-field__key-text {
+            flex: 1;
+            min-inline-size: 0;
+            padding-block: calc(var(--space-2) + var(--border-width));
+            overflow-wrap: anywhere;
+        }
+        .list-field__empty,
+        .map-field__empty {
+            margin: 0;
+            padding-block: calc(var(--space-2) + var(--border-width));
+            padding-inline: var(--field-text-inset);
+            color: var(--color-text-muted);
+        }
+        .list-field__add {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+        }
+        .list-field__add > .field__control { flex: 1; min-inline-size: 0; }
+        @container (inline-size < 20rem) {
+            .list-field__add { flex-direction: column; align-items: flex-end; }
+            .list-field__add > .field__control { align-self: stretch; }
+        }
+
+        /*
+         * Proposed map field: one row per key, with a key select, a value input, a remove button, and note and error lines.
+         * Rows share their column widths; below 30rem of field width, the key and remove share a line and the value takes the next.
+         * Notes and errors follow the value in the markup, and remove ends the row, so the narrowest layout keeps that order.
+         */
+        .map-field { gap: var(--space-3); }
+        .map-field__rows {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr) auto;
+            gap: var(--space-3) var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .map-field--read-only .map-field__rows { grid-template-columns: max-content minmax(0, 1fr); }
+        .map-field__rows:empty { display: none; }
+        .map-field__row {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: subgrid;
+            row-gap: var(--space-1);
+            align-items: start;
+        }
+        .map-field__row > .map-field__key { grid-column: 1; grid-row: 1; }
+        .map-field__row > .map-field__value { grid-column: 2; grid-row: 1; }
+        .map-field__row > .icon-button { grid-column: 3; grid-row: 1; }
+        .map-field__row > :is(.field__hint, .field__error) { grid-column: 1 / -1; padding-inline: var(--field-text-inset); }
+        .map-field__key-text { padding-inline: var(--field-text-inset); }
+        .map-field > .button,
+        .list-field__add > .button { justify-self: end; }
+        @container (inline-size < 30rem) {
+            .map-field__rows { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-4); }
+            .map-field--read-only .map-field__rows { grid-template-columns: minmax(0, 1fr); }
+            .map-field__row { row-gap: var(--space-2); }
+            .map-field__row > .icon-button { grid-column: 2; grid-row: 1; }
+            .map-field__row > .map-field__value { grid-column: 1 / -1; grid-row: 2; }
+        }
+        /* Below 16rem, a key such as claude-code no longer fits beside remove, so every part takes its own line. */
+        @container (inline-size < 16rem) {
+            .map-field__rows,
+            .map-field--read-only .map-field__rows { grid-template-columns: minmax(0, 1fr); }
+            .map-field__row > * { grid-column: 1; }
+            .map-field__row > :is(.map-field__key, .map-field__value, .icon-button) { grid-row: auto; }
+            .map-field__row > .icon-button { justify-self: end; }
+        }
+
+        /* The label column holds the new editors in its control column, as it does for field groups. */
+        .form--columns .field > :is(.list-field, .map-field) { grid-row: 1; }
+    </style>
+</head>
+<body>
+    <svg class="wireframe-sprite" aria-hidden="true" focusable="false">
+        <symbol id="wf-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="wf-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="wf-icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></symbol>
+        <symbol id="wf-icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+    </svg>
+    <nav class="wireframe-controls" aria-label="Wireframe controls">
+        <span>Wireframe · example data only</span>
+        <label>Theme
+            <select id="wireframe-theme"><option>light</option><option>dark</option></select>
+        </label>
+        <label>Start
+            <select id="wireframe-start"><option value="filled">filled</option><option value="empty">empty</option><option value="readonly">read-only</option></select>
+        </label>
+        <span>Harness, standing in for the app's Actions menu:</span>
+        <button class="button button--secondary" type="reset" form="editors-form">Discard</button>
+        <button class="button button--secondary" type="submit" form="editors-form">Save</button>
+        <button class="button button--secondary" type="button" id="wireframe-server-error">Server rejects codex</button>
+    </nav>
+
+    <main id="list-and-map-editors" class="wireframe-screen">
+        <h1>Server and work settings</h1>
+        <p>List and map editor fields, promoted from the modernize.server profile view, commit <code>ba7a8ae9</code>.
+            The settings, agent names and aliases follow plan's configuration; paths, origins, programs and <code>old-agent</code> are examples.</p>
+
+        <h2 id="editors-form-title">In plan's settings, as a label-column form</h2>
+        <form class="form form--columns" id="editors-form" aria-labelledby="editors-form-title" novalidate></form>
+
+        <h2 id="editors-table-title">In plan's settings table</h2>
+        <div class="table__frame wireframe-table" role="region" aria-labelledby="editors-table-title" tabindex="0">
+            <table class="table" aria-labelledby="editors-table-title">
+                <thead>
+                    <tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Context</th><th scope="col">Help</th></tr>
+                </thead>
+                <tbody id="editors-table-body"></tbody>
+            </table>
+        </div>
+
+        <h2 id="modernize-form-title">In the modernize.server profile form</h2>
+        <form class="form" id="modernize-form" aria-labelledby="modernize-form-title" novalidate></form>
+
+        <h2>Emitted values</h2>
+        <pre class="wireframe-value" id="wireframe-value" aria-live="polite"></pre>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const theme = document.querySelector('#wireframe-theme');
+        const start = document.querySelector('#wireframe-start');
+        theme.value = params.get('theme') === 'dark' ? 'dark' : 'light';
+        start.value = ['empty', 'readonly'].includes(params.get('start')) ? params.get('start') : 'filled';
+        document.documentElement.dataset.theme = theme.value;
+        theme.onchange = () => {
+            document.documentElement.dataset.theme = theme.value;
+        };
+        start.onchange = () => {
+            params.set('start', start.value);
+            location.search = params.toString();
+        };
+        const readOnly = start.value === 'readonly';
+        const empty = start.value === 'empty';
+
+        function icon(name) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'icon');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.setAttribute('focusable', 'false');
+            const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+            use.setAttribute('href', '#wf-icon-' + name);
+            svg.append(use);
+            return svg;
+        }
+
+        function el(tag, attributes, ...children) {
+            const node = document.createElement(tag);
+            for (const [name, value] of Object.entries(attributes || {})) {
+                if (value === true) {
+                    node.setAttribute(name, '');
+                }
+                else if (value !== false && value !== null && value !== undefined) {
+                    node.setAttribute(name, String(value));
+                }
+            }
+            node.append(...children.flat());
+            return node;
+        }
+
+        function showError(line, control, message) {
+            line.replaceChildren(...(message ? [icon('alert'), message] : []));
+            line.hidden = !message;
+            if (!control) {
+                return;
+            }
+            if (message) {
+                control.setAttribute('aria-invalid', 'true');
+            }
+            else {
+                control.removeAttribute('aria-invalid');
+            }
+        }
+
+        // Escape restores the value a text control had when it took focus, as the forms rule asks.
+        function restoreOnEscape(input, onRestore) {
+            let onFocus = input.value;
+            input.addEventListener('focus', () => {
+                onFocus = input.value;
+            });
+            input.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && input.value !== onFocus) {
+                    event.preventDefault();
+                    input.value = onFocus;
+                    onRestore();
+                }
+            });
+            return () => {
+                onFocus = input.value;
+            };
+        }
+
+        // The editor reports one change per edit: inner add-row and key-select events stop at the editor.
+        function contain(node, ...controls) {
+            for (const type of ['input', 'change']) {
+                node.addEventListener(type, event => {
+                    if (controls.some(control => control === event.target || control.contains?.(event.target))) {
+                        event.stopPropagation();
+                    }
+                });
+            }
+        }
+
+        function addButton(label) {
+            return el('button', { class: 'button button--secondary', type: 'button', 'aria-label': label }, icon('plus'), 'Add');
+        }
+
+        function editorShell(className, options, ...children) {
+            const hidden = options.name ? el('input', { type: 'hidden', name: options.name }) : null;
+            const node = el('div', {
+                class: className, role: 'group', 'aria-labelledby': options.labelledBy, 'aria-describedby': options.describedBy
+            }, ...children, hidden ? [hidden] : []);
+            return { node, hidden };
+        }
+
+        /*
+         * Prototype of createListField: returns { node, get, set, report }.
+         * get() returns { value: string[] }, plus error only while the add input holds text.
+         * keyOf(item) decides duplicates; the default compares exactly. choices swaps the input for a select.
+         */
+        function createListField(options) {
+            const id = options.id;
+            const keyOf = options.keyOf || (item => item);
+            let items = [];
+            const list = el('ul', { class: 'list-field__items', 'aria-label': options.itemsLabel });
+            const emptyLine = el('p', { class: 'list-field__empty' }, options.empty);
+            const input = options.choices
+                ? el('select', { class: 'field__control', id: id + '-add', 'aria-label': 'New ' + options.itemName, 'aria-describedby': id + '-add-error' })
+                : el('input', {
+                    class: 'field__control', id: id + '-add', autocomplete: 'off', spellcheck: 'false',
+                    placeholder: options.placeholder, 'aria-label': 'New ' + options.itemName, 'aria-describedby': id + '-add-error'
+                });
+            const add = addButton('Add ' + options.itemName);
+            const addError = el('p', { class: 'field__error', id: id + '-add-error', hidden: true });
+            const addRow = el('div', { class: 'list-field__add' }, input, add);
+            const { node, hidden } = editorShell('list-field', options, list, emptyLine, readOnly ? [] : [addRow, addError]);
+            contain(node, addRow);
+            const pending = () => input.value.trim();
+            let rebase = () => {};
+
+            function render(focusIndex) {
+                list.replaceChildren(...items.map((item, index) => {
+                    const remove = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Remove ' + item }, icon('close'));
+                    remove.onclick = () => {
+                        items = items.filter((_, at) => at !== index);
+                        render(Math.min(index, items.length - 1));
+                        changed();
+                    };
+                    return el('li', { class: 'list-field__item' }, el('span', { class: 'list-field__text' }, item), readOnly ? [] : remove);
+                }));
+                emptyLine.hidden = items.length > 0;
+                if (options.choices) {
+                    const free = options.choices.filter(choice => !items.some(item => keyOf(item) === keyOf(choice)));
+                    input.replaceChildren(new Option(options.placeholder, ''), ...free.map(choice => new Option(choice, choice)));
+                    input.disabled = !free.length;
+                }
+                add.disabled = !pending();
+                if (hidden) {
+                    hidden.value = JSON.stringify(items);
+                }
+                if (focusIndex !== undefined) {
+                    (list.querySelectorAll('.icon-button')[focusIndex] || input).focus();
+                }
+            }
+
+            function changed() {
+                node.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            function addItem() {
+                const item = pending();
+                if (!item) {
+                    return;
+                }
+                const problem = items.some(other => keyOf(other) === keyOf(item)) ? '“' + item + '” is already in the list.'
+                    : options.validate ? options.validate(item) : '';
+                showError(addError, input, problem);
+                if (problem) {
+                    return;
+                }
+                items = [...items, item];
+                input.value = '';
+                rebase();
+                render();
+                input.focus();
+                changed();
+            }
+
+            input.addEventListener(options.choices ? 'change' : 'input', () => {
+                add.disabled = !pending();
+                showError(addError, input, '');
+            });
+            if (!options.choices) {
+                input.addEventListener('keydown', event => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        addItem();
+                    }
+                });
+                rebase = restoreOnEscape(input, () => {
+                    add.disabled = !pending();
+                    showError(addError, input, '');
+                });
+            }
+            add.onclick = addItem;
+            const pendingError = () => 'Add or clear the new ' + options.itemName + '.';
+
+            return {
+                node,
+                get: () => (pending() ? { value: [...items], error: pendingError() } : { value: [...items] }),
+                set: value => {
+                    items = Array.isArray(value) ? value.map(String) : [];
+                    render();
+                },
+                report: () => {
+                    showError(addError, input, pending() ? pendingError() : '');
+                    return pending() ? input : null;
+                }
+            };
+        }
+
+        /*
+         * Prototype of createMapField: returns { node, get, set, report, setError }.
+         * get() returns { value: object }, plus error only while a row is invalid.
+         * keyOf(key) names the key a stored spelling means; rows keep their stored spelling until their key changes.
+         * Rows the user has not touched are not validated in the browser; setError(key, message) shows a server error.
+         */
+        function createMapField(options) {
+            const id = options.id;
+            const keyOf = options.keyOf || (key => key);
+            let rows = [];
+            let storedOrder = [];
+            const list = el('ul', { class: 'map-field__rows', 'aria-label': options.rowsLabel });
+            const emptyLine = el('p', { class: 'map-field__empty' }, options.empty);
+            const add = addButton('Add ' + options.keyName);
+            const { node, hidden } = editorShell('map-field' + (readOnly ? ' map-field--read-only' : ''), options,
+                list, emptyLine, readOnly ? [] : add);
+
+            function problem(row) {
+                const canonical = keyOf(row.key);
+                if (rows.some(other => other !== row && rows.indexOf(other) < rows.indexOf(row) && keyOf(other.key) === canonical)) {
+                    return 'Another row already sets ' + canonical + '.';
+                }
+                if (row.touched) {
+                    if (!row.value.trim()) {
+                        return 'Enter ' + options.valueName + ' for ' + canonical + '.';
+                    }
+                    const refused = options.validate ? options.validate(row.value.trim()) : '';
+                    if (refused) {
+                        return refused;
+                    }
+                }
+                return row.serverError || '';
+            }
+
+            function note(row) {
+                const canonical = keyOf(row.key);
+                if (!options.keys.includes(canonical)) {
+                    return options.unknownNote(row.key, readOnly);
+                }
+                if (canonical === row.key) {
+                    return '';
+                }
+                return canonical.toLowerCase() === row.key.toLowerCase() ? 'Stored as ' + row.key + '.' : 'Stored as ' + row.key + ', a name of ' + canonical + '.';
+            }
+
+            function changed() {
+                if (hidden) {
+                    hidden.value = JSON.stringify(read().value);
+                }
+                node.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            function render(focus) {
+                list.replaceChildren(...rows.map((row, index) => {
+                    const errorId = id + '-row-' + index + '-error';
+                    const noteId = id + '-row-' + index + '-note';
+                    const canonical = keyOf(row.key);
+                    const error = el('p', { class: 'field__error', id: errorId, hidden: true });
+                    const noteText = note(row);
+                    const noteLine = noteText ? el('p', { class: 'field__hint', id: noteId }, noteText) : [];
+                    let key;
+                    if (readOnly) {
+                        key = el('span', { class: 'map-field__key map-field__key-text' }, canonical);
+                    }
+                    else {
+                        key = el('select', { class: 'field__control map-field__key', 'aria-label': options.keyLabel + ' ' + (index + 1) });
+                        const taken = rows.filter(other => other !== row).map(other => keyOf(other.key));
+                        const choices = options.keys.filter(choice => choice === canonical || !taken.includes(choice));
+                        if (!options.keys.includes(canonical)) {
+                            choices.unshift(row.key);
+                        }
+                        for (const choice of choices) {
+                            key.append(new Option(choice, choice, false, choice === canonical || choice === row.key));
+                        }
+                        contain(key, key);
+                        key.addEventListener('change', () => {
+                            row.key = key.value;
+                            row.serverError = '';
+                            render({ index, part: '.map-field__key' });
+                            changed();
+                        });
+                    }
+                    const value = el('input', {
+                        class: 'field__control map-field__value', autocomplete: 'off', spellcheck: 'false', readonly: readOnly,
+                        placeholder: options.placeholder, 'aria-label': options.valueLabel + ' for ' + canonical,
+                        'aria-describedby': noteText ? noteId + ' ' + errorId : errorId
+                    });
+                    value.value = row.value;
+                    value.addEventListener('input', () => {
+                        row.value = value.value;
+                        row.touched = true;
+                        row.serverError = '';
+                        if (!error.hidden) {
+                            showError(error, value, problem(row));
+                        }
+                        if (hidden) {
+                            hidden.value = JSON.stringify(read().value);
+                        }
+                    });
+                    value.addEventListener('change', () => showError(error, value, problem(row)));
+                    restoreOnEscape(value, () => {
+                        row.value = value.value;
+                        showError(error, value, '');
+                        changed();
+                    });
+                    if (row.shown || row.serverError || problem(row).startsWith('Another row')) {
+                        showError(error, value, problem(row));
+                    }
+                    const remove = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Remove ' + canonical }, icon('close'));
+                    remove.onclick = () => {
+                        rows = rows.filter(other => other !== row);
+                        render(rows.length ? { index: Math.min(index, rows.length - 1), part: '.icon-button' } : { add: true });
+                        changed();
+                    };
+                    return el('li', { class: 'map-field__row' }, key, value, noteLine, error, readOnly ? [] : remove);
+                }));
+                emptyLine.hidden = rows.length > 0;
+                const used = rows.map(row => keyOf(row.key));
+                add.disabled = options.keys.every(key => used.includes(key));
+                if (hidden) {
+                    hidden.value = JSON.stringify(read().value);
+                }
+                if (focus) {
+                    const target = focus.add ? add : list.children[focus.index]?.querySelector(focus.part);
+                    target?.focus();
+                }
+            }
+
+            function read() {
+                const position = row => {
+                    const at = storedOrder.indexOf(keyOf(row.key));
+                    return at < 0 ? Infinity : at;
+                };
+                const ordered = [...rows].sort((a, b) => position(a) - position(b) || rows.indexOf(a) - rows.indexOf(b));
+                const invalid = rows.find(row => problem(row));
+                const value = Object.fromEntries(ordered.map(row => [row.key, row.value.trim()]));
+                return invalid ? { value, error: problem(invalid) } : { value };
+            }
+
+            add.onclick = () => {
+                const used = rows.map(row => keyOf(row.key));
+                const free = options.keys.find(key => !used.includes(key));
+                if (free) {
+                    rows = [...rows, { key: free, value: options.defaultValue ? options.defaultValue(free) : '', touched: true }];
+                    render({ index: rows.length - 1, part: '.map-field__key' });
+                    changed();
+                }
+            };
+
+            return {
+                node,
+                get: read,
+                set: value => {
+                    const entries = Object.entries(value && typeof value === 'object' ? value : {});
+                    storedOrder = entries.map(([key]) => keyOf(key));
+                    rows = entries.map(([key, text]) => ({ key, value: String(text), touched: false }));
+                    render();
+                },
+                report: () => {
+                    rows.forEach(row => {
+                        row.shown = true;
+                    });
+                    render();
+                    return list.querySelector('[aria-invalid="true"]');
+                },
+                setError: (key, message) => {
+                    const row = rows.find(other => keyOf(other.key) === keyOf(key));
+                    if (row) {
+                        row.serverError = message;
+                        render();
+                    }
+                    return list.querySelector('[aria-invalid="true"]');
+                }
+            };
+        }
+
+        // Plan's agents and the aliases plan resolves, in any case.
+        const AGENTS = ['claude-code', 'antigravity', 'codex', 'copilot'];
+        const AGENT_ALIASES = { claude: 'claude-code', 'claude-code': 'claude-code', antigravity: 'antigravity', agy: 'antigravity', gemini: 'antigravity', codex: 'codex', copilot: 'copilot' };
+        const agentOf = name => AGENT_ALIASES[name.trim().toLowerCase()] || name;
+
+        // The browser copy of plan's parse_quota_limits: bare percents or <window>=<percent> items, separated by commas.
+        const WINDOW_ALIASES = { block: '5h', week: '7d', weekly: '7d', day: '1d', daily: '1d' };
+        const UNIT_MINUTES = { m: 1, h: 60, d: 1440, w: 10080 };
+        function percentProblem(raw, window) {
+            const text = raw.trim();
+            const where = window ? ' for window ' + window : '';
+            if (!text) {
+                return 'Enter a percent' + where + '.';
+            }
+            const number = text.endsWith('%') ? text.slice(0, -1).trim() : text;
+            if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(number) || Number(number) < 0 || Number(number) > 100) {
+                return 'Use a percent from 0 to 100' + where + ', such as 80% or 0.8.';
+            }
+            return '';
+        }
+        function limitProblem(spec) {
+            const windows = new Set();
+            let bare = false;
+            for (const item of spec.split(',')) {
+                const at = item.indexOf('=');
+                if (at < 0) {
+                    if (bare) {
+                        return 'Give at most one percent without a window.';
+                    }
+                    bare = true;
+                    const refused = percentProblem(item, '');
+                    if (refused) {
+                        return refused;
+                    }
+                    continue;
+                }
+                const key = item.slice(0, at).trim();
+                if (!key) {
+                    return 'Name a window before “=”, such as 5h or week.';
+                }
+                const text = key.toLowerCase();
+                const match = /^(\d+(?:\.\d+)?)([mhdw])$/.exec(WINDOW_ALIASES[text] || text);
+                const minutes = match ? Math.round(Number(match[1]) * UNIT_MINUTES[match[2]]) : 0;
+                if (minutes <= 0) {
+                    return 'Unknown window ' + key + '; use 5h, 7d, block or week.';
+                }
+                if (windows.has(minutes)) {
+                    return 'Window ' + key + ' is repeated.';
+                }
+                windows.add(minutes);
+                const refused = percentProblem(item.slice(at + 1), key);
+                if (refused) {
+                    return refused;
+                }
+            }
+            return '';
+        }
+
+        function defaultJavaName(cobolName) {
+            if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(cobolName)) {
+                return cobolName;
+            }
+            const parts = cobolName.split(/[^A-Za-z0-9_$]+/).filter(Boolean);
+            return parts.map(part => part[0].toUpperCase() + part.slice(1).toLowerCase()).join('') || 'Name';
+        }
+
+        const PLAN_SETTINGS = [
+            {
+                key: 'server-project-roots', kind: 'list', label: 'Project roots', itemName: 'project root', placeholder: 'Add a directory…',
+                empty: 'No roots; any directory is accepted.', help: 'Directories under which new projects may be registered.',
+                hint: 'Paths compare exactly, so Test-Data and test-data are two roots.',
+                value: ['/srv/example-team/repositories/modernization-reference-software-options/checkouts', '/srv/example-team/tools']
+            },
+            {
+                key: 'server-embed-origins', kind: 'list', label: 'Embed origins', itemName: 'origin', placeholder: 'https://example.com',
+                keyOf: item => item.toLowerCase(), empty: 'No origins may embed the pages.', help: 'Origins allowed to show plan pages in a frame.',
+                hint: 'Origins compare without case.',
+                validate: item => (/^https?:\/\/[^/?#\s]+$/i.test(item) ? '' : 'Enter an origin such as https://example.com, without a path.'),
+                value: ['https://intranet.example.com:8443']
+            },
+            {
+                key: 'work-agent-max-usage', kind: 'map', label: 'Agent usage limits', keyName: 'agent', keyLabel: 'Agent', valueLabel: 'Usage limit',
+                valueName: 'a usage limit', placeholder: '80% or 5h=90%,week=80%', empty: 'No agent limits; work-max-usage applies.',
+                help: 'Quota usage limits per agent that override work-max-usage.',
+                hint: 'A percent, windows such as 5h=90%,week=80%, or both. Agent names and aliases match without case.',
+                validate: limitProblem,
+                value: { gemini: 'week=80%', Codex: '100%', 'old-agent': '90%' }
+            },
+            {
+                key: 'work-agent-default-models', kind: 'map', label: 'Agent default models', keyName: 'agent', keyLabel: 'Agent', valueLabel: 'Model',
+                valueName: 'a model', placeholder: 'Model identifier', empty: 'No default models; each agent picks its own.',
+                help: 'Default model identifiers per agent.', hint: 'One model per agent.',
+                value: { 'claude-code': 'claude-sonnet-4-5', codex: 'gpt-5' }
+            }
+        ];
+        const MODERNIZE_SETTINGS = [
+            {
+                key: 'source-copybook-libraries', kind: 'list', label: 'Copybook libraries', itemName: 'copybook library', placeholder: 'Choose a folder…',
+                choices: ['copybooks', 'copybooks/shared', 'legacy/copy'], empty: 'None', help: 'Folders searched for copybooks, in order.',
+                hint: 'Folders found by the analysis.', value: ['copybooks']
+            },
+            {
+                key: 'naming-programs', kind: 'map', label: 'Program names', keyName: 'program', keyLabel: 'Program', valueLabel: 'Java name',
+                valueName: 'a Java name', placeholder: 'JavaName', empty: 'None', keys: ['CUST-MAINT', 'PAYROLL-RUN', 'ORDER-ENTRY'],
+                defaultValue: defaultJavaName, help: 'Java class names for COBOL programs.',
+                hint: 'Add fills in a Java name from the program name.',
+                validate: text => (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(text) ? '' : 'Use a Java name: letters, digits, _ or $, not starting with a digit.'),
+                value: { 'CUST-MAINT': 'CustMaint' }
+            }
+        ];
+
+        function build(setting, labelledBy, describedBy, prefix) {
+            const common = {
+                id: prefix + setting.key, name: setting.key, labelledBy, describedBy, empty: setting.empty,
+                placeholder: setting.placeholder, validate: setting.validate
+            };
+            const field = setting.kind === 'list'
+                ? createListField({ ...common, itemName: setting.itemName, itemsLabel: setting.label, keyOf: setting.keyOf, choices: setting.choices })
+                : createMapField({
+                    ...common, keys: setting.keys || AGENTS, keyOf: setting.keys ? undefined : agentOf, keyName: setting.keyName,
+                    keyLabel: setting.keyLabel, valueLabel: setting.valueLabel, valueName: setting.valueName, rowsLabel: setting.label,
+                    defaultValue: setting.defaultValue,
+                    unknownNote: (key, locked) => key + ' is not a configured agent; plan keeps its value' + (locked ? '.' : ' until you remove it.')
+                });
+            field.set(empty ? (setting.kind === 'list' ? [] : {}) : setting.value);
+            return field;
+        }
+
+        const fields = [];
+        let formChanges = 0;
+        function fillForm(form, settings, group) {
+            form.addEventListener('change', () => {
+                formChanges += 1;
+                showValue();
+            });
+            for (const setting of settings) {
+                const prefix = group + '-';
+                const labelId = prefix + setting.key + '-label';
+                const helpId = prefix + setting.key + '-help';
+                const hintId = prefix + setting.key + '-hint';
+                const editor = build(setting, labelId, hintId + ' ' + helpId, prefix);
+                const toggle = el('button', { class: 'field__help-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': helpId, 'aria-label': 'Help for ' + setting.label }, icon('help'));
+                const help = el('p', { class: 'field__help', id: helpId, hidden: true }, setting.help);
+                toggle.onclick = () => {
+                    help.hidden = !help.hidden;
+                    toggle.setAttribute('aria-expanded', String(!help.hidden));
+                };
+                form.append(el('div', { class: 'field' },
+                    el('span', { class: 'field__label', id: labelId }, setting.label), toggle, help, editor.node,
+                    el('p', { class: 'field__hint', id: hintId }, setting.hint)));
+                fields.push({ group, setting, editor, initial: JSON.stringify(editor.get().value) });
+            }
+        }
+        const form = document.querySelector('#editors-form');
+        fillForm(form, PLAN_SETTINGS, 'form');
+        fillForm(document.querySelector('#modernize-form'), MODERNIZE_SETTINGS, 'modernize');
+        for (const button of document.querySelectorAll('[form="editors-form"]')) {
+            button.disabled = readOnly;
+        }
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            const invalid = fields.filter(field => field.group === 'form').map(({ editor }) => editor.report()).find(Boolean);
+            invalid?.focus();
+            showValue();
+        });
+        form.addEventListener('reset', event => {
+            event.preventDefault();
+            location.reload();
+        });
+        const serverError = document.querySelector('#wireframe-server-error');
+        serverError.disabled = readOnly;
+        serverError.onclick = () => {
+            const usage = fields.find(field => field.group === 'form' && field.setting.key === 'work-agent-max-usage').editor;
+            usage.setError('codex', 'The server refused this limit for codex.')?.focus();
+            showValue();
+        };
+
+        const body = document.querySelector('#editors-table-body');
+        const tableFields = [];
+        for (const setting of PLAN_SETTINGS) {
+            const nameId = 'table-' + setting.key + '-name';
+            const helpRowId = 'table-' + setting.key + '-help';
+            const editor = build(setting, nameId, helpRowId, 'table-');
+            const helpButton = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Help for ' + setting.key, 'aria-expanded': 'false', 'aria-controls': helpRowId }, icon('help'));
+            const helpRow = el('tr', { id: helpRowId, hidden: true }, el('td', { colspan: 4 }, setting.help + ' ' + setting.hint));
+            helpButton.onclick = () => {
+                helpRow.hidden = !helpRow.hidden;
+                helpButton.setAttribute('aria-expanded', String(!helpRow.hidden));
+            };
+            const context = el('select', { class: 'field__control', 'aria-label': setting.key + ' context', disabled: readOnly },
+                ['project', 'user', 'default'].map(scope => el('option', {}, scope)));
+            body.append(el('tr', {},
+                el('td', {}, el('code', { id: nameId }, setting.key)),
+                el('td', { class: 'wireframe-value-cell' }, editor.node),
+                el('td', {}, context),
+                el('td', {}, helpButton)), helpRow);
+            tableFields.push({ setting, editor });
+        }
+        // The harness panel listens in the capture phase, so it also sees events the editors keep from the form.
+        document.addEventListener('input', () => setTimeout(showValue), true);
+        document.addEventListener('change', () => setTimeout(showValue), true);
+
+        function showValue() {
+            const lines = ['form change events: ' + formChanges];
+            for (const { group, setting, editor, initial } of fields) {
+                const read = editor.get();
+                lines.push(group + ' ' + setting.key + ': ' + JSON.stringify({ ...read, edited: JSON.stringify(read.value) !== initial }));
+            }
+            for (const { setting, editor } of tableFields) {
+                lines.push('table ' + setting.key + ': ' + JSON.stringify(editor.get()));
+            }
+            lines.push('form data: ' + JSON.stringify(Object.fromEntries(new FormData(form))));
+            document.querySelector('#wireframe-value').textContent = lines.join('\n');
+        }
+        showValue();
+    </script>
+</body>
+</html>

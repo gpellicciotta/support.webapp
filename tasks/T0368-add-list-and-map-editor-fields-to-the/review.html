@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0368 · List and map editor fields · Design approval, round 3</title>
+<title>T0368 · List and map editor fields · Design approval, round 4</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
     .panes { position: sticky; top: 0; z-index: 1; display: flex; gap: 1rem; overflow-x: auto; padding-block: .5rem; background: #fff; border-bottom: 1px solid #c8ced6; }
     .panes h3 { margin: .25rem 0; font-size: 1rem; }
-    iframe { border: 1px solid #8a94a0; background: #fff; height: 52vh; }
+    .pane { overflow: hidden; border: 1px solid #8a94a0; }
+    iframe { display: block; border: 0; background: #fff; transform-origin: 0 0; }
     .entry { border: 1px solid #c8ced6; border-radius: 6px; padding: .75rem 1rem; margin-block: .75rem; }
     .entry { scroll-margin-top: var(--panes-height, 60vh); }
     .entry[aria-current="true"] { outline: 3px solid #2f6fe4; }
@@ -23,9 +24,9 @@
 </style>
 </head>
 <body>
-<h1>T0368 · List and map editor fields · Design approval, round 3</h1>
-<p>Left: the round 2 wireframe you rejected. Right: the round 3 wireframe, live, in plan's label-column form, plan's settings table, and the modernize.server profile form.
-Each entry answers one finding of <a href="review-findings-wireframe-r2.md">round 2</a>. The panes stay in view while you step through the entries.</p>
+<h1>T0368 · List and map editor fields · Design approval, round 4</h1>
+<p>Left: the round 3 wireframe you rejected. Right: the round 4 wireframe, live, in plan's label-column form, plan's settings table, and the modernize.server profile form.
+Each entry answers one finding of <a href="review-findings-wireframe-r3.md">round 3</a>. The panes stay in view, and scale down to fit side by side at 1280 px.</p>
 <header>
     <label>Width <select id="width"><option>390</option><option>320</option><option>1280</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
@@ -33,68 +34,56 @@ Each entry answers one finding of <a href="review-findings-wireframe-r2.md">roun
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 2 wireframe</h3><iframe id="before" title="Round 2 wireframe"></iframe></div>
-    <div><h3>Round 3 wireframe</h3><iframe id="after" title="Round 3 wireframe"></iframe></div>
+    <div><h3>Round 3 wireframe</h3><div class="pane"><iframe id="before" title="Round 3 wireframe"></iframe></div></div>
+    <div><h3>Round 4 wireframe</h3><div class="pane"><iframe id="after" title="Round 4 wireframe"></iframe></div></div>
 </section>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0368-review-r3.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0368-review-r4.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0368-add-list-and-map-editor-fields-to-the/';
 const ENTRIES = [
-    { id: 'N1', severity: 'major', title: 'get() omits error when valid',
-      observed: 'get() always returned an error key, which modernize edited() reads as invalid.',
-      proposed: 'get() returns { value } when valid and { value, error } only while invalid, as the source controls do. The value panel shows no error key on valid fields.' },
-    { id: 'N2', severity: 'major', title: 'Editors set white-space: normal',
-      observed: 'Plan’s table cells are nowrap, so long list items overflowed again.',
-      proposed: 'Both editors set white-space: normal. The table example copies plan’s nowrap and baseline cell rule, and the check runs inside it.' },
-    { id: 'N3', severity: 'major', title: 'keyOf canonicalizes agent aliases',
-      observed: 'gemini and Codex showed as unknown, and a second row could set the same agent.',
-      proposed: 'keyOf(key) names the key a stored spelling means; plan passes its alias table, matched without case. The select shows the agent, a note says “Stored as gemini, a name of antigravity.”, and the stored spelling is kept until the key changes. keyOf replaces ignoreCase in both fields.' },
-    { id: 'N4', severity: 'major', title: 'Stacked values take the full row',
-      observed: 'Stacked value inputs shared their line with remove and clipped values.',
-      proposed: 'Below 30rem, key and remove share line 1 and the value takes line 2. Below 16rem, key, value, notes and remove each take a line, remove at the end. The check now measures value text too.' },
-    { id: 'N5', severity: 'major', title: 'Plan’s limit grammar and server row errors',
-      observed: 'The example validator refused limits plan accepts and accepted ones it rejects.',
-      proposed: 'The example validator is a browser copy of parse_quota_limits: bare percents, 0.8 fractions, window aliases, any case, spaces, one default, no repeats. Untouched stored rows are not validated in the browser. setError(key, message) puts a server error on its row; the harness button shows it.' },
-    { id: 'N6', severity: 'minor', title: 'attachForm: not joined, named hidden input',
-      observed: 'attachForm would find the add input or key select as the field control.',
-      proposed: 'The editors do not join attachForm in this task; plan and modernize read get() themselves. A name option adds a hidden input holding the JSON value, so FormData carries it; the panel shows it.' },
-    { id: 'N7', severity: 'minor', title: 'defaultValue(key) and the choices variant',
-      observed: 'Modernize names rows need a default value, and the choices list was not drawn.',
-      proposed: 'The modernize form shows Program names, whose Add fills defaultJavaName(key), and Copybook libraries, a choices list with a select and Add.' },
-    { id: 'N8', severity: 'minor', title: 'Both Add buttons end their row',
-      observed: 'The list Add sat at the right and the map Add at the left.',
-      proposed: 'Both Add buttons align to the field end, as the UI guidelines ask; the narrow list add row puts Add under its input at the end.' },
-    { id: 'N9', severity: 'minor', title: 'Groups are described by hint and help',
-      observed: 'role="group" editors had no aria-describedby.',
-      proposed: 'Each group names its hint and help ids; table editors name their help row.' },
-    { id: 'N10', severity: 'minor', title: 'One change per edit',
-      observed: 'Typing in an add input, and key changes, raised extra form events.',
-      proposed: 'Add-row and key-select events stop at the editor; the editor dispatches one change per add, remove or key change. Value inputs bubble their own input and change.' },
-    { id: 'N11', severity: 'minor', title: 'Remove hover differs from its sunken row',
-      observed: 'In the light theme, hover painted the same ground as the row.',
-      proposed: 'Hover raises the remove button to the surface, and pressing uses the active ground, as the removable chip does.' },
-    { id: 'N12', severity: 'minor', title: 'Save and Discard are harness only',
-      observed: 'The form showed visible Save and Discard buttons.',
-      proposed: 'Save, Discard and Server rejects codex sit in the dashed harness bar, standing in for the app’s Actions menu.' },
-    { id: 'N13', severity: 'nit', title: 'Read-only edges and notes',
-      observed: 'Read-only text touched row ends, values ended short, and the note said “until you remove it”.',
-      proposed: 'Read-only rows keep their end inset, read-only maps drop the remove column, and the note ends at “plan keeps its value.”' },
-    { id: 'N14', severity: 'nit', title: 'Task records agree',
-      observed: 'Size, declared files, form.css and the Decide step disagreed.',
-      proposed: 'The spec counts modified files only, drops form.css, and puts the label-column rule in the editor stylesheets. The Decide step names round 3. T0375 queues W13.' },
-    { id: 'N15', severity: 'nit', title: 'Sticky review panes',
-      observed: 'Stepping entries scrolled the panes away.',
-      proposed: 'Both panes stay at the top of this page while the entries scroll.' },
+    { id: 'P1', severity: 'major', title: 'Plan’s settings show as cards on phones',
+      observed: 'On phones the table was 639 px wide, hiding remove, Add, Context and Help off-frame.',
+      proposed: 'Below 36rem of frame width, each setting is a card: name, full-width editor, then Context and Help on one line. The check asserts the frame never scrolls sideways and every control stays inside it, and that no card parts overlap.' },
+    { id: 'P2', severity: 'minor', title: 'Narrow map rows are divided',
+      observed: 'Below 16rem the remove button floated between rows.',
+      proposed: 'Below 16rem, a divider and one spacing step separate rows, so remove ends inside its own row. The check asserts each remove ends above the next row.' },
+    { id: 'P3', severity: 'minor', title: 'Alias examples moved to default models',
+      observed: 'Plan canonicalizes usage-limit keys, and /api/agents returns no aliases.',
+      proposed: 'Usage limits store canonical keys; default models keep gemini and Codex as stored. The key set adds dummy. Each agent’s models are offered as value suggestions. Plan needs aliases in /api/agents; that plan task waits for your go-ahead, since it changes a sibling repository.' },
+    { id: 'P4', severity: 'minor', title: 'Removed stored choices can be added back',
+      observed: 'A stored item outside the choices disappeared from the select once removed.',
+      proposed: 'Stored items join the choices, as modernize’s chipPicker does; the example stores old/removed-folder.' },
+    { id: 'P5', severity: 'minor', title: 'Screen scripts in their own scope',
+      observed: 'The four wireframes’ top-level names would clash on one page.',
+      proposed: 'One page script owns the theme and start controls and publishes the start on the root element. Each screen script runs in its own function scope; the check asserts no names leak.' },
+    { id: 'P6', severity: 'nit', title: 'Unmatched server errors go to the banner',
+      observed: 'setError on a key without a row dropped the message.',
+      proposed: 'setError returns null when no row matches; plan’s adapter then shows the message in the view’s danger banner. The harness button shows it.' },
+    { id: 'P7', severity: 'nit', title: 'Escape raises no change without a net edit',
+      observed: 'Typing, then Escape, raised a form change.',
+      proposed: 'Escape dispatches change only when the restored value differs from the last committed one.' },
+    { id: 'P8', severity: 'nit', title: 'Grammar rounds half to even',
+      observed: '0.5m=80% differed, and plan accepts nan.',
+      proposed: 'The browser copy rounds window minutes half to even, as Python does. Plan accepting nan is a plan bug; that plan task waits for your go-ahead.' },
+    { id: 'P9', severity: 'nit', title: 'Inset focus glow for row-end remove',
+      observed: 'The focus ring painted past the sunken row.',
+      proposed: 'The remove button at a row end uses --focus-glow-inset and an inset outline.' },
+    { id: 'P10', severity: 'nit', title: 'Declared files complete',
+      observed: 'src/contract.json and docs/index.md were missing.',
+      proposed: 'The spec declares both and counts 7 modified files.' },
+    { id: 'P11', severity: 'nit', title: 'Panes fit at 1280 px',
+      observed: 'Both 1280 px panes needed sideways scrolling.',
+      proposed: 'Panes scale down to fit side by side.' },
     { id: 'L1', severity: 'minor', title: 'Known limit: label-column inputs at 320 px',
-      observed: 'At 320 px the label column leaves 130 px of input text, so claude-sonnet-4-5 scrolls inside its input, as any long text input there does.',
-      proposed: 'T0375 stacks label-column labels below a container width. The table and stacked forms fit the value at 320 px.' }
+      observed: 'At 320 px the label column leaves 130 px of input text, so claude-sonnet-4-5 scrolls inside its input.',
+      proposed: 'Unchanged; T0375 stacks label-column labels below a container width. Phone cards now give table editors the full card width.' }
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0368-review-r3') || '{}');
+const store = JSON.parse(localStorage.getItem('T0368-review-r4') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -129,8 +118,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0368-review-r3', JSON.stringify(store));
-    const lines = ['# T0368 review decisions, round 3', ''];
+    localStorage.setItem('T0368-review-r4', JSON.stringify(store));
+    const lines = ['# T0368 review decisions, round 4', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': **' + saved.choice + '**' + (saved.note ? ' — ' + saved.note.replace(/\s+/g, ' ') : ''));
@@ -158,10 +147,25 @@ document.addEventListener('keydown', event => {
 const [width, theme, start] = ['#width', '#theme', '#start'].map(id => document.querySelector(id));
 const before = document.querySelector('#before');
 const after = document.querySelector('#after');
+// Each pane shows the chosen width, scaled down when two panes would not fit side by side.
+function fit() {
+    const panes = document.querySelector('.panes');
+    const room = (panes.clientWidth - 16) / 2 - 2;
+    const scale = Math.min(1, room / Number(width.value));
+    const height = Math.round(window.innerHeight * 0.52);
+    for (const frame of [before, after]) {
+        frame.width = width.value;
+        frame.style.height = Math.round(height / scale) + 'px';
+        frame.style.transform = 'scale(' + scale + ')';
+        frame.parentElement.style.width = Math.floor(Number(width.value) * scale) + 'px';
+        frame.parentElement.style.height = height + 'px';
+    }
+}
+window.addEventListener('resize', fit);
 function show() {
-    before.width = after.width = width.value;
+    fit();
     const oldStart = start.value;
-    before.src = 'wireframe-r2.html?theme=' + theme.value + '&start=' + oldStart + '#list-and-map-editors';
+    before.src = 'wireframe-r3.html?theme=' + theme.value + '&start=' + oldStart + '#list-and-map-editors';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#list-and-map-editors';
 }
 width.onchange = theme.onchange = start.onchange = show;

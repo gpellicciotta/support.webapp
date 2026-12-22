@@ -2,8 +2,8 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#list-and-map-editors).
-Rounds 1 and 2 were rejected; see [round 1](review-findings-wireframe-r1.md) and [round 2](review-findings-wireframe-r2.md).
-The round 3 decisions awaiting approval are in [review.html](review.html), entries N1 to N15 and L1.
+Rounds 1 to 3 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), and [round 3](review-findings-wireframe-r3.md).
+The round 4 decisions awaiting approval are in [review.html](review.html), entries P1 to P11 and L1.
 The consumers are plan `views/config.js` and modernize.server `views/profile.js`.
 
 ### Proposed Behavior
@@ -15,6 +15,7 @@ The consumers are plan `views/config.js` and modernize.server `views/profile.js`
 - List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
 - List field: `Add` is disabled while blank; a duplicate, or an item `validate(item)` refuses, shows an error line.
 - List field: `choices` swaps the input for a select of unused choices, still added with `Add`.
+- List field: stored items outside `choices` join them, so a removed stored item can be added back.
 - `keyOf(item)` decides duplicates and replaces `ignoreCase`; the default compares exactly.
 - Map field: one row per entry with a key select, a value input, note and error lines, and a remove icon button last.
 - Map field: `keyOf(key)` names the key a stored spelling means, such as plan's agent aliases in any case.
@@ -25,12 +26,16 @@ The consumers are plan `views/config.js` and modernize.server `views/profile.js`
 - Map field: `Add` sits at the field end, appends the first unused key, prefills `defaultValue(key)`, and focuses the select.
 - Map field: `Add` is disabled when every key has a row.
 - Map field: rows the user touched are validated with `validate(value)`; untouched stored rows are left to the server.
-- Map field: `setError(key, message)` shows a server error on that key's row and returns its control.
+- Map field: `setError(key, message)` shows a server error on that key's row and returns its control, or `null` without a row.
+- Map field: `suggest(key)` offers value suggestions in a datalist, such as each agent's reported models.
 - Map field: below 30rem of field width, key and remove share a line and the value takes the next.
 - Map field: below 16rem, key, value, notes, errors, and remove each take a line, remove at the end.
+- Map field: below 16rem, a divider and one spacing step separate rows, so remove ends inside its own row.
 - `readOnly` hides Add, remove, and the add input; read-only maps drop the remove column and keep row end insets.
 - Both fields show an app-worded muted empty line, aligned with control text, while empty.
 - Escape restores a value input or add input to its value on focus; an add resets that value.
+- Escape dispatches `change` only when the restored value differs from the last committed value.
+- A remove button at a sunken row's end uses `--focus-glow-inset`, so its glow stays inside the row.
 - `get()` returns `{ value }` when valid and `{ value, error }` only while invalid, as modernize's controls expect.
 - `report()` shows every row error and returns the first invalid control.
 - Map values keep stored key order, with new keys after them, so re-adding a removed key reads as unedited.
@@ -39,7 +44,12 @@ The consumers are plan `views/config.js` and modernize.server `views/profile.js`
 - The editors do not join `attachForm` in this task; apps read `get()`, as plan and modernize do.
 - The `.form--columns` placement rule lives in the editor stylesheets; `form.css` stays unchanged.
 - In a table cell, the consumer gives the editor `min-inline-size: var(--width-text-min)`.
-- Plan's adapter sends `get().value`, refuses Save while `error` is set, maps server errors with `setError`, and compares JSON text.
+- On phones, a consumer's settings table shows each row as a card: name, full-width editor, then Context and Help.
+- The cards reset the `.table` cell `block-size`, which a block cell would otherwise keep as a fixed height.
+- Plan's adapter sends `get().value`, refuses Save while `error` is set, and compares JSON text.
+- Plan's adapter puts server errors on rows with `setError`, and errors without a row in the view's danger banner.
+- Plan's adapter needs agent aliases from `/api/agents` before it can pass `keyOf`; that plan change awaits approval.
+- The browser copy of plan's limit grammar rounds window minutes half to even, as Python does.
 - Known limit: at 320 px a label-column field leaves 130 px of input text; T0375 stacks labels below a container width.
 
 ### Declared Files
@@ -52,15 +62,17 @@ The consumers are plan `views/config.js` and modernize.server `views/profile.js`
 - src/demo/gallery.js
 - docs/specs/visual-style-guide.md
 - docs/specs/components.md
+- src/contract.json
+- docs/index.md
 - docs/design/ui-wireframes.html
 - tests/unit/list-field.test.js (new)
 - tests/unit/map-field.test.js (new)
 - tests/e2e/list-field.spec.js (new)
 
-Size estimate: 5 files, 350 lines
+Size estimate: 7 files, 380 lines
 
 The estimate counts modified files only; new files, such as the modules, stylesheets, and tests, are not counted.
-The counted files are `style.css`, the gallery page, `gallery.js`, `visual-style-guide.md`, and `components.md`.
+The counted files are `style.css`, the gallery page, `gallery.js`, `visual-style-guide.md`, `components.md`, `contract.json`, and `docs/index.md`.
 
 ### Tests
 - Unit: list add, blank refusal, duplicate refusal, remove keeps order, empty line toggles, `get` and `set` round-trip arrays.

@@ -18,6 +18,21 @@ async function assertNoOverflow(page, width, label) {
     assert.deepEqual(spill, [], label + ': editor content spills');
 }
 
+// Fails when two cells of one table row, or two parts of one editor row, overlap.
+async function assertNoOverlap(page, label) {
+    const overlaps = await page.evaluate(() => {
+        const hit = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+        // Table rows compare what their cells hold, since content can spill out of a fixed-height cell.
+        const cells = [...document.querySelectorAll('#editors-table-body > tr')].map(row => [...row.querySelectorAll(':scope > td > *')]);
+        const rows = [...document.querySelectorAll('.map-field__row, .list-field__item, .list-field__add')].map(row => [...row.children]);
+        const groups = [...cells, ...rows].map(parts => parts.filter(node => node.getClientRects().length && !node.matches('datalist, input[type=hidden]')));
+        return groups.flatMap(parts => parts.flatMap((part, at) => parts.slice(at + 1)
+            .filter(other => hit(part.getBoundingClientRect(), other.getBoundingClientRect()))
+            .map(other => (part.className || part.tagName) + ' / ' + (other.className || other.tagName))));
+    });
+    assert.deepEqual(overlaps, [], label + ': parts overlap');
+}
+
 // Fails when the text of a key select or a value input is wider than the space inside it.
 // At 320 px the label column leaves label-column value inputs 130 px of text, as for any text input there; W13 and T0375 cover it.
 async function assertTextFits(page, label, width) {
@@ -72,6 +87,7 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.deepEqual(await read(page, 'server-project-roots'), { value: [], edited: false });
                 assert.deepEqual(await read(page, 'work-agent-max-usage'), { value: {}, edited: false });
                 await assertNoOverflow(page, width, label + ' empty');
+                await assertNoOverlap(page, label + ' empty');
                 await page.screenshot({ path: path.join(shots, `wireframe-empty-${width}-${theme}.png`), fullPage: true });
 
                 // Read-only start: no edit controls, text clear of row ends, map values ending with list rows.
@@ -89,16 +105,23 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.ok(edges.gap >= 12, label + ': read-only text touches its row end, gap ' + edges.gap);
                 assert.ok(Math.abs(edges.rowEnd - edges.valueEnd) <= 0.5, label + ': read-only value ends at ' + edges.valueEnd + ', rows at ' + edges.rowEnd);
                 await assertNoOverflow(page, width, label + ' read-only');
+                await assertNoOverlap(page, label + ' read-only');
                 await page.screenshot({ path: path.join(shots, `wireframe-readonly-${width}-${theme}.png`), fullPage: true });
 
                 // Filled start.
                 await page.goto(url(theme, 'filled'));
                 assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
                 await assertNoOverflow(page, width, label + ' filled');
+                await assertNoOverlap(page, label + ' filled');
                 await assertTextFits(page, label + ' filled', width);
 
-                // The table copies plan's nowrap cells, and the editors still wrap.
-                assert.equal(await page.locator('.wireframe-table td').first().evaluate(node => getComputedStyle(node).whiteSpace), 'nowrap');
+                // Each screen script keeps its names in its own scope.
+                assert.ok(await page.evaluate(() => ['theme', 'start', 'params', 'body', 'fields'].every(name => !(name in window))), label + ': names leak');
+
+                // The table copies plan's nowrap cells on wide frames, and the editors still wrap.
+                if (width === 1280) {
+                    assert.equal(await page.locator('.wireframe-table td').first().evaluate(node => getComputedStyle(node).whiteSpace), 'nowrap');
+                }
                 assert.equal(await page.locator('.wireframe-table .list-field__text').first().evaluate(node => getComputedStyle(node).whiteSpace), 'normal');
 
                 // Groups are described by their hint and help.
@@ -164,16 +187,32 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.ok(await form.getByText('Enter an origin such as https://example.com, without a path.').isVisible());
                 await origins.fill('');
 
-                // Map: aliases and case variants resolve to their agent; unknown keys keep their option.
+                // Map: unknown keys keep their option; each select lists its own key and the unused ones.
                 const limits = form.getByRole('group', { name: 'Agent usage limits' });
                 const modelsGroup = form.getByRole('group', { name: 'Agent default models' });
-                assert.equal(await limits.getByRole('combobox', { name: 'Agent 1' }).inputValue(), 'antigravity');
-                assert.ok(await form.getByText('Stored as gemini, a name of antigravity.').isVisible());
-                assert.equal(await limits.getByRole('combobox', { name: 'Agent 2' }).inputValue(), 'codex');
-                assert.deepEqual(await limits.getByRole('combobox', { name: 'Agent 2' }).locator('option').allInnerTexts(), ['claude-code', 'codex', 'copilot']);
+                assert.deepEqual(await limits.getByRole('combobox', { name: 'Agent 2' }).locator('option').allInnerTexts(), ['claude-code', 'codex', 'copilot', 'dummy']);
                 assert.ok(await form.getByText('old-agent is not a configured agent; plan keeps its value until you remove it.').isVisible());
-                assert.deepEqual(await limits.getByRole('combobox', { name: 'Agent 3' }).locator('option').allInnerTexts(), ['old-agent', 'claude-code', 'copilot']);
-                assert.deepEqual(await read(page, 'work-agent-max-usage'), { value: { gemini: 'week=80%', Codex: '100%', 'old-agent': '90%' }, edited: false });
+                assert.deepEqual(await limits.getByRole('combobox', { name: 'Agent 3' }).locator('option').allInnerTexts(), ['old-agent', 'claude-code', 'copilot', 'dummy']);
+                assert.deepEqual(await read(page, 'work-agent-max-usage'), { value: { antigravity: 'week=80%', codex: '100%', 'old-agent': '90%' }, edited: false });
+
+                // Map: aliases and case variants resolve to their agent in default models, which keeps stored spellings.
+                assert.equal(await modelsGroup.getByRole('combobox', { name: 'Agent 2' }).inputValue(), 'antigravity');
+                assert.ok(await modelsGroup.getByText('Stored as gemini, a name of antigravity.').isVisible());
+                assert.equal(await modelsGroup.getByRole('combobox', { name: 'Agent 3' }).inputValue(), 'codex');
+                assert.ok(await modelsGroup.getByText('Stored as Codex.').isVisible());
+                assert.deepEqual(await modelsGroup.locator('datalist').first().locator('option').evaluateAll(nodes => nodes.map(node => node.value)),
+                    ['claude-sonnet-4-5', 'claude-opus-4-1']);
+
+                // Map: below 16rem, rows are divided, and each remove button ends inside its own row.
+                const narrow = await limits.evaluate(group => {
+                    const rows = [...group.querySelectorAll('.map-field__row')];
+                    return { width: group.getBoundingClientRect().width, divided: rows.slice(1).every(row => parseFloat(getComputedStyle(row).borderBlockStartWidth) > 0),
+                        contained: rows.every((row, at) => !rows[at + 1] || row.querySelector('.icon-button').getBoundingClientRect().bottom <= rows[at + 1].getBoundingClientRect().top) };
+                });
+                assert.ok(narrow.contained, label + ': remove leaves its row');
+                if (narrow.width < 256) {
+                    assert.ok(narrow.divided, label + ': narrow rows have no dividers');
+                }
 
                 // Map: one change per remove, add and key change; new rows are validated with plan's grammar.
                 before = await changes(page);
@@ -187,7 +226,7 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.equal((await read(page, 'work-agent-max-usage')).error, 'Enter a usage limit for codex.');
                 const codex = limits.getByRole('textbox', { name: 'Usage limit for codex' });
                 for (const [text, accepted] of [['80', true], ['0.8', true], ['week=80%, 90%', true], ['1.5d=80%', true], ['Week=80%', true], ['5h = 90%', true],
-                    ['foo=80%', false], ['101%', false], ['eighty', false], ['5h=90%,5h=80%', false]]) {
+                    ['foo=80%', false], ['101%', false], ['eighty', false], ['5h=90%,5h=80%', false], ['0.5m=80%', false], ['1.5m=80%', true]]) {
                     await codex.fill(text);
                     await codex.blur();
                     assert.equal('error' in (await read(page, 'work-agent-max-usage')), !accepted, label + ': limit ' + text);
@@ -195,15 +234,16 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 await codex.fill('100%');
                 await codex.blur();
                 const usage = await read(page, 'work-agent-max-usage');
-                assert.deepEqual(Object.keys(usage.value), ['gemini', 'codex', 'old-agent']);
-                assert.equal('error' in usage, false);
+                assert.deepEqual(usage, { value: { antigravity: 'week=80%', codex: '100%', 'old-agent': '90%' }, edited: false });
 
-                // Escape restores a value; a server error lands on its row and takes focus.
+                // Escape restores a value without a form change; a server error lands on its row and takes focus.
                 const antigravity = limits.getByRole('textbox', { name: 'Usage limit for antigravity' });
+                before = await changes(page);
                 await antigravity.focus();
                 await antigravity.fill('50%');
                 await antigravity.press('Escape');
                 assert.equal(await antigravity.inputValue(), 'week=80%');
+                assert.equal(await changes(page), before, label + ': Escape raised a change');
                 await page.getByRole('button', { name: 'Server rejects codex' }).click();
                 assert.ok(await form.getByText('The server refused this limit for codex.').isVisible());
                 assert.ok(await codex.evaluate(node => node === document.activeElement));
@@ -211,34 +251,62 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 const afterServer = await read(page, 'work-agent-max-usage');
                 assert.equal('error' in afterServer, false, label + ': ' + JSON.stringify(afterServer));
 
-                // Save reports a blank new row and focuses it; Add disables when every agent has a row.
+                // A server error without a matching row shows in the view banner.
+                await page.getByRole('button', { name: 'Server error without a row' }).click();
+                assert.ok(await page.getByRole('alert').filter({ hasText: "Invalid work_agent_max_usage entry for 'copilot': empty quota limit" }).isVisible());
+                await assertNoOverflow(page, width, label + ' banner');
+
+                // Save reports blank new rows and focuses the first; Add disables when every agent has a row.
                 const models = modelsGroup.getByRole('button', { name: 'Add agent' });
                 await models.click();
                 await models.click();
                 assert.ok(await models.isDisabled());
                 await page.getByRole('button', { name: 'Save' }).click();
                 assert.ok(await page.evaluate(() => document.activeElement.getAttribute('aria-invalid') === 'true'));
-                assert.ok(await form.getByText('Enter a model for antigravity.').isVisible());
+                assert.ok(await form.getByText('Enter a model for copilot.').isVisible());
 
                 // Form data carries each editor's JSON value through its hidden input.
                 const data = await lineOf(page, 'form data');
-                assert.deepEqual(JSON.parse(data['work-agent-default-models']), { 'claude-code': 'claude-sonnet-4-5', codex: 'gpt-5', antigravity: '', copilot: '' });
+                assert.deepEqual(JSON.parse(data['work-agent-default-models']), { 'claude-code': 'claude-sonnet-4-5', gemini: 'gemini-2.5-pro', Codex: 'gpt-5', copilot: '', dummy: '' });
+
+                // List: the end remove button keeps its focus glow inside its row.
+                const glow = await form.locator('.list-field__item .icon-button').first().evaluate(node => {
+                    node.classList.add('is-focus');
+                    const shadow = getComputedStyle(node).boxShadow;
+                    node.classList.remove('is-focus');
+                    return shadow;
+                });
+                assert.ok(glow.includes('inset'), label + ': remove focus glow is not inset');
 
                 // Modernize: a choices list and a map whose Add fills a default value.
                 const modernize = page.locator('#modernize-form');
                 await modernize.getByRole('combobox', { name: 'New copybook library' }).selectOption('copybooks/shared');
                 await modernize.getByRole('button', { name: 'Add copybook library' }).click();
-                assert.deepEqual((await lineOf(page, 'modernize source-copybook-libraries')).value, ['copybooks', 'copybooks/shared']);
+                assert.deepEqual((await lineOf(page, 'modernize source-copybook-libraries')).value, ['copybooks', 'old/removed-folder', 'copybooks/shared']);
+                await modernize.getByRole('button', { name: 'Remove old/removed-folder' }).click();
+                assert.ok((await modernize.getByRole('combobox', { name: 'New copybook library' }).locator('option').allInnerTexts()).includes('old/removed-folder'));
                 await modernize.getByRole('button', { name: 'Add program' }).click();
                 assert.deepEqual(await lineOf(page, 'modernize naming-programs'), { value: { 'CUST-MAINT': 'CustMaint', 'PAYROLL-RUN': 'PayrollRun' }, edited: true });
 
                 await assertNoOverflow(page, width, label + ' edited');
+                await assertNoOverlap(page, label + ' edited');
                 await assertTextFits(page, label + ' edited', width);
                 await page.screenshot({ path: path.join(shots, `wireframe-filled-${width}-${theme}.png`), fullPage: true });
 
-                // Table: the frame stays inside the page and help rows open.
+                // Table: the frame stays inside the page; on phones it shows cards, so nothing scrolls inside it.
                 const frame = await page.locator('.wireframe-table').boundingBox();
                 assert.ok(frame.x + frame.width <= width + 0.5, label + ': table frame wider than the page');
+                if (width < 600) {
+                    const scroll = await page.locator('.wireframe-table').evaluate(node => [node.scrollWidth, node.clientWidth]);
+                    assert.ok(scroll[0] <= scroll[1], label + ': table frame scrolls sideways ' + scroll);
+                    const outside = await page.locator('.wireframe-table').evaluate(node => {
+                        const box = node.getBoundingClientRect();
+                        return [...node.querySelectorAll('button, select, input:not([type=hidden])')]
+                            .filter(control => control.getClientRects().length && (control.getBoundingClientRect().right > box.right + 0.5 || control.getBoundingClientRect().left < box.left - 0.5))
+                            .map(control => control.getAttribute('aria-label') || control.textContent);
+                    });
+                    assert.deepEqual(outside, [], label + ': table controls outside the frame');
+                }
                 await page.getByRole('button', { name: 'Help for work-agent-max-usage' }).click();
                 assert.ok(await page.locator('#table-work-agent-max-usage-help').isVisible());
 
