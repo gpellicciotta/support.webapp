@@ -14,7 +14,21 @@ protocol: standard
 # T0376: Add a shared ui-wireframes.html skeleton with scoped screen scripts and one theme control, so T0367 to T0370 merge cleanly
 
 ## Goals
-Add a shared ui-wireframes.html skeleton with scoped screen scripts and one theme control, so T0367 to T0370 merge cleanly.
+Give `docs/design/ui-wireframes.html` one shared page that T0367, T0368, T0369 and T0370 each add a screen section to, without merge or run-time clashes.
+
+## Source
+Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all four branches add the file as new (add/add conflicts in every pair). Their scripts also declare the same top-level `const theme`, `params` and `body`, which throws a SyntaxError once merged. They reuse `id="wireframe-theme"`, `#wf-log`, `.wf-bar` and `.wf-log`.
+
+## Requirements
+- Create `docs/design/ui-wireframes.html` on `main` with: a header, one shared theme (light/dark) and start-state control, a screen index, and an empty section per screen (`#wf-table`, `#wf-list-map`, `#wf-actions-menu`, `#wf-steady-refresh`).
+- Shared helpers live once; each screen's script runs inside its own scope (an IIFE or a module) and only touches its own section.
+- Prefix each screen's ids and classes with its section name; document the convention at the top of the file.
+- Link it from `docs/index.md` and add one CHANGELOG line, so the four tasks only edit their own section.
+- Keep it a static file that works from `file://` and over http.
+
+## Verification
+- Opening the page shows every section, in both themes, with no console errors.
+- A unit or browser test asserts each section exists and that no two scripts declare the same top-level name.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0376.
