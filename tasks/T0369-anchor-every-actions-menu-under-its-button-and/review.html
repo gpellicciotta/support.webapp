@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0369 · Anchored Actions menus and Download actions · Design approval</title>
+<title>T0369 · Anchored Actions menus and Download actions · Design approval, round 3</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,24 +24,23 @@
 </style>
 </head>
 <body>
-<h1>T0369 · Anchored Actions menus and Download actions · Design approval, round 2</h1>
-<p>Round 2 answers the round 1 findings F1 to F8 in <a href="review-findings-wireframe-r1.md">review-findings-wireframe-r1.md</a>.
-Left: the current toolbar shell demo with its ⋯ menu open, captured by <code>before.cjs</code>, since its modules need a server.
-Right: the proposed wireframe, live: plan's session log under the Actions-menu rule.
-Open the project switcher, the ⋯ Actions menu, and the last row's ⋯ menu; switch Realm and Download in the wireframe controls.
-The anchoring is promoted from the modernize.server Actions menu at commit <code>4bf44532</code>, which attaches it with <code>align: 'end'</code>.</p>
+<h1>T0369 · Anchored Actions menus and Download actions · Design approval, round 3</h1>
+<p>Round 3 answers the round 2 findings N1 to N14 in <a href="review-findings-wireframe-r2.md">review-findings-wireframe-r2.md</a>, and follows plan#T0934 as the Note asks.
+Left: the round 2 wireframe, live. Right: the round 3 screen in the shared page, live.
+In the right pane, switch Place, Realm and Downloads, and open the switcher, the ⋯ Actions menu, a row's ⋯ menu, and the account menu.
+The anchoring is promoted from the modernize.server Actions menu at commit <code>4bf44532</code>.</p>
 <header>
     <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Current library demo (<code>src/demo/shell-toolbar.html</code>)</h3><img id="before" alt="Current toolbar demo with its menu open"></div>
-    <div><h3>Proposed wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
+    <div><h3>Round 2 wireframe</h3><iframe id="before" title="Round 2 wireframe"></iframe></div>
+    <div><h3>Round 3 wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
 </section>
 
 <h2>Screenshots</h2>
-<p>Taken by <code>preview.cjs</code>: Actions menu, project switcher, pending and failed downloads, reader realm, and the bottom row menu.</p>
+<p>Taken by <code>preview.cjs</code> with a menu or toast showing: switcher, Sessions, bottom row, reader, log page, pending, failed, and task tab.</p>
 <div class="shots" id="shots"></div>
 
 <h2>Entries</h2>
@@ -51,39 +50,45 @@ The anchoring is promoted from the modernize.server Actions menu at commit <code
 <script>
 const root = '../../work/T0369-anchor-every-actions-menu-under-its-button-and/';
 const ENTRIES = [
-    { id: 'W1', severity: 'major', title: 'Actions-menu rule (F1)',
-      observed: 'The Human Decision of 2026-12-22 puts every action of a screen in its Actions menu, with visible buttons only where they add a lot of value. Nothing documented it.',
-      proposed: 'The visual style guide gains an Actions menu subsection under Menus and popovers with the rule, already on this branch. Its Why line, one predictable place for actions, is our inference: please confirm or correct it.' },
-    { id: 'W2', severity: 'major', title: 'Plan log viewer under the rule (F2)',
-      observed: 'Plan shows Formatted, Entries, Raw, Follow, Download raw, Load earlier and Load more as visible buttons. modernize.server 4bf44532 keeps the main action visible by default.',
-      proposed: 'Actions go in the menu: Copy link, Open task, Download formatted, Download raw. Visible stay only controls that show state or move through the content: the View segmented control, the Follow switch, and the pager. The main action is not visible by default, unlike 4bf44532.' },
-    { id: 'W3', severity: 'major', title: 'Alignment follows the trigger, not a new default (F3, F5)',
-      observed: 'Changing the attachMenu default to end would end-align text pickers such as plan\'s project switcher, and would move the five todos.webapp menus that pass no align.',
-      proposed: 'With no align option, an .icon-button trigger aligns end edges and any other trigger aligns start edges; data-menu-align="start|end" overrides both. The todos.webapp ⋯ menus in lists.js, notes.js, list.js, all-tasks.js and task-list.js then end-align; the changelog records it under Changed.' },
-    { id: 'W4', severity: 'major', title: 'attachMenus for declarative menus (F3)',
-      observed: 'Plan opens its View actions menu with popovertarget only, so the browser centers it. It also rebuilds items and calls hidePopover itself, and its account button matches the same selector.',
-      proposed: 'attachMenus(root, { onSelect }) attaches each [aria-haspopup="menu"][popovertarget] trigger inside root once, skipping triggers attachMenu or attachAccountMenu already own. Items may be replaced while closed. Selection closes the menu once, so apps drop their own hidePopover calls.' },
-    { id: 'W5', severity: 'major', title: 'Download states: disabled, pending, failed (F4)',
-      observed: 'Plan pages through every log entry before saving, disables Download raw for non-operators and while busy, and shows errors in a status line. Round 1 saved at once.',
-      proposed: 'A disabled item stays in the menu with a muted second line saying why, such as Operators and humans only. While running, its line says Preparing the file… and a toast reports page n of m. Success says Downloaded name.; failure names the file, gives the reason, and offers Try again. Toast buttons stop wrapping, since Try again now breaks over two lines at 1280 px.' },
-    { id: 'W6', severity: 'major', title: 'downloadAction helper in file-download.js (F7)',
-      observed: 'Apps hand-build Blob links for each download, and plan always saves output.log.',
-      proposed: 'downloadAction({ id, title, filename, source, type, disabledReason, onProgress }) returns an action-registry descriptor. filename and source may be functions, source may be async; run() reports progress, saves strings as text/plain, Blobs as they are, and other values as JSON.' },
-    { id: 'W7', severity: 'minor', title: 'Placement on the first frame (F6)',
-      observed: 'Round 1 placed the menu in the async toggle event, so one first frame in six showed it at the window center.',
-      proposed: 'The wireframe takes over the trigger click, as attachPopover already does, and opens, places and focuses in one task. preview.cjs asserts the first animation frame matches the settled box for every menu.' },
-    { id: 'W8', severity: 'minor', title: 'Menus that fit on neither side scroll',
-      observed: 'anchorPanel flips above only when the menu fits above; otherwise it opens below and runs past the window bottom.',
-      proposed: 'Below when it fits, above when only that fits, else on the roomier side with a max height and its own scroll. Always 4 px inside every viewport edge, checked at 320, 390 and 1280 px.' },
-    { id: 'W9', severity: 'minor', title: 'Labels, file names, and grouping',
-      observed: 'The task names Download Formatted and Download Raw; plan already says Download raw.',
-      proposed: 'Sentence case, as every other menu item. Downloads come last, after a separator, formatted then raw. File names come from the screen, such as session-T0123-formatted.txt and session-T0123-raw.log.' },
-    { id: 'W10', severity: 'nit', title: 'Wireframe keyboard parity (F8)',
-      observed: 'Round 1 lacked Home, End and type-ahead.',
-      proposed: 'The wireframe now has them, skipping disabled items, as menu.js does.' },
+    { id: 'W1', severity: 'major', title: 'Rule text: actions, view options, and stated reasons (N1)',
+      observed: 'The round 2 guide said visible actions also sit in the menu, while the wireframe kept View, Follow and the pager visible and out of it, exempting them as a category.',
+      proposed: 'The guide defines actions (Download, Load more, Open task, Delete) and view options (sort, filter). Both go in the Actions menu by default. A control stays visible only with a reason stated in the screen spec; the approved example is the log page mode switch and Live toggle. Rows and cards get their own ⋯ menu for their own actions. Visible controls are not repeated in the menu. The Why line is still our inference: please confirm it.' },
+    { id: 'W2', severity: 'major', title: 'Plan\'s real places, after plan#T0934 (N3, F2)',
+      observed: 'Round 2 invented a log screen. Plan shows logs in a sessions side panel, a task tab and embedded sections, where no Actions menu exists.',
+      proposed: 'Per plan#T0934 the side panel goes away and logs open as a full page. Sessions: a table on wide screens, cards on phones, each row with a ⋯ menu (Open log, Open task, downloads); the sort order moves from the phones\' Sort by select into the Actions menu at every width, as a view option. Log page: Mode (Formatted · Conversation · Raw) and Live stay visible with tooltips; the menu holds Open task, Load earlier, Load more and both downloads. Task Execution Log tab: the active tab adds an Execution log group to the screen\'s menu; Add log stays visible as its form\'s submit button.' },
+    { id: 'W3', severity: 'major', title: 'Screen action bar follows the rule (N2)',
+      observed: 'screen-action-bar.js renders every registered action as a visible button, so downloadAction descriptors would show as buttons in counters, meteo and family-portal.',
+      proposed: 'Registered actions render into the screen\'s Actions menu by default; an action with visible: true and a visible-reason also shows as a button. ADR-0004 records the change. We suggest a follow-up task for the action bar, its ADR and the three apps, since it is another module with its own consumers.' },
+    { id: 'W4', severity: 'major', title: 'Alignment stays start by default (N4, F5)',
+      observed: 'The round 2 trigger rule would end-align todos\' row-start status menu, whose icon-button trigger passes no align.',
+      proposed: 'attachMenu keeps align start as the default, so no consumer moves on upgrade. A ⋯ trigger opts in with align: \'end\' or data-menu-align="end", as every ⋯ button in the wireframe does. Plan\'s View actions and the five todos ⋯ menus opt in when they upgrade; the status menu stays as it is.' },
+    { id: 'W5', severity: 'minor', title: 'One owner per trigger, in either order (N6)',
+      observed: 'attachMenus skipped triggers attachAccountMenu owned, but not the reverse.',
+      proposed: 'menu.js keeps one owner registry. attachMenus skips owned triggers; attachMenu or attachAccountMenu on a trigger attachMenus owns takes it over and destroys the earlier controller. Tests cover both orders. The wireframe now shows a real account menu.' },
+    { id: 'W6', severity: 'major', title: 'Disabled items are reachable and described (N5, N13)',
+      observed: 'Arrow keys skipped disabled items, so their reasons were never announced, and the hint ran into the name.',
+      proposed: 'Disabled items stay focusable and inert, as the ARIA menu pattern allows. The label names the item through aria-labelledby; the .menu__hint reason describes it through aria-describedby. The hint takes the label\'s color, so the reason never outweighs the action. Readers see why Raw is disabled under the Mode switch.' },
+    { id: 'W7', severity: 'major', title: 'Download states per source (N9, N10, N7, N8)',
+      observed: 'Round 2 shared running state across menus, kept one toast, covered rows on phones, wrapped Try again, and dropped focus to BODY.',
+      proposed: 'Running state and file names are keyed by source, such as session-s-0042-raw.log. Each running download has its own toast, at most three. While toasts show, the page reserves their height at its end. Toast buttons do not wrap. After Try again or Save, focus returns to the menu\'s trigger. A failure is one sentence: Could not download name: reason.' },
+    { id: 'W8', severity: 'major', title: 'downloadAction and user activation (N11, F7)',
+      observed: 'A save after seconds of async work falls outside the click\'s user activation, which browsers may block; round 2 also named disabledReason against the registry\'s disabled-reason.',
+      proposed: 'downloadAction({ id, title, filename, source, type, \'disabled-reason\', onProgress }) uses the registry key. filename and source may be functions; source may be async. When the work outlasts the activation window, about five seconds, its toast says name is ready with a Save button, reusing toast.js download support; otherwise it saves at once.' },
+    { id: 'W9', severity: 'minor', title: 'Placement, first frame, short windows',
+      observed: 'Round 2 measurements passed; the reviewer confirmed them, including RTL.',
+      proposed: 'Unchanged: 4 px below, above when only that fits, else scrolling on the roomier side, 4 px inside every edge, placed before the first frame. preview.cjs checks every menu in every place at 1280, 390 and 320 px.' },
+    { id: 'W10', severity: 'minor', title: 'Declared files (N12)',
+      observed: 'The spec missed the gallery, the API docs and the changelog.',
+      proposed: 'technical-spec.md now declares visual-style-gallery.html, naming.md, ADR-0003 and CHANGELOG.md, with menu.css, toast.css and the tests.' },
+    { id: 'W11', severity: 'minor', title: 'Download labels: sentence case or plan#T0934\'s Title Case',
+      observed: 'plan#T0934 and this task write Download Formatted and Download Raw; every other menu item in the design system uses sentence case.',
+      proposed: 'Download formatted and Download raw, matching Open task and Load earlier. Please choose; the wireframe follows the answer.' },
+    { id: 'W12', severity: 'nit', title: 'Smaller fixes (N13, N14)',
+      observed: 'The switcher was 32 px tall, groups had no labels, and the review compared against the library demo.',
+      proposed: 'The switcher is 44 px tall. Menu groups get a .menu__group-label line, such as Task and Execution log. This page compares round 2 with round 3, both live, at any width.' },
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0369-review-r2') || '{}');
+const store = JSON.parse(localStorage.getItem('T0369-review-r3') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -118,8 +123,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0369-review-r2', JSON.stringify(store));
-    const lines = ['# T0369 review decisions, round 2', ''];
+    localStorage.setItem('T0369-review-r3', JSON.stringify(store));
+    const lines = ['# T0369 review decisions, round 3', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
@@ -144,7 +149,7 @@ document.addEventListener('keydown', event => {
 });
 
 const shots = document.querySelector('#shots');
-for (const where of ['top', 'switcher', 'pending', 'failed', 'reader', 'bottom']) {
+for (const where of ['switcher', 'sessions', 'bottom', 'reader', 'log', 'pending', 'failed', 'task']) {
     for (const width of [1280, 390, 320]) {
         for (const theme of ['light', 'dark']) {
             const img = document.createElement('img');
@@ -160,9 +165,9 @@ const [width, theme] = ['#width', '#theme'].map(id => document.querySelector(id)
 const before = document.querySelector('#before');
 const after = document.querySelector('#after');
 function show() {
-    after.width = width.value;
-    before.src = 'before-toolbar-' + (width.value === '1280' ? '1280' : '390') + '-' + theme.value + '.png';
-    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#actions-menu';
+    before.width = after.width = width.value;
+    before.src = 'wireframe-r2.html?theme=' + theme.value;
+    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#wf-actions-menu';
 }
 width.onchange = theme.onchange = show;
 show();

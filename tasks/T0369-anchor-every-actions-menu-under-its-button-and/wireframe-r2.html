@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../work/T0369-anchor-every-actions-menu-under-its-button-and/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed, sunken, and set apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-sprite { display: none; }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+            font-size: var(--text-sm);
+        }
+        .wireframe-note {
+            margin: 0 0 var(--space-4);
+            padding: var(--space-3);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-size: var(--text-sm);
+        }
+        .wireframe-note > ul { margin: var(--space-1) 0 0; padding-inline-start: var(--space-4); }
+
+        /* Sample app frame: project switcher, then the Actions button and the account button at the end. */
+        .wf-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            border-block-end: var(--border-width) solid var(--color-border);
+            background-color: var(--color-surface);
+        }
+        .wf-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            min-inline-size: 0;
+            margin-inline-end: auto;
+            padding: var(--space-1) var(--space-2);
+            border: 0;
+            border-radius: var(--radius-control);
+            background: none;
+            color: inherit;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .wf-switcher > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .wf-avatar {
+            display: inline-grid;
+            flex: none;
+            place-items: center;
+            inline-size: 2rem;
+            block-size: 2rem;
+            border-radius: 50%;
+            background-color: var(--color-surface-sunken);
+            font-size: var(--text-sm);
+        }
+        .wireframe-screen {
+            max-inline-size: 60rem;
+            margin-inline: auto;
+            padding: var(--space-4);
+        }
+        .wireframe-screen h1 { margin-block: 0 var(--space-1); }
+        .wf-log-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: var(--space-3) var(--space-5);
+            margin-block: var(--space-4) var(--space-3);
+        }
+        /* The segmented grid needs room to lay its options out in one row inside the flex row. */
+        .wf-log-controls > .segmented { flex: 1 1 18rem; max-inline-size: 24rem; }
+        .wf-log {
+            margin: 0;
+            padding: var(--space-3);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .wf-runs {
+            margin: var(--space-4) 0 0;
+            padding: 0;
+            list-style: none;
+            border-block-start: var(--border-width) solid var(--color-border);
+        }
+        .wf-runs > li {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding-block: var(--space-2);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        .wf-runs > li > span { flex: 1; min-inline-size: 0; }
+        .wf-toasts {
+            position: fixed;
+            inset-inline: var(--space-4);
+            inset-block-end: var(--space-4);
+        }
+
+        /* Proposed: a second, muted line in a menu item that says why it is disabled or what it is doing. */
+        .menu__item:has(> .menu__hint) {
+            display: grid;
+            justify-items: start;
+            gap: 0;
+            padding-block: var(--space-1);
+        }
+        .menu__hint {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        /* Proposed: a menu that cannot fit on either side scrolls inside the room it has. */
+        .menu[data-wf-scroll] { overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <svg class="wireframe-sprite" aria-hidden="true" focusable="false">
+        <symbol id="wf-icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></symbol>
+        <symbol id="wf-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="wf-icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    </svg>
+    <nav class="wireframe-controls" aria-label="Wireframe controls">
+        <span>Wireframe · example data only</span>
+        <label>Theme
+            <select id="wireframe-theme"><option>light</option><option>dark</option></select>
+        </label>
+        <label>Realm
+            <select id="wireframe-realm"><option value="operator">operator</option><option value="reader">reader</option></select>
+        </label>
+        <label>Download
+            <select id="wireframe-outcome">
+                <option value="slow">slow, succeeds</option>
+                <option value="fast">fast, succeeds</option>
+                <option value="fail">slow, fails</option>
+            </select>
+        </label>
+    </nav>
+
+    <div id="actions-menu">
+        <header class="wf-bar">
+            <button class="wf-switcher" type="button" popovertarget="wf-projects" aria-haspopup="menu" aria-expanded="false" data-menu-align="start" data-wf-menu-button>
+                <span data-wf-project>support.webapp</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-icon-chevron-down"/></svg>
+            </button>
+            <div class="menu" id="wf-projects" role="menu" aria-label="Projects" popover>
+                <button class="menu__item" type="button" role="menuitemradio" aria-checked="true"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-icon-check"/></svg>support.webapp</button>
+                <button class="menu__item" type="button" role="menuitemradio" aria-checked="false"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-icon-check"/></svg>plan</button>
+                <button class="menu__item" type="button" role="menuitemradio" aria-checked="false"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-icon-check"/></svg>modernize.server</button>
+            </div>
+            <button class="icon-button" type="button" popovertarget="wf-actions" aria-haspopup="menu" aria-expanded="false" aria-label="Actions" title="Actions" data-wf-menu-button>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-icon-more"/></svg>
+            </button>
+            <div class="menu" id="wf-actions" role="menu" aria-label="Actions" popover>
+                <button class="menu__item" type="button" role="menuitem" data-wf-say="Link copied.">Copy link</button>
+                <button class="menu__item" type="button" role="menuitem" data-wf-say="Opened task T0123.">Open task T0123</button>
+                <div class="menu__separator" role="separator"></div>
+                <button class="menu__item" type="button" role="menuitem" data-wf-download="formatted">Download formatted</button>
+                <button class="menu__item" type="button" role="menuitem" data-wf-download="raw">Download raw</button>
+            </div>
+            <span class="wf-avatar" aria-label="Account" role="img">GP</span>
+        </header>
+
+        <main class="wireframe-screen">
+            <h1>Session log</h1>
+            <p>The agent session of task T0123, newest page last.</p>
+            <div class="wireframe-note">
+                Every action of this screen is in its Actions menu, as plan's log viewer would show it.
+                Promoted from the modernize.server Actions menu, commit <code>4bf44532</code>.
+                Only state and paging controls stay visible:
+                <ul>
+                    <li>View: Formatted, Entries, or Raw shows what the log is showing now.</li>
+                    <li>Follow shows whether new lines stream in, and readers switch it while reading.</li>
+                    <li>The pager moves through the log itself, where the reader's eyes are.</li>
+                </ul>
+            </div>
+            <div class="wf-log-controls">
+                <fieldset class="segmented">
+                    <legend class="segmented__legend">View</legend>
+                    <div class="segmented__options">
+                        <label class="segmented__option"><input type="radio" name="wf-view" value="formatted" checked>Formatted</label>
+                        <label class="segmented__option"><input type="radio" name="wf-view" value="entries">Entries</label>
+                        <label class="segmented__option"><input type="radio" name="wf-view" value="raw" data-wf-raw-view>Raw</label>
+                    </div>
+                </fieldset>
+                <label class="switch"><input class="switch__control" type="checkbox" role="switch"><span class="switch__label">Follow</span></label>
+            </div>
+            <pre class="wf-log" id="wf-log"></pre>
+            <nav class="pager" aria-label="Log pages">
+                <p class="pager__text">Page 7 of 7 · 680 entries</p>
+                <div class="pager__buttons">
+                    <button class="button button--secondary" type="button">Load earlier</button>
+                    <button class="button button--secondary" type="button" disabled>Load more</button>
+                </div>
+            </nav>
+            <h2>Other sessions</h2>
+            <p>Each row has its own Actions menu; near the bottom of the window it opens above its button.</p>
+            <ul class="wf-runs" id="wf-runs"></ul>
+        </main>
+        <div class="toast-region wf-toasts" role="region" aria-label="Notifications" id="wf-toasts"></div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const theme = document.querySelector('#wireframe-theme');
+        const realm = document.querySelector('#wireframe-realm');
+        const outcome = document.querySelector('#wireframe-outcome');
+        theme.value = params.get('theme') === 'dark' ? 'dark' : 'light';
+        realm.value = params.get('realm') === 'reader' ? 'reader' : 'operator';
+        outcome.value = ['fast', 'fail'].includes(params.get('outcome')) ? params.get('outcome') : 'slow';
+        function applyTheme() {
+            document.documentElement.dataset.theme = theme.value;
+        }
+        applyTheme();
+        theme.onchange = applyTheme;
+
+        // Sample log: the raw form keeps ANSI color codes and timestamps; the formatted form shows readable lines.
+        const RAW = Array.from({ length: 24 }, (_, i) => {
+            const level = i % 7 === 3 ? '\u001b[33mWARN\u001b[0m' : '\u001b[32mINFO\u001b[0m';
+            return `2026-12-22T10:${String(i).padStart(2, '0')}:00Z ${level} step ${i + 1} of 24 finished`;
+        }).join('\n') + '\n';
+        const FORMATTED = RAW.replace(/\u001b\[\d+m/g, '').replace(/^\S+T(\d\d:\d\d):\d\dZ /gm, '$1  ');
+        document.querySelector('#wf-log').textContent = FORMATTED;
+
+        // Toasts: one at a time, as `createToast({ max: 1 })` would show them; each expires after eight seconds,
+        // except the pending one, which the result replaces.
+        const toasts = document.querySelector('#wf-toasts');
+        let expiry = null;
+        function toast(text, action, { persistent = false } = {}) {
+            clearTimeout(expiry);
+            if (!persistent) {
+                expiry = setTimeout(() => toasts.replaceChildren(), 8000);
+            }
+            const node = document.createElement('div');
+            node.className = 'toast';
+            node.setAttribute('role', 'status');
+            const message = document.createElement('p');
+            message.className = 'toast__text';
+            message.textContent = text;
+            node.append(message);
+            if (action) {
+                const button = document.createElement('button');
+                button.className = 'button button--quiet';
+                button.type = 'button';
+                button.dataset.toastAction = 'other';
+                button.textContent = action.label;
+                button.onclick = () => {
+                    node.remove();
+                    action.run();
+                };
+                node.append(button);
+            }
+            toasts.replaceChildren(node);
+            return message;
+        }
+
+        // Proposed downloadAction: the file name is resolved when the action runs, the source may be slow,
+        // the item says why it is disabled, and a pending toast reports progress until success or failure.
+        const DOWNLOADS = {
+            formatted: { filename: () => 'session-T0123-formatted.txt', text: () => FORMATTED, operatorOnly: false },
+            raw: { filename: () => 'session-T0123-raw.log', text: () => RAW, operatorOnly: true }
+        };
+        const running = new Set();
+        function syncDownloadItems() {
+            const reader = realm.value === 'reader';
+            document.querySelector('[data-wf-raw-view]').disabled = reader;
+            for (const item of document.querySelectorAll('[data-wf-download]')) {
+                const kind = item.dataset.wfDownload;
+                const reason = running.has(kind) ? 'Preparing the file…'
+                    : reader && DOWNLOADS[kind].operatorOnly ? 'Operators and humans only' : '';
+                item.querySelector('.menu__hint')?.remove();
+                if (reason) {
+                    const hint = document.createElement('span');
+                    hint.className = 'menu__hint';
+                    hint.textContent = reason;
+                    item.append(hint);
+                    item.setAttribute('aria-disabled', 'true');
+                }
+                else {
+                    item.removeAttribute('aria-disabled');
+                }
+            }
+        }
+        realm.onchange = syncDownloadItems;
+        syncDownloadItems();
+
+        function save(filename, text) {
+            const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.hidden = true;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        async function download(kind) {
+            const spec = DOWNLOADS[kind];
+            const filename = spec.filename();
+            running.add(kind);
+            syncDownloadItems();
+            const pages = outcome.value === 'fast' ? 0 : 7;
+            const line = toast(`Preparing ${filename}…`, null, { persistent: true });
+            try {
+                for (let page = 1; page <= pages; page += 1) {
+                    line.textContent = `Preparing ${filename}… page ${page} of ${pages}`;
+                    await new Promise(resolve => setTimeout(resolve, 250));
+                    if (outcome.value === 'fail' && page === 4) {
+                        throw new Error('The server stopped responding.');
+                    }
+                }
+                save(filename, spec.text());
+                toast(`Downloaded ${filename}.`);
+            }
+            catch (error) {
+                toast(`Could not download ${filename}. ${error.message}`, { label: 'Try again', run: () => download(kind) });
+            }
+            finally {
+                running.delete(kind);
+                syncDownloadItems();
+            }
+        }
+
+        const runs = document.querySelector('#wf-runs');
+        for (let n = 11; n >= 1; n -= 1) {
+            const row = document.createElement('li');
+            row.innerHTML = `<span>Session ${n} · finished</span>
+                <button class="icon-button" type="button" popovertarget="wf-run-${n}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for session ${n}" data-wf-menu-button>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-icon-more"/></svg>
+                </button>
+                <div class="menu" id="wf-run-${n}" role="menu" aria-label="Actions for session ${n}" popover>
+                    <button class="menu__item" type="button" role="menuitem" data-wf-say="Opened session ${n}.">Open</button>
+                    <div class="menu__separator" role="separator"></div>
+                    <button class="menu__item" type="button" role="menuitem" data-wf-download="formatted">Download formatted</button>
+                    <button class="menu__item" type="button" role="menuitem" data-wf-download="raw">Download raw</button>
+                </div>`;
+            runs.append(row);
+        }
+        syncDownloadItems();
+
+        // Proposed placement: 4 px under the button, above it when only that side fits, otherwise on the roomier
+        // side, scrolling inside it; always 4 px inside the viewport edges. Icon buttons align end edges; text
+        // triggers align start edges; `data-menu-align` overrides both.
+        const GAP = 4;
+        function alignOf(button) {
+            return button.dataset.menuAlign ?? (button.classList.contains('icon-button') ? 'end' : 'start');
+        }
+        function place(menu, button) {
+            menu.style.position = 'fixed';
+            menu.style.margin = '0';
+            menu.style.inset = '0 auto auto 0';
+            menu.style.maxBlockSize = '';
+            delete menu.dataset.wfScroll;
+            const box = button.getBoundingClientRect();
+            const size = menu.getBoundingClientRect();
+            const roomBelow = innerHeight - box.bottom - 2 * GAP;
+            const roomAbove = box.top - 2 * GAP;
+            let top = box.bottom + GAP;
+            if (size.height > roomBelow) {
+                if (size.height <= roomAbove) {
+                    top = box.top - GAP - size.height;
+                }
+                else {
+                    const above = roomAbove > roomBelow;
+                    menu.style.maxBlockSize = `${Math.max(roomAbove, roomBelow)}px`;
+                    menu.dataset.wfScroll = '';
+                    top = above ? GAP : box.bottom + GAP;
+                }
+            }
+            const rtl = getComputedStyle(button).direction === 'rtl';
+            const start = (alignOf(button) === 'end') === rtl ? box.left : box.right - size.width;
+            const left = Math.max(GAP, Math.min(start, innerWidth - size.width - GAP));
+            menu.style.top = `${top}px`;
+            menu.style.left = `${left}px`;
+        }
+
+        for (const button of document.querySelectorAll('[data-wf-menu-button]')) {
+            const menu = document.getElementById(button.getAttribute('popovertarget'));
+            const items = () => [...menu.querySelectorAll('[role^="menuitem"]')];
+            const enabled = () => items().filter(item => item.getAttribute('aria-disabled') !== 'true');
+            const reposition = () => place(menu, button);
+            // Take over the invoker click, as attachPopover does: open, place, and focus in one task, so the
+            // first painted frame already shows the menu at its button.
+            function open(at) {
+                menu.showPopover();
+                reposition();
+                button.setAttribute('aria-expanded', 'true');
+                (at === 'last' ? enabled().at(-1) : enabled()[0])?.focus();
+                addEventListener('scroll', reposition, true);
+                addEventListener('resize', reposition);
+            }
+            button.addEventListener('click', event => {
+                event.preventDefault();
+                if (menu.matches(':popover-open')) {
+                    menu.hidePopover();
+                }
+                else {
+                    open('first');
+                }
+            });
+            button.addEventListener('keydown', event => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    open(event.key === 'ArrowUp' ? 'last' : 'first');
+                }
+            });
+            menu.addEventListener('toggle', event => {
+                if (event.newState === 'closed') {
+                    button.setAttribute('aria-expanded', 'false');
+                    removeEventListener('scroll', reposition, true);
+                    removeEventListener('resize', reposition);
+                }
+            });
+            menu.addEventListener('keydown', event => {
+                const list = enabled();
+                const index = list.indexOf(document.activeElement);
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    list[(index + (event.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].focus();
+                }
+                else if (event.key === 'Home' || event.key === 'End') {
+                    event.preventDefault();
+                    (event.key === 'Home' ? list[0] : list.at(-1)).focus();
+                }
+                else if (event.key === 'Escape') {
+                    menu.hidePopover();
+                    button.focus();
+                }
+                else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                    const wanted = event.key.toLowerCase();
+                    for (let step = 1; step <= list.length; step += 1) {
+                        const item = list[(index + step) % list.length];
+                        if (item.textContent.trim().toLowerCase().startsWith(wanted)) {
+                            item.focus();
+                            break;
+                        }
+                    }
+                }
+            });
+            menu.addEventListener('click', event => {
+                const item = event.target.closest('[role^="menuitem"]');
+                if (!item || item.getAttribute('aria-disabled') === 'true') {
+                    return;
+                }
+                menu.hidePopover();
+                button.focus();
+                if (item.getAttribute('role') === 'menuitemradio') {
+                    for (const radio of menu.querySelectorAll('[role="menuitemradio"]')) {
+                        radio.setAttribute('aria-checked', String(radio === item));
+                    }
+                    document.querySelector('[data-wf-project]').textContent = item.textContent.trim();
+                }
+                else if (item.dataset.wfDownload) {
+                    download(item.dataset.wfDownload);
+                }
+                else {
+                    toast(item.dataset.wfSay);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
