@@ -11,7 +11,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 
 ## Backlog
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
-- [ ] T0375 Stack label-column form labels above their controls below a container width, so labels never break mid-word.
+- [-] T0375 [reason: Duplicate of T0374, whose requirements already stack a label above its control when a word does not fit.] Stack label-column form labels above their controls below a container width, so labels never break mid-word.
 - [ ] T0374 Stop form labels breaking mid-word at 320 px in the label-column layout.
 - [-] T0373 [reason: Duplicate of T0377, which names the cause: the gallery #form section now holds two forms.] Fix the button alignment browser tests that the second gallery form from commit 97810f0 broke.
 - [ ] T0366 Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement.

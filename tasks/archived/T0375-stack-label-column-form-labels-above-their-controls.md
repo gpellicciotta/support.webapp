@@ -4,9 +4,9 @@ owner: ~
 needs: []
 branch: —
 worktree: —
-status: ready
+status: cancelled
 started_at: —
-ended_at: —
+ended_at: "2026-12-22T20:55:00Z"
 review: agent
 preview: none
 protocol: standard
@@ -25,3 +25,7 @@ Stack label-column form labels above their controls below a container width, so 
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Cancelled]**
+  Duplicate of T0374, whose requirements already stack a label above its control when a word does not fit.
+
