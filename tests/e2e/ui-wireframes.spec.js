@@ -1,0 +1,162 @@
+// Browser checks of docs/design/ui-wireframes.html, opened as a file and over http from the repository root.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { expect, test } from '@playwright/test';
+import { contentType, resolveRequest } from '../../scripts/serve.mjs';
+
+const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
+const pagePath = fileURLToPath(new URL('../../docs/design/ui-wireframes.html', import.meta.url));
+const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh'];
+
+// Serves the whole repository, as a static host of the docs would, so the page's ../../src links resolve.
+let server;
+let httpBase;
+
+test.beforeAll(async () => {
+    server = createServer(async (request, response) => {
+        const path = resolveRequest(repoRoot, request.url);
+        try {
+            const body = await readFile(path);
+            response.writeHead(200, { 'Content-Type': contentType(path) }).end(body);
+        }
+        catch {
+            response.writeHead(404).end();
+        }
+    });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    httpBase = `http://127.0.0.1:${server.address().port}`;
+});
+
+test.afterAll(async () => {
+    await new Promise(resolve => server.close(resolve));
+});
+
+function trackErrors(page) {
+    const errors = [];
+    page.on('console', message => {
+        if (message.type() === 'error') {
+            errors.push(message.text());
+        }
+    });
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('requestfailed', request => errors.push(`failed ${request.url()}`));
+    page.on('response', response => {
+        if (response.status() >= 400) {
+            errors.push(`${response.status()} ${response.url()}`);
+        }
+    });
+    return errors;
+}
+
+const origins = {
+    file: () => pathToFileURL(pagePath).href,
+    http: () => `${httpBase}/docs/design/ui-wireframes.html`
+};
+
+for (const [origin, url] of Object.entries(origins)) {
+    for (const theme of ['light', 'dark']) {
+        test(`shows every screen in the ${theme} theme over ${origin}`, async ({ page }, testInfo) => {
+            const errors = trackErrors(page);
+            await page.goto(`${url()}?theme=${theme}`);
+            await page.waitForLoadState('networkidle');
+            await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+            await expect(page.locator('#wireframe-theme')).toHaveValue(theme);
+            await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+            for (const id of screens) {
+                await expect(page.locator(`#${id}`)).toBeVisible();
+                await expect(page.locator(`#${id}-title`)).toBeVisible();
+                await expect(page.locator(`nav.wireframe-index a[href="#${id}"]`)).toBeVisible();
+            }
+            // The neutral look's tokens reached the page, so the stylesheet loaded.
+            const surface = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--color-surface').trim());
+            expect(surface).not.toBe('');
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+            await page.screenshot({ path: testInfo.outputPath(`ui-wireframes-${origin}-${theme}.png`), fullPage: true });
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+test('switches the theme in place and keeps it in the address', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}?theme=light#wf-list-map`);
+    await page.evaluate(() => window.wireframe.onTheme(theme => {
+        window.wireframeThemes = [...(window.wireframeThemes || []), theme];
+    }));
+    await page.locator('#wireframe-theme').selectOption('dark');
+    expect(await page.evaluate(() => window.wireframeThemes)).toEqual(['dark']);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const url = new URL(page.url());
+    expect(url.searchParams.get('theme')).toBe('dark');
+    expect(url.hash).toBe('#wf-list-map');
+    expect(await page.evaluate(() => window.wireframe.theme)).toBe('dark');
+    expect(errors).toEqual([]);
+});
+
+test('follows the system theme without a theme parameter', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(origins.http());
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto(origins.http());
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('reloads into the chosen start state and keeps the screen anchor', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-actions-menu`);
+    await expect(page.locator('html')).toHaveAttribute('data-wireframe-start', 'filled');
+    await Promise.all([page.waitForEvent('load'), page.locator('#wireframe-start').selectOption('error')]);
+    await expect(page.locator('html')).toHaveAttribute('data-wireframe-start', 'error');
+    await expect(page.locator('#wireframe-start')).toHaveValue('error');
+    const url = new URL(page.url());
+    expect(url.searchParams.get('start')).toBe('error');
+    expect(url.hash).toBe('#wf-actions-menu');
+    expect(await page.evaluate(() => window.wireframe.start)).toBe('error');
+    await page.goto(`${origins.http()}?start=unknown`);
+    expect(await page.evaluate(() => window.wireframe.start)).toBe('filled');
+    expect(errors).toEqual([]);
+});
+
+test('scopes the shared screen helpers to one section', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(origins.http());
+    const result = await page.evaluate(() => {
+        const table = window.wireframe.screen('wf-table');
+        const menu = window.wireframe.screen('wf-actions-menu');
+        const item = window.wireframe.element('p', { className: 'wf-table-note', dataset: { kind: 'example' } }, 'Example ', window.wireframe.element('strong', {}, 'row'));
+        table.root.append(item);
+        table.say('Sorted by day.');
+        let missing = '';
+        try {
+            window.wireframe.screen('wf-missing');
+        }
+        catch (error) {
+            missing = error.message;
+        }
+        return {
+            root: table.root.id,
+            own: table.$('.wf-table-note')?.textContent,
+            ownAll: table.$$('.wf-table-note').length,
+            other: menu.$('.wf-table-note'),
+            kind: item.dataset.kind,
+            log: table.root.querySelector('.wireframe-log').textContent,
+            otherLog: menu.root.querySelector('.wireframe-log').textContent,
+            frozen: Object.isFrozen(window.wireframe),
+            missing
+        };
+    });
+    expect(result).toEqual({
+        root: 'wf-table',
+        own: 'Example row',
+        ownAll: 1,
+        other: null,
+        kind: 'example',
+        log: 'Sorted by day.',
+        otherLog: '',
+        frozen: true,
+        missing: 'No wireframe screen #wf-missing.'
+    });
+    expect(errors).toEqual([]);
+});
