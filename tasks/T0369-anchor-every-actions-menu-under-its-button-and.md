@@ -83,3 +83,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
+
+## Note (2026-12-22)
+- The human already approved, for plan's logs: one mode switch plus a visible Live toggle in the main view (plan#T0934).
+- Those two count as high-value visible controls; everything else (downloads, load more, view options) belongs in the Actions menu.
+- Reconcile `screen-action-bar.js` (ADR-0004) with the Actions-menu-only rule: registered actions go to the menu by default, visible only when marked high-value with a reason.
