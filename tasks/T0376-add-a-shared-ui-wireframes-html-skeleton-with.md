@@ -32,7 +32,7 @@ Wireframe review of T0368 round 3, T0369 and T0370 round 2 (2026-12-22): all fou
 - A unit or browser test asserts each section exists and that no two scripts declare the same top-level name.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0376.
+- [x] **[Implement]** Implement required changes for T0376.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
