@@ -40,3 +40,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-22] **[Decided]**
+  This design system has no wireframe page; the list editor shell demo is its specimen, and the app wireframe change belongs to plan T0931.
+  - Why: ui-guidelines place wireframes in apps, not the shared system.
+  - Reviewer: confirm or require a human approval round.
+
