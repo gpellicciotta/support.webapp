@@ -25,3 +25,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0373 Fix the button alignment browser tests that the second gallery form from commit 97810f0 broke.
 - [ ] T0366 Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement.
 - [ ] T0365 Attach the gallery Column form fields so their help hover preview and click toggle work.
+- [ ] T0377 Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms.
