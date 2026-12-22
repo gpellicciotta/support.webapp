@@ -1,6 +1,7 @@
 ---
 id: T0371
 owner: "@claude"
+session: claude-20261222-7c7c31
 needs: []
 branch: task/T0371-make-the-side-navigation-and-side-panels-resizable
 worktree: .plan/work/T0371-make-the-side-navigation-and-side-panels-resizable
