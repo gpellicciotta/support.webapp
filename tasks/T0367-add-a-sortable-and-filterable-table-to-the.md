@@ -5,8 +5,8 @@ session: codex-20261222-84d6b5
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: active
-started_at: "2026-12-22T13:13:32Z"
+status: ready
+started_at: —
 ended_at: —
 review: agent
 preview: none
