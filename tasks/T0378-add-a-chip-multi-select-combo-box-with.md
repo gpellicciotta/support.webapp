@@ -1,11 +1,11 @@
 ---
 id: T0378
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0378-add-a-chip-multi-select-combo-box-with
+worktree: .plan/work/T0378-add-a-chip-multi-select-combo-box-with
+status: active
+started_at: "2026-12-22T22:57:58Z"
 ended_at: —
 review: agent
 preview: none
