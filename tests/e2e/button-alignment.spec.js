@@ -141,10 +141,14 @@ test('row actions end at the row end edge', async ({ page }) => {
 
 test('form and card buttons flow to the end edge', async ({ page }) => {
     const problems = await openGallery(page);
-    const form = page.locator('#form .form');
-    const formButtons = page.locator('#form .form__actions .button');
-    await expectRightAligned(formButtons.last(), form, { tolerance: 0.49 });
-    expect((await formButtons.first().boundingBox()).x).toBeGreaterThan((await form.boundingBox()).x);
+    // The section holds a stacked form and a column form; each ends its actions at its own end edge.
+    const forms = page.locator('#form form.form');
+    expect(await forms.count()).toBe(2);
+    for (const form of await forms.all()) {
+        const formButtons = form.locator('.form__actions .button');
+        await expectRightAligned(formButtons.last(), form, { tolerance: 0.49 });
+        expect((await formButtons.first().boundingBox()).x).toBeGreaterThan((await form.boundingBox()).x);
+    }
     const card = page.locator('#card article.card').filter({ has: page.locator('.button') }).first();
     const content = await card.evaluate((element) => {
         const box = element.getBoundingClientRect();
@@ -242,7 +246,7 @@ test('separate bordered controls and containers in the gallery never touch borde
     expect(touches).toEqual([]);
 
     const actionContainers = page.locator('#dialog .toast-demo-actions, #file-download .toast-demo-actions, #accents [data-accent] .toast-demo-actions, #form .form__actions');
-    expect(await actionContainers.count()).toBe(6);
+    expect(await actionContainers.count()).toBe(7);
     for (const container of await actionContainers.all()) {
         const edges = await container.evaluate((el) => {
             const first = el.firstElementChild;
