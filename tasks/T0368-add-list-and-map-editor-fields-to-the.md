@@ -83,3 +83,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Implement]**
   Reworked the wireframe at eb23a1b for round 3 findings P1 to P11: phone setting cards, divided narrow rows, re-addable stored choices, scoped scripts. Checks pass at 1280, 390 and 320 px.
 
+- [2026-12-22] **[Decide]**
+  Approve review.html round 4 entries P1 to P11 and L1. Plan needs agent aliases in /api/agents and should refuse nan limits; creating those plan tasks needs approval.
+
