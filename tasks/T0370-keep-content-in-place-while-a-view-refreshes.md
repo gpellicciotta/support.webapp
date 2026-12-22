@@ -5,7 +5,7 @@ session: claude-20261222-f95d12
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: suspended
+status: active
 started_at: "2026-12-22T13:31:28Z"
 ended_at: —
 review: agent
@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 493.4, input: 130, output: 40720, cache_read: 7067594, cache_write: 145825}
+review_status: rejected
+review_round: 1
+reviewed_by: "@gpellicciotta"
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
@@ -53,4 +56,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Doc]**
   Expect an add/add conflict with T0367, T0368 and T0369 on docs/design/ui-wireframes.html; merge the screens into one page.
+
+- [2026-12-22] **[Review]**
+  Round 1 rejected by @gpellicciotta: Rejected: changed data still re-renders everything, losing focus and checks; 401 keeps polling; no plan adoption path for sign-in and Execution Log flicker; show plan-shaped screens.
 
