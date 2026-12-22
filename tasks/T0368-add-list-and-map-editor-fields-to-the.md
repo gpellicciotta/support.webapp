@@ -95,3 +95,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 4 rejected by @gpellicciotta: Draw plan#T0926 Needs and agent-model pickers: chips, type-ahead, async labeled choices. Use T0367's card pattern at 40rem with labels; wrap help rows.
 
+- [2026-12-22] **[Decide]**
+  Human: chips and type-ahead go into T0378, a separate combo box; this task's list field builds on it.
+
