@@ -19,7 +19,7 @@ Give the field help preview a gap, drop its describedby while expanded, document
 
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0366.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
+- [x] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
