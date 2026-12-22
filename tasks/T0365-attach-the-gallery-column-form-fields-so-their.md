@@ -18,7 +18,7 @@ protocol: standard
 Attach the gallery Column form fields so their help hover preview and click toggle work.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0365.
+- [x] **[Implement]** Implement required changes for T0365.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
