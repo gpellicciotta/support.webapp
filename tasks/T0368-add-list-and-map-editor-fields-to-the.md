@@ -80,3 +80,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Decide]**
   Waits for T0376, a shared wireframe page skeleton; rebase onto it and move this task's screen into its own scoped section.
 
+- [2026-12-22] **[Implement]**
+  Reworked the wireframe at eb23a1b for round 3 findings P1 to P11: phone setting cards, divided narrow rows, re-addable stored choices, scoped scripts. Checks pass at 1280, 390 and 320 px.
+
