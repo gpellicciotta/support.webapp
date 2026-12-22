@@ -4,7 +4,7 @@ owner: "@claude"
 needs: ['T0376']
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: ready
 started_at: —
 ended_at: —
 review: agent
