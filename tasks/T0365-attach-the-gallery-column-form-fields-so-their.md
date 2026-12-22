@@ -1,6 +1,7 @@
 ---
 id: T0365
 owner: "@claude"
+session: claude-20261222-3a58b1
 needs: []
 branch: task/T0365-attach-the-gallery-column-form-fields-so-their
 worktree: .plan/work/T0365-attach-the-gallery-column-form-fields-so-their
