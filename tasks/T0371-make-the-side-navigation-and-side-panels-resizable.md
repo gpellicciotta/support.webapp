@@ -56,3 +56,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Proof: validation-proof.md.
   - Screenshots: screenshots/ before and after at 1280 and 390 px.
 
+- [2026-12-22] **[Doc]**
+  Documented resize handles in the style guide, components spec, and ADR-0004, and added Shell and Tokens bullets to CHANGELOG.md.
+
