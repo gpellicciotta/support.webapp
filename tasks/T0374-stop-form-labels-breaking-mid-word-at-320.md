@@ -14,7 +14,19 @@ protocol: standard
 # T0374: Stop form labels breaking mid-word at 320 px in the label-column layout
 
 ## Goals
-Stop form labels breaking mid-word at 320 px in the label-column layout.
+Keep form labels readable on narrow phones: a label in the label-column layout never breaks inside a word.
+
+## Source
+support.webapp#T0368 wireframe review round 2 (2026-12-22) saw "Proje ct" at 320 px. Its W13 deferred the fix to a separate task, which did not exist.
+
+## Requirements
+- At 320 px and up, labels in `form--columns` wrap only between words.
+- When a single word does not fit, the label stacks above its control instead of breaking.
+- Applies to every field type, including the list and map editors of support.webapp#T0368.
+
+## Verification
+- Browser test at 320, 360 and 390 px measuring that no label line ends inside a word.
+- Visual style gallery captures in light and dark.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0374.
