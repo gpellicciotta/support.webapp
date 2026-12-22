@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 558.0, input: 38545, output: 5736, cache_read: 1397706, cache_write: 0}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-22T07:34:20Z"
 ---
 # T0364: Show a field's help text as a tooltip when hovering its help button on desktop, keeping the click toggle
 
@@ -43,4 +46,7 @@ Show a field's help text as a tooltip when hovering its help button on desktop, 
 
 - [2026-12-22] **[Verify]**
   Passed 2691 JavaScript units, 66 Python tests, 116 targeted browser tests (session 80180), and seven integration tests. Full checks had eight alignment failures reproduced on unchanged 97810f0 and one admin timeout that passed on rerun.
+
+- [2026-12-22] **[Review]**
+  Round 1 requested (mode: agent).
 
