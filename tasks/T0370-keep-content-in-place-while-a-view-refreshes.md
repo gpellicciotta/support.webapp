@@ -63,3 +63,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Doc]**
   Reworked the wireframe at 224af22 for round 1 findings F1 to F9: a plan task detail patches changed data in place, nested log loader, sign-in pause. Preview passed at 1280, 390 and 320 px.
 
+- [2026-12-22] **[Decide]**
+  Approve review.html round 2 entries W1 to W9 before implementation. W5 also queues a plan Backlog task; approving it authorizes creating that task in plan.
+
