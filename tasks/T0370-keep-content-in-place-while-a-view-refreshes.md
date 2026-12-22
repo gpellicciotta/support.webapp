@@ -37,8 +37,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that samples a refreshing view every 100 ms and never sees the loading state after the first load.
 
 ## Task Execution Steps
-- [ ] **[Decide]**    Obtain human approval of wireframe review entries W1 to W6 before changing the library.
-- [ ] **[Implement]** Author unit and browser tests for W1 to W6 and prove they fail.
+- [ ] **[Decide]**    Obtain human approval of the round 2 wireframe review entries before changing the library.
+- [ ] **[Implement]** Author unit and browser tests for the approved entries and prove they fail.
 - [ ] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
@@ -59,4 +59,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Review]**
   Round 1 rejected by @gpellicciotta: Rejected: changed data still re-renders everything, losing focus and checks; 401 keeps polling; no plan adoption path for sign-in and Execution Log flicker; show plan-shaped screens.
+
+- [2026-12-22] **[Doc]**
+  Reworked the wireframe at 224af22 for round 1 findings F1 to F9: a plan task detail patches changed data in place, nested log loader, sign-in pause. Preview passed at 1280, 390 and 320 px.
 
