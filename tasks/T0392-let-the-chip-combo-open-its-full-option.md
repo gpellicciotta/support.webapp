@@ -1,6 +1,7 @@
 ---
 id: T0392
 owner: "@gemini"
+session: antigravity-20261223-566cc9
 needs: []
 branch: task/T0392-let-the-chip-combo-open-its-full-option
 worktree: .plan/work/T0392-let-the-chip-combo-open-its-full-option
