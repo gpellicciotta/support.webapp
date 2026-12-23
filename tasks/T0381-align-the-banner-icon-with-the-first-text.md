@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 5, duration_s: 603.8, input: 249752, output: 53977, cache_read: 6923674}
 work_duration: 16.3
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T11:44:58Z"
 ---
 # T0381: Align the banner icon with the first text line instead of centering it beside multi-line text
 
@@ -54,4 +57,7 @@ Found as N12 in the T0370 round 2 wireframe review.
   - Files touched: 3.
   - Lines touched: 96.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
