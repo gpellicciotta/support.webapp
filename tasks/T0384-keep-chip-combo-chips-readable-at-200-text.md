@@ -11,6 +11,8 @@ ended_at: —
 review: human
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1800.2, input: 4, output: 8}
 ---
 # T0384: Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options
 
