@@ -61,3 +61,9 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - [before-release-notes-320-200-dark.png](T0387-keep-inbox-row-and-release-notes-text-inside/before-release-notes-320-200-dark.png).
   - [after-release-notes-320-200-dark.png](T0387-keep-inbox-row-and-release-notes-text-inside/after-release-notes-320-200-dark.png).
 
+- [2026-12-23] **[Verify]**
+  Verified linters, 68 pytest, 2834 vitest, 172 word-wrap/wireframe, integration, and pack checks.
+  - Files touched: 6.
+  - Lines touched: 182.
+  - Reopenings: 0.
+
