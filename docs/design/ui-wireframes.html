@@ -361,6 +361,8 @@
         #wf-chip-combo .chip-combo__popup { position: static; }
         /* The open list sits in the page flow here, so it shows every example option instead of scrolling them away. */
         #wf-chip-combo .chip-combo__listbox { max-block-size: none; }
+        /* Status lines echo long chip labels such as project#Txxxx, so they wrap within narrow viewports. */
+        #wf-chip-combo .wireframe-log { overflow-wrap: break-word; }
     </style>
 </head>
 <body>

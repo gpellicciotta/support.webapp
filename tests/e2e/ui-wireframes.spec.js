@@ -98,12 +98,32 @@ for (const width of [1280, 390, 320]) {
         expect(hidden, 'T0106 sits outside its list').toBe(false);
         expect(await brokenWords(screen.locator('.chip-combo__chip-label, .chip-combo__option-label, .chip-combo__option-value, .chip-combo__message'))).toEqual([]);
         expect(await squeezedChipButtons(screen.locator('.chip-combo__chip'))).toEqual([]);
+        // Every remove and move button stays inside its chip and inside the viewport.
+        await expect(screen.locator('.chip-combo__chip .chip__remove')).not.toHaveCount(0);
+        await expect(screen.locator('.chip-combo__chip .chip-combo__move')).not.toHaveCount(0);
+        const escapedButtons = await screen.locator('.chip-combo__chip .chip__remove, .chip-combo__chip .chip-combo__move').evaluateAll((buttons) => buttons.flatMap((button) => {
+            const chip = button.closest('.chip-combo__chip').getBoundingClientRect();
+            const box = button.getBoundingClientRect();
+            const name = button.getAttribute('aria-label') ?? button.className;
+            const visible = button.checkVisibility();
+            const outsideChip = box.left < chip.left - 0.5 || box.right > chip.right + 0.5 || box.top < chip.top - 0.5 || box.bottom > chip.bottom + 0.5;
+            const outsideViewport = box.left < -0.5 || box.right > window.innerWidth + 0.5;
+            return !visible || outsideChip || outsideViewport
+                ? [{ name, visible, outsideChip, outsideViewport }]
+                : [];
+        }));
+        expect(escapedButtons).toEqual([]);
         // Nothing in the screen reaches past the viewport, so the screen never scrolls the page sideways.
         const outside = await screen.evaluate((root) => [...root.querySelectorAll('*')]
             .filter((node) => node.checkVisibility() && node.getBoundingClientRect().right > window.innerWidth + 0.5)
             .map((node) => `${node.tagName.toLowerCase()}.${node.className.baseVal ?? node.className}`));
         expect(outside).toEqual([]);
         await screen.screenshot({ path: testInfo.outputPath(`wf-chip-combo-${width}-text-200.png`) });
+        // Clicking a remove button logs the chip label without overflowing the status line or viewport.
+        await screen.locator('.chip-combo__chip .chip__remove').first().click();
+        await expect(screen.locator('.wireframe-log')).toContainText('support.webapp#T0367');
+        expect(await escapingText(screen)).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         expect(errors).toEqual([]);
     });
 }

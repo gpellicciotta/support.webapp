@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Docs: Wrapped long chip labels in the chip combo wireframe status line, preventing 320 px overflow at 200% text.
 - Docs: Drew the Actions menu wireframe's more icon as vertical dots, matching `icon-more` and the visual style guide.
 - Components: Stacked field help toggles below their label below 12em so labels stay whole at 200% text.
 - Components: Kept help page and nested card words whole at 320 px with 200% text and text spacing.
