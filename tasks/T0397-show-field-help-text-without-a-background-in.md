@@ -44,3 +44,9 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-23] **[Doc]**
   Updated visual-style-guide.md, components.md, gallery token specimen, and CHANGELOG.md for --color-text-help and .field__help.
 
+- [2026-12-23] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 14.
+  - Lines touched: 106.
+  - Reopenings: 0.
+
