@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1783.9, input: 362621, output: 75861, cache_read: 15349759}
-work_duration: 2575.5
+work_duration: 35.0
 ---
 # T0387: Keep inbox row and release notes text inside its boxes on phones with 200% text
 
