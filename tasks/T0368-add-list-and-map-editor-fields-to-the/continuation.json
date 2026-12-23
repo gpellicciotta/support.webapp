@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "completed": [
+    {
+      "item": "Rebase onto main aca9e92 and drop obsolete Copybook libraries exemption (AD1)",
+      "evidence": "commit 139012d; ui-wireframes.spec.js 252/252 passed"
+    },
+    {
+      "item": "Fix round 9 findings AD2 to AD4 and prepare round 10 review.html (AE1 to AE5)",
+      "evidence": "commit 139012d; preview.cjs 12/12 passed; devops lint and fast tests (68 pytest, 2892 Vitest) passed"
+    },
+    {
+      "item": "Diagnose supervised devops check failure",
+      "evidence": "1873/1874 Playwright passed; only failure is unrelated table-state.spec.js reload race aborting icons.svg"
+    }
+  ],
+  "remaining": [
+    "Human approval of wireframe round 10 entries AE1 to AE5 in review.html",
+    "Implement list-field and map-field components, gallery entries, docs, contract, and unit/Playwright tests"
+  ],
+  "next_action": "Human decides AE1 to AE5 in review.html",
+  "blocker": {
+    "code": "needs-human-wireframe-approval",
+    "actor": "human",
+    "item": "Wireframe round 10 approval in review.html (entries AE1 to AE5, including AE3 form.css question)",
+    "unblock": "Human approves round 10 in review.html before implementation changes the app"
+  },
+  "scope": null
+}
