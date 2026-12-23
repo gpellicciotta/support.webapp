@@ -34,10 +34,12 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
 - Playwright tests at 1280, 390 and 320 px, light and dark, with 200% text, assert no mid-word breaks and visible refusal reasons.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0384.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Implement]** Draw the grouped buttons and refusal line in the wireframe screen.
+- [x] **[Implement]** Author failing unit and browser tests for wrapping, refusals, and value lines.
+- [x] **[Implement]** Implement the button group, refusal reasons, and value line rule.
+- [x] **[Verify]**    Run the related specs and the full devops check.
+- [x] **[Doc]**       Update the components spec, style guide, and CHANGELOG.md.
+- [ ] **[Review]**    Obtain agent review, then human approval of the finished work.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
