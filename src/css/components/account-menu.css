@@ -42,7 +42,7 @@
   padding: var(--space-2) var(--space-3);
   border-block-end: var(--border-width) solid var(--color-border);
   font-weight: var(--weight-semibold);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Route links share the item look of menu buttons. */

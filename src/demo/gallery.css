@@ -220,14 +220,14 @@
 
 .token__name {
   font-weight: var(--weight-medium);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .token__value {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .token.is-undefined .token__value { font-family: var(--font-body); font-style: italic; }
@@ -429,7 +429,7 @@
   background-color: var(--color-surface);
   font-size: var(--text-xs);
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Component sections: one list of state specimens per variant, each with its label. */

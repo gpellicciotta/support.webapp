@@ -258,6 +258,7 @@ The list opens in the top layer as a manual popover, under the input and as wide
 - `labelOf(value)` labels stored values without a candidate; a removed stored value is offered again.
 - `allowNew` lets Enter add typed text; without it, only candidates can be added.
 - `reorderable` adds "Move earlier" and "Move later" buttons and mouse dragging; moves are announced.
+- A chip wraps its buttons below its label when they do not fit beside it, so the label keeps whole words.
 - `get()` returns `{value}`, or `{value, error}` while text is left unadded, a `required` field is empty, or `validate` fails.
 - Each chosen value submits as a hidden input named `name`, in chip order.
 
@@ -402,6 +403,7 @@ Wrap each table checkbox in `<label class="selection__cell">` to preserve a 44 p
 ### card
 Card. A link card is one link and nests no other controls.
 A static card puts its buttons in `.card__actions`, which flows them to the end edge.
+Text wraps only between words; a button grows or wraps to a new line rather than break its label.
 
 ```html
 <a class="card" href="...">
@@ -558,7 +560,7 @@ List. Native collection and description markup; no JavaScript module.
 - Compose action rows with `.row__list`, `.row`, `.row__main`, and `.row__actions`; retain native list items.
 - Plain items use `.list__item`; definition terms and values use `.list__term` and `.list__value`.
 - Use `.list--facts` for a bordered grid of muted terms and values; `.list--compact` narrows the term column.
-- Long text wraps; definition pairs stack at narrow widths.
+- Long text wraps between words; definition pairs and facts stack at narrow widths.
 - Lists remain static; Tab visits nested links and buttons in document order.
 - Nested controls retain their component's hover, focus-visible, active, and disabled states.
 - Lists have no selection, disabled, or error state themselves; use existing loading, banner, and empty-state patterns.

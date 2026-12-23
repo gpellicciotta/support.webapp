@@ -4,6 +4,7 @@
  * `--secondary.button--danger` (danger outline, starts a delete), `--quiet` (text only),
  * `--inverse` (on dark or tinted grounds), and `--small` (smaller text, same 44 px target).
  * Disabled: the native `disabled` attribute, or `aria-disabled="true"` for a button that stays focusable.
+ * The label wraps only between words, even inside a container that breaks anywhere, so the button grows or wraps to a new line instead.
  */
 .button {
   display: inline-flex;
@@ -21,6 +22,8 @@
   font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   text-decoration: none;
+  overflow-wrap: break-word;
+  word-break: normal;
   cursor: pointer;
   transition-property: background-color, border-color, color;
   transition-duration: var(--duration-fast);

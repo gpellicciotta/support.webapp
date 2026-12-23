@@ -58,7 +58,7 @@
 
 .inbox__title {
   font-weight: var(--weight-medium);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .inbox__item:is(.inbox__item--unread, [data-inbox-unread='true']) .inbox__title {
@@ -67,7 +67,7 @@
 
 .inbox__message {
   margin: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .inbox__count {

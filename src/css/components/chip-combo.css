@@ -50,7 +50,7 @@
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-control);
   cursor: pointer;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .chip-combo__option:is(:hover, .is-hover) {
@@ -99,17 +99,27 @@
   display: none;
 }
 
-/* Long values, such as folder paths, wrap inside the chip instead of widening the field. */
+/*
+ * Long values, such as folder paths, wrap inside the chip instead of widening the field.
+ * When the label and its buttons do not fit on one line, the buttons wrap below the label instead of squeezing it.
+ */
 .chip-combo__chip {
+  flex-wrap: wrap;
   max-inline-size: 100%;
   min-inline-size: 0;
   white-space: normal;
 }
 
+/*
+ * The label takes the free width first, so the buttons stay beside it and wrap below only when a word cannot fit.
+ * Its width cap also caps its automatic minimum, so a long path takes a full line and breaks inside it.
+ */
 .chip-combo__chip-label {
-  min-inline-size: 0;
+  flex: 1 1 0;
+  min-inline-size: auto;
+  max-inline-size: 100%;
   padding-block: var(--space-1);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .chip-combo__chip[draggable='true'] {

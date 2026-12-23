@@ -238,6 +238,36 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
 - A transparent outline stays in place, so forced colors mode, which drops shadows, paints it in a system color.
 - `.is-hover`, `.is-focus`, and `.is-active` force a state on gallery specimens only; apps never set them.
 
+### Text wrapping
+- Library text wraps only between words, with `overflow-wrap: break-word`.
+  A word breaks only when it is wider than its whole line, such as a long heading word at 200% text on a 320 px phone.
+- Paths, URLs, and IDs break when they are wider than their line, so a chip or code sample still shows them in full.
+- Text never escapes its own box or a clipping ancestor; only a scroll container may hold wider content.
+  Truncate only where the design says so, with a visible ellipsis and the full text as tooltip and accessible name.
+- A chip stops at its container's width and wraps its text between words.
+  Entry-list chips may also break a long token, such as an email, beside their icon.
+- Never set `overflow-wrap: anywhere` or `word-break: break-all` on a container.
+  They let flex and grid items shrink below their words, so labels read as "R/e/t/r/y".
+- A button label never breaks inside a word, even inside a container that breaks anywhere.
+  The button grows instead, and `.card__actions` or the row around it wraps the button to a new line.
+- A layout gives each text box room for its words, rather than squeezing a column narrower than a word:
+  - Card padding stops at 7.5% of the viewport width, so large text keeps room on a 320 px phone.
+  - `.list--facts` stacks each term above its value when the list is narrower than 16em.
+  - `.chip-combo__chip` wraps its move and remove buttons below the label when they do not fit beside it.
+  - `.selection` and `.entry-list__item` padding and the selection row gap stop at a share of the viewport width.
+  - `.selection__row` stacks its checkbox above its words when the fieldset is narrower than 9em.
+
+**[Decided]** Replace `overflow-wrap: anywhere` with `break-word` in every library and gallery stylesheet.
+**[Why]** Reviews of T0367, T0369, and T0370 at 200% text found words broken mid-word, Retry included.
+- `anywhere` everywhere: rejected, because it lets items shrink to one letter per line.
+- `overflow-wrap: normal`: rejected, because a long path or URL would then overflow its box.
+- Hyphenation with `hyphens: auto`: rejected, because it still splits ordinary words that would fit after a wider layout.
+
+**[Decided]** Browser checks probe every gallery section and wireframe screen for text escaping its box.
+**[Why]** The T0382 review found overflow that the mid-word probe missed, such as selection rows and clipped chips.
+They run at 390 and 320 px with 200% text, with and without WCAG 1.4.12 text spacing.
+Sections still failing are listed in [word-wrap.spec.js](../../tests/e2e/word-wrap.spec.js) with the task that fixes each.
+
 ### Controls
 Buttons, chips, and segmented controls keep a 44 px target in every variant, including the small button.
 
@@ -482,6 +512,7 @@ Use [cards](../../src/demo/visual-style-gallery.html#card) for grouped content o
 Compose `.card__media`, `.card__body`, `.card__title`, and `.card__text`; select headings appropriate to the page hierarchy.
 Link cards must not contain nested controls; static cards may contain buttons.
 Put static card buttons in `.card__actions`, which flows them to the end edge and wraps them on narrow cards.
+Card text wraps between words; see [Text wrapping](#text-wrapping).
 Use rows instead for dense collections.
 Use [icon tiles](../../src/demo/visual-style-gallery.html#icon-tile) as decorative containers, never standalone controls.
 Sizes are `--sm`, `--md` (default), and `--lg`; tones are `--tone-1` through `--tone-4`.
@@ -725,6 +756,9 @@ Text checks compare rendered message contents with the control’s inner edge af
 - [pull-refresh.spec.js](../../tests/e2e/pull-refresh.spec.js) pulls the portal demo as an installed app and as a browser tab.
 - [shell.spec.js](../../tests/e2e/shell.spec.js) checks areas, scroll owners, sticky bars, widths, the nav toggle, and the side panel on each demo page.
 - [verify-ui.spec.js](../../tests/e2e/verify-ui.spec.js) is the browser verifier for contrast, layout, focus, and runtime failures.
+- [word-wrap.spec.js](../../tests/e2e/word-wrap.spec.js) and [ui-wireframes.spec.js](../../tests/e2e/ui-wireframes.spec.js) check for mid-word breaks.
+  They test the gallery and the wireframe page at 390 and 320 px with 200% text.
+- [word-wrap.test.js](../../tests/unit/word-wrap.test.js) bans `overflow-wrap: anywhere` and `word-break: break-all` from every stylesheet.
 
 The verifier runs the gallery and each shell demo page in each look at 390 and 1440 px, with system and explicit themes:
 - HTTP 200, every stylesheet and import loaded, no font errors, no console errors, and no failed requests.

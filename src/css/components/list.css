@@ -11,7 +11,7 @@
   padding: var(--space-1);
   border-block-end: var(--border-width) solid var(--color-border);
   background-color: var(--color-surface);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Ordered collections retain visible sequence markers. */
@@ -30,14 +30,14 @@ ol.list {
 .list__term {
   padding-block-start: var(--space-2);
   font-weight: var(--weight-semibold);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .list__value {
   margin: 0;
   padding-block-end: var(--space-2);
   border-block-end: var(--border-width) solid var(--color-border);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 36rem) {
@@ -53,9 +53,13 @@ ol.list {
   }
 }
 
-/* Bordered facts grid: muted terms and values in one continuous frame, with a narrower compact term column. */
+/*
+ * Bordered facts grid: muted terms and values in one continuous frame, with a narrower compact term column.
+ * Below 16em, as on a phone with 200% text, each term stacks above its value so neither breaks inside a word.
+ */
 .list--facts {
   --_list-term-width: var(--width-menu);
+  container: list-facts / inline-size;
   display: grid;
   grid-template-columns: min(45%, calc(var(--_list-term-width) + var(--space-3))) minmax(0, 1fr);
   border: var(--border-width) solid var(--color-border);
@@ -81,4 +85,15 @@ ol.list {
 
 .list--facts > :is(.list__term, .list__value):last-of-type {
   border-block-end: 0;
+}
+
+@container list-facts (inline-size < 16em) {
+  .list--facts > :is(.list__term, .list__value) {
+    grid-column: 1 / -1;
+  }
+
+  .list--facts > .list__term {
+    padding: var(--space-2) var(--space-3) 0;
+    border-block-end: 0;
+  }
 }

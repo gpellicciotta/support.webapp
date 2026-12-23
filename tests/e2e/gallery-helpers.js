@@ -328,3 +328,188 @@ export async function expectAboveStickyBar(trigger, target) {
     expect(hits.trigger, 'the sticky bar covers the trigger').toBe(true);
     expect(hits.panel, 'the panel paints above the sticky bar').toBe(true);
 }
+
+/** A style rule that doubles the root font size, as a browser's 200% text setting does for rem-based styles. */
+export const TEXT_200 = 'html { font-size: 200% !important; }';
+
+/**
+ * List the words inside a root that wrap across lines where no wrap is needed.
+ * Words split at spaces, hyphens, dashes, slashes, question marks, soft hyphens, and zero-width spaces, where browsers may wrap.
+ * A path- or ID-like token, such as a URL or file path, may break when it is wider than its line.
+ * A plain word may break only when it is wider than a line at least half the viewport wide.
+ * A narrower line means a squeezed layout, such as a column or chip shrunk below its words.
+ * Text inside visually hidden elements, one pixel wide, is skipped.
+ * @param {import('@playwright/test').Locator} root element whose rendered text to probe
+ * @returns {Promise<Array<{word: string, element: string, text: string, size: string}>>} one entry per broken word
+ */
+export function midWordBreaks(root) {
+    return root.evaluate((element) => {
+        const hidden = (node) => {
+            for (let current = node; current && current !== element.parentElement; current = current.parentElement) {
+                const box = current.getBoundingClientRect();
+                if (box.width <= 1 || box.height <= 1) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        const blockOf = (node) => {
+            let current = node;
+            while (current.parentElement && ['inline', 'contents'].includes(getComputedStyle(current).display)) {
+                current = current.parentElement;
+            }
+            return current;
+        };
+        const contentWidth = (node) => {
+            const style = getComputedStyle(node);
+            return node.getBoundingClientRect().width - ['borderLeftWidth', 'borderRightWidth', 'paddingLeft', 'paddingRight']
+                .reduce((sum, property) => sum + Number.parseFloat(style[property]), 0);
+        };
+        // Text directly inside a flex or grid box shares its row with sibling items, such as a chip's icon.
+        const besideWidth = (block, text) => {
+            const style = getComputedStyle(block);
+            if (!/flex|grid/u.test(style.display)) {
+                return 0;
+            }
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            const first = range.getClientRects()[0];
+            if (!first) {
+                return 0;
+            }
+            const beside = [...block.children].filter((child) => {
+                const box = child.getBoundingClientRect();
+                return !child.contains(text) && box.width > 0 && box.top < first.bottom && box.bottom > first.top;
+            });
+            const gap = Number.parseFloat(style.columnGap) || 0;
+            return beside.reduce((sum, child) => sum + child.getBoundingClientRect().width + gap, 0);
+        };
+        const measure = (text, start, length) => {
+            const range = document.createRange();
+            range.setStart(text, start);
+            range.setEnd(text, start + length);
+            const rects = [...range.getClientRects()].filter((rect) => rect.width > 0).sort((first, second) => first.top - second.top);
+            return {
+                lines: rects.filter((rect, index) => index === 0 || rect.top - rects[index - 1].top > rects[index - 1].height / 2).length,
+                width: rects.reduce((sum, rect) => sum + rect.width, 0)
+            };
+        };
+        const describe = (node) => `${node.localName}${[...node.classList].map((name) => `.${name}`).join('')}`;
+        const broken = [];
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            const parent = text.parentElement;
+            if (!parent || parent.closest('script, style, template, noscript') || hidden(parent)) {
+                continue;
+            }
+            const block = blockOf(parent);
+            const line = contentWidth(block) - besideWidth(block, text);
+            for (const token of text.data.matchAll(/\S+/gu)) {
+                const whole = measure(text, token.index, token[0].length);
+                if (whole.lines < 2 || (/[./_@:\\#?=&\d]/u.test(token[0]) && whole.width > line - 1)) {
+                    continue;
+                }
+                for (const word of token[0].matchAll(/[^\-\u00ad\u200b\u2010-\u2015/?]+/gu)) {
+                    const { lines, width } = measure(text, token.index + word.index, word[0].length);
+                    if (lines < 2 || (width > line - 1 && line >= window.innerWidth / 2)) {
+                        continue;
+                    }
+                    broken.push({
+                        word: word[0],
+                        element: describe(parent),
+                        text: parent.textContent.trim().replace(/\s+/gu, ' ').slice(0, 60),
+                        size: `${Math.round(width)} px word on a ${Math.round(line)} px line`
+                    });
+                }
+            }
+        }
+        return broken;
+    });
+}
+
+/** WCAG 1.4.12 text spacing: line height 1.5, paragraph spacing 2em, letter spacing 0.12em, and word spacing 0.16em. */
+export const TEXT_SPACING = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+p { margin-block-end: 2em !important; }`;
+
+/**
+ * List visible text that escapes an ancestor's border box sideways, or that a clipping ancestor hides.
+ * The walk from each text node stops at a scroll container, whose overflow scrolls on purpose, and at an overlay.
+ * Overlays are absolutely or fixed positioned elements, such as menus, tooltips, and toasts.
+ * Text an ancestor clips is allowed only behind a visible ellipsis with the full text as its title or accessible name.
+ * Text inside visually hidden elements, one pixel wide, is skipped.
+ * @param {import('@playwright/test').Locator} root element whose rendered text to probe
+ * @returns {Promise<Array<{section: string, element: string, escapes: string, text: string, overflow: string}>>} one entry per escaping text run
+ */
+export function escapingText(root) {
+    return root.evaluate((element) => {
+        const describe = (node) => `${node.localName}${[...node.classList].map((name) => `.${name}`).join('')}`;
+        const hidden = (node) => {
+            for (let current = node; current && current !== element.parentElement; current = current.parentElement) {
+                const box = current.getBoundingClientRect();
+                if (box.width <= 1 || box.height <= 1 || getComputedStyle(current).visibility === 'hidden') {
+                    return true;
+                }
+            }
+            return false;
+        };
+        const named = (node, text) => {
+            for (let current = node; current; current = current.parentElement) {
+                const label = current.getAttribute('title') || current.getAttribute('aria-label') || '';
+                if (label.includes(text)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        const escaped = [];
+        const seen = new Set();
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            const parent = text.parentElement;
+            const content = text.data.trim();
+            if (!content || !parent || parent.closest('script, style, template, noscript') || hidden(parent)) {
+                continue;
+            }
+            // Measure words only, since preserved or hanging spaces may sit past the line end on purpose.
+            const rects = [...text.data.matchAll(/\S+/gu)].flatMap((word) => {
+                const range = document.createRange();
+                range.setStart(text, word.index);
+                range.setEnd(text, word.index + word[0].length);
+                return [...range.getClientRects()].filter((rect) => rect.width > 0);
+            });
+            if (rects.length === 0) {
+                continue;
+            }
+            const left = Math.min(...rects.map((rect) => rect.left));
+            const right = Math.max(...rects.map((rect) => rect.right));
+            for (let current = parent; current && current !== document.documentElement; current = current.parentElement) {
+                const style = getComputedStyle(current);
+                if (['auto', 'scroll'].includes(style.overflowX)) {
+                    break;
+                }
+                const box = current.getBoundingClientRect();
+                const outside = Math.max(box.left - left, right - box.right);
+                if (outside > 1 && style.display !== 'inline' && style.display !== 'contents') {
+                    const clips = ['hidden', 'clip'].includes(style.overflowX);
+                    const ellipsis = clips && style.textOverflow === 'ellipsis' && named(current, content);
+                    const key = `${describe(parent)}|${content}`;
+                    if (!ellipsis && !seen.has(key)) {
+                        seen.add(key);
+                        escaped.push({
+                            section: parent.closest('section[id]')?.id ?? '',
+                            element: describe(parent),
+                            escapes: describe(current),
+                            text: content.replace(/\s+/gu, ' ').slice(0, 60),
+                            overflow: `${Math.round(outside)} px${clips ? ', clipped' : ''}`
+                        });
+                    }
+                    break;
+                }
+                if (['absolute', 'fixed'].includes(style.position) || current === element) {
+                    break;
+                }
+            }
+        }
+        return escaped;
+    });
+}

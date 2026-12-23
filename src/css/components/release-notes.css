@@ -55,7 +55,7 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-regular);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .release-notes__panel {
@@ -105,7 +105,7 @@
 .release-notes__text {
   flex: 1 1 var(--width-menu);
   min-inline-size: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .release-notes__empty {

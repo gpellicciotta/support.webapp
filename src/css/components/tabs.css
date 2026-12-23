@@ -52,7 +52,7 @@
 
 .tabs__panel {
   padding: var(--space-3);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 /* Forced colors paint transparent borders, so only the selected tab keeps a visible bar. */

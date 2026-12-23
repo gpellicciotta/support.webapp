@@ -1,8 +1,10 @@
 /* Native checkbox rows and an in-flow bulk bar; checked, mixed, focus, hover, disabled, and invalid use native states. */
+/* Padding and the row gap shrink on narrow screens with large text, so row words keep room beside the checkbox. */
 .selection {
+  container: selection / inline-size;
   min-inline-size: 0;
   margin: 0;
-  padding: var(--space-4);
+  padding: min(var(--space-4), 5vw);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);
 }
@@ -12,14 +14,24 @@
   list-style: none;
 }
 
+/* Below 9em, as on a phone with 200% text and text spacing, each checkbox stacks above its words. */
+@container selection (inline-size < 9em) {
+  .selection__row {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+/* A grid, not a flex row, so the bare label text becomes a shrinkable track that wraps between words. */
 .selection__row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-3);
+  gap: min(var(--space-3), 3.75vw);
   min-block-size: var(--target-min);
-  padding: var(--space-2);
+  padding: var(--space-2) min(var(--space-2), 2.5vw);
   border-radius: var(--radius-control);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   cursor: pointer;
 }
 

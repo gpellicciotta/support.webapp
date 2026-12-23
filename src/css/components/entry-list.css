@@ -4,6 +4,8 @@
  * An optional icon button ends the chip row, and expanded details follow the chips inside the card.
  * A hovered card takes the hover ground, so its sunken chips and details rise to the surface to stay distinct.
  * The chip row's children other than the action are its chips, so this partial never names the chip block.
+ * The single column may shrink below a long log token, which then breaks instead of widening the page.
+ * The inline padding shrinks on narrow screens with large text, so chip words keep room to stay whole.
  */
 .entry-list {
   display: grid;
@@ -15,9 +17,10 @@
 
 .entry-list__item {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   min-inline-size: 0;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) min(var(--space-4), 5vw);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
@@ -39,7 +42,7 @@
 .entry-list__message {
   margin: 0;
   font-size: var(--text-sm);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   white-space: pre-wrap;
 }
 
@@ -54,10 +57,23 @@
   gap: var(--space-2);
 }
 
+/*
+ * Chips here may wrap: a chip never grows past the row, its text wraps between words, and a long token such as an email breaks inside.
+ * Grid tracks with a zero minimum let the text track shrink beside the icon; the wrapping row gives each chip a line of its own first.
+ */
+.entry-list__meta > :not(.entry-list__action, [hidden]) {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, auto);
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
 /* Identifier chips use monospace and may wrap, so a long logger name never widens the page. */
 .entry-list__code {
   font-family: var(--font-mono);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   white-space: normal;
 }
 
@@ -84,6 +100,6 @@
   background-color: var(--color-surface-sunken);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   white-space: pre-wrap;
 }

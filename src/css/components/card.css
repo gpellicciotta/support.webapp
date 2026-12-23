@@ -1,19 +1,22 @@
 /*
  * Card: static content or one link; media and body follow the catalog skeleton.
  * A static card puts its controls in `.card__actions`, which flows them to the end edge and wraps on narrow cards.
+ * Text wraps between words; only a word wider than the whole card breaks.
+ * The padding stops growing past 7.5% of the viewport, so 200% text on a 320 px phone keeps room for words.
  */
 .card {
+  --_card-padding: min(var(--space-6), 7.5vw);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   min-inline-size: 0;
-  padding: var(--space-6);
+  padding: var(--_card-padding);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--elevation-1);
   color: var(--color-text);
   text-decoration: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   transition: box-shadow var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
 }
 

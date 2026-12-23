@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { contentType, resolveRequest } from '../../scripts/serve.mjs';
+import { TEXT_200, TEXT_SPACING, escapingText, midWordBreaks } from './gallery-helpers.js';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const pagePath = fileURLToPath(new URL('../../docs/design/ui-wireframes.html', import.meta.url));
@@ -73,6 +74,43 @@ for (const [origin, url] of Object.entries(origins)) {
             expect(surface).not.toBe('');
             expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
             await page.screenshot({ path: testInfo.outputPath(`ui-wireframes-${origin}-${theme}.png`), fullPage: true });
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+for (const width of [390, 320]) {
+    test(`wraps every screen's text only between words at ${width} px with 200% text`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        await page.addStyleTag({ content: TEXT_200 });
+        const broken = [];
+        for (const id of screens) {
+            broken.push(...(await midWordBreaks(page.locator(`#${id}`))).map((entry) => ({ screen: id, ...entry })));
+        }
+        expect(broken).toEqual([]);
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const width of [390, 320]) {
+    for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+        test(`keeps every screen's text inside its boxes at ${width} px with ${name}`, async ({ page }) => {
+            const errors = trackErrors(page);
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto(origins.http());
+            await page.waitForLoadState('networkidle');
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            const escaped = [];
+            // T0388 fixes the wf-chip-combo screen heading, which still escapes its box with 200% text and text spacing.
+            for (const id of screens.filter((screen) => screen !== 'wf-chip-combo')) {
+                escaped.push(...(await escapingText(page.locator(`#${id}`))).map((entry) => ({ screen: id, ...entry })));
+            }
+            expect(escaped).toEqual([]);
             expect(errors).toEqual([]);
         });
     }

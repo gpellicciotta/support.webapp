@@ -5,7 +5,7 @@
   gap: var(--space-3);
   padding: var(--space-8) var(--space-4);
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .empty-state > .icon {
