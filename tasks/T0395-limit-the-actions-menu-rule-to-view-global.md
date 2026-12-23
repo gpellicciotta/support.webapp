@@ -8,21 +8,32 @@ worktree: .plan/work/T0395-limit-the-actions-menu-rule-to-view-global
 status: active
 started_at: "2026-12-23T21:30:55Z"
 ended_at: —
-review: agent
+review: none
 preview: none
 protocol: standard
 ---
 # T0395: Limit the Actions menu rule to view-global actions, and show a row's single action as a button
 
 ## Goals
-Limit the Actions menu rule to view-global actions, and show a row's single action as a button.
+Limit the visual style guide's Actions menu rule to view-global actions, as the human clarified on 2026-12-23.
+Controls that act on part of a view, such as a step, a form or a row, stay where they act.
+A row with one action shows one button; a row with two or more gets its own ⋯ menu.
+Investigation of the wireframes follows in the tasks that draw them; this task changes the guide only.
+Completion check: `python scripts/devops.py tests` and `lint-markdown`.
+
+### Declared Files
+- docs/specs/visual-style-guide.md
+
+Size estimate: 1 file, 20 lines
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0395.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [ ] **[Doc]**       Rewrite the Actions menu rule for view-global actions and single row actions.
+- [ ] **[Verify]**    Run the fast tests and the Markdown linter.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Review]**
+  Review lowered from agent to none by @gpellicciotta: The human dictated this rule in the session.
+
