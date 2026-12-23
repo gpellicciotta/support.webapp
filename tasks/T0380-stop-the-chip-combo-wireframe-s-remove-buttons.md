@@ -43,3 +43,10 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
   - Confirmed T0384 kept all remove and move buttons inside chips.
   - Confirmed T0388 already removed wf-chip-combo from wireframe escape exclusions.
 
+- [2026-12-23] **[Verify]**
+  Verified wireframe spec, full devops check, and light/dark screenshots at 320 and 390 px.
+  - 320 px light: [before](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/before-320-light.png), [after](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/after-320-light.png).
+  - 320 px dark: [before](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/before-320-dark.png), [after](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/after-320-dark.png).
+  - 390 px light/dark: [before](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/before-390-light.png), [after](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/after-390-light.png).
+  - Devops check green: 68 pytest, 2892 Vitest, 1694 Playwright, 7 integration.
+
