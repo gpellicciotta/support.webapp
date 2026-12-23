@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 795.7, input: 296149, output: 55160, cache_read: 9375960}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T19:15:42Z"
 ---
 # T0392: Let the chip combo open its full option list on click or tap, so touch users see every choice without typing
 
@@ -58,4 +61,7 @@ Make the shared chip combo usable on phones, where there are no arrow keys.
   - Files touched: 6.
   - Lines touched: 130.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
