@@ -24,7 +24,7 @@ Completion check: npx playwright test tests/e2e/word-wrap.spec.js -g "help page"
 Size estimate: 3 files, 60 lines
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0389.
+- [x] **[Implement]** Implement required changes for T0389.
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
