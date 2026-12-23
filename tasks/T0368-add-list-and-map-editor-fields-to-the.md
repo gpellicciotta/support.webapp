@@ -354,3 +354,6 @@ The human reviewed round 12 in the session and asked for these changes.
   Wireframe round 13 awaits human approval in review.html, entries AJ1 to AJ7, beside round 12's wireframe-r12.html.
   - Questions: help token name (AJ3); reorderable Copybook libraries (AJ7).
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main 25d4c1a with T0367 at 1e60773; wireframe spec 440/440, fast suite 2910/2910, preview.cjs 12/12.
+
