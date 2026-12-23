@@ -20,9 +20,9 @@ work_duration: 32903.2
 contributors: "@claude, @gemini"
 size_status: approved
 size_estimate: 2 files, 1911 lines
-size_approved: 2 files, 1911 lines
+size_approved: 2 files, 2363 lines
 size_approved_by: "@gpellicciotta"
-size_approved_at: "2026-12-23T20:56:43Z"
+size_approved_at: "2026-12-23T22:53:57Z"
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
@@ -356,4 +356,7 @@ The human reviewed round 12 in the session and asked for these changes.
 
 - [2026-12-23] **[Implement]**
   Rebased onto main 25d4c1a with T0367 at 1e60773; wireframe spec 440/440, fast suite 2910/2910, preview.cjs 12/12.
+
+- [2026-12-23] **[Size]**
+  Size approved by @gpellicciotta for 2 files, 2363 lines.
 
