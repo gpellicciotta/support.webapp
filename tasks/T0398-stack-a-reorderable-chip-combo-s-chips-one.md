@@ -41,3 +41,6 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
 - [2026-12-23] **[Verify]**
   Unit, lint, fast suite, and the completion-check Playwright specs pass in all four projects; screenshots and output are in validation-proof.md.
 
+- [2026-12-23] **[Verify]**
+  Started the full check under the loop supervisor: plan tasks supervise T0398 --timeout 1h -- python scripts/devops.py check.
+
