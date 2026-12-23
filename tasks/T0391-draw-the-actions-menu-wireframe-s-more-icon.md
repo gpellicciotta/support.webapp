@@ -43,3 +43,6 @@ Size estimate: 2 files, 20 lines
   - Mobile dark: [before](T0391-draw-the-actions-menu-wireframe-s-more-icon/before-mobile-dark.png), [after](T0391-draw-the-actions-menu-wireframe-s-more-icon/after-mobile-dark.png).
   - Playwright 72 passed; Vitest 2892 passed; ESLint and Markdown lint green.
 
+- [2026-12-23] **[Implement]**
+  Updated wf-actions-menu-icon-more to three vertical dots matching icon-more and added a Playwright assertion.
+
