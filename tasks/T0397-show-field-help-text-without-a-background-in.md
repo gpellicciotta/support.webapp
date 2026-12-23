@@ -19,7 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-23T22:21:18Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-a5e40e
-work_duration: 1242.9
+work_duration: 1459.2
 ---
 # T0397: Show field help text without a background, in the hint color, through its own help-text token
 
