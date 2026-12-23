@@ -13,6 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1781.9, input: 244808, output: 41717, cache_read: 6928541}
+work_duration: 1781.9
 ---
 # T0380: Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text
 
