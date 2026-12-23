@@ -109,6 +109,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   New X1 to X9 checks failed 11 times first; then 98 wireframe checks passed and the full check passed.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 4 awaits approval in review.html, with new question Q6: keep one tab stop per Started time for its UTC tooltip?.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
