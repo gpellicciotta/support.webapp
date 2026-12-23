@@ -281,3 +281,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 11 wireframe rejected by @gpellicciotta after a Claude Code review: copy #wf-chip-combo's drawn chip markup into the file:// pickers (AH1), and fix AH2 to AH5.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main 22462dd and fixed round 11 findings AH1 to AH5 at 605f169.
+  - Copied #wf-chip-combo chip actions, break chances, and option deduplication into file:// pickers.
+  - Made hint and help tokens breakable, updated pickers copy, and scrolled form help into view.
+  - Dropped the T0393 test exemption on 22462dd and recorded the AH4 table exception.
+
