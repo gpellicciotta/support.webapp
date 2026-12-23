@@ -5,7 +5,7 @@ session: antigravity-20261223-df59f1
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: active
+status: suspended
 started_at: "2026-12-23T13:45:06Z"
 ended_at: —
 review: agent
@@ -248,4 +248,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   Started the full check under plan tasks supervise, PID 1930241.
   - Command: python scripts/devops.py check.
   - Run 20261223T171653-1930144-429a14.
+
+- [2026-12-23] **[Suspended]**
+  Continuation checkpoint suspended the task: needs human action: Human approves round 10 in review.html before implementation changes the app. Next action: Human approves round 10 in review.html before implementation changes the app.
 
