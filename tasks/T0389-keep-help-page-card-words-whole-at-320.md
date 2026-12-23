@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 858.8, input: 261962, output: 80968, cache_read: 7977616}
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-23T13:56:53Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-41e320
 ---
 # T0389: Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding
 
@@ -58,4 +60,8 @@ Size estimate: 3 files, 60 lines
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: different-agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 rejected by @claude: The help page goal is met; the global `--gutter` cap breaks drawer glyph alignment at 200% text on phones.
+  - Findings: [review-findings-1.md](T0389-keep-help-page-card-words-whole-at-320/review-findings-1.md).
 

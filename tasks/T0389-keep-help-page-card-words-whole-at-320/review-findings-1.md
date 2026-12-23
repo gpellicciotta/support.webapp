@@ -4,10 +4,13 @@ round: 1
 verdict: rejected
 blocking: 1
 reviewer: "@claude"
-reviewed_at: 2026-12-23T13:56:53Z
+reviewed_at: 2026-12-23T14:00:41Z
 reviewed_commit: "c35511b"
 base_commit: "f4274fc"
 branch: task/T0389-keep-help-page-card-words-whole-at-320
+session: claude-20261223-41e320
+session_agent: claude-code
+session_created_at: 2026-12-23T13:56:53Z
 ---
 # Review Findings: Task T0389 (Round 1)
 
