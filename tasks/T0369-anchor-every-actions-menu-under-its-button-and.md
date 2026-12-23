@@ -237,6 +237,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Complete]**
   Task completed successfully.
 
+- [2026-12-23] **[Review]**
+  Final check by @gpellicciotta: 2892 unit and 520 related browser tests pass on main; the menu opens 4 px under its button, end-aligned, inside the viewport; the wireframe's horizontal-dot icon moves to T0391.
+
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
 - **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
