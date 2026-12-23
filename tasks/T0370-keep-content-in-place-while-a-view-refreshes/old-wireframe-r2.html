@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../work/T0370-keep-content-in-place-while-a-view-refreshes/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed, sunken, and set apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-sprite { display: none; }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+            font-size: var(--text-sm);
+        }
+        .wireframe-controls__group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .wireframe-controls__log {
+            flex-basis: 100%;
+            margin: 0;
+            font-family: var(--font-mono);
+            overflow-wrap: anywhere;
+        }
+
+        /* Sample plan shell: top bar, shell banners, the view, and the stream state footer. */
+        .wf-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            border-block-end: var(--border-width) solid var(--color-border);
+            background-color: var(--color-surface);
+        }
+        .wf-bar__title {
+            flex: 1;
+            min-inline-size: 0;
+            margin: 0;
+            font-size: var(--text-lg);
+            overflow-wrap: anywhere;
+        }
+        .wf-banners:empty { display: none; }
+        .wf-banners { padding: var(--space-3) var(--space-4) 0; }
+        .wf-main {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            max-inline-size: 60rem;
+            margin-inline: auto;
+            padding: var(--space-4);
+        }
+        .wf-main > [hidden] { display: none; }
+        .wf-footer {
+            padding: var(--space-2) var(--space-4);
+            border-block-start: var(--border-width) solid var(--color-border);
+            color: var(--color-text-muted);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+        }
+        .wf-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .wf-meta > h1 {
+            flex-basis: 100%;
+            margin: 0;
+            font-size: var(--text-xl);
+        }
+        .wf-log {
+            max-block-size: 12rem;
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            list-style: none;
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-control);
+        }
+        .wf-log > li {
+            padding: var(--space-2) var(--space-3);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        .wf-log > li:last-child { border-block-end: 0; }
+        .wf-log time { color: var(--color-text-muted); font-family: var(--font-mono); }
+        .wf-add {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .wf-add > .field__control { flex: 1 1 12rem; min-inline-size: 0; }
+        .wf-steps { margin: 0; padding: 0; list-style: none; }
+        .wf-narrow { max-inline-size: 28rem; margin-inline: auto; }
+        .wf-path { overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+    <svg class="wireframe-sprite" aria-hidden="true" focusable="false">
+        <symbol id="wf-icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
+        <symbol id="wf-icon-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M17.7 2.6v3.7h-3.7"/></symbol>
+    </svg>
+    <nav class="wireframe-controls" aria-label="Wireframe controls">
+        <span>Wireframe · example data only</span>
+        <label>Theme
+            <select id="wireframe-theme"><option>light</option><option>dark</option></select>
+        </label>
+        <label>Server
+            <select id="wf-speed"><option value="fast">fast, 150 ms</option><option value="slow">slow, 1.5 s</option></select>
+        </label>
+        <div class="wireframe-controls__group" role="group" aria-label="Next refresh outcome">
+            <span>Next refresh:</span>
+            <button class="button button--secondary button--small" type="button" data-wf-next="same">Same data</button>
+            <button class="button button--secondary button--small" type="button" data-wf-next="turn">Turn advances</button>
+            <button class="button button--secondary button--small" type="button" data-wf-next="entry">New log entry</button>
+            <button class="button button--secondary button--small" type="button" data-wf-next="failed">Fails</button>
+            <button class="button button--secondary button--small" type="button" data-wf-next="unauthorized">401</button>
+        </div>
+        <div class="wireframe-controls__group" role="group" aria-label="Run a refresh">
+            <button class="button button--secondary button--small" type="button" data-wf-run="refresh">Refresh now</button>
+            <button class="button button--secondary button--small" type="button" data-wf-run="first">Open the view again</button>
+            <label class="checkbox">
+                <input class="checkbox__control" type="checkbox" id="wf-auto">
+                <span class="checkbox__label">Poll every 2 s</span>
+            </label>
+        </div>
+        <p class="wireframe-controls__log" id="wf-log">Opening the view.</p>
+    </nav>
+
+    <section id="refresh-execution-log" aria-label="plan task detail, refreshing in place">
+        <header class="wf-bar">
+            <p class="wf-bar__title">plan · rate-limiter</p>
+        </header>
+        <div class="wf-banners" id="wf-banners"></div>
+        <main class="wf-main" id="wf-main"></main>
+        <footer class="wf-footer" id="wf-footer">stream: connecting</footer>
+        <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" id="wf-live"></div>
+    </section>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const theme = document.querySelector('#wireframe-theme');
+        theme.value = params.get('theme') === 'dark' ? 'dark' : 'light';
+        function applyTheme() {
+            document.documentElement.dataset.theme = theme.value;
+        }
+        applyTheme();
+        theme.onchange = applyTheme;
+        const speed = document.querySelector('#wf-speed');
+        speed.value = params.get('speed') === 'slow' ? 'slow' : 'fast';
+
+        const main = document.querySelector('#wf-main');
+        const banners = document.querySelector('#wf-banners');
+        const footer = document.querySelector('#wf-footer');
+        const live = document.querySelector('#wf-live');
+        const log = document.querySelector('#wf-log');
+        const LOADING_DELAY = 300;
+
+        // Example server state of one task; every read returns a copy.
+        const server = {
+            turn: 3,
+            steps: [
+                { id: 1, text: 'Add failing unit tests', done: true },
+                { id: 2, text: 'Implement limiter middleware', done: true },
+                { id: 3, text: 'Verify integration suite', done: false }
+            ],
+            entries: [
+                { id: 1, at: '08:05', tag: 'Implement', text: 'Added token bucket tests in tests/test_limiter.py.' },
+                { id: 2, at: '08:09', tag: 'Implement', text: 'Implemented the middleware; 14 of 14 unit tests pass.' },
+                { id: 3, at: '08:12', tag: 'Verify', text: 'Started the integration suite against a local Redis.' }
+            ]
+        };
+        let next = params.get('next') || 'same';
+        let route = location.hash === '#refresh-sign-in' ? 'sign-in' : 'task';
+        let tab = params.get('tab') === 'overview' ? 'overview' : 'log';
+        let paused = false;
+        let runs = 0;
+        let requests = 0;
+
+        function say(text) {
+            log.textContent = `Run ${runs} · requests ${requests} · ${text}`;
+            log.dataset.requests = String(requests);
+        }
+
+        // Proposed dom-builders change: element() records its listeners, so a patch can swap them on a reused node.
+        const LISTENERS = new WeakMap();
+        function element(tag, props, ...children) {
+            const node = document.createElement(tag);
+            const listeners = [];
+            for (const [key, value] of Object.entries(props || {})) {
+                if (key.startsWith('on') && typeof value === 'function') {
+                    node.addEventListener(key.slice(2), value);
+                    listeners.push([key.slice(2), value]);
+                }
+                else if (value !== null && value !== undefined && value !== false) {
+                    node.setAttribute(key, value === true ? '' : value);
+                }
+            }
+            if (listeners.length) {
+                LISTENERS.set(node, listeners);
+            }
+            node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+            return node;
+        }
+
+        function icon(id) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'icon');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.setAttribute('focusable', 'false');
+            const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+            use.setAttribute('href', '#' + id);
+            svg.append(use);
+            return svg;
+        }
+
+        // Proposed patchChildren: reuse nodes matched by data-key, else by position and tag, so focus, scroll,
+        // text selection and typed drafts survive. A control keeps its live value or check unless the rendered
+        // value itself changed. A [data-patch-keep] subtree belongs to a nested loader and is left alone.
+        function keyOf(node) {
+            return node.nodeType === 1 ? node.getAttribute('data-key') : null;
+        }
+        function sameKind(a, b) {
+            return a.nodeType === b.nodeType && (a.nodeType !== 1 || a.tagName === b.tagName);
+        }
+        function patchAttributes(current, nextNode) {
+            for (const { name, value } of [...nextNode.attributes]) {
+                if (current.getAttribute(name) !== value) {
+                    current.setAttribute(name, value);
+                    if (name === 'value') {
+                        current.value = value;
+                    }
+                    if (name === 'checked') {
+                        current.checked = true;
+                    }
+                }
+            }
+            for (const { name } of [...current.attributes]) {
+                if (!nextNode.hasAttribute(name)) {
+                    current.removeAttribute(name);
+                    if (name === 'checked') {
+                        current.checked = false;
+                    }
+                }
+            }
+            for (const [type, handler] of LISTENERS.get(current) || []) {
+                current.removeEventListener(type, handler);
+            }
+            const fresh = LISTENERS.get(nextNode) || [];
+            for (const [type, handler] of fresh) {
+                current.addEventListener(type, handler);
+            }
+            LISTENERS.set(current, fresh);
+        }
+        function patchNode(current, nextNode) {
+            if (current.nodeType !== 1) {
+                if (current.data !== nextNode.data) {
+                    current.data = nextNode.data;
+                }
+                return;
+            }
+            if (current.hasAttribute('data-patch-keep')) {
+                return;
+            }
+            patchAttributes(current, nextNode);
+            patchChildren(current, [...nextNode.childNodes]);
+        }
+        function patchChildren(parent, nodes) {
+            const old = [...parent.childNodes];
+            const keyed = new Map(old.filter(keyOf).map(node => [keyOf(node), node]));
+            const used = new Set();
+            let cursor = 0;
+            const result = nodes.map(nextNode => {
+                let match = null;
+                const key = keyOf(nextNode);
+                if (key) {
+                    const candidate = keyed.get(key);
+                    match = candidate && sameKind(candidate, nextNode) && !used.has(candidate) ? candidate : null;
+                }
+                else {
+                    while (cursor < old.length && (used.has(old[cursor]) || keyOf(old[cursor]))) {
+                        cursor += 1;
+                    }
+                    if (cursor < old.length && sameKind(old[cursor], nextNode)) {
+                        match = old[cursor];
+                        cursor += 1;
+                    }
+                }
+                if (!match) {
+                    return nextNode;
+                }
+                used.add(match);
+                patchNode(match, nextNode);
+                return match;
+            });
+            for (const node of old) {
+                if (!used.has(node)) {
+                    node.remove();
+                }
+            }
+            result.forEach((node, index) => {
+                if (parent.childNodes[index] !== node) {
+                    parent.insertBefore(node, parent.childNodes[index] || null);
+                }
+            });
+        }
+
+        function fetchFromServer(part) {
+            const outcome = next;
+            requests += 1;
+            const wait = speed.value === 'slow' ? 1500 : 150;
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    if (outcome === 'failed') {
+                        reject(new Error('Service temporarily unavailable'));
+                    }
+                    else if (outcome === 'unauthorized') {
+                        reject(Object.assign(new Error('Not signed in'), { status: 401 }));
+                    }
+                    else {
+                        resolve(JSON.parse(JSON.stringify(part === 'task'
+                            ? { turn: server.turn, steps: server.steps }
+                            : server.entries)));
+                    }
+                }, wait);
+            });
+        }
+
+        // Server changes the wireframe applies before the next refresh reads them.
+        function applyOutcome() {
+            if (next === 'turn') {
+                server.turn = server.turn >= 8 ? 3 : server.turn + 1;
+            }
+            else if (next === 'entry') {
+                const id = server.entries.length + 1;
+                server.entries.push({ id, at: `08:${String(12 + id * 2).padStart(2, '0')}`, tag: 'Verify', text: `Integration check ${id - 3} passed.` });
+            }
+        }
+
+        function postStep(step, done) {
+            say(`Saving step ${step.id}…`);
+            setTimeout(() => {
+                server.steps.find(item => item.id === step.id).done = done;
+                say(`Saved step ${step.id}.`);
+            }, 1000);
+        }
+
+        function postEntry(input) {
+            const text = input.value.trim();
+            if (!text) {
+                input.focus();
+                return;
+            }
+            const id = server.entries.length + 1;
+            server.entries.push({ id, at: '08:30', tag: 'Note', text });
+            input.value = '';
+            input.focus();
+            logLoader.load();
+        }
+
+        function renderTask(task) {
+            const tabs = [['overview', 'Overview & Steps'], ['log', 'Execution Log'], ['agent-logs', 'Agent Logs'], ['diff', 'Diff'], ['reviews', 'Reviews']];
+            const panel = tab === 'log'
+                ? element('section', { class: 'card', 'data-key': 'panel-log', 'aria-label': 'Execution Log' },
+                    element('div', { 'data-patch-keep': '', 'data-key': 'log-viewer', id: 'wf-log-viewer' }),
+                    element('div', { class: 'wf-add' },
+                        element('input', { class: 'field__control', type: 'text', id: 'wf-log-text', 'aria-label': 'Append execution log entry', placeholder: 'Append execution log entry…' }),
+                        element('button', { class: 'button', type: 'button', onclick: () => postEntry(document.querySelector('#wf-log-text')) }, 'Add log')))
+                : element('section', { class: 'card', 'data-key': 'panel-overview', 'aria-labelledby': 'wf-steps-heading' },
+                    element('p', null, 'Token-bucket rate limiting middleware per API key with Redis fallback.'),
+                    element('h2', { id: 'wf-steps-heading' }, 'Execution Steps'),
+                    element('ol', { class: 'wf-steps' }, task.steps.map(step => element('li', { 'data-key': `step-${step.id}` },
+                        element('label', { class: 'checkbox' },
+                            element('input', { class: 'checkbox__control', type: 'checkbox', checked: step.done, onchange: event => postStep(step, event.currentTarget.checked) }),
+                            element('span', { class: 'checkbox__label' }, step.text))))));
+            return [
+                element('section', { class: 'card', 'data-key': 'header', 'aria-labelledby': 'wf-task-title' },
+                    element('div', { class: 'wf-meta' },
+                        element('h1', { id: 'wf-task-title', tabindex: '-1' }, 'T0104: Implement rate limiter'),
+                        element('span', { class: 'badge badge--success' }, 'active'),
+                        element('span', { class: 'badge' }, `Implement · Turn ${task.turn}/8`),
+                        element('span', null, 'Owner: @gemini'))),
+                element('div', { class: 'tabs__list', role: 'tablist', 'aria-label': 'Task sections', 'data-key': 'tabs' },
+                    tabs.map(([name, label]) => element('button', {
+                        class: 'tabs__tab', type: 'button', role: 'tab', 'aria-selected': String(name === tab), tabindex: name === tab ? '0' : '-1',
+                        onclick: () => {
+                            if (name === 'log' || name === 'overview') {
+                                tab = name;
+                                taskLoader.load();
+                            }
+                            else {
+                                say(`Only Overview & Steps and Execution Log are wireframed here, not ${label}.`);
+                            }
+                        }
+                    }, label))),
+                panel
+            ];
+        }
+
+        function renderEntries(entries) {
+            return [element('ol', { class: 'wf-log', tabindex: '0', 'aria-label': 'Execution Log entries', 'data-key': 'entries' },
+                entries.map(entry => element('li', { 'data-key': `entry-${entry.id}` },
+                    element('time', null, entry.at), ' ', element('strong', null, `[${entry.tag}]`), ' ', entry.text)))];
+        }
+
+        function time() {
+            return new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(new Date());
+        }
+
+        // Proposed data loader: first load shows a delayed loading line; later loads keep the content,
+        // patch changed data in place, skip unchanged data, and show failures above the kept content.
+        function createLoader(host, { what, part, render, nested = null }) {
+            const state = { shown: null, loadedAt: null, run: 0 };
+            function warning(error) {
+                const retry = element('button', { class: 'button button--secondary', type: 'button', 'data-wf-action': 'retry', onclick: event => retryFrom(event.currentTarget) },
+                    icon('wf-icon-refresh'), 'Retry');
+                return element('div', { class: 'banner banner--warning', 'data-wf-error': 'failed', 'data-key': 'refresh-error' },
+                    icon('wf-icon-alert'),
+                    element('p', { class: 'banner__text' }, `${what} could not be refreshed: ${error.message}.`, element('br'), `Showing data from ${state.loadedAt}.`),
+                    retry);
+            }
+            async function retryFrom(button) {
+                button.disabled = true;
+                const ok = await load();
+                if (ok) {
+                    // The banner is gone with the focused Retry, so focus moves to the view heading.
+                    (main.querySelector('h1[tabindex]') || host).focus();
+                }
+                else if (button.isConnected) {
+                    button.disabled = false;
+                }
+            }
+            async function load({ first = false } = {}) {
+                state.run += 1;
+                const mine = state.run;
+                if (first) {
+                    state.shown = null;
+                }
+                let loadingTimer = null;
+                if (state.shown === null) {
+                    host.replaceChildren();
+                    loadingTimer = setTimeout(() => {
+                        host.replaceChildren(element('p', { class: 'loading__status', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true', 'data-wf-status': '' }, `Loading ${what.toLowerCase()}…`));
+                    }, LOADING_DELAY);
+                }
+                else {
+                    host.setAttribute('aria-busy', 'true');
+                }
+                try {
+                    const data = await fetchFromServer(part);
+                    if (mine !== state.run) {
+                        return false;
+                    }
+                    const key = JSON.stringify(data) + (part === 'task' ? tab : '');
+                    const banner = host.querySelector(':scope > [data-wf-error]');
+                    banner?.remove();
+                    if (key === state.shown) {
+                        say(`${what}: data unchanged, nothing rendered.`);
+                    }
+                    else {
+                        const nodes = render(data);
+                        if (state.shown === null) {
+                            host.replaceChildren(...nodes);
+                        }
+                        else {
+                            patchChildren(host, nodes);
+                        }
+                        say(`${what}: ${state.shown === null ? 'loaded' : 'changed data patched in place'}.`);
+                        state.shown = key;
+                    }
+                    state.loadedAt = time();
+                    nested?.();
+                    return true;
+                }
+                catch (error) {
+                    if (mine !== state.run) {
+                        return false;
+                    }
+                    if (error.status === 401) {
+                        // Without a session, every view pauses refreshes until sign-in; the shell says so once.
+                        signedOut();
+                        if (state.shown === null) {
+                            host.replaceChildren();
+                        }
+                        return false;
+                    }
+                    if (state.shown === null) {
+                        host.replaceChildren(element('div', { class: 'banner banner--danger', role: 'alert', 'data-wf-error': 'first' },
+                            icon('wf-icon-alert'),
+                            element('p', { class: 'banner__text' }, `${what} could not be loaded: ${error.message}.`),
+                            element('button', { class: 'button button--secondary', type: 'button', 'data-wf-action': 'retry', onclick: event => retryFrom(event.currentTarget) }, icon('wf-icon-refresh'), 'Retry')));
+                        say(`${what}: first load failed.`);
+                        return false;
+                    }
+                    const fresh = warning(error);
+                    const banner = host.querySelector(':scope > [data-wf-error]');
+                    if (!banner) {
+                        host.prepend(fresh);
+                        // Announce through the pre-mounted live region, so screen readers do not miss it.
+                        live.textContent = `${what} could not be refreshed: ${error.message}. Showing data from ${state.loadedAt}.`;
+                    }
+                    say(`${what}: refresh failed, content kept.`);
+                    return false;
+                }
+                finally {
+                    clearTimeout(loadingTimer);
+                    if (mine === state.run) {
+                        host.removeAttribute('aria-busy');
+                    }
+                }
+            }
+            return { load, state };
+        }
+
+        const taskLoader = createLoader(main, {
+            what: 'Task', part: 'task', render: renderTask,
+            nested: () => {
+                const viewer = document.querySelector('#wf-log-viewer');
+                if (viewer && viewer !== logLoader.host) {
+                    logLoader = createNestedLog(viewer);
+                    logLoader.load({ first: true });
+                }
+                else if (viewer) {
+                    logLoader.load();
+                }
+            }
+        });
+        function createNestedLog(viewer) {
+            const loader = createLoader(viewer, { what: 'Log entries', part: 'entries', render: renderEntries });
+            return { ...loader, host: viewer };
+        }
+        let logLoader = { host: null, load: async () => false };
+
+        // Shell: a 401 shows the sign-in notice once and pauses the stream until sign-in.
+        function signedOut() {
+            if (!paused) {
+                paused = true;
+                footer.textContent = 'stream: paused until sign-in';
+                const notice = element('div', { class: 'banner banner--warning', 'data-wf-signin-banner': '' },
+                    icon('wf-icon-alert'),
+                    element('p', { class: 'banner__text' }, 'Not signed in.', element('br'), 'Updates are paused until you sign in.'),
+                    element('a', { class: 'button', href: '#refresh-sign-in', onclick: event => {
+                        event.preventDefault();
+                        go('sign-in');
+                    } }, 'Sign in'));
+                banners.replaceChildren(notice);
+                live.textContent = 'Not signed in. Updates are paused until you sign in.';
+            }
+            say('401: refreshes paused until sign-in.');
+        }
+
+        function renderSignIn() {
+            const input = element('input', { class: 'field__control', id: 'wf-token', type: 'password', autocomplete: 'off', placeholder: 'Paste server token…' });
+            const message = element('div', { 'data-wf-signin-message': '' });
+            const form = element('form', { class: 'card wf-narrow', id: 'refresh-sign-in', 'aria-labelledby': 'wf-signin-title', onsubmit: event => {
+                event.preventDefault();
+                if (!input.value.trim()) {
+                    message.replaceChildren(element('p', { class: 'empty-state' }, 'No token entered yet.', element('br'), 'Run plan project ui to sign in automatically.'));
+                    input.focus();
+                    return;
+                }
+                const verifying = setTimeout(() => message.replaceChildren(element('p', { class: 'loading__status', role: 'status' }, 'Verifying token with server…')), LOADING_DELAY);
+                setTimeout(() => {
+                    clearTimeout(verifying);
+                    next = 'same';
+                    markNext();
+                    paused = false;
+                    banners.replaceChildren();
+                    go('task');
+                }, speed.value === 'slow' ? 1500 : 150);
+            } },
+            element('h1', { id: 'wf-signin-title' }, 'Sign in to plan'),
+            element('p', null, 'Paste the machine token from:'),
+            element('code', { class: 'wf-path' }, '~/.local/state/plan/server/server.token'),
+            message,
+            element('div', { class: 'field' }, element('label', { class: 'field__label', for: 'wf-token' }, 'Bearer token'), input),
+            element('div', { class: 'wf-add' }, element('button', { class: 'button button--primary', type: 'submit' }, 'Sign in')));
+            return form;
+        }
+
+        function go(target) {
+            route = target;
+            history.replaceState(null, '', location.search + (target === 'sign-in' ? '#refresh-sign-in' : '#refresh-execution-log'));
+            if (target === 'sign-in') {
+                // The sign-in page never refreshes or polls.
+                taskLoader.state.run += 1;
+                footer.textContent = 'stream: offline on the sign-in page';
+                banners.replaceChildren();
+                main.removeAttribute('aria-busy');
+                main.replaceChildren(renderSignIn());
+                say('Sign-in page: no polling.');
+            }
+            else {
+                footer.textContent = 'stream: live';
+                taskLoader.load({ first: true });
+            }
+        }
+
+        function refresh() {
+            runs += 1;
+            if (route === 'sign-in') {
+                say('Poll skipped: the sign-in page never polls.');
+                return Promise.resolve(false);
+            }
+            if (paused) {
+                say('Poll skipped: paused until sign-in.');
+                return Promise.resolve(false);
+            }
+            applyOutcome();
+            return taskLoader.load();
+        }
+
+        function markNext() {
+            for (const button of document.querySelectorAll('[data-wf-next]')) {
+                button.setAttribute('aria-pressed', String(button.dataset.wfNext === next));
+            }
+        }
+        for (const button of document.querySelectorAll('[data-wf-next]')) {
+            button.addEventListener('click', () => {
+                next = button.dataset.wfNext;
+                markNext();
+            });
+        }
+        markNext();
+        document.querySelector('[data-wf-run="refresh"]').addEventListener('click', () => refresh());
+        document.querySelector('[data-wf-run="first"]').addEventListener('click', () => {
+            paused = false;
+            banners.replaceChildren();
+            go('task');
+        });
+
+        // Proposed polling: the next poll starts 2 s after the previous one settled, so polls never overlap.
+        let timer = null;
+        const auto = document.querySelector('#wf-auto');
+        async function poll() {
+            if (!document.hidden) {
+                await refresh();
+            }
+            if (auto.checked) {
+                timer = setTimeout(poll, 2000);
+            }
+        }
+        auto.addEventListener('change', () => {
+            clearTimeout(timer);
+            if (auto.checked) {
+                timer = setTimeout(poll, 2000);
+            }
+        });
+
+        go(route);
+    </script>
+</body>
+</html>

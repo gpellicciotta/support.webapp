@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0370 · Keep content in place while a view refreshes · Design approval, round 2</title>
+<title>T0370 · Keep content in place while a view refreshes · Design approval, round 3</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,64 +24,73 @@
 </style>
 </head>
 <body>
-<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 2</h1>
-<p>Round 1 was rejected with findings F1 to F9 in <a href="review-findings-wireframe-r1.md">review-findings-wireframe-r1.md</a>.
-Left: the round 1 wireframe, an admin Server status list, after a failed refresh.
-Right: the round 2 wireframe, live: a plan task detail on its Execution Log tab, plan's Not signed in notice, and plan's sign-in page.
-Type a draft in Append execution log entry, then pick New log entry, Turn advances, Fails or 401 in the dashed bar and press Refresh now.
-On Overview &amp; Steps, check a step and refresh before its one-second save completes.
-Tick Poll every 2 s after a 401: the request count in the dashed bar stops.</p>
+<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 3</h1>
+<p>Round 2 was rejected with findings N1 to N13 in <a href="review-findings-wireframe-r2.md">review-findings-wireframe-r2.md</a>; the full plan is in <a href="technical-spec.md">technical-spec.md</a>.
+Left: the round 2 wireframe, live. Right: the round 3 screen <code>#wf-steady-refresh</code> of the shared wireframe page on <code>main</code>, live.
+Type a draft in the Execution Log, open the ⋯ View actions menu, then pick an outcome and press Refresh now: the menu stays open.
+On Agent Logs, Turn advances adds a row at the top; each View log still opens its own turn.
+After Session expires, tick Poll every 2 s: the request count stops; Add log keeps the draft and says why.
+On the sign-in page, the token <code>wrong</code> shows Invalid token.</p>
 <header>
     <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 1 wireframe, refresh failed</h3><img id="before" alt="Round 1 wireframe after a failed refresh"></div>
-    <div><h3>Round 2 wireframe</h3><iframe id="after" title="Round 2 wireframe"></iframe></div>
+    <div><h3>Round 2 wireframe, live</h3><iframe id="before" title="Round 2 wireframe"></iframe></div>
+    <div><h3>Round 3 screen, live</h3><iframe id="after" title="Round 3 screen"></iframe></div>
 </section>
 
 <h2>Screenshots</h2>
-<p>Taken by <code>preview.cjs</code> into <code>round-2/</code> at 1280, 390 and 320 px.</p>
+<p>Taken by <code>preview.cjs</code> into <code>round-3/</code> at 1280, 390 and 320 px.</p>
 <div class="shots" id="shots"></div>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0370-review-r2.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0370-review-r3.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0370-keep-content-in-place-while-a-view-refreshes/';
 const ENTRIES = [
-    { id: 'W1', severity: 'major', title: 'Changed data patches in place (F1)',
-      observed: 'Round 1 replaced the whole view on changed data, so the checked row unchecked and focus fell to BODY.',
-      proposed: 'A new dom-patch.js exports patchChildren(container, nodes). It reuses nodes matched by data-key, else by position and tag. Focus, scroll, text selection and typed drafts survive. A control keeps its live value or check unless the rendered value changed. data-loader patches every refresh.' },
-    { id: 'W2', severity: 'major', title: 'Reused nodes get the new listeners (F1)',
-      observed: 'A patch that keeps an old node would keep handlers that close over old data.',
-      proposed: 'dom-builders h() records the on* listeners it adds; patchChildren swaps them onto the reused node. Listeners added by hand stay as they are; the docs say to read state at event time there.' },
-    { id: 'W3', severity: 'major', title: 'Nested loaders keep their own content (F3)',
-      observed: 'plan rebuilds its Execution Log viewer, with its own loading state, on every task refresh.',
-      proposed: 'A [data-patch-keep] subtree is left alone by the outer patch. The nested loader refreshes itself after the outer one succeeds. Only the outer loader shows a refresh warning.' },
-    { id: 'W4', severity: 'major', title: 'A 401 pauses refreshes until sign-in (F4)',
-      observed: 'Round 1 kept polling every 2 s after a 401; plan re-shows its Not signed in notice on every poll.',
-      proposed: 'data-loader calls onUnauthorized(error) and keeps the content. attachAutoRefresh gains pause() and resume(). The shell notice says "Not signed in." and "Updates are paused until you sign in." once. No request goes out until sign-in; the sign-in page never polls.' },
-    { id: 'W5', severity: 'major', title: 'plan adoption path (F2)',
-      observed: 'plan uses neither data-loader.js nor auto-refresh.js; it reloads from Server-Sent Events in events.js.',
-      proposed: 'plan calls attachDataLoader(host, options).reload({ quiet: true }) from its stream handlers, or patchChildren in its own render code. After approval, we queue a plan Backlog task: refresh task detail and the Execution Log in place, and pause the stream after a 401.' },
-    { id: 'W6', severity: 'minor', title: 'Refresh warning wording, age and announcement (F6, F7, F8)',
-      observed: 'Round 1 put both sentences on one line, gave no data age, and relied on a role="status" banner appearing with its text.',
-      proposed: 'Two lines: "{what} could not be refreshed: {detail}." and "Showing data from {time}.", with the time in the reader\'s locale. The banner has no live role; live-region.js announces the text once. A repeated failure keeps the same banner node.' },
-    { id: 'W7', severity: 'minor', title: 'Focus after a successful Retry (F5)',
-      observed: 'When the Retry button disappeared with its banner, focus fell to BODY.',
-      proposed: 'Focus moves to the view heading, which gets tabindex="-1", or to the container when there is none. Retry stays disabled while it runs.' },
-    { id: 'W8', severity: 'minor', title: 'Delayed loading line (F9)',
-      observed: 'Fast first loads flashed the loading line.',
-      proposed: 'The loading line shows only when the first load takes longer than 300 ms. Later loads never show it.' },
-    { id: 'W9', severity: 'minor', title: 'Kept from round 1',
-      observed: 'The round 1 review passed these.',
-      proposed: 'Unchanged data touches nothing. Polls never overlap: the next poll is timed from when the previous one settles. A failed first load keeps the danger banner with Retry.' },
+    { id: 'W1', severity: 'major', title: 'patchChildren keeps what the user changed (F1, N4, N5)',
+      observed: 'Round 2 forced value and checked properties, so a server change overwrote a focused draft.',
+      proposed: 'dom-patch.js patchChildren copies attributes only; the browser keeps a value, check or selection the user changed, and untouched controls follow the server. Apps revert their own failed optimistic edits, since a refresh will not.' },
+    { id: 'W2', severity: 'major', title: 'listen() replaces the h()-only listener swap (N1)',
+      observed: 'plan builds nodes with its own el() and adds 104 listeners by hand, so round 2 left stale handlers: a reused row opened the previous row\'s log.',
+      proposed: 'dom-patch.js exports listen(node, type, handler); patchChildren moves recorded listeners onto reused nodes, and h() uses listen(). Patched views add handlers with listen() or delegate them; rows carry data-key. The drawing builds plan-style with el() and listen().' },
+    { id: 'W3', severity: 'major', title: 'Mount once, switch tabs at once (N2, N8)',
+      observed: 'plan mounts its log viewer inside each render, and round 2 waited for the server before switching tabs.',
+      proposed: 'The view mounts its header, tabs and one node per panel once. A tab switches at once and shows kept content or its own first load. Each nested loader is created once per panel and warns only about its own failure.' },
+    { id: 'W4', severity: 'major', title: 'A 401 stops refreshes, Retry and silent write losses (F4, N3)',
+      observed: 'Round 2 kept the earlier warning and its Retry after a 401, and Add log cleared the draft and stored the entry.',
+      proposed: 'Pausing removes every refresh warning and Retry. A write still sends; its 401 keeps the draft or reverts the check, with "Not saved: you are not signed in." The app\'s sign-in success calls resume(). Dismiss hides the notice until the next sign-in.' },
+    { id: 'W5', severity: 'major', title: 'The plan adoption task, spelled out (N2)',
+      observed: 'plan\'s openStream has no pause, and its 401 notice returns on every 5 s poll.',
+      proposed: 'Queued in plan\'s Backlog after approval: openStream returns close, pause and resume; app.js pauses all streams in onSignedOut and resumes them in onSignedIn; task-detail.js mounts once and patches; log-viewer.js returns refresh and close; Agent Logs rows get data-key and listen().' },
+    { id: 'W6', severity: 'minor', title: 'Shell menus stay open through a refresh (N6)',
+      observed: 'Round 2 had no menus.',
+      proposed: 'The drawing adds plan\'s project switcher, View actions and Account menus. A refresh patches the View actions items in place, so an open menu and its focused item survive.' },
+    { id: 'W7', severity: 'minor', title: 'plan shape: link tabs, Dismiss, Invalid token (N7)',
+      observed: 'Round 2 used a scrolling tablist, dropped Dismiss, and lacked Invalid token.',
+      proposed: 'Tabs are wrapping links with aria-current. The notice keeps plan\'s Dismiss button. The sign-in page shows Invalid token as a form error, never the shell notice.' },
+    { id: 'W8', severity: 'minor', title: 'Follow the end of a list (N9)',
+      observed: 'A new entry landed below the fold of a list scrolled to its end.',
+      proposed: 'A scroll container at its end before a patch stays at its end after it.' },
+    { id: 'W9', severity: 'minor', title: 'Age and wording of the warning (N10)',
+      observed: 'The age read "05:22 PM" and lacked a date; a different error kept the first text.',
+      proposed: 'The age uses hour numeric, adding the date for an earlier day. A different failure updates the banner in place; each new failure episode is announced again.' },
+    { id: 'W10', severity: 'minor', title: 'Spec and drawing agree (N11)',
+      observed: 'The spec skipped pending polls while the drawing timed them from settling.',
+      proposed: 'attachAutoRefresh replaces setInterval with a timer started when the previous onPoll promise settles; the tests say the same. Nested loaders run after the outer one succeeds, so warnings never stack.' },
+    { id: 'W11', severity: 'nit', title: 'Out of this task (N12, N13, merges)',
+      observed: 'The banner centers its icon across lines; the review showed round 1 as a screenshot; four tasks added the same page.',
+      proposed: 'T0381 in Backlog aligns the banner icon. Both panes here are live at 1280, 390 and 320 px. The screen now lives in main\'s shared page, with prefixed ids and its own script scope.' },
+    { id: 'W12', severity: 'minor', title: 'Kept from rounds 1 and 2',
+      observed: 'Earlier reviews passed these.',
+      proposed: 'Content stays during every reload; the loading line waits 300 ms on the first load; unchanged data touches nothing; a failed first load keeps the danger banner; Retry is disabled while it runs and focuses the heading on success.' },
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0370-review-r2') || '{}');
+const store = JSON.parse(localStorage.getItem('T0370-review-r3') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -116,8 +125,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0370-review-r2', JSON.stringify(store));
-    const lines = ['# T0370 review decisions, round 2', ''];
+    localStorage.setItem('T0370-review-r3', JSON.stringify(store));
+    const lines = ['# T0370 review decisions, round 3', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
@@ -142,12 +151,12 @@ document.addEventListener('keydown', event => {
 });
 
 const shots = document.querySelector('#shots');
-for (const state of ['first-load-slow', 'log-patched', 'overview-patched', 'refresh-failed', 'signed-out', 'sign-in']) {
+for (const state of ['first-load-slow', 'log-patched', 'actions-menu-open', 'agent-logs', 'overview', 'refresh-failed', 'signed-out', 'sign-in-invalid']) {
     for (const width of [1280, 390, 320]) {
         for (const theme of ['light', 'dark']) {
             const img = document.createElement('img');
-            img.src = `round-2/${state}-${width}-${theme}.png`;
-            img.alt = `Round 2 wireframe, ${state}, ${width} px, ${theme}`;
+            img.src = `round-3/${state}-${width}-${theme}.png`;
+            img.alt = `Round 3 screen, ${state}, ${width} px, ${theme}`;
             img.loading = 'lazy';
             shots.append(img);
         }
@@ -158,9 +167,9 @@ const [width, theme] = ['#width', '#theme'].map(id => document.querySelector(id)
 const before = document.querySelector('#before');
 const after = document.querySelector('#after');
 function show() {
-    after.width = width.value;
-    before.src = 'wireframe-refresh-failed-' + (width.value === '1280' ? '1280' : '390') + '-' + theme.value + '.png';
-    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#refresh-execution-log';
+    before.width = after.width = width.value;
+    before.src = 'old-wireframe-r2.html?theme=' + theme.value + '#refresh-execution-log';
+    after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#wf-steady-refresh';
 }
 width.onchange = theme.onchange = show;
 show();
