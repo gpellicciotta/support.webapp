@@ -51,3 +51,6 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 - [2026-12-23] **[Doc]**
   Documented the options in components.md and visual-style-guide.md with decisions, and added a CHANGELOG entry. The #wf-table wireframe stays unchanged pending reviewer feedback.
 
+- [2026-12-23] **[Verify]**
+  Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 2103913, run 20261223T232442-2103829-2f915f.
+
