@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "completed": [
+    {"item": "List and map wireframe promoted from modernize.server ba7a8ae9", "evidence": "commit b2904eb"},
+    {"item": "Wireframe moved into the shared page's #wf-list-map section", "evidence": "commit 4842c55"},
+    {"item": "Needs, Agents, Agent models pickers from T0378's chip combo; cards below 40rem", "evidence": "commit 81573ce"},
+    {"item": "Rebase on main; T0382 escape checks pass for this task's screens (step 5)", "evidence": "commit 6faa4a2; ui-wireframes.spec.js 88/88; devops check exit 0 per review r6"},
+    {"item": "Round 5 findings V1 and T1, T4, T5, T7 accepted by round 6 review", "evidence": "review-findings-wireframe-r6-agent.md"}
+  ],
+  "remaining": [
+    "Wireframe fix X1: list errors overflow at 200% text (minmax grid, wrapped error text, breakable echoes)",
+    "Wireframe fix X2: card rows override [hidden] help rows",
+    "Wireframe fix X3: read-only list items double-pad below 14em",
+    "Wireframe fix X4: replace overflow-wrap anywhere in wireframe and technical-spec.md",
+    "Wireframe fix X5: setError returns null without a matching row, else the matched row's input",
+    "Rebase on main 6f3b062 and recheck X6 (field.css Copybook break); report upstream if it persists",
+    "Tests for X1 to X5: readonly and empty starts, triggered errors, hidden help rows, setError",
+    "Human approval of wireframe round 7 (Decide step)",
+    "Build list and map fields under src/ with unit tests and gallery Playwright tests at 1280 and 390 px",
+    "Docs and CHANGELOG.md, then agent review"
+  ],
+  "next_action": "Rebase on main 6f3b062, write failing checks for X1 to X5, then fix them in docs/design/ui-wireframes.html.",
+  "blocker": null,
+  "scope": null
+}
