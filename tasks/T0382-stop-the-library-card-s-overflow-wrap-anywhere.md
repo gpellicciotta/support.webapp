@@ -110,3 +110,6 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
   - Help 320 px mid-word breaks and two top-bar escapes go to T0388.
   - Merged-branch wireframe escapes, agent N3, stay with their tasks.
 
+- [2026-12-23] **[Verify]**
+  Red: six new tests failed on the three regressions; green: 250 related browser tests passed on four projects.
+
