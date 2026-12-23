@@ -200,3 +200,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - List Escape restores the add error shown on focus.
   - Map row notes drop their end inset below 16rem.
 
+- [2026-12-23] **[Verify]**
+  Six new AB1 to AB3 page tests failed first, then passed; the wireframe spec passed 200 of 200, and preview.cjs passed all runs. See validation-proof.md.
+
