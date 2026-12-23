@@ -261,3 +261,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Moved open card help above Value and scrolled open table help into view.
   - Added visually hidden value labels and kept dotted version numbers whole.
 
+- [2026-12-23] **[Verify]**
+  New AF1 to AF4 tests failed first (9 of 9), then passed; wireframe spec 288/288, preview.cjs 12/12, fast suite 2892/2892. See validation-proof.md.
+
