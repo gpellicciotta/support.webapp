@@ -262,7 +262,7 @@ async function closeMenu(page, id) {
                 await screen.getByText('Downloaded session-s-0042-formatted.txt.').waitFor();
                 await screen.locator('.toast', { hasText: 'session-s-0042-raw.log is ready.' }).waitFor({ timeout: 15000 });
 
-                // A failed download names the file and the reason in one sentence; Try again keeps one line and focus.
+                // A failed download names the file and the reason in one sentence; at 100% text the file name and Try again keep one line.
                 await radio('outcome', 'fail').check();
                 await page.evaluate(() => document.querySelector('.wf-actions-menu-frame').scrollIntoView({ block: 'start' }));
                 await openMenu(page, actions);
@@ -279,7 +279,7 @@ async function closeMenu(page, id) {
                         buttonFits: button.scrollWidth <= button.clientWidth,
                         toastFits: node.scrollWidth <= node.clientWidth,
                         insideToast: buttonBox.right <= box.right && buttonBox.left >= box.left,
-                        fileLines: file.getClientRects().length
+                        fileLines: new Set([...file.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top))).size
                     };
                 });
                 assert.deepEqual(fit, { buttonFits: true, toastFits: true, insideToast: true, fileLines: 1 }, 'Try again and the file name fit');
