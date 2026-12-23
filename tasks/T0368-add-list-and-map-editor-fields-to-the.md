@@ -218,3 +218,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Implement]**
   Split the wireframe :is(th, td) selector at 4992f54 so ui-wireframes.test.js passes (14/14, full fast suite 2845/2845).
 
+- [2026-12-23] **[Verify]**
+  Started the full check under plan tasks supervise, PID 1034470.
+  - Command: python scripts/devops.py check.
+  - Run 20261223T161705-1034281-067da7.
+
