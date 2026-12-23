@@ -1,0 +1,26 @@
+{"schema": 1,
+ "completed": [
+  {"item": "R4-01 sign-in card fits 320 px at 200% text and spacing", "evidence": "8773889; round-5/probe.mjs R4-01 pageScroll 0 after invalid token"},
+  {"item": "R4-02 only the active time is described by the UTC tooltip", "evidence": "8773889; round-5/probe.mjs R4-02 AX descriptions"},
+  {"item": "R4-03 Actions disabled without actions; sign-in bar shows no project or account", "evidence": "8773889; round-5/probe.mjs R4-03"},
+  {"item": "R4-04 tooltip closes when its time scrolls out", "evidence": "8773889; round-5/probe.mjs R4-04"},
+  {"item": "R4-05 and R4-11 glyphs match the neutral sprite, including vertical icon-more", "evidence": "8773889; round-5/probe.mjs glyph comparison"},
+  {"item": "R4-06 gallery account-menu button, avatar, panel and name", "evidence": "8773889; round-5/probe.mjs R4-06"},
+  {"item": "R4-07 label tooltips replace title attributes", "evidence": "8773889; round-5/probe.mjs R4-07"},
+  {"item": "R4-08 field errors set aria-invalid and show icon-alert", "evidence": "8773889; round-5/probe.mjs R4-08"},
+  {"item": "R4-09 Overview checkboxes stack below 9em", "evidence": "8773889; round-5/probe.mjs R4-09"},
+  {"item": "R4-10 keyboard Dismiss focuses the view heading", "evidence": "8773889; round-5/probe.mjs R4-10"},
+  {"item": "R4-11 catalog empty states, no button--primary", "evidence": "8773889; round-5/probe.mjs R4-11"},
+  {"item": "State matrix at 1280, 390, 320 px with 200% text and spacing", "evidence": "round-5/probe.mjs: 105 runs, 0 with problems; 150 screenshots in round-5/"}
+ ],
+ "remaining": [
+  "Run tests/e2e/ui-wireframes.spec.js, tests/unit/ui-wireframes.test.js and ESLint on 8773889; the last run was interrupted with no result",
+  "R4-12: renumber technical-spec.md to match review.html, adding entries W18 to W29 for R4-01 to R4-12",
+  "Update review.html for round 5: old-wireframe-r4.html beside the new screen, round-5 screenshots",
+  "Update validation-proof.md with round 5 probe output and the strict-mode note about the wide word 'unavailable'",
+  "Add a CHANGELOG.md line and log the round 5 rework in the task file",
+  "Suspend the task until a human approves the round 5 entries; the library stays unchanged until then"
+ ],
+ "next_action": "Run the wireframe Playwright spec, Vitest and ESLint on 8773889, then fix technical-spec.md numbering (R4-12)",
+ "blocker": {"code": "wireframe-approval", "actor": "human", "item": "[Decide] approval of the wireframe review entries before changing the library", "unblock": "A human approves review.html round 5 entries after the remaining docs updates"},
+ "scope": null}
