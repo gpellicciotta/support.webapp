@@ -86,3 +86,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-23] **[Implement]**
   Renamed --color-help-text to --color-text-help in the contract, looks, field CSS, gallery, docs, CHANGELOG, and tests, per the recorded decision.
 
+- [2026-12-23] **[Verify]**
+  Started the post-rename full devops check on 7404e380 under plan tasks supervise, since the earlier rerun ended with its session.
+  - Vitest 2946 passed and ESLint passed after the rename.
+
