@@ -7,14 +7,20 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: different-agent
 preview: none
 protocol: standard
 ---
 # T0389: Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding
 
 ## Goals
-Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding.
+On `/demo/help-page.html` at 320 px with 200% text and WCAG 1.4.12 text spacing, card headings and body words break mid-word.
+Examples are "Applicati/on & Support", "Quick Navigatio/n", and "Changelo/g", seen in T0388's after screenshot.
+Nested cards stack their padding, leaving about 80 px for text.
+Ease nested card and help page padding below a narrow container width, so every word fits its line.
+Extend the help page test in `tests/e2e/word-wrap.spec.js` to run `midWordBreaks` with text spacing too.
+Completion check: npx playwright test tests/e2e/word-wrap.spec.js -g "help page"
+Size estimate: 3 files, 60 lines
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0389.
@@ -25,3 +31,7 @@ Keep help page card words whole at 320 px with 200% text and text spacing, easin
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Review]**
+  Review raised from agent to different-agent.
+
