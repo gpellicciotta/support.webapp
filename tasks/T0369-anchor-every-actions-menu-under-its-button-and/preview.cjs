@@ -350,7 +350,7 @@ async function closeMenu(page, id) {
                 await shot('portal');
                 m = await openMenu(page, actions);
                 assertPlaced(m, { align: 'end' }, 'portal actions');
-                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(), ['Publish', 'Calendar', 'Download summary', 'Archive']);
+                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(), ['Publish', 'Calendar', 'Archive', 'Download summary']);
                 await shot('portal-actions');
                 await closeMenu(page, m.id);
                 await screen.getByRole('button', { name: 'Notes', exact: true }).click();

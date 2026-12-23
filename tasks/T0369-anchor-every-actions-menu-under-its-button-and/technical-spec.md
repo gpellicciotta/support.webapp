@@ -1,6 +1,6 @@
 ## Technical Specifications
 Phase 1 adds a wireframe for design approval.
-Phase 2 changes the library only after the human approves the [review page](review.html) entries W1 to W12.
+Phase 2 changes the library after the human approved the round 6 [review page](review.html) on 2026-12-23.
 Round 6 answers the round 5 findings in [review-findings-wireframe-r5.md](review-findings-wireframe-r5.md) and [review-findings-5.md](review-findings-5.md).
 
 ### Source
@@ -24,7 +24,7 @@ Round 6 answers the round 5 findings in [review-findings-wireframe-r5.md](review
   - The bar keeps its authored footer and adds reasoned buttons in one group at its end edge (W4).
   - The group wraps as a whole under the footer; with no reasoned action, only the footer shows.
   - Without an Actions menu, only reasoned visible actions render, and the bar warns about the rest.
-  - The empty Actions menu waits for the human's answer to R4-10.
+  - While a route has no actions, the ⋯ is `hidden`; if it had focus, focus moves to `#main` (W10).
 - Toasts follow T0386's `toast.css`: the button never shrinks, and the message wraps beside or above it.
   - A file name moves to the next line whole while it fits; when wider, it wraps only between its parts.
   - Punctuation right after a file name stays on the line of its last part (W8).
@@ -34,18 +34,33 @@ Round 6 answers the round 5 findings in [review-findings-wireframe-r5.md](review
   - A phone card's meta line spans the card under its title and ⋯ row, so the date and time share one line.
 - T0386's `menu.css` keeps menus inside the viewport and makes items a grid with a check mark column.
 - A destructive action, such as Delete task, sits last in a Danger section after a separator (W2).
-- The log page's Actions menu lists Live as a checkbox item, a twin of the visible switch (W6).
+- The log page's Actions menu lists Mode as three radio items and Live as a checkbox item, twins of the visible switches (W6).
 - The phone Sort by select wraps its chosen option where the browser supports `appearance: base-select` (W5).
   - T0367 owns the select; the proposal is recorded in its Execution Log.
 - `.menu__hint` uses `--color-text-muted`, wraps at `min(14rem, 100%)`, and sits past the check mark column.
 - Identifiers and hyphenated words, such as `s-0042` and read-only, stay on one line (R4-12).
 - Disabled items stay focusable and inert; a label names the item and its hint describes it (W6, W11).
 - `attachMenu` keeps `align: 'start'` as its default; `data-menu-align="end"` on a trigger opts in (W11).
-- One owner registry in `menu.js` lets the later of `attachMenus` and `attachMenu` own a trigger (W11).
+- One owner registry in `menu.js` keeps one controller per trigger (W11).
+  - `attachMenu` replaces a controller of `attachMenus`; `attachMenus` skips triggers `attachMenu` owns.
+  - **[Decided]** An explicit `attachMenu` always wins, rather than the later call.
+    **[Why]** A later `attachMenus` would otherwise drop the account menu's own `onSelect`, as round 1's F3 found.
 - Download state, file names, and toasts are kept per source (W11).
 - `downloadAction({ id, title, filename, source, type, 'disabled-reason', onProgress })` returns a registry descriptor (W11).
 - When its work outlasts the click's user activation, its toast offers Save through `toast.js` (W11).
 - `anchorPanel` places below, above when only that fits, else scrolling on the roomier side, 4 px inside every edge (W11).
+- The menu sorts plain actions first, then downloads after a separator, then `danger: true` actions after another.
+  **[Decided]** The wireframe's Portal menu now follows this order, so Archive comes before Download summary.
+  **[Why]** Round 1's approved W6 puts downloads after a separator, and every other place already did.
+- `createToast().show(message, { file })` renders the file name; the dismiss function's `update` rewrites progress text.
+
+### Undeclared Files
+- `src/js/toast.js`: the `file` setting and `update` for download toasts.
+- `src/js/popover.js`: clears the scroll cap on destroy.
+- `src/css/shell.css`: the `.app__action-group` at the bar's end.
+- `src/demo/gallery.js`: wires the gallery's download action.
+- `tests/unit/action-registry.test.js`, `tests/unit/view-router.test.js`: render through an Actions menu.
+- `tests/e2e/action-registry.spec.js`, `tests/e2e/view-router.spec.js`: find portal actions in the Actions menu.
 
 ### Declared Files
 - docs/design/ui-wireframes.html

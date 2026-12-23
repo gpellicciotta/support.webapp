@@ -232,7 +232,7 @@ let escapingText;
             assert.ok(await bar.getByText('Placeholder footer of a sample portal.').isVisible(), label('bar footer'));
             m = await openMenu(page, actions);
             const menuItems = await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts();
-            assert.deepEqual(menuItems, ['Publish', 'Calendar', 'Download summary', 'Archive'], label('portal menu'));
+            assert.deepEqual(menuItems, ['Publish', 'Calendar', 'Archive', 'Download summary'], label('portal menu'));
             assert.equal(await screen.getByRole('menuitem', { name: 'Archive', exact: true }).getAttribute('aria-disabled'), 'true');
             await closeMenu(page, m.id);
             await screen.getByRole('button', { name: 'Notes', exact: true }).click();
