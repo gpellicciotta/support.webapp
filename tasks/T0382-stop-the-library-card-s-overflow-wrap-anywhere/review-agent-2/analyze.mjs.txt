@@ -1,0 +1,30 @@
+import { readFileSync } from 'node:fs';
+const r = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const tag = (c) => `${c.page.split('/').pop()} ${c.width} ${c.theme} ${c.text}%${c.spacing ? '+sp' : ''}`;
+let errs = 0;
+const scroll = [], newEsc = {}, fixedEsc = {}, newBreaks = {}, chipChg = {}, smallChg = [], coll = [];
+for (const c of r) {
+  for (const s of ['main', 'branch']) { if (c[s].errors.length || c[s].status !== 200) { errs++; console.log('ERR', s, tag(c), c[s].status, c[s].errors.slice(0,3)); } }
+  if (c.main.pageScroll !== c.branch.pageScroll) scroll.push(`${tag(c)}: main ${c.main.pageScroll} -> branch ${c.branch.pageScroll}`);
+  const key = (e) => `${e.section}|${e.element}|${e.text}`;
+  const mk = new Set(c.main.escapes.map(key)), bk = new Set(c.branch.escapes.map(key));
+  for (const e of c.branch.escapes) if (!mk.has(key(e))) { const k = `${c.page.split('/').pop()}|${e.section}|${e.element}|${e.text}|${e.escapes}`; (newEsc[k] ??= []).push(`${c.width}/${c.text}${c.spacing?'sp':''}/${c.theme[0]}:${e.over}${e.clips?'c':''}`); }
+  for (const e of c.main.escapes) if (!bk.has(key(e))) { const k = `${c.page.split('/').pop()}|${e.section}`; fixedEsc[k] = (fixedEsc[k] ?? 0) + 1; }
+  const bkey = (b) => `${b.section}|${b.element}|${b.word}`;
+  const mb = new Set(c.main.breaks.map(bkey));
+  for (const b of c.branch.breaks) if (!mb.has(bkey(b))) { const k = `${c.page.split('/').pop()}|${b.section}|${b.element}|${b.word}|tok=${b.tokenLike}|unav=${b.unavoidable}|btn=${b.button}`; (newBreaks[k] ??= []).push(`${c.width}/${c.text}${c.spacing?'sp':''}/${c.theme[0]}:${b.wordWidth}on${b.line}`); }
+  const mc = new Map(c.main.chips.map((x) => [x.element + x.text, x]));
+  for (const x of c.branch.chips) { const m = mc.get(x.element + x.text); if (m && m.lines !== x.lines) { const k = `${c.page.split('/').pop()}|${x.section}|${x.element}|${x.text}`; (chipChg[k] ??= []).push(`${c.width}/${c.text}${c.spacing?'sp':''}/${c.theme[0]}:${m.lines}->${x.lines}`); } }
+  const sk = (t) => `${t.element}`;
+  const ms = new Set(c.main.small.map(sk));
+  for (const t of c.branch.small) if (!ms.has(sk(t))) smallChg.push(`${tag(c)} ${t.section} ${t.element} ${t.w}x${t.h}`);
+  for (const x of c.branch.collapsed) if (x.width < x.parent * 0.6) coll.push(`${tag(c)} ${x.element} ${x.width}/${x.parent}`);
+}
+console.log('errors', errs);
+console.log('\n== page scroll differences', scroll.length); scroll.forEach((s) => console.log(s));
+console.log('\n== new escapes', Object.keys(newEsc).length); for (const [k, v] of Object.entries(newEsc)) console.log(k, '::', v.join(' '));
+console.log('\n== escapes fixed (count by section)'); console.log(JSON.stringify(fixedEsc));
+console.log('\n== new breaks', Object.keys(newBreaks).length); for (const [k, v] of Object.entries(newBreaks)) console.log(k, '::', v.join(' '));
+console.log('\n== chip line changes', Object.keys(chipChg).length); for (const [k, v] of Object.entries(chipChg)) console.log(k, '::', v.join(' '));
+console.log('\n== new small targets', smallChg.length); smallChg.slice(0,40).forEach((s) => console.log(s));
+console.log('\n== collapsed containers', coll.length); coll.slice(0,20).forEach((s) => console.log(s));

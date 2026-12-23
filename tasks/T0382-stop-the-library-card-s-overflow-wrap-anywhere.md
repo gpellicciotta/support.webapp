@@ -4,7 +4,7 @@ owner: "@claude"
 needs: []
 branch: task/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
-status: suspended
+status: active
 started_at: "2026-12-23T09:30:00Z"
 ended_at: —
 review: human
@@ -13,9 +13,10 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1948.7, input: 38, output: 9777, cache_read: 3539041, cache_write: 24397}
 work_duration: 1864.9
-review_status: pending
+review_status: rejected
 review_round: 2
 review_requested_at: "2026-12-23T09:53:48Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0382: Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text
 
@@ -97,4 +98,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 
 - [2026-12-23] **[Review]**
   Round 2 requested (mode: human).
+
+- [2026-12-23] **[Review]**
+  Round 2 rejected by @gpellicciotta: Help page steps now clip text at 320 px with 200% text, and chip-combo buttons drop below wrapped labels at normal text sizes. Probe the help page too.
 

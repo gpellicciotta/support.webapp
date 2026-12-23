@@ -1,0 +1,55 @@
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const require = createRequire('/mnt/dev-volume/Dev-Projects/support.webapp/package.json');
+const { chromium } = require('@playwright/test');
+const servers = { main: 'http://127.0.0.1:8732', branch: 'http://127.0.0.1:8731' };
+const TEXT_200 = 'html { font-size: 200% !important; }';
+const pages = ['/src/demo/visual-style-gallery.html', '/src/demo/shell-admin-console.html', '/src/demo/shell-portal.html', '/src/demo/shell-toolbar.html', '/src/demo/shell-list-editor.html', '/src/demo/shell-single-screen.html', '/src/demo/help-page.html', '/docs/design/ui-wireframes.html'];
+const combos = [];
+for (const p of pages) for (const [w, t] of [[1280, 100], [390, 100], [390, 200], [320, 200]]) combos.push({ p, w, t });
+const browser = await chromium.launch();
+const out = [];
+async function run(c, side) {
+  const ctx = await browser.newContext({ viewport: { width: c.w, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(servers[side] + c.p, { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+  if (c.t === 200) await page.addStyleTag({ content: TEXT_200 });
+  const n = await page.locator('[aria-haspopup="menu"], [aria-haspopup="true"], [popovertarget]').count();
+  const res = [];
+  for (let i = 0; i < n; i++) {
+    const trig = page.locator('[aria-haspopup="menu"], [aria-haspopup="true"], [popovertarget]').nth(i);
+    if (!(await trig.isVisible()) || await trig.isDisabled().catch(() => true)) continue;
+    const id = await trig.evaluate((el) => `${el.closest('[id]')?.id || ''} ${el.localName}.${[...el.classList].join('.')} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 20)}"`);
+    await trig.scrollIntoViewIfNeeded();
+    try { await trig.click({ timeout: 2000 }); } catch { res.push({ id, err: 'click failed' }); continue; }
+    await page.waitForTimeout(150);
+    const m = await page.evaluate((idx) => {
+      const trig = document.querySelectorAll('[aria-haspopup="menu"], [aria-haspopup="true"], [popovertarget]')[idx];
+      const open = [...document.querySelectorAll(':popover-open, [role="menu"], dialog[open]')].filter((el) => { const b = el.getBoundingClientRect(); const s = getComputedStyle(el); return b.width > 0 && b.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; });
+      const t = trig.getBoundingClientRect();
+      return open.map((el) => { const b = el.getBoundingClientRect(); const gap = Math.max(0, b.top - t.bottom, t.top - b.bottom, b.left - t.right, t.left - b.right);
+        return { menu: `${el.localName}.${[...el.classList].join('.')}`, gap: Math.round(gap), out: Math.round(Math.max(0, -b.left, b.right - innerWidth, -b.top, b.bottom - innerHeight)), escapes: [...el.querySelectorAll('*')].filter((x) => x.children.length === 0 && x.textContent.trim() && x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).overflowX !== 'visible').length };
+      });
+    }, i);
+    res.push({ id, m });
+    await page.keyboard.press('Escape');
+    await page.mouse.click(1, 1).catch(() => {});
+    await page.waitForTimeout(80);
+  }
+  await ctx.close();
+  return res;
+}
+for (const c of combos) { out.push({ ...c, main: await run(c, 'main'), branch: await run(c, 'branch') }); }
+await browser.close();
+writeFileSync('menus.json', JSON.stringify(out, null, 1));
+for (const c of out) {
+  for (let i = 0; i < c.branch.length; i++) {
+    const b = c.branch[i], m = c.main.find((x) => x.id === b.id);
+    const bad = (r) => r?.m && r.m.some((x) => x.gap > 16 || x.out > 0 || x.escapes > 0);
+    const s = JSON.stringify(b.m) !== JSON.stringify(m?.m);
+    if (bad(b) || s) console.log(`${c.p.split('/').pop()} ${c.w}/${c.t} ${b.id}\n   main ${JSON.stringify(m?.m)}\n   brch ${JSON.stringify(b.m)}`);
+  }
+  const total = c.branch.length; const opened = c.branch.filter((x) => x.m?.length).length;
+  console.log(`# ${c.p.split('/').pop()} ${c.w}/${c.t}: triggers ${total}, opened ${opened}`);
+}

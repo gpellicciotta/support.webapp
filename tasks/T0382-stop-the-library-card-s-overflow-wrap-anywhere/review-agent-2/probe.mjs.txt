@@ -1,0 +1,258 @@
+// Review probe for T0382 round 2: mid-word breaks, escaping text, page scroll, chip line counts, small targets, errors.
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+const require = createRequire('/mnt/dev-volume/Dev-Projects/support.webapp/package.json');
+const { chromium } = require('@playwright/test');
+
+const servers = process.env.SERVERS ? JSON.parse(process.env.SERVERS) : { main: 'http://127.0.0.1:8732', branch: 'http://127.0.0.1:8731' };
+const pages = (process.env.PAGES || [
+    '/src/demo/visual-style-gallery.html',
+    '/docs/design/ui-wireframes.html',
+    '/src/demo/help-page.html',
+    '/src/demo/shell-admin-console.html',
+    '/src/demo/shell-list-editor.html',
+    '/src/demo/shell-portal.html',
+    '/src/demo/shell-single-screen.html',
+    '/src/demo/shell-toolbar.html',
+    '/src/demo/app-icon-gallery.html'
+].join(',')).split(',');
+const TEXT_200 = 'html { font-size: 200% !important; }';
+const SPACING = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-block-end: 2em !important; }';
+
+const combos = [];
+for (const page of pages) {
+    for (const theme of ['light', 'dark']) {
+        combos.push({ page, width: 1280, theme, text: 100, spacing: false });
+        for (const width of [390, 320]) {
+            for (const text of [100, 200]) {
+                for (const spacing of [false, true]) {
+                    combos.push({ page, width, theme, text, spacing });
+                }
+            }
+        }
+    }
+}
+
+function probe() {
+    const hidden = (node) => {
+        for (let current = node; current; current = current.parentElement) {
+            const box = current.getBoundingClientRect();
+            const style = getComputedStyle(current);
+            if (box.width <= 1 || box.height <= 1 || style.visibility === 'hidden' || style.display === 'none') {
+                return true;
+            }
+        }
+        return false;
+    };
+    const blockOf = (node) => {
+        let current = node;
+        while (current.parentElement && ['inline', 'contents'].includes(getComputedStyle(current).display)) {
+            current = current.parentElement;
+        }
+        return current;
+    };
+    const contentWidth = (node) => {
+        const style = getComputedStyle(node);
+        return node.getBoundingClientRect().width - ['borderLeftWidth', 'borderRightWidth', 'paddingLeft', 'paddingRight']
+            .reduce((sum, property) => sum + Number.parseFloat(style[property]), 0);
+    };
+    const besideWidth = (block, text) => {
+        const style = getComputedStyle(block);
+        if (!/flex|grid/u.test(style.display)) {
+            return 0;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const first = range.getClientRects()[0];
+        if (!first) {
+            return 0;
+        }
+        const beside = [...block.children].filter((child) => {
+            const box = child.getBoundingClientRect();
+            return !child.contains(text) && box.width > 0 && box.top < first.bottom && box.bottom > first.top;
+        });
+        const gap = Number.parseFloat(style.columnGap) || 0;
+        return beside.reduce((sum, child) => sum + child.getBoundingClientRect().width + gap, 0);
+    };
+    const measure = (text, start, length) => {
+        const range = document.createRange();
+        range.setStart(text, start);
+        range.setEnd(text, start + length);
+        const rects = [...range.getClientRects()].filter((rect) => rect.width > 0).sort((a, b) => a.top - b.top);
+        return {
+            lines: rects.filter((rect, index) => index === 0 || rect.top - rects[index - 1].top > rects[index - 1].height / 2).length,
+            width: rects.reduce((sum, rect) => sum + rect.width, 0)
+        };
+    };
+    const path = (node) => {
+        const parts = [];
+        for (let current = node; current && current !== document.body && parts.length < 4; current = current.parentElement) {
+            const id = current.id ? `#${current.id}` : '';
+            parts.unshift(`${current.localName}${id}${[...current.classList].slice(0, 2).map((c) => `.${c}`).join('')}`);
+            if (current.id) {
+                break;
+            }
+        }
+        return parts.join(' > ');
+    };
+    const sectionOf = (node) => node.closest('section[id], [id^="wf-"]')?.id || '';
+    const breaks = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+        const parent = text.parentElement;
+        if (!parent || parent.closest('script, style, template, noscript') || hidden(parent)) {
+            continue;
+        }
+        const block = blockOf(parent);
+        const line = contentWidth(block) - besideWidth(block, text);
+        for (const token of text.data.matchAll(/\S+/gu)) {
+            const whole = measure(text, token.index, token[0].length);
+            if (whole.lines < 2) {
+                continue;
+            }
+            const tokenLike = /[./_@:\\#?=&\d]/u.test(token[0]);
+            for (const word of token[0].matchAll(/[^\-­​‐-―/?]+/gu)) {
+                const { lines, width } = measure(text, token.index + word.index, word[0].length);
+                if (lines < 2) {
+                    continue;
+                }
+                breaks.push({
+                    word: word[0], tokenLike, unavoidable: width > line - 1,
+                    wordWidth: Math.round(width), line: Math.round(line),
+                    section: sectionOf(parent), element: path(parent),
+                    button: !!parent.closest('button, .button, [role="button"]')
+                });
+            }
+        }
+    }
+    // Escaping text, same rule as the branch's escapingText helper, page-wide.
+    const named = (node, text) => {
+        for (let current = node; current; current = current.parentElement) {
+            const label = current.getAttribute('title') || current.getAttribute('aria-label') || '';
+            if (label.includes(text)) {
+                return true;
+            }
+        }
+        return false;
+    };
+    const escapes = [];
+    const seen = new Set();
+    const walker2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let text = walker2.nextNode(); text; text = walker2.nextNode()) {
+        const parent = text.parentElement;
+        const content = text.data.trim();
+        if (!content || !parent || parent.closest('script, style, template, noscript') || hidden(parent)) {
+            continue;
+        }
+        const rects = [...text.data.matchAll(/\S+/gu)].flatMap((word) => {
+            const range = document.createRange();
+            range.setStart(text, word.index);
+            range.setEnd(text, word.index + word[0].length);
+            return [...range.getClientRects()].filter((rect) => rect.width > 0);
+        });
+        if (rects.length === 0) {
+            continue;
+        }
+        const left = Math.min(...rects.map((rect) => rect.left));
+        const right = Math.max(...rects.map((rect) => rect.right));
+        for (let current = parent; current && current !== document.documentElement; current = current.parentElement) {
+            const style = getComputedStyle(current);
+            if (['auto', 'scroll'].includes(style.overflowX)) {
+                break;
+            }
+            const box = current.getBoundingClientRect();
+            const outside = Math.max(box.left - left, right - box.right);
+            if (outside > 1 && style.display !== 'inline' && style.display !== 'contents') {
+                const clips = ['hidden', 'clip'].includes(style.overflowX);
+                const ellipsis = clips && style.textOverflow === 'ellipsis' && named(current, content);
+                const key = `${path(parent)}|${content}`;
+                if (!ellipsis && !seen.has(key)) {
+                    seen.add(key);
+                    escapes.push({ section: sectionOf(parent), element: path(parent), escapes: path(current),
+                        text: content.replace(/\s+/gu, ' ').slice(0, 50), over: Math.round(outside), clips });
+                }
+                break;
+            }
+            if (['absolute', 'fixed'].includes(getComputedStyle(current).position)) {
+                break;
+            }
+        }
+    }
+    // Chip line counts.
+    const chips = [...document.querySelectorAll('.chip')].filter((chip) => !hidden(chip)).map((chip) => {
+        const range = document.createRange();
+        range.selectNodeContents(chip);
+        const rects = [...range.getClientRects()].filter((rect) => rect.width > 0).sort((a, b) => a.top - b.top);
+        const lines = rects.filter((rect, index) => index === 0 || rect.top - rects[index - 1].top > rects[index - 1].height / 2).length;
+        const box = chip.getBoundingClientRect();
+        return { element: path(chip), section: sectionOf(chip), text: chip.textContent.trim().replace(/\s+/gu, ' ').slice(0, 40), lines, height: Math.round(box.height), width: Math.round(box.width) };
+    });
+    // Small interactive targets.
+    const small = [...document.querySelectorAll('button, a[href], input[type=checkbox], input[type=radio], select, [role=button], summary')]
+        .filter((el) => !hidden(el) && !el.closest('.visually-hidden'))
+        .map((el) => {
+            const target = el.closest('label') || el;
+            const box = target.getBoundingClientRect();
+            return { element: path(el), section: sectionOf(el), w: Math.round(box.width), h: Math.round(box.height) };
+        })
+        .filter((t) => t.w < 43.5 || t.h < 43.5);
+    const doc = document.scrollingElement;
+    const wide = [];
+    if (doc.scrollWidth > doc.clientWidth + 1) {
+        for (const element of document.body.querySelectorAll('*')) {
+            const box = element.getBoundingClientRect();
+            if (box.right > doc.clientWidth + 1 && box.width > 0 && !hidden(element)) {
+                const parentBox = element.parentElement.getBoundingClientRect();
+                if (parentBox.right <= doc.clientWidth + 1) {
+                    wide.push({ element: path(element), section: sectionOf(element), right: Math.round(box.right) });
+                }
+            }
+        }
+    }
+    // Containers that collapsed: .selection and .list--facts narrower than their parent content box by over half.
+    const collapsed = [...document.querySelectorAll('.selection, .list--facts')].filter((el) => !hidden(el)).map((el) => ({
+        element: path(el), section: sectionOf(el), width: Math.round(el.getBoundingClientRect().width),
+        parent: Math.round(contentWidth(el.parentElement))
+    }));
+    return { pageScroll: doc.scrollWidth - doc.clientWidth, breaks, escapes, chips, small, wide: wide.slice(0, 20), collapsed };
+}
+
+const browser = await chromium.launch();
+const results = [];
+async function run(combo, side) {
+    const context = await browser.newContext({ viewport: { width: combo.width, height: 900 }, colorScheme: combo.theme });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(`console: ${m.text()}`));
+    page.on('pageerror', (e) => errors.push(`page: ${e.message}`));
+    page.on('response', (r) => r.status() >= 400 && errors.push(`HTTP ${r.status()} ${r.url()}`));
+    page.on('requestfailed', (r) => errors.push(`failed ${r.url()}`));
+    const response = await page.goto(servers[side] + combo.page, { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+    if (combo.text === 200) {
+        await page.addStyleTag({ content: TEXT_200 });
+    }
+    if (combo.spacing) {
+        await page.addStyleTag({ content: SPACING });
+    }
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    const data = await page.evaluate(probe);
+    await context.close();
+    return { status: response.status(), errors, ...data };
+}
+const queue = [...combos];
+async function worker() {
+    while (queue.length) {
+        const combo = queue.shift();
+        const out = { ...combo };
+        for (const side of ['main', 'branch']) {
+            out[side] = await run(combo, side);
+        }
+        results.push(out);
+    }
+}
+await Promise.all(Array.from({ length: 6 }, worker));
+await browser.close();
+writeFileSync(process.argv[2], JSON.stringify(results, null, 1));
+console.log(`probed ${results.length} combos`);
