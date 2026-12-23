@@ -29,7 +29,7 @@ Make the shared chip combo usable on phones, where there are no arrow keys.
 - Browser test: a tap on the input opens the listbox with every option at 390 px.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0392.
+- [x] **[Implement]** Implement required changes for T0392.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
