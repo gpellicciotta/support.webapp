@@ -188,3 +188,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Decide]**
   Approve review.html round 9 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 9 approved by @gpellicciotta in the session after looking through it; start Phase 2: change data-loader.js and auto-refresh.js to match it.
+
