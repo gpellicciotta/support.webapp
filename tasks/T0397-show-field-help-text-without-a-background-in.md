@@ -1,11 +1,11 @@
 ---
 id: T0397
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0397-show-field-help-text-without-a-background-in
+worktree: .plan/work/T0397-show-field-help-text-without-a-background-in
+status: active
+started_at: "2026-12-23T22:00:29Z"
 ended_at: —
 review: agent
 preview: none
