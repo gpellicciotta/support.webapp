@@ -15,10 +15,11 @@ usage:
   worker: {turns: 5, duration_s: 3369.6, input: 96, output: 24516, cache_read: 11963537, cache_write: 57983}
   review: {turns: 1, duration_s: 253.8, input: 56, output: 16346, cache_read: 1859266, cache_write: 94932}
 work_duration: 3453.8
-review_status: pending
+review_status: approved
 review_round: 2
 review_requested_at: "2026-12-23T00:04:50Z"
-review_session: claude-20261222-6d5ad0
+review_session: claude-20261223-5b09c4
+reviewed_by: "@claude"
 ---
 # T0378: Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view
 
@@ -49,7 +50,7 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [x] **[Verify]**    Run the new and affected tests, lint, and the full check; record output.
 - [x] **[Visual]**    Screenshot the gallery and wireframe at 1280, 390 and 320 px, light and dark.
 - [x] **[Doc]**       Update the catalog, the style guide, and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -97,4 +98,8 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 
 - [2026-12-23] **[Review]**
   Round 2 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 2 approved by @claude: Approved: the round 1 rework fixes the stale async lookup, and the non-blocking notes are handled too.
+  - Findings: [review-findings-2.md](T0378-add-a-chip-multi-select-combo-box-with/review-findings-2.md).
 
