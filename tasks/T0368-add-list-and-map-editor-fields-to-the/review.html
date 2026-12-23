@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0368 · List and map editor fields · Design approval, round 8</title>
+<title>T0368 · List and map editor fields · Design approval, round 9</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,9 +24,9 @@
 </style>
 </head>
 <body>
-<h1>T0368 · List and map editor fields · Design approval, round 8</h1>
-<p>Left: the round 7 wireframe you rejected. Right: the round 8 wireframe in the shared page's List and map screen.
-Both panes load the stylesheets of the current worktree, which is rebased on main at cde3ce8. Each entry answers findings of <a href="review-findings-wireframe-r7-agent.md">round 7</a>.
+<h1>T0368 · List and map editor fields · Design approval, round 9</h1>
+<p>Left: the round 8 wireframe you rejected. Right: the round 9 wireframe in the shared page's List and map screen.
+Both panes load the stylesheets of the current worktree, which is based on main at cde3ce8. Each entry answers findings of <a href="review-findings-wireframe-r8-agent.md">round 8</a>.
 To see 200% text, set your browser's text size to 200%, or zoom the page; the panes keep their pixel widths.</p>
 <p>The pickers load <code>src/js/chip-combo.js</code>, which needs http. Opened as a file, they are drawn only.
 To type in them, serve the project root, for example <code>python -m http.server 8000</code>, and open <code>http://localhost:8000/.plan/tasks/T0368-add-list-and-map-editor-fields-to-the/review.html</code>.</p>
@@ -37,38 +37,32 @@ To type in them, serve the project root, for example <code>python -m http.server
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 7 wireframe</h3><div class="pane"><iframe id="before" title="Round 7 wireframe"></iframe></div></div>
-    <div><h3>Round 8 wireframe</h3><div class="pane"><iframe id="after" title="Round 8 wireframe"></iframe></div></div>
+    <div><h3>Round 8 wireframe</h3><div class="pane"><iframe id="before" title="Round 8 wireframe"></iframe></div></div>
+    <div><h3>Round 9 wireframe</h3><div class="pane"><iframe id="after" title="Round 9 wireframe"></iframe></div></div>
 </section>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0368-review-r8.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0368-review-r9.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0368-add-list-and-map-editor-fields-to-the/';
 const ENTRIES = [
-    { id: 'AA1', severity: 'major', title: 'Opened card help rows span the card',
-      observed: 'Z1: a help row’s one cell also matched the Help cell rule, so it sat in grid column 2, shifted 12 px right in phone cards and 24 to 73 px at 1280 px with 200% text.',
-      proposed: 'The help cell spans both card columns, so its text starts where the setting name starts. A page test checks this at 390 and 600 px, and at 1280 px with 200% text. See r8-table-help-open-390-light-100.png and r8-table-help-open-1280-dark-200.png.' },
-    { id: 'AA2', severity: 'major', title: 'Error words stay whole below 16rem of editor width',
-      observed: 'Z2: at 320 px with 200% text, a map row error squeezed its text to 124 px in cards and 158 px in the form, breaking antigravity.',
-      proposed: 'Below 16rem of editor width, list and map error lines flow as text: the alert icon starts the first line, and later lines start below the icon, at the control’s text start. The end inset goes, so text gets 197 px in cards. See r8-card-map-error-320-dark-200-spacing.png and r8-form-map-error-320-light-200.png.' },
-    { id: 'AA3', severity: 'major', title: 'Escape keeps map form data and errors in step',
-      observed: 'Z3: Escape on a map value left FormData holding the typed value, and hid a still-active error on an invalid row.',
-      proposed: 'Escape restores the row state from focus, refreshes the form data, and shows the restored value’s error when it was shown before. With no change since the last commit, the editor sends input, not change, so the harness updates without a form change. A page test covers a valid and an invalid row.' },
-    { id: 'AA4', severity: 'minor', title: 'List errors start at the input text',
-      observed: 'Z4: the list add error sat 13 px left of the add input’s text and its hint.',
-      proposed: 'The list error takes the field text inset, as field.css does for a field’s own messages. A page test checks list and map error icons against their control text at 1280 px, and at 320 px with 200% text. See r8-list-error-align-1280-light.png.' },
-    { id: 'AA5', severity: 'nit', title: 'No doubled bottom border with help closed',
-      observed: 'Z5: the hidden last help row took :last-child, so the last setting row kept a 1 px border above the frame edge.',
-      proposed: 'A setting row followed by a hidden last help row drops its bottom border, in table and card layouts. A page test checks 1280 and 390 px. See r8-table-1280-light.png.' },
-    { id: 'AA6', severity: 'nit', title: 'Base commit named correctly',
-      observed: 'Z6: round 7’s page named main at 6f3b062.',
-      proposed: 'This page names main at cde3ce8, the worktree’s base. X6 still reproduces there and stays with T0390; X7 stays with T0384; X8 to X10 stay low.' }
+    { id: 'AC1', severity: 'major', title: 'Hidden errors stay out of the layout below 16rem',
+      observed: 'AB1: the round 8 rule that lets errors flow as text below 16rem also showed hidden errors, adding 8 to 72 px of blank space per hidden error, up to 1,152 px with 200% text and text spacing.',
+      proposed: 'The rule applies only to shown errors, so hidden ones stay display: none. A page test checks every hidden part of the screen at 390 and 320 px, with normal and 200% text. At 320 px with 200% text and text spacing, codex’s value sits 16 px above its remove button again. See r9-hidden-errors-form-320-light-200-spacing.png and r9-hidden-errors-cards-320-light-200-spacing.png.' },
+    { id: 'AC2', severity: 'major', title: 'Escape keeps a list add error with its text',
+      observed: 'AB2: Escape in a list add input brought back invalid text but hid its error, while get() still reported it.',
+      proposed: 'The list field remembers the error shown when its add input took focus. Escape shows it again with the restored text, and clears it only when the restored text is empty. A page test covers the Save error, a refused origin, and an empty restore. See r9-list-escape-error-1280-light.png.' },
+    { id: 'AC3', severity: 'minor', title: 'Map row notes keep their last word below 16rem',
+      observed: 'AB3: below 16rem a map row note kept its 25 px end inset, stranding the final period of antigravity. on its own line.',
+      proposed: 'Below 16rem the note drops its end inset, as the error does, so both end where the row ends. A page test checks this at 320 px with 200% text and text spacing.' },
+    { id: 'AC4', severity: 'nit', title: 'Carried-over items stay where they are',
+      observed: 'AB4: X6 and X7 still reproduce upstream; X8 to X10 stay low.',
+      proposed: 'X6 stays with T0390, X7 with T0384, and X8 to X10 stay low for a later decision. This round changes none of them.' }
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0368-review-r8') || '{}');
+const store = JSON.parse(localStorage.getItem('T0368-review-r9') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -103,8 +97,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0368-review-r8', JSON.stringify(store));
-    const lines = ['# T0368 review decisions, round 8', ''];
+    localStorage.setItem('T0368-review-r9', JSON.stringify(store));
+    const lines = ['# T0368 review decisions, round 9', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': **' + saved.choice + '**' + (saved.note ? ' — ' + saved.note.replace(/\s+/g, ' ') : ''));
@@ -150,7 +144,7 @@ window.addEventListener('resize', fit);
 function show() {
     fit();
     const oldStart = start.value;
-    before.src = 'wireframe-r7.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
+    before.src = 'wireframe-r8.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#wf-list-map';
 }
 width.onchange = theme.onchange = start.onchange = show;

@@ -165,3 +165,84 @@ After: [help open at 390 px](r8-table-help-open-390-light-100.png), [help open a
 Before: [review-wireframe-r7-agent/](review-wireframe-r7-agent/), such as [table-help-open-390-100.png](review-wireframe-r7-agent/table-help-open-390-100.png) and [card-map-error-320-200+spacing.png](review-wireframe-r7-agent/card-map-error-320-200+spacing.png).
 The capture script logged no console errors, page errors, or HTTP responses of 400 or more.
 A probe measured 197 px of error text width in a 320 px card with 200% text; review.html showed 6 entries without errors.
+
+## Round 9: findings AB1 to AB3
+
+### Red phase
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project desktop-light -g "Escape restores the invalid text|hidden list and map part|ends map row notes" --reporter=line`, before the fix.
+Exit code: 1. Output filtered to expectation and result lines.
+
+```text
+  1) [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 390 px with 200% text
+    + Received  + 20
+  2) [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 320 px with 200% text
+    + Received  + 20
+  3) [desktop-light] › tests/e2e/ui-wireframes.spec.js:397:1 › ends map row notes where their row ends, as errors do, below 16rem at 320 px with 200% text and text spacing
+    Expected: <= 1
+    Received:    25
+  4) [desktop-light] › tests/e2e/ui-wireframes.spec.js:339:1 › keeps a list add error shown when Escape restores the invalid text it had on focus
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "true"
+    Received: ""
+  5) [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 390 px with normal text
+    + Received  + 10
+  6) [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 320 px with normal text
+    + Received  + 13
+  6 failed
+```
+
+### Green phase
+Command: the same, after the fix. Exit code: 0.
+
+```text
+
+[1/6] [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 390 px with 200% text
+[2/6] [desktop-light] › tests/e2e/ui-wireframes.spec.js:339:1 › keeps a list add error shown when Escape restores the invalid text it had on focus
+[3/6] [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 320 px with 200% text
+[4/6] [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 390 px with normal text
+[5/6] [desktop-light] › tests/e2e/ui-wireframes.spec.js:397:1 › ends map row notes where their row ends, as errors do, below 16rem at 320 px with 200% text and text spacing
+[6/6] [desktop-light] › tests/e2e/ui-wireframes.spec.js:381:5 › keeps every hidden list and map part out of the layout at 320 px with normal text
+  6 passed (4.8s)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line`, all four projects.
+Exit code: 0.
+
+```text
+[... 199 progress lines omitted ...]
+  200 passed (2.0m)
+```
+
+Command: `node {{companion-dir}}/preview.cjs`. Exit code: 0.
+
+```text
+file 390 light passed
+table sweep passed
+390 light 200% text passed
+390 dark 200% text passed
+320 light 200% text passed
+320 dark 200% text passed
+1280 light passed
+1280 dark passed
+390 light passed
+390 dark passed
+320 light passed
+320 dark passed
+```
+
+Command: a capture script in a temporary directory, run from the worktree. Exit code: 0.
+
+```text
+390 px 100: {"http":200,"shownHidden":0,"formHeight":2259,"cardsHeight":1777,"codexValueToRemove":8,"noteEndInset":13}
+320 px 100: {"http":200,"shownHidden":0,"formHeight":1934,"cardsHeight":2341,"codexValueToRemove":8,"noteEndInset":0}
+320 px 200: {"http":200,"shownHidden":0,"formHeight":5596,"cardsHeight":6219,"codexValueToRemove":16,"noteEndInset":0}
+320 px 200-spacing: {"http":200,"shownHidden":0,"formHeight":6726,"cardsHeight":6879,"codexValueToRemove":16,"noteEndInset":0}
+list Escape after Save: {"value":"https://new.example.com","invalid":"true","error":"Add or clear the new origin.","hidden":false}
+errors: []
+```
+
+### Screenshots
+After: [form at 320 px, 200% text and spacing](r9-hidden-errors-form-320-light-200-spacing.png), [cards at 320 px, 200% text and spacing](r9-hidden-errors-cards-320-light-200-spacing.png), [list Escape after Save](r9-list-escape-error-1280-light.png), [review page](r9-review-page.png).
+Before: [hidden-error-gap-form-320-light-200-spacing.png](review-wireframe-r8-agent/hidden-error-gap-form-320-light-200-spacing.png) and [hidden-error-gap-cards-320-light-200-spacing.png](review-wireframe-r8-agent/hidden-error-gap-cards-320-light-200-spacing.png).
+Hidden errors shown: 0 at every probed size, down from 8 to 18. The codex value sits 8 px above remove at normal text and 16 px at 200%, as before round 8.
+review.html loaded entries AC1 to AC4 and both panes with no console errors or HTTP errors.
