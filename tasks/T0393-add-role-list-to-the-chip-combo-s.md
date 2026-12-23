@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 411.1, input: 150694, output: 22361, cache_read: 2660422}
 work_duration: 385.7
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T20:37:33Z"
 ---
 # T0393: Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js
 
@@ -67,4 +70,7 @@ Size estimate: 6 files, 40 lines
 - [2026-12-23] **[Verify]**
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
