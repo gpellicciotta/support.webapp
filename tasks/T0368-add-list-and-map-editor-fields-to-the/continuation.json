@@ -1,0 +1,18 @@
+{"schema": 1,
+ "completed": [
+  {"item": "List and map wireframe promoted from modernize.server ba7a8ae9", "evidence": "commit 1fbe92b"},
+  {"item": "Wireframe moved into shared page #wf-list-map section", "evidence": "commit f318cac"},
+  {"item": "Round 4 findings: Needs/Agents/Agent models pickers from chip combo, labeled cards below 40rem", "evidence": "commit a8fecbc; validation-proof.md round 5 preview and devops check"},
+  {"item": "Chip-combo fix for letter-by-letter Agents chips at 200% queued", "evidence": "PLAN.md T0384 (awaiting human review) and T0380"}
+ ],
+ "remaining": [
+  "Rebase onto main 843fb01 (T0382 escape probes, T0385 form field 200% text fixes)",
+  "Round 5: stack wireframe labels so they never break mid-word at 320 px and 200% text stays inside the form (T0375 cancelled, so apply here or via T0385's pattern)",
+  "Pass T0382's wireframe and gallery escape checks for wf-list-map screens",
+  "Rerun preview checks at 1280/390/320 px both themes plus 200% text, and devops check",
+  "Human approval of the round 6 wireframe in review.html",
+  "Build list and map field components, unit tests, gallery Playwright test, docs and CHANGELOG"
+ ],
+ "next_action": "Rebase task branch onto main 843fb01, then rework #wf-list-map labels to stack using T0385's form field pattern and run the escape probes.",
+ "blocker": null,
+ "scope": null}
