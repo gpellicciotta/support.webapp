@@ -194,3 +194,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 8 wireframe rejected by @gpellicciotta after Antigravity's review: fix AB1 and AB2, and AB3, in review-findings-wireframe-r8-agent.md.
 
+- [2026-12-23] **[Implement]**
+  Fixed round 8 findings AB1 to AB3 at 4c543c1.
+  - Hidden list and map errors stay hidden below 16rem.
+  - List Escape restores the add error shown on focus.
+  - Map row notes drop their end inset below 16rem.
+
