@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [ ] T0391 Draw the Actions menu wireframe's more icon as vertical dots, matching icon-more and the style guide.
+- [~] T0391 [owner: @gemini] Draw the Actions menu wireframe's more icon as vertical dots, matching icon-more and the style guide.
 - [x] T0390 Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing.
 - [x] T0389 Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding.
 - [ ] T0380 [owner: @claude] Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.

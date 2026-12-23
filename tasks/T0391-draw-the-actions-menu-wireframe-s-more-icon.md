@@ -1,11 +1,11 @@
 ---
 id: T0391
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0391-draw-the-actions-menu-wireframe-s-more-icon
+worktree: .plan/work/T0391-draw-the-actions-menu-wireframe-s-more-icon
+status: active
+started_at: "2026-12-23T16:47:15Z"
 ended_at: —
 review: agent
 preview: none
