@@ -13,11 +13,13 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 13, duration_s: 7850.9, input: 1792918, output: 571467, cache_read: 92601861, cache_write: 588938}
-review_status: pending
+review_status: approved
 review_round: 5
 work_duration: 19226.1
 contributors: "@gemini"
 review_requested_at: "2026-12-23T22:18:21Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-043fa6
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
@@ -44,7 +46,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Human Decision (2026-12-23, round 5)
 Claude decided these in the user's name, under the user's delegation of final reviews.
@@ -251,6 +253,10 @@ Claude decided this in the user's name, under the user's delegation of final rev
 
 - [2026-12-23] **[Review]**
   Round 5 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 5 approved by @claude: Approved.
+  - Findings: [review-findings-5.md](T0367-add-a-sortable-and-filterable-table-to-the/review-findings-5.md).
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
