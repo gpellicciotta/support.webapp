@@ -4,7 +4,7 @@ owner: "@claude"
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: suspended
+status: active
 started_at: —
 ended_at: —
 review: agent
@@ -13,7 +13,7 @@ protocol: standard
 usage:
   worker: {turns: 6, duration_s: 4904.1, input: 324, output: 136335, cache_read: 25710469, cache_write: 625641}
 review_status: rejected
-review_round: 3
+review_round: 4
 reviewed_by: "@gpellicciotta"
 work_duration: 1845.9
 size_status: approved
@@ -121,6 +121,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Size]**
   Size approved by @gpellicciotta for 21 files, 2000 lines.
+
+- [2026-12-23] **[Review]**
+  Round 4 rejected by @gpellicciotta: At 320 px with 200% text, keep menus and toasts inside the viewport, and stop mid-word breaks. Draw the action bar, and drop the fallback that shows every action.
 
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
