@@ -1,0 +1,2512 @@
+{
+ "tz": "America/New_York",
+ "runs": [
+  {
+   "width": 1280,
+   "theme": "light",
+   "scroll": 0,
+   "cards": false,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 20
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 499,
+     "r": 632,
+     "t": 696,
+     "b": 716,
+     "w": 133,
+     "h": 20
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 1180,
+     "r": 1224,
+     "t": 444,
+     "b": 488,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 1032,
+     "r": 1224,
+     "t": 492,
+     "b": 590,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 20.17
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 20.17
+     }
+    ],
+    "vh": 844,
+    "vw": 1280
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=true"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 1180,
+     "r": 1224,
+     "t": 294,
+     "b": 338,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 1087,
+     "r": 1131,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 939,
+     "r": 1131,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 5.96
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 1087,
+     "r": 1131,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 939,
+     "r": 1131,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 499,
+     "r": 632,
+     "t": 412,
+     "b": 432,
+     "w": 133,
+     "h": 20
+    },
+    "tip": {
+     "l": 499,
+     "r": 676,
+     "t": 436,
+     "b": 475,
+     "w": 177,
+     "h": 39
+    },
+    "c": 20.17,
+    "timeC": 18.41,
+    "vw": 1280
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 44,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.24,
+    "badges": [
+     "Running:18.41",
+     "Running:18.41",
+     "Waiting:5.96",
+     "Failed:5.96"
+    ],
+    "sortActive": "rgb(37, 99, 235)",
+    "cardLabel": "rgb(2, 6, 23) on 255,255,255"
+   },
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first. / #wf-table?sort=-size",
+   "startedToggle": "Started:ascending #wf-table?sort=started"
+  },
+  {
+   "width": 1280,
+   "theme": "dark",
+   "scroll": 0,
+   "cards": false,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 20
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 20
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 499,
+     "r": 632,
+     "t": 696,
+     "b": 716,
+     "w": 133,
+     "h": 20
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 1180,
+     "r": 1224,
+     "t": 444,
+     "b": 488,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 1032,
+     "r": 1224,
+     "t": 492,
+     "b": 590,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 17.06
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 17.06
+     }
+    ],
+    "vh": 844,
+    "vw": 1280
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=true"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 1180,
+     "r": 1224,
+     "t": 294,
+     "b": 338,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 1087,
+     "r": 1131,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 939,
+     "r": 1131,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 7.89
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 1087,
+     "r": 1131,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 939,
+     "r": 1131,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 499,
+     "r": 632,
+     "t": 412,
+     "b": 432,
+     "w": 133,
+     "h": 20
+    },
+    "tip": {
+     "l": 499,
+     "r": 676,
+     "t": 436,
+     "b": 475,
+     "w": 177,
+     "h": 39
+    },
+    "c": 17.06,
+    "timeC": 13.98,
+    "vw": 1280
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 44,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.87,
+    "badges": [
+     "Running:15.55",
+     "Running:15.55",
+     "Waiting:8.91",
+     "Failed:8.91"
+    ],
+    "sortActive": "rgb(126, 162, 246)",
+    "cardLabel": "rgb(248, 250, 252) on 15,23,42"
+   },
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first. / #wf-table?sort=-size",
+   "startedToggle": "Started:ascending #wf-table?sort=started"
+  },
+  {
+   "width": 390,
+   "theme": "light",
+   "scroll": 0,
+   "cards": true,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 24
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 224,
+     "r": 357,
+     "t": 1533,
+     "b": 1557,
+     "w": 133,
+     "h": 24
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 330,
+     "r": 374,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 182,
+     "r": 374,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 20.17
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 20.17
+     }
+    ],
+    "vh": 844,
+    "vw": 390
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=true"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 330,
+     "r": 374,
+     "t": 250,
+     "b": 294,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 165,
+     "r": 357,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 5.96
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 165,
+     "r": 357,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 224,
+     "r": 357,
+     "t": 410,
+     "b": 434,
+     "w": 133,
+     "h": 24
+    },
+    "tip": {
+     "l": 205,
+     "r": 382,
+     "t": 438,
+     "b": 477,
+     "w": 177,
+     "h": 39
+    },
+    "c": 20.17,
+    "timeC": 18.41,
+    "vw": 390
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 40,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.24,
+    "badges": [
+     "Running:18.41",
+     "Running:18.41",
+     "Waiting:5.96",
+     "Failed:5.96"
+    ],
+    "sortActive": "rgb(37, 99, 235)",
+    "cardLabel": "rgb(71, 85, 105) on 255,255,255"
+   },
+   "sortOptions": [
+    "Started, newest first (default)",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Status, A to Z",
+    "Status, Z to A",
+    "Started, oldest first",
+    "Log size, largest first",
+    "Log size, smallest first",
+    "Task, A to Z",
+    "Task, Z to A"
+   ],
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first."
+  },
+  {
+   "width": 390,
+   "theme": "dark",
+   "scroll": 0,
+   "cards": true,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 24
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 224,
+     "r": 357,
+     "t": 1533,
+     "b": 1557,
+     "w": 133,
+     "h": 24
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 330,
+     "r": 374,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 182,
+     "r": 374,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 17.06
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 17.06
+     }
+    ],
+    "vh": 844,
+    "vw": 390
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=true"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 330,
+     "r": 374,
+     "t": 250,
+     "b": 294,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 165,
+     "r": 357,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 7.89
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 165,
+     "r": 357,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 224,
+     "r": 357,
+     "t": 410,
+     "b": 434,
+     "w": 133,
+     "h": 24
+    },
+    "tip": {
+     "l": 205,
+     "r": 382,
+     "t": 438,
+     "b": 477,
+     "w": 177,
+     "h": 39
+    },
+    "c": 17.06,
+    "timeC": 13.98,
+    "vw": 390
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 40,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.87,
+    "badges": [
+     "Running:15.55",
+     "Running:15.55",
+     "Waiting:8.91",
+     "Failed:8.91"
+    ],
+    "sortActive": "rgb(126, 162, 246)",
+    "cardLabel": "rgb(148, 163, 184) on 15,23,42"
+   },
+   "sortOptions": [
+    "Started, newest first (default)",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Status, A to Z",
+    "Status, Z to A",
+    "Started, oldest first",
+    "Log size, largest first",
+    "Log size, smallest first",
+    "Task, A to Z",
+    "Task, Z to A"
+   ],
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first."
+  },
+  {
+   "width": 360,
+   "theme": "light",
+   "scroll": 0,
+   "cards": true,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 24
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 194,
+     "r": 327,
+     "t": 1605,
+     "b": 1629,
+     "w": 133,
+     "h": 24
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 300,
+     "r": 344,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 152,
+     "r": 344,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 20.17
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 20.17
+     }
+    ],
+    "vh": 844,
+    "vw": 360
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=false"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 300,
+     "r": 344,
+     "t": 250,
+     "b": 294,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 135,
+     "r": 327,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 5.96
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 135,
+     "r": 327,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 194,
+     "r": 327,
+     "t": 410,
+     "b": 434,
+     "w": 133,
+     "h": 24
+    },
+    "tip": {
+     "l": 175,
+     "r": 352,
+     "t": 438,
+     "b": 477,
+     "w": 177,
+     "h": 39
+    },
+    "c": 20.17,
+    "timeC": 18.41,
+    "vw": 360
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 40,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.24,
+    "badges": [
+     "Running:18.41",
+     "Running:18.41",
+     "Waiting:5.96",
+     "Failed:5.96"
+    ],
+    "sortActive": "rgb(37, 99, 235)",
+    "cardLabel": "rgb(71, 85, 105) on 255,255,255"
+   },
+   "sortOptions": [
+    "Started, newest first (default)",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Status, A to Z",
+    "Status, Z to A",
+    "Started, oldest first",
+    "Log size, largest first",
+    "Log size, smallest first",
+    "Task, A to Z",
+    "Task, Z to A"
+   ],
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first."
+  },
+  {
+   "width": 360,
+   "theme": "dark",
+   "scroll": 0,
+   "cards": true,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 24
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 194,
+     "r": 327,
+     "t": 1605,
+     "b": 1629,
+     "w": 133,
+     "h": 24
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 300,
+     "r": 344,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 152,
+     "r": 344,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 17.06
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 17.06
+     }
+    ],
+    "vh": 844,
+    "vw": 360
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=true"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 300,
+     "r": 344,
+     "t": 250,
+     "b": 294,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 135,
+     "r": 327,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 7.89
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 135,
+     "r": 327,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 194,
+     "r": 327,
+     "t": 410,
+     "b": 434,
+     "w": 133,
+     "h": 24
+    },
+    "tip": {
+     "l": 175,
+     "r": 352,
+     "t": 438,
+     "b": 477,
+     "w": 177,
+     "h": 39
+    },
+    "c": 17.06,
+    "timeC": 13.98,
+    "vw": 360
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 40,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.87,
+    "badges": [
+     "Running:15.55",
+     "Running:15.55",
+     "Waiting:8.91",
+     "Failed:8.91"
+    ],
+    "sortActive": "rgb(126, 162, 246)",
+    "cardLabel": "rgb(148, 163, 184) on 15,23,42"
+   },
+   "sortOptions": [
+    "Started, newest first (default)",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Status, A to Z",
+    "Status, Z to A",
+    "Started, oldest first",
+    "Log size, largest first",
+    "Log size, smallest first",
+    "Task, A to Z",
+    "Task, Z to A"
+   ],
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first."
+  },
+  {
+   "width": 320,
+   "theme": "light",
+   "scroll": 0,
+   "cards": true,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 24
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 154,
+     "r": 287,
+     "t": 1701,
+     "b": 1725,
+     "w": 133,
+     "h": 24
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 260,
+     "r": 304,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 112,
+     "r": 304,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 20.17
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 20.17
+     }
+    ],
+    "vh": 844,
+    "vw": 320
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=true"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 260,
+     "r": 304,
+     "t": 250,
+     "b": 294,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 95,
+     "r": 287,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 5.96
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 95,
+     "r": 287,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 154,
+     "r": 287,
+     "t": 410,
+     "b": 434,
+     "w": 133,
+     "h": 24
+    },
+    "tip": {
+     "l": 135,
+     "r": 312,
+     "t": 438,
+     "b": 477,
+     "w": 177,
+     "h": 39
+    },
+    "c": 20.17,
+    "timeC": 18.41,
+    "vw": 320
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 40,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.24,
+    "badges": [
+     "Running:18.41",
+     "Running:18.41",
+     "Waiting:5.96",
+     "Failed:5.96"
+    ],
+    "sortActive": "rgb(37, 99, 235)",
+    "cardLabel": "rgb(71, 85, 105) on 255,255,255"
+   },
+   "sortOptions": [
+    "Started, newest first (default)",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Status, A to Z",
+    "Status, Z to A",
+    "Started, oldest first",
+    "Log size, largest first",
+    "Log size, smallest first",
+    "Task, A to Z",
+    "Task, Z to A"
+   ],
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first."
+  },
+  {
+   "width": 320,
+   "theme": "dark",
+   "scroll": 0,
+   "cards": true,
+   "breaks": [],
+   "overlaps": [],
+   "small": [
+    {
+     "el": "time \"2026-12-22 04:05\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 03:40\"",
+     "w": 134,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-22 02:55\"",
+     "w": 130,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 14:45\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-21 04:15\"",
+     "w": 128,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 12:05\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-20 03:25\"",
+     "w": 132,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-19 06:30\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-18 10:20\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-17 05:10\"",
+     "w": 129,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-16 08:00\"",
+     "w": 133,
+     "h": 24
+    },
+    {
+     "el": "time \"2026-12-15 11:45\"",
+     "w": 126,
+     "h": 24
+    }
+   ],
+   "outside": [],
+   "firstStarted": {
+    "text": "2026-12-22 04:05",
+    "dt": "2026-12-22T09:05Z",
+    "rect": {
+     "l": 154,
+     "r": 287,
+     "t": 1701,
+     "b": 1725,
+     "w": 133,
+     "h": 24
+    }
+   },
+   "screenMenu": {
+    "open": true,
+    "btn": {
+     "l": 260,
+     "r": 304,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 112,
+     "r": 304,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Refresh",
+    "items": [
+     {
+      "t": "Refresh",
+      "h": 44,
+      "c": 17.06
+     },
+     {
+      "t": "Download CSV",
+      "h": 44,
+      "c": 17.06
+     }
+    ],
+    "vh": 844,
+    "vw": 320
+   },
+   "menuKeys": [
+    "Download CSV",
+    "Refresh",
+    "Refresh",
+    "Download CSV",
+    "Refresh",
+    "esc->wf-table-screen-actions expanded=true"
+   ],
+   "screenMenuScrolled": {
+    "open": false,
+    "btn": {
+     "l": 260,
+     "r": 304,
+     "t": 250,
+     "b": 294,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 0,
+     "r": 0,
+     "t": 0,
+     "b": 0,
+     "w": 0,
+     "h": 0
+    }
+   },
+   "lastRowMenu": {
+    "open": true,
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 790,
+     "b": 834,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 95,
+     "r": 287,
+     "t": 679,
+     "b": 786,
+     "w": 192,
+     "h": 107
+    },
+    "vh": 844,
+    "items": [
+     "menuitem:Open log",
+     "separator:",
+     "menuitem:Delete session"
+    ],
+    "dangerContrast": 7.89
+   },
+   "lastRowMenuScrolled": {
+    "open": true,
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 910,
+     "b": 954,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 95,
+     "r": 287,
+     "t": 729,
+     "b": 836,
+     "w": 192,
+     "h": 107
+    }
+   },
+   "tipHover": {
+    "open": true,
+    "text": "2026-12-22 09:05 UTC",
+    "time": {
+     "l": 154,
+     "r": 287,
+     "t": 410,
+     "b": 434,
+     "w": 133,
+     "h": 24
+    },
+    "tip": {
+     "l": 135,
+     "r": 312,
+     "t": 438,
+     "b": 477,
+     "w": 177,
+     "h": 39
+    },
+    "c": 17.06,
+    "timeC": 13.98,
+    "vw": 320
+   },
+   "tipHoverable": true,
+   "tipFocus": true,
+   "tipEsc": true,
+   "tabStops": 40,
+   "timeTabStops": 12,
+   "contrast": {
+    "count": 7.87,
+    "badges": [
+     "Running:15.55",
+     "Running:15.55",
+     "Waiting:8.91",
+     "Failed:8.91"
+    ],
+    "sortActive": "rgb(126, 162, 246)",
+    "cardLabel": "rgb(148, 163, 184) on 15,23,42"
+   },
+   "sortOptions": [
+    "Started, newest first (default)",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Status, A to Z",
+    "Status, Z to A",
+    "Started, oldest first",
+    "Log size, largest first",
+    "Log size, smallest first",
+    "Task, A to Z",
+    "Task, Z to A"
+   ],
+   "sortedFirst": "juniper-wolf / Sorted by Log size, largest first."
+  },
+  {
+   "width": 390,
+   "mode": "text200",
+   "scroll": 0,
+   "breaks": [
+    {
+     "word": "--table-sticky-/offset",
+     "atHyphen": true,
+     "in": "code"
+    },
+    {
+     "word": "iris-/comet",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "birch-/lantern",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "ember-/quartz",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "granite-/owl",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "amber-/falcon",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "cobalt-/river",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "kelp-/meadow",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "dune-/sparrow",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "fjord-/maple",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "harbor-/lynx",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "juniper-/wolf",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "lumen-/badger",
+     "atHyphen": true,
+     "in": "a"
+    }
+   ],
+   "overlaps": [],
+   "outside": [],
+   "clipped": [],
+   "title": {
+    "l": 32,
+    "r": 246,
+    "t": 4396,
+    "b": 4461,
+    "w": 214,
+    "h": 65
+   },
+   "tip": {
+    "r": {
+     "l": 39,
+     "r": 382,
+     "t": 450,
+     "b": 526,
+     "w": 343,
+     "h": 76
+    },
+    "sw": 341,
+    "cw": 341,
+    "vw": 390
+   },
+   "rowMenu": {
+    "btn": {
+     "l": 237,
+     "r": 325,
+     "t": 378,
+     "b": 466,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 8,
+     "r": 392,
+     "t": 470,
+     "b": 681,
+     "w": 384,
+     "h": 211
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 382,
+    "cw": 382
+   }
+  },
+  {
+   "width": 390,
+   "mode": "spacing",
+   "scroll": 0,
+   "breaks": [],
+   "overlaps": [],
+   "outside": [],
+   "clipped": [],
+   "title": {
+    "l": 16,
+    "r": 318,
+    "t": 1288,
+    "b": 1327,
+    "w": 302,
+    "h": 39
+   },
+   "tip": {
+    "r": {
+     "l": 190,
+     "r": 382,
+     "t": 438,
+     "b": 477,
+     "w": 192,
+     "h": 39
+    },
+    "sw": 213,
+    "cw": 190,
+    "vw": 390
+   },
+   "rowMenu": {
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 165,
+     "r": 357,
+     "t": 448,
+     "b": 555,
+     "w": 192,
+     "h": 107
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190
+   }
+  },
+  {
+   "width": 320,
+   "mode": "text200",
+   "scroll": 17,
+   "breaks": [
+    {
+     "word": "data-cards-/below",
+     "atHyphen": true,
+     "in": "code"
+    },
+    {
+     "word": "--table-sticky-/offset",
+     "atHyphen": true,
+     "in": "code"
+    },
+    {
+     "word": "iris-/comet",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "birch-/lantern",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "ember-/quartz",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "granite-/owl",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "amber-/falcon",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "cobalt-/river",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "kelp-/meadow",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "dune-/sparrow",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "fjord-/maple",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "harbor-/lynx",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "juniper-/wolf",
+     "atHyphen": true,
+     "in": "a"
+    },
+    {
+     "word": "lumen-/badger",
+     "atHyphen": true,
+     "in": "a"
+    }
+   ],
+   "overlaps": [
+    {
+     "a": "a \"birch-lantern\"",
+     "b": "button.icon-button \"Actions for birch-lantern\"",
+     "ix": 4,
+     "iy": 88
+    },
+    {
+     "a": "a \"ember-quartz\"",
+     "b": "button.icon-button \"Actions for ember-quartz\"",
+     "ix": 6,
+     "iy": 88
+    },
+    {
+     "a": "a \"granite-owl\"",
+     "b": "button.icon-button \"Actions for granite-owl\"",
+     "ix": 17,
+     "iy": 88
+    },
+    {
+     "a": "a \"amber-falcon\"",
+     "b": "button.icon-button \"Actions for amber-falcon\"",
+     "ix": 6,
+     "iy": 88
+    },
+    {
+     "a": "a \"cobalt-river\"",
+     "b": "button.icon-button \"Actions for cobalt-river\"",
+     "ix": 3,
+     "iy": 88
+    },
+    {
+     "a": "a \"kelp-meadow\"",
+     "b": "button.icon-button \"Actions for kelp-meadow\"",
+     "ix": 24,
+     "iy": 88
+    },
+    {
+     "a": "a \"dune-sparrow\"",
+     "b": "button.icon-button \"Actions for dune-sparrow\"",
+     "ix": 19,
+     "iy": 88
+    },
+    {
+     "a": "a \"harbor-lynx\"",
+     "b": "button.icon-button \"Actions for harbor-lynx\"",
+     "ix": 9,
+     "iy": 88
+    },
+    {
+     "a": "a \"juniper-wolf\"",
+     "b": "button.icon-button \"Actions for juniper-wolf\"",
+     "ix": 13,
+     "iy": 88
+    },
+    {
+     "a": "a \"lumen-badger\"",
+     "b": "button.icon-button \"Actions for lumen-badger\"",
+     "ix": 4,
+     "iy": 88
+    }
+   ],
+   "outside": [],
+   "clipped": [],
+   "title": {
+    "l": 32,
+    "r": 288,
+    "t": 5644,
+    "b": 5709,
+    "w": 256,
+    "h": 65
+   },
+   "tip": {
+    "r": {
+     "l": 24,
+     "r": 312,
+     "t": 372,
+     "b": 448,
+     "w": 288,
+     "h": 76
+    },
+    "sw": 341,
+    "cw": 286,
+    "vw": 320
+   },
+   "rowMenu": {
+    "btn": {
+     "l": 167,
+     "r": 255,
+     "t": 276,
+     "b": 364,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 8,
+     "r": 392,
+     "t": 368,
+     "b": 579,
+     "w": 384,
+     "h": 211
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 382,
+    "cw": 382
+   }
+  },
+  {
+   "width": 320,
+   "mode": "spacing",
+   "scroll": 0,
+   "breaks": [],
+   "overlaps": [],
+   "outside": [],
+   "clipped": [],
+   "title": {
+    "l": 16,
+    "r": 248,
+    "t": 1584,
+    "b": 1623,
+    "w": 232,
+    "h": 39
+   },
+   "tip": {
+    "r": {
+     "l": 120,
+     "r": 312,
+     "t": 336,
+     "b": 375,
+     "w": 192,
+     "h": 39
+    },
+    "sw": 213,
+    "cw": 190,
+    "vw": 320
+   },
+   "rowMenu": {
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 298,
+     "b": 342,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 95,
+     "r": 287,
+     "t": 346,
+     "b": 453,
+     "w": 192,
+     "h": 107
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 190,
+    "cw": 190
+   }
+  },
+  {
+   "width": 1280,
+   "mode": "text200",
+   "scroll": 0,
+   "breaks": [],
+   "overlaps": [],
+   "outside": [],
+   "clipped": [],
+   "title": {
+    "l": 32,
+    "r": 1136,
+    "t": 1474,
+    "b": 1539,
+    "w": 1104,
+    "h": 65
+   },
+   "tip": {
+    "r": {
+     "l": 929,
+     "r": 1272,
+     "t": 450,
+     "b": 526,
+     "w": 343,
+     "h": 76
+    },
+    "sw": 341,
+    "cw": 341,
+    "vw": 1280
+   },
+   "rowMenu": {
+    "btn": {
+     "l": 1127,
+     "r": 1215,
+     "t": 378,
+     "b": 466,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 831,
+     "r": 1215,
+     "t": 470,
+     "b": 681,
+     "w": 384,
+     "h": 211
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 382,
+    "cw": 382
+   }
+  },
+  {
+   "start": "empty",
+   "width": 1280,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true
+  },
+  {
+   "start": "empty",
+   "width": 320,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true
+  },
+  {
+   "start": "loading",
+   "width": 1280,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true
+  },
+  {
+   "start": "loading",
+   "width": 320,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true
+  },
+  {
+   "start": "error",
+   "width": 1280,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true
+  },
+  {
+   "start": "error",
+   "width": 320,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true
+  },
+  {
+   "start": "readonly",
+   "width": 1280,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true,
+   "roItems": [
+    "Open log"
+   ],
+   "roScreenItems": [
+    "Refresh",
+    "Download CSV"
+   ]
+  },
+  {
+   "start": "readonly",
+   "width": 320,
+   "scroll": 0,
+   "breaks": [],
+   "screenMenuVisible": true,
+   "roItems": [
+    "Open log"
+   ],
+   "roScreenItems": [
+    "Refresh",
+    "Download CSV"
+   ]
+  }
+ ],
+ "touch": {
+  "open": true,
+  "focused": true,
+  "timeRect": {
+   "l": 224,
+   "r": 357,
+   "t": 410,
+   "b": 434,
+   "w": 133,
+   "h": 24
+  }
+ },
+ "touchClose": false,
+ "pager": [
+  {
+   "t": "First",
+   "disabled": true,
+   "title": "",
+   "desc": null,
+   "r": {
+    "l": 16,
+    "r": 82,
+    "t": 2579,
+    "b": 2623,
+    "w": 66,
+    "h": 44
+   }
+  },
+  {
+   "t": "Previous",
+   "disabled": true,
+   "title": "",
+   "desc": null,
+   "r": {
+    "l": 90,
+    "r": 190,
+    "t": 2579,
+    "b": 2623,
+    "w": 100,
+    "h": 44
+   }
+  },
+  {
+   "t": "Next",
+   "disabled": false,
+   "title": "",
+   "desc": null,
+   "r": {
+    "l": 16,
+    "r": 86,
+    "t": 2631,
+    "b": 2675,
+    "w": 70,
+    "h": 44
+   }
+  },
+  {
+   "t": "Last",
+   "disabled": false,
+   "title": "",
+   "desc": null,
+   "r": {
+    "l": 94,
+    "r": 159,
+    "t": 2631,
+    "b": 2675,
+    "w": 65,
+    "h": 44
+   }
+  }
+ ],
+ "serverLog": "Server paging: requested GET /api/sessions?page=next&page-size=5&page-bookmark=amber-falcon, which sorts and filters every row.",
+ "errors": []
+}

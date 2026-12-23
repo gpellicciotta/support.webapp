@@ -3,7 +3,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
-- [!] T0367 [reason: needs review: wireframe round 4 in review.html answers X1-X9 and asks Q6; approve before app work] [needs: T0369] [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
+- [~] T0367 [needs: T0369] [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [~] T0368 [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [ ] T0369 [owner: @claude] Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
 - [!] T0370 [reason: needs review: approve round 3 wireframe entries W1 to W12 in the companion review.html before changing the library] [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.

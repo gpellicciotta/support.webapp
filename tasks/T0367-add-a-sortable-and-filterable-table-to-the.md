@@ -5,7 +5,7 @@ session: claude-20261222-3890a1
 needs: ['T0369']
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: suspended
+status: active
 started_at: "2026-12-23T00:08:21Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 3116.4, input: 20146, output: 163637, cache_read: 24692686, cache_write: 550031}
 review_status: rejected
-review_round: 3
+review_round: 4
 reviewed_by: "@gpellicciotta"
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
@@ -111,6 +111,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Wireframe round 4 awaits approval in review.html, with new question Q6: keep one tab stop per Started time for its UTC tooltip?.
+
+- [2026-12-23] **[Review]**
+  Round 4 rejected by @gpellicciotta: Keep menus and tooltips inside the viewport at 320 px with 200% text; stop card links overlapping ⋯. Reuse T0369's menu behavior exactly, and put screen actions where T0369 says.
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
