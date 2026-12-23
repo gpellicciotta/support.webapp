@@ -28,3 +28,7 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Implement]**
+  Size note: 15 counted files cross the typical line; the spec asks for up chevrons in every look sprite, adding 7 icon files.
+
