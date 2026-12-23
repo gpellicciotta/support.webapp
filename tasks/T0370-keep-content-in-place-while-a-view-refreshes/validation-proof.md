@@ -1,7 +1,105 @@
 ## Walkthrough & Validation
 Phase 1 adds the refreshing-view wireframe for design approval; the library is unchanged.
-Rounds 1 to 6 were rejected; round 7 rebases `#wf-steady-refresh` on `main` (`9097fab`), commits at `c18c11e`, and fixes round 6 findings R6-01 to R6-09.
-Review it in [review.html](review.html), which shows the round 6 and round 7 screens side by side, both live.
+Rounds 1 to 7 were rejected; round 8 rebases `#wf-steady-refresh` on `main` (`22462dd`), commits at `f855f27`, and fixes round 7 findings R7-01 and R7-02.
+Review it in [review.html](review.html), which shows the round 7 and round 8 screens side by side, both live.
+
+### Round 8 screen checks
+Round 8 rebased on `main` (`22462dd`) and updated `#wf-steady-refresh` at `f855f27`:
+- R7-01: restored Add log to T0369's row layout (`flex: 1 1 12rem` field, `flex: none` button on the end edge with `justify-content: flex-end; align-items: start`), moved Sign in into `.form__actions` on the end edge, and moved both `aria-disabled` submit reasons into their `.field` as `.field__hint` lines aligned with input text (`hintDelta: 0`, `endGap: 0` at 1280, 390, 320, and 320 px 200% text).
+- R7-02: kept the turn badge's fixed `/8` maximum through turn 8 (`Turn 3/8` .. `Turn 8/8`) and dropped `/max` after turn 8 (`Turn 9` .. `Turn 12`) with 0 duplicate ids and 0 duplicate keys.
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js` (exit code: 0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  20:46:31
+   Duration  834ms (import 49%, tests 49%, transform 1%, worker 1%)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` (exit code: 0)
+
+```text
+Running 76 tests using 2 workers
+[... 76 lines omitted ...]
+  76 passed (34.9s)
+```
+
+Command: `STRICT=1 node round-8/probe.mjs {{worktree}}` (exit code: 0)
+
+```text
+[]
+{
+ "R7-01": {
+  "addLog-1280": {
+   "inputTextLeft": 106,
+   "hintStart": 106,
+   "hintDelta": 0,
+   "hintInField": true,
+   "buttonDescribedBy": "wf-steady-refresh-note-submit-hint",
+   "buttonDisabled": "true",
+   "endGap": 0,
+   "besideInput": true,
+   "topDelta": 0,
+   "inFormActions": false
+  },
+  "signIn-1280": {
+   "inputTextLeft": 237,
+   "hintStart": 237,
+   "hintDelta": 0,
+   "hintInField": true,
+   "buttonDescribedBy": "wf-steady-refresh-token-submit-hint",
+   "buttonDisabled": "true",
+   "endGap": 0,
+   "besideInput": false,
+   "topDelta": 111,
+   "inFormActions": true
+  },
+[... 152 lines omitted ...]
+ "R7-02": {
+  "runCount": 12,
+  "badges": [
+   "Turn 3/8", "Turn 4/8", "Turn 5/8", "Turn 6/8", "Turn 7/8",
+   "Turn 8/8", "Turn 9", "Turn 10", "Turn 11", "Turn 12"
+  ],
+  "dupIds": [],
+  "dupKeys": []
+ },
+[... 94 lines omitted ...]
+126 runs, 0 with problems
+```
+
+Command: `node round-8/probe.mjs {{worktree}} --shots` (exit code: 0)
+
+```text
+[... 1 line of menu/time geometry JSON omitted ...]
+180 runs, 0 with problems
+```
+
+Command: `.venv/bin/python scripts/devops.py lint && .venv/bin/python scripts/devops.py tests` (exit code: 0)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+[... 9 lines omitted ...]
+============================== 68 passed in 0.59s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2896 passed (2896)
+   Start at  20:46:07
+   Duration  4.62s (environment 40%, tests 31%, import 23%, transform 5%, worker 1%)
+```
+
+`review.html` check in Playwright (exit code: 0): `{"errors":[],"entries":20,"imgs":204,"broken":[]}`.
+Screenshots are in [round-8/](round-8/) (204 captures), including:
+- [Add log button on the end edge with .field__hint inside .field, 1280 px light](round-8/special-add-log-end-edge-1280.png)
+- [Sign in button in .form__actions on the end edge with .field__hint inside token .field, 1280 px light](round-8/special-sign-in-end-edge-1280.png)
+- [Add log 401 error keeping button top-aligned on the end edge, 1280 px light](round-8/add-log-401-error-1280-100-light.png)
+- [Add log wrapped to the end edge at 320 px 200% dark](round-8/log-320-200-dark.png)
+- [Sign in at 320 px 200% dark](round-8/sign-in-320-200-dark.png)
 
 ### Round 7 screen checks
 Round 7 rebased on `main` (`9097fab`) and updated `#wf-steady-refresh` at `c18c11e`:

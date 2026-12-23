@@ -5,7 +5,8 @@ Round 3 answers [round 1](review-findings-wireframe-r1.md) and [round 2](review-
 Round 4 answers [round 3](review-findings-wireframe-r3.md) findings S1 to S10.
 Round 5 answers [round 4](review-findings-wireframe-r4-agent.md) findings R4-01 to R4-12 and keeps error banner text whole at 320 px with 200% text and WCAG text spacing.
 Round 6 rebased on `main` (`aca9e92`) and answered [round 5](review-findings-wireframe-r5-agent.md) findings R5-01 to R5-09, applying the Human Decision on R5-03.
-Round 7 rebases on `main` (`9097fab`), commits at `c18c11e`, and answers [round 6](review-findings-wireframe-r6-agent.md) findings R6-01 to R6-09.
+Round 7 rebased on `main` (`9097fab`), committed at `c18c11e`, and answered [round 6](review-findings-wireframe-r6-agent.md) findings R6-01 to R6-09.
+Round 8 rebases on `main` (`22462dd`), commits at `f855f27`, and answers [round 7](review-findings-wireframe-r7-agent.md) findings R7-01 and R7-02.
 The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html` page on `main`.
 
 ### Source
@@ -28,7 +29,7 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - `patchChildren` moves recorded listeners onto the reused node; `dom-builders.js` `h()` uses `listen()`.
   - A listener added with `addEventListener` stays with the old node.
   - Patched views add handlers with `listen()`, or delegate them from a node that is never replaced.
-  - Rows carry unique `data-key` values (runs keep growing turns and unique run ids so keys and UTC tooltip ids never collide).
+  - Rows carry unique `data-key` values (runs keep growing turns and unique run ids so keys and UTC tooltip ids never collide; the turn badge holds a fixed `/8` maximum through turn 8 and drops `/max` after turn 8, matching plan without `max-turns`).
 - W3: a view mounts its persistent parts once: header, tabs and one node per tab panel.
   - A tab switches at once; its panel shows kept content, or runs its own first load.
   - A nested loader is created once per panel, never inside a render.
@@ -86,14 +87,16 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - Actions hides while the view has no actions (loading, first-load error, first-load 401, sign-in), checking focus before clearing the menu so focus on the button or inside the open menu moves to the view and then to the task heading.
   - On sign-in, the top bar shows `Sign in` without signed-in project or account controls.
 - W16: read-only access keeps controls in place, disabled, with one reason per panel, and all tab links stay at least 44 px wide.
-- W17: task size (13 files, 1700 lines), W1–W20 spec alignment with `review.html`, and post-rebase branch hashes (`main` `9097fab`, round 7 `c18c11e`) match across all task docs.
+- W17: task size (13 files, 1700 lines), W1–W20 spec alignment with `review.html`, and post-rebase branch hashes (`main` `22462dd`, round 8 `f855f27`) match across all task docs.
 - W18: the top-bar account trigger uses the gallery's `.account-menu`, round `.account-menu__button`, `.avatar.avatar--sm` (initials when signed in, `icon-user` when signed out), and `.account-menu__panel` with `.account-menu__name`.
   - Icon-only controls keep their native `title` attribute (matching the style guide and T0369), remove it while their delegated `.tooltip.tooltip--label` is open on hover or `:focus-visible`, and restore it on close.
 - W19: field errors — Add log, Overview step saves, and Sign in Invalid token — announce through the shared polite live region (no late `role="alert"`), set `aria-invalid="true"` and `aria-describedby` on the control, prepend `icon-alert`, and clear on input or retry.
   - Overview step errors render as `.field__error` directly after their own checkbox inside the step item so `field.css` aligns them with the checkbox label.
   - Empty states use catalog `<div class="empty-state">` with `.icon--lg`, `.empty-state__title`, and `.empty-state__text`; a first-load 401 renders its empty state in the panel area under the tabs reading "Sign in from the account menu to resume updates." so it stays accurate after Dismiss.
   - Primary buttons use bare `.button`, and inline glyphs match `src/looks/neutral/icons.svg`.
-- W20: per the round 5 Human Decision, `Add log` and `Sign in` stay disabled until their field has non-whitespace text, using `aria-disabled="true"` and a visible stated reason rendered as `.field__hint` directly after each button (linked by `aria-describedby`) so `field.css` aligns the reason with the button text at all widths.
+- W20: per the round 5 Human Decision, `Add log` and `Sign in` stay disabled until their field has non-whitespace text, using `aria-disabled="true"` and a visible stated reason linked by `aria-describedby`.
+  - `Add log` uses T0369's row layout (`flex: 1 1 12rem` field, `flex: none` button on the end edge, wrapping to the end edge below `12rem`) and renders its reason as a `.field__hint` inside the note's `.field`, so `field.css` aligns it with the input text at all widths.
+  - `Sign in` puts its button in a `.form__actions` row on the end edge and renders its reason as a second `.field__hint` inside the token `.field` after the existing hint, aligned with the input text by `field.css`.
   - Dismissing the sign-in notice by keyboard moves focus to the view heading (or account button).
 
 ### Declared Files
