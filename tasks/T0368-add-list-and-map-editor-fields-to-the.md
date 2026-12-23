@@ -165,3 +165,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Command: python scripts/devops.py check.
   - Run 20261223T150258-3138669-5470b7.
 
+- [2026-12-23] **[Verify]**
+  Supervised full check passed at f17fa2a: exit 0, Playwright 1630 passed, 62 skipped, 0 failed. See validation-proof.md.
+
