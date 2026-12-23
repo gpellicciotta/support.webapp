@@ -47,13 +47,22 @@ Size estimate: 6 files, 40 lines
   Companion task file scaffolded at task creation.
 
 - [2026-12-23] **[Implement]**
-  Added role=list to chip-combo chosen-chip lists across code, gallery, wireframes, spec, and tests.
+  Added unit and Playwright tests asserting `role="list"` and list semantics on `.chip-combo__chips`.
 
 - [2026-12-23] **[Verify]**
-  Verified red-to-green unit tests, 258 passing Playwright checks, ESLint, full Vitest suite, and Markdown lint.
+  Confirmed red-phase failure of `tests/unit/chip-combo.test.js` before implementation (`expected null to be 'list'`).
+
+- [2026-12-23] **[Implement]**
+  Added `role="list"` to `.chip-combo__chips` in `chip-combo.js`, the gallery, and the wireframes.
+
+- [2026-12-23] **[Verify]**
+  Verified 55 unit tests, 258 Playwright checks, ESLint, full Vitest suite, and Markdown lint.
   - Files touched: 6.
   - Lines touched: 36.
   - Reopenings: 0.
+
+- [2026-12-23] **[Doc]**
+  Updated the `chip-combo` component spec and recorded the change in `CHANGELOG.md`.
 
 - [2026-12-23] **[Verify]**
   Completion validation found 1 errors; pending fix turn 1 of 2.
