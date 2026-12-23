@@ -139,6 +139,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Wireframe round 5 awaits approval in review.html before app implementation.
 
+- [2026-12-23] **[Review]**
+  Claude Code round 5 review (review-T0367-wf5) stopped on its five-hour limit before writing findings; rerun it after the limit resets.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
