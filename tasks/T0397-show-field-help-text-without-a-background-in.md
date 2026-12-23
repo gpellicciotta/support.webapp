@@ -41,3 +41,6 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   - Before: [field](T0397-show-field-help-text-without-a-background-in/before-field-desktop-light.png), [form](T0397-show-field-help-text-without-a-background-in/before-form-desktop-light.png).
   - After: [field](T0397-show-field-help-text-without-a-background-in/after-field-desktop-light.png), [form](T0397-show-field-help-text-without-a-background-in/after-form-desktop-light.png).
 
+- [2026-12-23] **[Doc]**
+  Updated visual-style-guide.md, components.md, gallery token specimen, and CHANGELOG.md for --color-text-help and .field__help.
+
