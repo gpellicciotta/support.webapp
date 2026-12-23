@@ -54,3 +54,10 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 - [2026-12-23] **[Verify]**
   Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 2103913, run 20261223T232442-2103829-2f915f.
 
+- [2026-12-23] **[Verify]**
+  Supervised full check exited 0: lint, 2917 Vitest, 1804 Playwright with 144 skipped, 7 integration tests, and package dry run passed.
+  - Evidence in validation-proof.md.
+  - Files touched: 9.
+  - Lines touched: 961.
+  - Reopenings: 0.
+
