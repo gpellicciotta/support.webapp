@@ -1,70 +1,62 @@
 ## Walkthrough & Validation
-The round 6 wireframe is verified at commit `6faa4a2`, rebased onto `main` at `843fb01`.
-It answers [round 5](review-findings-wireframe-r5.md) findings V1 to V3 in screen `#wf-list-map`.
-Implementation waits for approval of [review.html](review.html), entries T1 to T7.
+The round 7 wireframe is verified at commit `f17fa2a`, rebased onto `main` at `cde3ce8`.
+It answers [round 6](review-findings-wireframe-r6-agent.md) findings X1 to X5 in screen `#wf-list-map`.
+X6 still reproduces on main and is queued as T0390; X7 stays with T0384.
+Implementation waits for approval of [review.html](review.html), entries Y1 to Y7.
 
-### Red phase: main's escape probes on the rebased round 5 wireframe
-Command: `npx playwright test tests/e2e/ui-wireframes.spec.js`, before the round 6 changes.
+### Red phase: the new X1 to X5 page tests
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js -g "list errors|list and map screen|help rows|server error without|anywhere inside a word" --reporter=line`, before the fixes.
 Exit code: 1.
-Only `#wf-list-map` failed: `span.list-field__text` broke mid-word, and card name `code` escaped its `th`.
 
 ```text
-  16 failed
-    [desktop-light] › tests/e2e/ui-wireframes.spec.js:88:5 › wraps every screen's text only between words at 390 px with 200% text 
-    [desktop-light] › tests/e2e/ui-wireframes.spec.js:88:5 › wraps every screen's text only between words at 320 px with 200% text 
-    [desktop-light] › tests/e2e/ui-wireframes.spec.js:105:9 › keeps every screen's text inside its boxes at 320 px with 200% text 
-    [desktop-light] › tests/e2e/ui-wireframes.spec.js:105:9 › keeps every screen's text inside its boxes at 320 px with 200% text and text spacing 
-[... 12 lines omitted: the same four tests in desktop-dark, mobile-light and mobile-dark ...]
-  40 passed (21.3s)
+  40 failed
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:155:9 › keeps list errors inside their boxes and the page at 390 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:155:9 › keeps list errors inside their boxes and the page at 390 px with 200% text and text spacing 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:155:9 › keeps list errors inside their boxes and the page at 320 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:155:9 › keeps list errors inside their boxes and the page at 320 px with 200% text and text spacing 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:179:9 › keeps the readonly list and map screen whole and inside its boxes at 320 px with 200% text and text spacing 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:179:9 › keeps the empty list and map screen whole and inside its boxes at 320 px with 200% text and text spacing 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:196:5 › hides table help rows until their Help button opens them at 1280 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:196:5 › hides table help rows until their Help button opens them at 390 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:217:1 › shows a server error without a row in the banner while another row is invalid 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:237:1 › never lets the list and map screen text break anywhere inside a word 
+[... 30 lines omitted ...]
+  8 passed (40.0s)
 ```
 
-### Red phase: the new label test
-Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project=mobile-light -g "form labels whole"`.
-Exit code: 1.
-`data-label-fit` was missing, labels broke mid-word, and at 200% text editors sat above their labels.
+The X5 test failed on its banner, because `setError` returned another row's invalid input:
 
 ```text
-[... 254 lines omitted ...]
-    - Expected  - 1
-    + Received  + 6
-    - Array []
-    + Array [
-    +   "Project roots",
-    +   "Embed origins",
-    +   "Agent usage limits",
-    +   "Agent default models",
-    + ]
-[... 231 lines omitted ...]
-  8 failed
-[... 8 lines omitted ...]
+  8) [desktop-light] › tests/e2e/ui-wireframes.spec.js:217:1 › shows a server error without a row in the banner while another row is invalid 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#wf-list-map-form-banner')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
 ```
 
-### Green phase: the shared page checks
-Command: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
+The kept-error check for X5 also failed with the `row.shown` line removed, then passed with it restored:
+
+```text
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "true"
+    Received: ""
+    > 231 |     await expect(antigravity).toHaveAttribute('aria-invalid', 'true');
+  1 failed
+```
+
+### Green phase: the new X1 to X5 page tests
+Same command, after the fixes.
 Exit code: 0.
 
 ```text
-[87/88] [mobile-dark] › tests/e2e/ui-wireframes.spec.js:126:13 › keeps list and map form labels whole, beside or above their editors, at 390 px with 200% text over http
-[88/88] [mobile-dark] › tests/e2e/ui-wireframes.spec.js:126:13 › keeps list and map form labels whole, beside or above their editors, at 390 px with 200% text over file
-  88 passed (15.4s)
+  48 passed (28.4s)
 ```
 
-Command: `npx vitest run tests/unit/ui-wireframes.test.js`.
-Exit code: 0.
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-```
-
-### Wireframe check, round 6
-Command, run from the task worktree: `node {{companion-dir}}/preview.cjs`.
-New round 6 checks, at 390 and 320 px with 200% text, in light and dark:
-- no page scroll, no editor spill, no overlapping row parts, and the table layout holds;
-- every control inside the viewport, and every form label beside or above its editor;
-- every form help toggle opens inside the viewport, and the Needs list opens under its input.
-
-The 320 px input text check no longer skips label-column value inputs.
+### Wireframe check, round 7
+Command, run from the task worktree after the rebase onto `cde3ce8`: `node {{companion-dir}}/preview.cjs`.
 Exit code: 0.
 
 ```text
@@ -82,30 +74,20 @@ table sweep passed
 320 dark passed
 ```
 
-Screenshots: [320 light, 200% text](wireframe-filled-320-light-text200.png), [390 dark, 200% text](wireframe-filled-390-dark-text200.png), [320 light](wireframe-filled-320-light.png).
+Screenshots after the fixes: [errors at 320 px, 200% text and spacing](r7-errors-320-light-200-spacing.png), [read-only cards at 320 px dark, 200% text](r7-readonly-cards-320-dark-200.png), [cards with one help row open at 390 px](r7-cards-help-390-light-200.png).
+The page scroll width stayed 320 px with both list errors shown, and the console logged no errors.
+Before screenshots are in [review-wireframe-r6-agent/](review-wireframe-r6-agent/), such as [error-overflow-form-320-200.png](review-wireframe-r6-agent/error-overflow-form-320-200.png) and [cards-hidden-help-bug-390.png](review-wireframe-r6-agent/cards-hidden-help-bug-390.png).
 
 ### Review page
-A Playwright probe opened [review.html](review.html) over http at 1440 px; see [review-page.png](review-page.png).
+A Playwright probe opened [review.html](review.html) over http at 1440 px.
 
 ```text
-entries 7 errors []
-.plan/tasks/T0368-add-list-and-map-editor-fields-to-the/wireframe-r5.html?theme=light&start=filled#wf-list-map 4 fields 0 stacked
-.plan/work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html?theme=light&start=filled#wf-list-map 4 fields 0 stacked
+entries 7
+before list-map section 1 fit 1
+after list-map section 1 fit 1
+errors []
 ```
 
 ### Full check
-Command: `python scripts/devops.py check`.
-Exit code: 0.
-
-```text
-All 29 markdown files passed linting.
-All checks passed!
-============================== 68 passed in 1.26s ==============================
- Test Files  70 passed (70)
-      Tests  2836 passed (2836)
-[... Playwright run omitted ...]
-  62 skipped
-  1534 passed (6.6m)
- Test Files  3 passed (3)
-      Tests  7 passed (7)
-```
+Command: `plan tasks supervise T0368 -- python scripts/devops.py check`.
+Started at the end of this turn; the work loop records its result.
