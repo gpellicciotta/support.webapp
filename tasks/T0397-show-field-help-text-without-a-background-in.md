@@ -78,3 +78,8 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-23] **[Doc]**
   Added a CHANGELOG entry for the counter track fix in column-form fields with a help button.
 
+- [2026-12-23] **[Implement]**
+  Gave column-form help fields with a counter a fourth max-content counter track, dropped the 6ch hint reservation, and fixed the stale form.css header comment.
+  - Track 3 is 0fr; a zero-height ::after spanning tracks 3-4 keeps control width.
+  - Added a regression test with a long hint and a 1200 / 5000 counter.
+
