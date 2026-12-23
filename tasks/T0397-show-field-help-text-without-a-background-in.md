@@ -83,3 +83,6 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   - Track 3 is 0fr; a zero-height ::after spanning tracks 3-4 keeps control width.
   - Added a regression test with a long hint and a 1200 / 5000 counter.
 
+- [2026-12-23] **[Implement]**
+  Renamed --color-help-text to --color-text-help in the contract, looks, field CSS, gallery, docs, CHANGELOG, and tests, per the recorded decision.
+
