@@ -3,6 +3,7 @@ Phase 1 adds a wireframe for design approval.
 Phase 2 changes the library only after the human approves the [review page](review.html) entries.
 Round 3 answers [round 1](review-findings-wireframe-r1.md) and [round 2](review-findings-wireframe-r2.md) findings.
 Round 4 answers [round 3](review-findings-wireframe-r3.md) findings S1 to S10.
+Round 5 answers [round 4](review-findings-wireframe-r4-agent.md) findings R4-01 to R4-12 and keeps error banner text whole at 320 px with 200% text and WCAG text spacing.
 The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html` page on `main`.
 
 ### Source
@@ -48,29 +49,48 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - `log-viewer.js` returns `{ refresh, close }`; stream events call `refresh()`.
   - Agent Logs rows get `data-key` and add their View log handler with `listen()`.
   - A failed reload keeps the content under the refresh warning.
-- W6: the warning text is `{{what}} could not be refreshed: {{detail}}.`, then `Showing data from {{age}}.`
-  - The age is a time element, as W12 describes; data from an earlier day adds the date.
+- W6: open shell menus stay open through a refresh.
+  - Patching the Actions menu items in place keeps the open menu and its focused item.
+- W7: the screen follows plan's shape: wrapping link tabs with `aria-current`, a Dismiss button on the sign-in notice, and an `Invalid token` form error on the sign-in page.
+- W8: a scroll container at its end before a patch stays at its end after it.
+- W9: the refresh warning reads `{{what}} could not be refreshed: {{detail}}.`, then `Showing data from {{age}}.`
+  - The age is a `<time datetime>` element, as W13 describes; data from an earlier day adds the date.
   - A different failure updates the kept banner in place.
   - Each new failure episode is announced through the live region.
-- W7: Retry is disabled while it runs or while refreshes are paused.
-  After a successful Retry, focus moves to the view heading.
-- W8: the loading line shows only when a first load takes longer than 300 ms.
-- W9: a scroll container at its end before a patch stays at its end after it.
 - W10: `attachAutoRefresh` replaces `setInterval` with a timer started when the previous `onPoll` promise settles.
-- W11: open menus stay open through a refresh; items patched in place keep focus.
-- W12: every time is a `<time datetime>` element in the reader's zone, with its UTC instant in a tooltip.
+  - Nested loaders run only after the outer loader succeeds, so warnings never stack.
+- W11: out of this task: T0381 aligns the banner icon; the screen stays scoped in the shared wireframe page.
+- W12: kept from rounds 1 and 2:
+  - Content stays during every reload; unchanged data touches nothing.
+  - The loading line shows only when a first load takes longer than 300 ms.
+  - A failed first load keeps the danger banner.
+  - Retry is disabled while it runs or while refreshes are paused; after a successful Retry, focus moves to the view heading.
+- W13: every time is a `<time datetime>` element in the reader's zone, with its UTC instant in a tooltip.
   - Local times read `HH:mm`; an earlier day reads `YYYY-MM-DD HH:mm`, wrapping only between date and time.
   - Each time is one tab stop; hover, focus or tap opens the tooltip, and Escape closes it.
-  - One tooltip shows at a time; it is delegated from a node a refresh never replaces.
+  - One tooltip shows at a time, delegated from a node a refresh never replaces.
+  - Only the active `<time>` carries `aria-describedby`; closing clears the attribute and tooltip text, and patching restores it on the active `<time>`.
+  - The tooltip closes automatically when its `<time>` scrolls out of its container or viewport.
   - On phones a time is a 44 px target. T0367 and T0369 draw the same pattern.
-- W13: on phones, nested insets shrink so 200% text keeps words whole at 320 px.
-  - The view and list rows use `min(var(--space-3), 3.75vw)` inline padding.
+- W14: on phones, nested insets shrink so 200% text with WCAG 1.4.12 text spacing keeps every word whole at 390 and 320 px with zero horizontal scroll.
+  - The sample app fills the phone width; bars, notices, views, cards, empty states, and list rows use `min(..., 2.5vw)` inline padding so error banners keep `unavailable.` whole.
   - A banner inside a panel card spans the card's full width.
-- W14: menus follow T0369: `data-menu-align` picks the aligned edge, 4 px inside every viewport edge.
-  - Keys: arrows, Home, End, type-ahead, Escape and Tab.
-  - The view menu is "Actions"; its download item reads "Download formatted".
-  - Read-only access keeps controls in place, disabled, with one reason per panel.
-- Kept: unchanged refresh data touches nothing; a failed first load keeps the danger banner.
+  - The sign-in card constrains itself to `min(100%, var(--width-narrow))`.
+  - The Overview step list establishes `container-type: inline-size` so `.checkbox` stacks below `9em`.
+- W15: menus and top-bar state follow T0369 and the visual style guide.
+  - `data-menu-align` picks the aligned edge, 4 px inside every viewport edge; keys support arrows, Home, End, type-ahead, Escape, and Tab.
+  - The view menu is "Actions" with vertical-dot `icon-more` matching `src/looks/neutral/icons.svg`, and "Download formatted".
+  - Actions stays disabled when the view has no items (loading, first-load error) and hides on sign-in.
+  - On sign-in, the top bar shows `Sign in` without signed-in project or account controls.
+- W16: read-only access keeps controls in place, disabled, with one reason per panel, and all tab links stay at least 44 px wide.
+- W17: task size (13 files, 1700 lines), W1–W20 spec alignment with `review.html`, and branch wording match across all task docs.
+- W18: the top-bar account trigger uses the gallery's `.account-menu`, round `.account-menu__button`, `.avatar.avatar--sm` (initials when signed in, `icon-user` when signed out), and `.account-menu__panel` with `.account-menu__name`.
+  - Icon-only controls carry no native `title` and show a delegated `.tooltip.tooltip--label` on mouse hover and `:focus-visible`.
+- W19: field errors set `aria-invalid="true"` on the control, prepend `icon-alert`, and clear on input.
+  - Empty states use catalog `<div class="empty-state">` with `.icon--lg`, `.empty-state__title`, and `.empty-state__text`.
+  - Primary buttons use bare `.button`, and inline glyphs match `src/looks/neutral/icons.svg`.
+- W20: empty `Add log` and `Sign in` submit buttons stay disabled until non-whitespace text is entered.
+  - Dismissing the sign-in notice by keyboard moves focus to the view heading (or account button).
 
 ### Declared Files
 - docs/design/ui-wireframes.html (phase 1)

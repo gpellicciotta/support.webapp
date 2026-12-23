@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0370 · Keep content in place while a view refreshes · Design approval, round 4</title>
+<title>T0370 · Keep content in place while a view refreshes · Design approval, round 5</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,31 +24,31 @@
 </style>
 </head>
 <body>
-<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 4</h1>
-<p>Round 3 was rejected with findings S1 to S10 in <a href="review-findings-wireframe-r3.md">review-findings-wireframe-r3.md</a>; the full plan is in <a href="technical-spec.md">technical-spec.md</a>.
-Left: the round 3 screen, live. Right: the round 4 screen <code>#wf-steady-refresh</code> of the shared wireframe page on this task's branch, live.
-Hover, focus or tap a time for its UTC instant; Escape closes the tooltip.
-Pick 320 px and zoom the text to 200%: words stay whole, and the ⋯ Actions menu stays inside the viewport.
-Type a draft in the Execution Log, open the ⋯ Actions menu, then pick an outcome and press Refresh now: the menu stays open.
-After Session expires, tick Poll every 2 s: the request count stops; Add log keeps the draft and says why.
-On the sign&#8209;in page, the token <code>wrong</code> shows Invalid token.</p>
+<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 5</h1>
+<p>Round 4 was rejected with findings R4-01 to R4-12 in <a href="review-findings-wireframe-r4-agent.md">review-findings-wireframe-r4-agent.md</a>, plus keeping error banners' <code>unavailable.</code> whole at 320 px with 200% text and WCAG text spacing; the full plan is in <a href="technical-spec.md">technical-spec.md</a>.
+Left: the round 4 screen, live. Right: the round 5 screen <code>#wf-steady-refresh</code> of the shared wireframe page on this task's branch, live.
+Hover or focus a time for its UTC instant (only the active time is described); scroll the list to confirm the tooltip closes when its time clips out.
+Hover or tab to Actions, Account, or Dismiss sign&#8209;in notice to see the <code>.tooltip--label</code> tooltip.
+Pick 320 px and zoom text to 200% with WCAG text spacing: words stay whole in Overview steps, error banners, and sign&#8209;in, with zero page scroll.
+Open <code>start=error</code>, <code>start=loading</code>, and <code>route=sign-in</code> to confirm Actions is disabled when empty and hidden on sign&#8209;in.
+Dismiss the sign&#8209;in notice by keyboard to confirm focus moves to the view heading.</p>
 <header>
     <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 3 screen, live</h3><iframe id="before" title="Round 3 screen"></iframe></div>
-    <div><h3>Round 4 screen, live</h3><iframe id="after" title="Round 4 screen"></iframe></div>
+    <div><h3>Round 4 screen, live</h3><iframe id="before" title="Round 4 screen"></iframe></div>
+    <div><h3>Round 5 screen, live</h3><iframe id="after" title="Round 5 screen"></iframe></div>
 </section>
 
 <h2>Screenshots</h2>
-<p>Taken by <code>round-4/probe.mjs --shots</code> at 1280 px with 100% text, and at 390 and 320 px with 100% and 200% text.</p>
+<p>Taken by <code>round-5/probe.mjs --shots</code> at 1280 px with 100% text, and at 390 and 320 px with 100% and 200% text, plus special checks for R4-04 to R4-09.</p>
 <div class="shots" id="shots"></div>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0370-review-r4.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0370-review-r5.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0370-keep-content-in-place-while-a-view-refreshes/';
@@ -85,28 +85,37 @@ const ENTRIES = [
       proposed: 'attachAutoRefresh replaces setInterval with a timer started when the previous onPoll promise settles; the tests say the same. Nested loaders run after the outer one succeeds, so warnings never stack.' },
     { id: 'W11', severity: 'nit', title: 'Out of this task (N12, N13, merges)',
       observed: 'The banner centers its icon across lines; the review showed round 1 as a screenshot; four tasks added the same page.',
-      proposed: 'T0381 in Backlog aligns the banner icon. Both panes here are live at 1280, 390 and 320 px. The screen now lives in main\'s shared page, with prefixed ids and its own script scope.' },
+      proposed: 'T0381 aligned the banner icon on main. Both panes here are live at 1280, 390 and 320 px. The screen lives in main\'s shared page, with prefixed ids and its own script scope.' },
     { id: 'W12', severity: 'minor', title: 'Kept from rounds 1 and 2',
       observed: 'Earlier reviews passed these.',
       proposed: 'Content stays during every reload; the loading line waits 300 ms on the first load; unchanged data touches nothing; a failed first load keeps the danger banner; Retry is disabled while it runs and focuses the heading on success.' },
-    { id: 'W13', severity: 'major', title: 'Local times with a UTC tooltip (S1, human Q6)',
-      observed: 'Round 3 showed Execution Log and Agent Logs times as zone-less text in time elements without datetime.',
-      proposed: 'Every time is <time datetime> in the reader\'s zone: HH:mm, or YYYY-MM-DD HH:mm for an earlier day, wrapping only between date and time. One tab stop each; hover, focus or tap shows "YYYY-MM-DD HH:mm UTC" in the library tooltip; Escape closes it; one shows at a time. On phones a time is a 44 px target. Same pattern as T0367 and T0369.' },
-    { id: 'W14', severity: 'major', title: 'Whole words at 390 and 320 px with 200% text (S2, S10)',
-      observed: 'Round 3 broke the heading, entries, times and the nested Retry inside words; the nested banner text column was 64 px wide.',
-      proposed: 'On phones the sample app fills the screen width, as plan fills a phone; the view and list rows use min(space-3, 3.75vw) inline padding; a banner inside a panel card spans the card width; the phase and turn are two badges; the end buttons wrap together. The token path breaks only after its slashes; prose uses non-breaking hyphens in sign-in. T0382\'s probes and a probe of 9 states and 3 menus find no breaks and no escaping text.' },
-    { id: 'W15', severity: 'minor', title: 'Menus as T0369 draws them (S3, S4, S7)',
-      observed: 'At 320 px with 200% text the menu spanned 4 to 388 px; End and Home did nothing; names differed from T0369.',
-      proposed: 'Main\'s library menu width cap keeps every menu 4 px inside the viewport; data-menu-align puts the project switcher on its start edge and Actions and Account on their end edge. Keys: arrows, Home, End, type-ahead, Escape, Tab. The menu is "Actions", with "Download formatted"; the project switcher uses checked radio items.' },
+    { id: 'W13', severity: 'major', title: 'Local times with a per-time UTC tooltip (S1, human Q6, R4-02, R4-04)',
+      observed: 'Round 4 gave every <time> a static aria-describedby pointing at one shared tooltip, exposing stale wrong UTC times across other rows, and left the tooltip floating over the header when a <time> scrolled out of view.',
+      proposed: 'Every time is <time datetime> in the reader\'s zone: HH:mm, or YYYY-MM-DD HH:mm for an earlier day, wrapping only between date and time. Only the active <time> gets aria-describedby while its tooltip is open; closing clears the attribute and text, patching restores it, and scrolling out of its container or viewport closes the tooltip. On phones a time is a 44 px target.' },
+    { id: 'W14', severity: 'major', title: 'Whole words and zero scroll at 390 and 320 px with 200% text and spacing (S2, S10, R4-01, R4-09)',
+      observed: 'Round 4 overflowed by 52 px on sign-in at 320 px with 200%+spacing, broke middleware/integration in non-stacking Overview checkboxes, and broke unavailable. in error banners by 3 px.',
+      proposed: 'On phones the sample app fills the viewport and uses min(..., 2.5vw) inline padding on bars, views, cards, empty states, and list rows so error banners keep unavailable. whole; banners inside cards span full card width; the sign-in card caps at min(100%, var(--width-narrow)); Overview steps declare container-type: inline-size so checkboxes stack below 9em. Strict midWordBreaks (allowWideWords: false) and escapingText report 0 problems across all 105 runs.' },
+    { id: 'W15', severity: 'minor', title: 'Menus and top-bar state (S3, S4, S7, R4-03, R4-05)',
+      observed: 'Round 4 opened an empty 192x10 Actions menu on error/loading/sign-in, kept signed-in controls on sign-in, and drew horizontal dots for icon-more.',
+      proposed: 'Actions stays disabled while the view has no items and hides on sign-in; the sign-in bar shows "Sign in" with no project switcher or account menu. icon-more uses vertical dots verified against src/looks/neutral/icons.svg and the gallery. Menus follow T0369 alignment, viewport clamping, and full keyboard navigation.' },
     { id: 'W16', severity: 'nit', title: 'Read-only reasons and tab targets (S5, S6)',
       observed: 'Read-only disabled steps without a reason and hid Add log; the Diff tab was 26 px wide.',
       proposed: 'Read-only keeps controls in place, disabled, with one reason per panel: "Read-only access: you cannot add log entries." as T0369, and "Read-only access: you cannot check steps." Actions shows Add a note disabled with "Read-only access". Tab links are at least 44 px wide.' },
-    { id: 'W17', severity: 'nit', title: 'Size and review page wording (S8, S9)',
-      observed: 'The estimate left out the wireframe lines; this page called the branch main.',
-      proposed: 'The estimate is 13 files and about 1700 lines, above the large line, so the task asks for size approval. This page says "this task\'s branch".' },
+    { id: 'W17', severity: 'nit', title: 'Size, spec alignment, and review page wording (S8, S9, R4-12)',
+      observed: 'Round 4 had W6-W14 in technical-spec.md disagreeing with review.html W1-W17.',
+      proposed: 'Size approval (13 files, 1700 lines) is recorded; technical-spec.md and review.html now use identical W1-W20 numbering; this page says "this task\'s branch".' },
+    { id: 'W18', severity: 'minor', title: 'Gallery account menu and icon-button label tooltips (R4-06, R4-07)',
+      observed: 'Round 4 drew Account as a square .icon-button with bare icon-user and used native title attributes on icon-only buttons.',
+      proposed: 'Account uses .account-menu, round .account-menu__button, .avatar.avatar--sm (initials "AN" when signed in, icon-user when signed out), and .account-menu__panel with .account-menu__name. Icon-only buttons carry no title and show a delegated .tooltip.tooltip--label on hover and :focus-visible.' },
+    { id: 'W19', severity: 'minor', title: 'Field validation errors, catalog empty states, and neutral glyphs (R4-08, R4-11)',
+      observed: 'Round 4 omitted aria-invalid="true" and icon-alert on field errors, rendered bare <p class="empty-state">, used nonexistent button--primary, and drifted icon-user.',
+      proposed: 'Field errors set aria-invalid="true" on the control, prepend icon-alert, and clear on input. Empty states use catalog <div class="empty-state"> with .icon--lg, .empty-state__title, and .empty-state__text. Primary buttons use bare .button, and every inline symbol matches src/looks/neutral/icons.svg.' },
+    { id: 'W20', severity: 'minor', title: 'Notice dismiss focus recovery and disabled empty submits (R4-01, R4-10)',
+      observed: 'Dismissing the sign-in notice by keyboard dropped focus to <body>; empty Add log and Sign in forms allowed empty submits.',
+      proposed: 'Dismiss moves focus to the view heading (or account button). Add log and Sign in submit buttons stay disabled until non-whitespace text is entered.' },
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0370-review-r4') || '{}');
+const store = JSON.parse(localStorage.getItem('T0370-review-r5') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -141,8 +150,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0370-review-r4', JSON.stringify(store));
-    const lines = ['# T0370 review decisions, round 4', ''];
+    localStorage.setItem('T0370-review-r5', JSON.stringify(store));
+    const lines = ['# T0370 review decisions, round 5', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
@@ -168,25 +177,44 @@ document.addEventListener('keydown', event => {
 
 const shots = document.querySelector('#shots');
 const SIZES = [[1280, '100'], [390, '100'], [390, '200'], [320, '100'], [320, '200']];
-for (const state of ['log', 'refresh-failed', 'agent-logs', 'agent-logs-first-load-failed', 'task-first-load-failed', 'overview', 'readonly', 'signed-out', 'sign-in-invalid']) {
+const STATES = [
+    'log', 'refresh-failed', 'agent-logs', 'agent-logs-first-load-failed', 'task-first-load-failed',
+    'loading', 'empty', 'empty-agent-logs', 'overview', 'readonly', 'readonly-overview',
+    'signed-out', 'add-log-401-error', 'sign-in', 'sign-in-invalid'
+];
+for (const state of STATES) {
     for (const [width, text] of SIZES) {
         for (const theme of ['light', 'dark']) {
             const img = document.createElement('img');
-            img.src = `round-4/${state}-${width}-${text}-${theme}.png`;
-            img.alt = `Round 4 screen, ${state}, ${width} px, ${text}% text, ${theme}`;
+            img.src = `round-5/${state}-${width}-${text}-${theme}.png`;
+            img.alt = `Round 5 screen, ${state}, ${width} px, ${text}% text, ${theme}`;
             img.loading = 'lazy';
             shots.append(img);
         }
     }
 }
 for (const [width, text] of SIZES) {
-    for (const kind of ['utc-tooltip', 'actions-menu-open']) {
+    for (const kind of ['menu-projects', 'menu-actions', 'menu-account', 'utc-tooltip']) {
         const img = document.createElement('img');
-        img.src = `round-4/${kind}-${width}-${text}-light.png`;
-        img.alt = `Round 4 screen, ${kind}, ${width} px, ${text}% text, light`;
+        img.src = `round-5/${kind}-${width}-${text}-light.png`;
+        img.alt = `Round 5 screen, ${kind}, ${width} px, ${text}% text, light`;
         img.loading = 'lazy';
         shots.append(img);
     }
+}
+for (const special of [
+    ['special-tooltip-scrolled-out', 'UTC tooltip closed after scrolling time out of view'],
+    ['special-account-signed-in', 'Account menu signed in with initials avatar and name'],
+    ['special-account-signed-out', 'Account menu signed out with user icon and Sign in item'],
+    ['special-label-tooltip-hover', 'Icon button label tooltip on hover'],
+    ['special-add-log-401-error', 'Add log 401 field error with aria-invalid and alert icon'],
+    ['special-overview-320-200-spacing', 'Overview stacking checkboxes at 320 px with 200% text and spacing']
+]) {
+    const img = document.createElement('img');
+    img.src = `round-5/${special[0]}.png`;
+    img.alt = `Round 5 special check: ${special[1]}`;
+    img.loading = 'lazy';
+    shots.append(img);
 }
 
 const [width, theme] = ['#width', '#theme'].map(id => document.querySelector(id));
@@ -194,7 +222,7 @@ const before = document.querySelector('#before');
 const after = document.querySelector('#after');
 function show() {
     before.width = after.width = width.value;
-    before.src = 'old-wireframe-r3.html?theme=' + theme.value + '#wf-steady-refresh';
+    before.src = 'old-wireframe-r4.html?theme=' + theme.value + '#wf-steady-refresh';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#wf-steady-refresh';
 }
 width.onchange = theme.onchange = show;

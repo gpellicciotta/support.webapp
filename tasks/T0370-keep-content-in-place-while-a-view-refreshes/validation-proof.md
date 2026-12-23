@@ -1,7 +1,87 @@
 ## Walkthrough & Validation
 Phase 1 adds the refreshing-view wireframe for design approval; the library is unchanged.
-Rounds 1 and 2 were rejected; round 3 draws screen `#wf-steady-refresh` in the shared wireframe page on `main`.
-Review it in [review.html](review.html), which shows the round 2 wireframe and the round 3 screen side by side, both live.
+Rounds 1 to 4 were rejected; round 5 updates `#wf-steady-refresh` for round 4 findings R4-01 to R4-12 and strict banner word wrapping.
+Review it in [review.html](review.html), which shows the round 4 and round 5 screens side by side, both live.
+
+### Round 5 screen checks
+Round 5 checked R4-05 against `src/looks/neutral/icons.svg` and `src/demo/visual-style-gallery.html` (`icon-more` uses vertical dots).
+It also tightened `#wf-steady-refresh` phone inline insets from `3.75vw` to `2.5vw` so error banners keep `unavailable.` whole at 320 px with 200% text and WCAG text spacing.
+`technical-spec.md` and [review.html](review.html) now align on W1 to W20 (R4-12).
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js` (exit code: 0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  16:03:44
+   Duration  3.53s (import 77%, tests 20%, transform 3%)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` (exit code: 0)
+
+```text
+Running 56 tests using 2 workers
+[... 56 lines omitted ...]
+  56 passed (39.2s)
+```
+
+Command: `STRICT=1 node round-5/probe.mjs {{worktree}}` (exit code: 0)
+
+```text
+[]
+{
+ "R4-01": {
+  "submitDisabled": true,
+  "pageScroll": 0,
+  "afterInvalidPageScroll": 0,
+  "card": [
+   8,
+   312
+  ],
+  "breaks": 0,
+  "errors": []
+ },
+[... 152 lines omitted ...]
+  "focus": "H3#wf-steady-refresh-task",
+  "notice": 0,
+  "errors": []
+ },
+ "R4-11": {
+  "empty": {
+   "tag": "DIV",
+   "title": "No log entries yet",
+   "text": "Entries appear here as the agent records them.",
+   "icon": true
+  },
+  "primaryClasses": 0
+ }
+}
+105 runs, 0 with problems
+```
+
+Command: `node round-5/probe.mjs {{worktree}} --shots` (exit code: 0)
+
+```text
+[... 1 line of menu/time geometry JSON omitted ...]
+150 runs, 0 with problems
+```
+
+Command: `.venv/bin/python scripts/devops.py lint` (exit code: 0)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+```
+
+`review.html` check in Playwright (exit code: 0): `{"errors":[],"entries":20,"imgs":176,"broken":[]}`.
+Screenshots are in [round-5/](round-5/) (176 captures), including:
+- [Refresh failed, 320 px 200% light](round-5/refresh-failed-320-200-light.png)
+- [Overview read-only, 320 px 200% with text spacing](round-5/special-overview-320-200-spacing.png)
+- [Account menu signed in, 1280 px light](round-5/special-account-signed-in.png)
+- [Add log 401 field error, 1280 px light](round-5/special-add-log-401-error.png)
 
 ### Round 4 screen checks
 Round 4 rebased on `main` at `cde3ce8` and reworked the screen at the branch tip for round 3 findings S1 to S10.
