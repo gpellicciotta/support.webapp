@@ -1,6 +1,7 @@
 ---
 id: T0382
 owner: "@claude"
+session: claude-20261223-a51716
 needs: []
 branch: task/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
