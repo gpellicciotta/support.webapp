@@ -41,3 +41,9 @@ Size estimate: 3 files, 60 lines
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Implement]**
+  Stacked field help toggle below its label under 12em in field.css, and added 320 px text-spacing checks.
+  - Undeclared files touched: tests/e2e/word-wrap.spec.js, docs/specs/visual-style-guide.md.
+  - No Copybook libraries exemption existed on main; extended wireframe midWordBreaks with text spacing.
+
