@@ -36,3 +36,8 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   Added --color-text-help to contract and all looks, and styled .field__help without background in --color-text-help.
   - Size note: 14 files needed for atomic contract, look, gallery, doc, and test parity.
 
+- [2026-12-23] **[Verify]**
+  Verified Vitest (2946), Playwright (288 field/form/wrap, 20 gallery verifier), pytest (68), ESLint, and Markdown lint.
+  - Before: [field](T0397-show-field-help-text-without-a-background-in/before-field-desktop-light.png), [form](T0397-show-field-help-text-without-a-background-in/before-form-desktop-light.png).
+  - After: [field](T0397-show-field-help-text-without-a-background-in/after-field-desktop-light.png), [form](T0397-show-field-help-text-without-a-background-in/after-form-desktop-light.png).
+
