@@ -1,7 +1,7 @@
 ---
 id: T0368
 owner: "@claude"
-session: antigravity-20261223-554011
+session: claude-20261223-ee8768
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
