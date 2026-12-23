@@ -5,9 +5,9 @@ session: claude-20261223-af29d1
 needs: []
 branch: task/T0383-make-the-generated-app-integration-tests-pass-on
 worktree: .plan/work/T0383-make-the-generated-app-integration-tests-pass-on
-status: active
+status: completed
 started_at: "2026-12-23T08:47:56Z"
-ended_at: —
+ended_at: "2026-12-23T09:08:34Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-23T09:01:09Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-4cbf7e
+completion-commit: 5e714e8afe645b7e5beb5801508f8d54918e40b9
 ---
 # T0383: Make the generated-app integration tests pass on main and in task worktrees
 
@@ -70,4 +71,7 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved: the change meets all three requirements, and the full check passes in the worktree.
   - Findings: [review-findings-1.md](T0383-make-the-generated-app-integration-tests-pass-on/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
