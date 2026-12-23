@@ -75,3 +75,8 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   Round 1 rejected by @gpellicciotta: Agent-first review by Antigravity (session review-T0384-1): popups anchor before options render and clip at 200% text; buttons split rows at 320 px; multi-line chips center buttons.
   - Findings: [review-findings-1.md](T0384-keep-chip-combo-chips-readable-at-200-text/review-findings-1.md).
 
+- [2026-12-23] **[Implement]**
+  Round 2: re-placed the list after rendering and capped its height; buttons stay on one row, level with the first line; message is a div.
+  - Declined F5 specimen data: the wireframe shows modernize.server data by design.
+  - F4 belongs to T0388, which fixes wireframe headings.
+
