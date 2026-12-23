@@ -7,6 +7,7 @@ Round 5 answers [round 4](review-findings-wireframe-r4-agent.md) findings R4-01 
 Round 6 rebased on `main` (`aca9e92`) and answered [round 5](review-findings-wireframe-r5-agent.md) findings R5-01 to R5-09, applying the Human Decision on R5-03.
 Round 7 rebased on `main` (`9097fab`), committed at `c18c11e`, and answered [round 6](review-findings-wireframe-r6-agent.md) findings R6-01 to R6-09.
 Round 8 rebases on `main` (`22462dd`), commits at `f855f27`, and answers [round 7](review-findings-wireframe-r7-agent.md) findings R7-01 and R7-02.
+Round 9 stays on `main` (`22462dd`), commits at `d60b079`, and answers [round 8](review-findings-wireframe-r8-agent.md) finding R8-02 (R8-01 and R8-03 moved to `plan#T0981` by the round 8 Human Decision).
 The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html` page on `main`.
 
 ### Source
@@ -29,7 +30,7 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - `patchChildren` moves recorded listeners onto the reused node; `dom-builders.js` `h()` uses `listen()`.
   - A listener added with `addEventListener` stays with the old node.
   - Patched views add handlers with `listen()`, or delegate them from a node that is never replaced.
-  - Rows carry unique `data-key` values (runs keep growing turns and unique run ids so keys and UTC tooltip ids never collide; the turn badge holds a fixed `/8` maximum through turn 8 and drops `/max` after turn 8, matching plan without `max-turns`).
+  - Rows carry unique `data-key` values (runs keep growing turns and unique run ids so keys and UTC tooltip ids never collide; the turn badge reads `Turn {{n}}` without a maximum across all turns, matching plan without `max-turns`).
 - W3: a view mounts its persistent parts once: header, tabs and one node per tab panel.
   - A tab switches at once; its panel shows kept content, or runs its own first load.
   - A nested loader is created once per panel, never inside a render.
@@ -87,7 +88,7 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - Actions hides while the view has no actions (loading, first-load error, first-load 401, sign-in), checking focus before clearing the menu so focus on the button or inside the open menu moves to the view and then to the task heading.
   - On sign-in, the top bar shows `Sign in` without signed-in project or account controls.
 - W16: read-only access keeps controls in place, disabled, with one reason per panel, and all tab links stay at least 44 px wide.
-- W17: task size (13 files, 1700 lines), W1–W20 spec alignment with `review.html`, and post-rebase branch hashes (`main` `22462dd`, round 8 `f855f27`) match across all task docs.
+- W17: task size (13 files, 1700 lines), W1–W20 spec alignment with `review.html`, and post-rebase branch hashes (`main` `22462dd`, round 9 `d60b079`) match across all task docs.
 - W18: the top-bar account trigger uses the gallery's `.account-menu`, round `.account-menu__button`, `.avatar.avatar--sm` (initials when signed in, `icon-user` when signed out), and `.account-menu__panel` with `.account-menu__name`.
   - Icon-only controls keep their native `title` attribute (matching the style guide and T0369), remove it while their delegated `.tooltip.tooltip--label` is open on hover or `:focus-visible`, and restore it on close.
 - W19: field errors — Add log, Overview step saves, and Sign in Invalid token — announce through the shared polite live region (no late `role="alert"`), set `aria-invalid="true"` and `aria-describedby` on the control, prepend `icon-alert`, and clear on input or retry.

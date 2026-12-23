@@ -1,7 +1,86 @@
 ## Walkthrough & Validation
 Phase 1 adds the refreshing-view wireframe for design approval; the library is unchanged.
-Rounds 1 to 7 were rejected; round 8 rebases `#wf-steady-refresh` on `main` (`22462dd`), commits at `f855f27`, and fixes round 7 findings R7-01 and R7-02.
-Review it in [review.html](review.html), which shows the round 7 and round 8 screens side by side, both live.
+Rounds 1 to 8 were rejected; round 9 stays on `main` (`22462dd`), commits at `d60b079`, and fixes round 8 finding R8-02 (R8-01 and R8-03 moved to `plan#T0981` by the round 8 Human Decision).
+Review it in [review.html](review.html), which shows the round 8 and round 9 screens side by side, both live.
+
+### Round 9 screen checks
+Round 9 stayed on `main` (`22462dd`) and updated `#wf-steady-refresh` at `d60b079`:
+- R8-02: drew the turn badge as `Turn ${task.turn}` without a maximum across all turns (`Turn 3` through `Turn 12`), matching plan's unlimited loop format with 0 duplicate ids and 0 duplicate keys.
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js` (exit code: 0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  21:30:11
+   Duration  757ms (tests 51%, import 46%, transform 3%)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` (exit code: 0)
+
+```text
+Running 76 tests using 2 workers
+[... 76 lines omitted ...]
+  76 passed (38.5s)
+```
+
+Command: `STRICT=1 node round-9/probe.mjs {{worktree}}` (exit code: 0)
+
+```text
+[]
+{
+ "R8-02": {
+  "runCount": 12,
+  "badges": [
+   "Turn 3",
+   "Turn 4",
+   "Turn 5",
+   "Turn 6",
+   "Turn 7",
+   "Turn 8",
+   "Turn 9",
+   "Turn 10",
+   "Turn 11",
+   "Turn 12"
+  ],
+  "matchesPlanUnlimited": true,
+  "dupIds": [],
+  "dupKeys": []
+ },
+[... 235 lines omitted ...]
+126 runs, 0 with problems
+```
+
+Command: `node round-9/probe.mjs {{worktree}} --shots` (exit code: 0)
+
+```text
+[... 1 line of menu/time geometry JSON omitted ...]
+180 runs, 0 with problems
+```
+
+Command: `.venv/bin/python scripts/devops.py lint && .venv/bin/python scripts/devops.py tests` (exit code: 0)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+[... 9 lines omitted ...]
+============================== 68 passed in 0.64s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2896 passed (2896)
+   Start at  21:31:14
+   Duration  3.28s (environment 40%, tests 34%, import 21%, transform 3%, worker 1%)
+```
+
+`review.html` check in Playwright (exit code: 0): `{"errors":[],"entries":20,"imgs":205,"broken":[],"frames":[{"id":"before"},{"id":"after"}]}`.
+Screenshots are in [round-9/](round-9/) (205 captures), including:
+- [Turn badge reading Turn 3 without a maximum, 1280 px light](round-9/log-1280-100-light.png)
+- [Turn badge reading Turn 12 after nine Turn advances on Agent Logs, 1280 px light](round-9/special-turn-badge-after-9-1280.png)
+- [Add log button on the end edge with .field__hint inside .field, 1280 px light](round-9/special-add-log-end-edge-1280.png)
+- [Sign in button in .form__actions on the end edge with .field__hint inside token .field, 1280 px light](round-9/special-sign-in-end-edge-1280.png)
 
 ### Round 8 screen checks
 Round 8 rebased on `main` (`22462dd`) and updated `#wf-steady-refresh` at `f855f27`:
