@@ -2,7 +2,7 @@
 id: T0368
 owner: "@gemini"
 session: antigravity-20261223-554011
-needs: []
+needs: ['T0397']
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
 status: suspended
@@ -51,6 +51,17 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [ ] **[Decide]**    Get human approval of the latest wireframe round in the companion review.html.
 - [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
+
+## Human Review of Wireframe Round 12 (2026-12-23)
+The human reviewed round 12 in the session and asked for these changes.
+- **[Decided]** List fields keep their input and Add button on the first row, beside the label; filled rows follow below it.
+  **[Why]** The place to add stays put as the list grows.
+- **[Decided]** Every picker drop-down shows all its options when it opens; only typing narrows them.
+  **[Why]** Users see every choice before they know what to type.
+- **[Decided]** Opened help text has no background and uses the hint's color, through `.field__help` and T0397's `--color-help-text`.
+  **[Why]** Help reads like a hint, and a dedicated class lets help take its own color later.
+- **[Decided]** On phones, a setting's label becomes a heading above its editor instead of a label column.
+  **[Why]** The label column wastes the narrow screen's width.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
