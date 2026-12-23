@@ -29,7 +29,7 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - `python scripts/devops.py check` passes on main and in a fresh worktree.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0383.
+- [x] **[Implement]** Implement required changes for T0383.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
