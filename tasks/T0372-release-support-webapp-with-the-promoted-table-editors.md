@@ -42,3 +42,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Merged origin's v0.6.0 and v0.6.1 releases into main at cde3ce8; this release is version 0.7.0, per the user.
 
+- [2026-12-23] **[Decide]**
+  The human asked to tidy the v0.7.0 changelog before release: group the many 200% text and layout fixes into one or two readable bullets.
+
