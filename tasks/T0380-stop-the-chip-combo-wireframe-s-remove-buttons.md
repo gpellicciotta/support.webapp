@@ -7,7 +7,7 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: different-agent
 preview: none
 protocol: standard
 ---
@@ -33,3 +33,7 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Review]**
+  Review raised from agent to different-agent.
+
