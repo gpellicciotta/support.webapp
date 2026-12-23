@@ -50,3 +50,9 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
   - 390 px light/dark: [before](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/before-390-light.png), [after](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/after-390-light.png).
   - Devops check green: 68 pytest, 2892 Vitest, 1694 Playwright, 7 integration.
 
+- [2026-12-23] **[Doc]**
+  Updated CHANGELOG.md under v0.7.0-pre and recorded task outcomes.
+  - Files touched: 2.
+  - Lines touched: 22.
+  - Reopenings: 0.
+
