@@ -5,7 +5,7 @@ session: antigravity-20261223-9023cc
 needs: []
 branch: task/T0381-align-the-banner-icon-with-the-first-text
 worktree: .plan/work/T0381-align-the-banner-icon-with-the-first-text
-status: active
+status: suspended
 started_at: "2026-12-23T11:33:30Z"
 ended_at: —
 review: agent
@@ -32,3 +32,7 @@ Found as N12 in the T0370 round 2 wireframe review.
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Suspended]**
+  Circuit breaker tripped after 3 consecutive no-op turns.
+
