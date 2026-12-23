@@ -36,3 +36,8 @@ Size estimate: 3 files, 60 lines
 - [2026-12-23] **[Review]**
   Review raised from agent to different-agent.
 
+- [2026-12-23] **[Visual]**
+  Verified 320 px 200% text with text spacing screenshots in light and dark themes.
+  - Light: [before](T0389-keep-help-page-card-words-whole-at-320/before-help-page-320-light.png), [after](T0389-keep-help-page-card-words-whole-at-320/after-help-page-320-light.png).
+  - Dark: [before](T0389-keep-help-page-card-words-whole-at-320/before-help-page-320-dark.png), [after](T0389-keep-help-page-card-words-whole-at-320/after-help-page-320-dark.png).
+
