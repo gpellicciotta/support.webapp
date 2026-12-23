@@ -15,10 +15,9 @@ usage:
   worker: {turns: 5, duration_s: 3369.6, input: 96, output: 24516, cache_read: 11963537, cache_write: 57983}
   review: {turns: 1, duration_s: 253.8, input: 56, output: 16346, cache_read: 1859266, cache_write: 94932}
 work_duration: 3453.8
-review_status: rejected
-review_round: 1
-review_requested_at: "2026-12-22T23:51:13Z"
-reviewed_by: "@claude"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-23T00:04:50Z"
 review_session: claude-20261222-6d5ad0
 ---
 # T0378: Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view
@@ -95,4 +94,7 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
   - Files touched: 10.
   - Lines touched: 356.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 2 requested (mode: agent).
 
