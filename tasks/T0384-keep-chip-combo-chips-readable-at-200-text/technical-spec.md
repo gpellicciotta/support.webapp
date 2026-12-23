@@ -20,8 +20,11 @@
 - tests/e2e/chip-combo.spec.js
 - tests/e2e/gallery-helpers.js
 - tests/e2e/ui-wireframes.spec.js
+- tests/e2e/button-alignment.spec.js
 
 Size estimate: 11 files, 520 lines
+
+Measured: 12 files and 580 lines, after fixing the load-sensitive banner test that blocked the full check.
 
 Size note: one component change needs its wireframe, gallery, docs, and three test files; splitting would leave the wireframe and app apart.
 
