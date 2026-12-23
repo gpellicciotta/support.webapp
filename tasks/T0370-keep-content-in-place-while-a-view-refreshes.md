@@ -52,6 +52,11 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
+## Human Decision (2026-12-23, round 5)
+Claude decided this in the user's name, under the user's delegation of final reviews.
+- **[Decided]** R5-03: keep Add log and Sign in disabled until their field has text, but with `aria-disabled` and a stated reason.
+  **[Why]** The user's UI guidelines disable a submit until required fields are filled; `aria-disabled` keeps it focusable and explained.
+
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
@@ -140,4 +145,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Decide]**
   Approve review.html round 5 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
+
+- [2026-12-23] **[Review]**
+  Round 5 wireframe rejected by @gpellicciotta after a Claude Code review: rebase on main, fix R5-01, R5-02, R5-04 to R5-09; R5-03 decided under Human Decision.
 
