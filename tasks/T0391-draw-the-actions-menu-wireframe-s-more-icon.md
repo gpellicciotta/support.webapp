@@ -30,7 +30,7 @@ Size estimate: 2 files, 20 lines
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0391.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
