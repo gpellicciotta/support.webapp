@@ -50,3 +50,14 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Implement]**
   Constrained inbox and release-notes grids, stacked narrow rows and status icons, and wrapped page headings.
 
+- [2026-12-23] **[Visual]**
+  Verified before and after 320 px 200% text screenshots in light and dark themes.
+  - [before-inbox-320-200-light.png](T0387-keep-inbox-row-and-release-notes-text-inside/before-inbox-320-200-light.png).
+  - [after-inbox-320-200-light.png](T0387-keep-inbox-row-and-release-notes-text-inside/after-inbox-320-200-light.png).
+  - [before-inbox-320-200-dark.png](T0387-keep-inbox-row-and-release-notes-text-inside/before-inbox-320-200-dark.png).
+  - [after-inbox-320-200-dark.png](T0387-keep-inbox-row-and-release-notes-text-inside/after-inbox-320-200-dark.png).
+  - [before-release-notes-320-200-light.png](T0387-keep-inbox-row-and-release-notes-text-inside/before-release-notes-320-200-light.png).
+  - [after-release-notes-320-200-light.png](T0387-keep-inbox-row-and-release-notes-text-inside/after-release-notes-320-200-light.png).
+  - [before-release-notes-320-200-dark.png](T0387-keep-inbox-row-and-release-notes-text-inside/before-release-notes-320-200-dark.png).
+  - [after-release-notes-320-200-dark.png](T0387-keep-inbox-row-and-release-notes-text-inside/after-release-notes-320-200-dark.png).
+
