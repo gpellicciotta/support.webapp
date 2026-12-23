@@ -87,3 +87,6 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-23] **[Review]**
   Reworked round 1 at ff9c3ca: a new query aborts the running lookup before its debounce; Escape clears silently; added the agent-model gallery specimen.
 
+- [2026-12-23] **[Verify]**
+  Regression test failed first, then passed; full devops check passed at ff9c3ca; see validation-proof.md.
+
