@@ -38,12 +38,12 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that samples a refreshing view every 100 ms and never sees the loading state after the first load.
 
 ## Task Execution Steps
-- [ ] **[Decide]**    Obtain human approval of the round 3 wireframe review entries before changing the library.
+- [ ] **[Decide]**    Obtain human approval of the round 4 wireframe review entries before changing the library.
 - [ ] **[Implement]** Author unit and browser tests for the approved entries and prove they fail.
 - [ ] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
+- [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
