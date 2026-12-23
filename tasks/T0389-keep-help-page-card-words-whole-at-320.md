@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 858.8, input: 261962, output: 80968, cache_read: 7977616}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T13:56:53Z"
 ---
 # T0389: Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding
 
@@ -52,4 +55,7 @@ Size estimate: 3 files, 60 lines
   - Files touched: 6.
   - Lines touched: 88.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: different-agent).
 
