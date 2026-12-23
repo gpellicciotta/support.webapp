@@ -255,6 +255,7 @@ A list and message taller than that room scroll inside the popup.
 When neither side has room for the input's height as the list opens or changes, the input scrolls to the viewport top first.
 While the page scrolls, the list only follows its input.
 
+- Clicking or tapping the input opens the full list without activating an option.
 - Typing narrows the candidates by label and value; chosen and `exclude`d candidates never show.
 - Typed text naming a chosen value, or an excluded candidate, shows and announces why it cannot be chosen.
   Enter repeats the reason and adds nothing; `chip-combo__message--refusal` marks the reason line.

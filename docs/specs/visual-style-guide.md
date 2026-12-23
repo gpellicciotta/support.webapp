@@ -399,7 +399,7 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 | `checkbox`      | An independent yes or no choice, alone or in a group.             | Settings that apply at once, which are switches.  | [Checkbox](../../src/demo/visual-style-gallery.html#checkbox)           |
 | `radio`         | One choice among options that need a full label each.             | Two to five short options, which are segmented.   | [Radio](../../src/demo/visual-style-gallery.html#radio)                 |
 | `field-group`   | Checkbox groups, radio groups, and related fields under a legend. | A single control, which needs no fieldset.        | [Field group](../../src/demo/visual-style-gallery.html#field-group)     |
-| `chip-combo`    | Several values from a known set, added by type-ahead as chips.    | One value, which is a select; free text lists.    | [Chip combo box](../../src/demo/visual-style-gallery.html#chip-combo)   |
+| `chip-combo`    | Several values from a known set, picked from a list or typed.     | One value, which is a select; free text lists.    | [Chip combo box](../../src/demo/visual-style-gallery.html#chip-combo)   |
 | `form`          | Data the user submits, validated on blur and on submit.           | Filters that apply at once, which need no submit. | [Form](../../src/demo/visual-style-gallery.html#form)                   |
 | `error-summary` | The list of invalid fields after a failed submit.                 | A single field error, which stays on the field.   | [Error summary](../../src/demo/visual-style-gallery.html#error-summary) |
 
@@ -462,6 +462,7 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 
 - `createChipCombo(doc, options)` shows chosen values as removable chips under a combobox input, as wide as the field.
 - Its list opens in the top layer under the input, so dialogs and scrolling panels never clip it.
+- Clicking or tapping the input opens the full option list, so touch users see every choice without typing.
 - The active option carries the focus glow, since focus stays in the input during type-ahead.
 - Chips wrap long values, such as folder paths, instead of widening the field.
 - Chip labels never break inside a word that fits; at 200% text, chip buttons wrap below the label instead.

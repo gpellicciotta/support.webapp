@@ -406,6 +406,68 @@ describe('refusal reasons', () => {
 });
 
 describe('pointer', () => {
+    it('opens the full list on input click with no active option, keeps focus-only closed, and still filters on typing', () => {
+        const combo = make({ value: ['claude'] });
+        combo.control.focus();
+        expect(combo.control.getAttribute('aria-expanded')).toBe('false');
+        expect(isShowing(popup(combo))).toBe(false);
+        combo.control.click();
+        expect(combo.control.getAttribute('aria-expanded')).toBe('true');
+        expect(isShowing(popup(combo))).toBe(true);
+        expect(optionLabels(combo)).toEqual(['codex', 'gemini', 'copilot']);
+        expect(active(combo)).toBeNull();
+        expect(said.at(-1)).toBe('3 matches.');
+        press(combo.control, 'ArrowDown');
+        expect(active(combo).textContent).toBe('codex');
+        type(combo.control, 'ge');
+        expect(optionLabels(combo)).toEqual(['gemini']);
+        expect(active(combo).textContent).toBe('gemini');
+    });
+
+    it('keeps an already-open list steady when the input is clicked again', async () => {
+        vi.useFakeTimers();
+        const source = vi.fn(async () => TASKS);
+        const combo = make({ choices: source, delay: 200 });
+        combo.control.click();
+        expect(message(combo)).toBe('Loading…');
+        await vi.advanceTimersByTimeAsync(200);
+        expect(source).toHaveBeenCalledTimes(1);
+        expect(source.mock.calls[0][0]).toBe('');
+        expect(optionLabels(combo)).toHaveLength(3);
+        expect(active(combo)).toBeNull();
+        press(combo.control, 'ArrowDown');
+        const before = said.length;
+        combo.control.click();
+        expect(source).toHaveBeenCalledTimes(1);
+        expect(active(combo).textContent).toContain('T0368');
+        expect(said).toHaveLength(before);
+    });
+
+    it('reopens on click after Escape or choosing an option, and stays closed when disabled, read-only, or destroyed', () => {
+        const combo = make({ value: ['claude'] });
+        combo.control.click();
+        press(combo.control, 'Escape');
+        expect(isShowing(popup(combo))).toBe(false);
+        combo.control.click();
+        expect(isShowing(popup(combo))).toBe(true);
+        options(combo)[0].click();
+        expect(combo.get().value).toEqual(['claude', 'codex']);
+        expect(isShowing(popup(combo))).toBe(false);
+        combo.control.click();
+        expect(optionLabels(combo)).toEqual(['gemini', 'copilot']);
+        combo.setDisabled(true);
+        combo.control.click();
+        expect(isShowing(popup(combo))).toBe(false);
+        combo.setDisabled(false);
+        combo.setReadOnly(true);
+        combo.control.click();
+        expect(isShowing(popup(combo))).toBe(false);
+        combo.setReadOnly(false);
+        combo.destroy();
+        combo.control.click();
+        expect(isShowing(popup(combo))).toBe(false);
+    });
+
     it('keeps focus in the input on an option press and adds the option on click', () => {
         const combo = make();
         type(combo.control, 'co');

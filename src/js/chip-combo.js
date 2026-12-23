@@ -2,10 +2,11 @@
  * Chip combo: a field whose combobox input adds values from a candidate list as removable chips under the input.
  *
  * Follows the WAI-ARIA combobox pattern with a listbox popup and list autocomplete: focus stays in the input,
- * and `aria-activedescendant` names the active option. Typing narrows the candidates by label and value;
- * Down and Up move the active option, Enter adds it, Escape closes the list, and Backspace in an empty input
- * removes the last chip. Candidates come from an array or from an async function, debounced and aborted when
- * overtaken. Chosen values leave the list, `exclude` hides more, and each value submits as a hidden input.
+ * and `aria-activedescendant` names the active option. Clicking or tapping the input opens the full list;
+ * typing narrows the candidates by label and value. Down and Up move the active option, Enter adds it, Escape closes
+ * the list, and Backspace in an empty input removes the last chip. Candidates come from an array or from an async
+ * function, debounced and aborted when overtaken. Chosen values leave the list, `exclude` hides more, and each value
+ * submits as a hidden input.
  * Typed text that names a chosen or excluded value shows and announces why it cannot be chosen, also on Enter.
  * The opt-in `reorderable` mode adds move buttons to each chip and lets a mouse drag chips.
  * The field parts, help toggle, and validation states come from `attachField` in `field.js`.
@@ -764,11 +765,18 @@ export function createChipCombo(doc, options) {
     const onDragEnd = () => {
         dragged = -1;
     };
+    // Clicking or tapping a closed input opens the full list without activating an option, so touch users see every choice.
+    const onInputClick = () => {
+        if (editable() && !isOpen) {
+            update('none');
+        }
+    };
     // The native change of the text input is no change of the chosen values, so the field keeps it inside.
     const onNativeChange = (event) => event.stopPropagation();
 
     const listeners = [
-        [input, 'input', onInput], [input, 'keydown', onKeydown], [input, 'focusout', close], [input, 'change', onNativeChange],
+        [input, 'click', onInputClick], [input, 'input', onInput], [input, 'keydown', onKeydown], [input, 'focusout', close],
+        [input, 'change', onNativeChange],
         [listbox, 'mousedown', onListPress], [listbox, 'click', onListClick], [chips, 'click', onChipClick],
         [chips, 'dragstart', onDragStart], [chips, 'dragover', onDragOver], [chips, 'drop', onDrop], [chips, 'dragend', onDragEnd]
     ];

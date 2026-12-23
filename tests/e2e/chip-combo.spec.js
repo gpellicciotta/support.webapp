@@ -437,3 +437,46 @@ test('at 320 by 256 px with 200% text, scrolling up with the list open moves the
     expect(Math.round(before - await page.evaluate(() => window.scrollY))).toBe(60);
     expect(problems).toEqual([]);
 });
+
+test.describe('touch tap at 390 px', () => {
+    test.use({ hasTouch: true });
+
+    test('a tap on the input opens the listbox with every option, and tapping an option adds it', async ({ page }) => {
+        const { agents, problems } = await open(page, 390);
+        const input = agents.getByRole('combobox', { name: 'Agents' });
+        const listbox = page.getByRole('listbox', { name: 'Agents' });
+        await input.tap();
+        await expect(input).toHaveAttribute('aria-expanded', 'true');
+        await expect(input).not.toHaveAttribute('aria-activedescendant', /.+/);
+        await expect(listbox).toBeVisible();
+        await expect(listbox.getByRole('option')).toHaveText(['gemini', 'copilot']);
+        await expectAnchored(page, input, agents.locator('.chip-combo__popup'));
+        await expectOnTop(listbox.getByRole('option').first());
+        expect(await popupPlacement(agents)).toEqual({ inside: true, gap: 4 });
+        await listbox.getByRole('option', { name: 'gemini', exact: true }).tap();
+        expect(await chipLabels(agents)).toEqual(['claude', 'codex', 'gemini']);
+        await expect(listbox).toBeHidden();
+        await input.tap();
+        await expect(listbox.getByRole('option')).toHaveText(['copilot']);
+        expect(problems).toEqual([]);
+    });
+
+    test('typing after tapping the input filters the list, and stray text still validates on blur', async ({ page }) => {
+        const { problems } = await open(page, 390);
+        const models = page.locator('#chip-combo [data-gallery-chip-combo="models"] .chip-combo');
+        const input = models.getByRole('combobox', { name: 'Agent models' });
+        const listbox = page.getByRole('listbox', { name: 'Agent models' });
+        await input.scrollIntoViewIfNeeded();
+        await input.tap();
+        await expect(listbox.getByRole('option')).toHaveText([
+            'codex · gpt-5codex=gpt-5', 'codex · gpt-5-minicodex=gpt-5-mini', 'gemini · progemini=pro'
+        ]);
+        await input.pressSequentially('gem');
+        await expect(listbox.getByRole('option')).toHaveText(['gemini · progemini=pro']);
+        await input.fill('unknown');
+        await page.locator('#chip-combo-title').tap();
+        await expect(listbox).toBeHidden();
+        await expect(models.locator('.field__error')).toHaveText('Choose a match or clear the typed text.');
+        expect(problems).toEqual([]);
+    });
+});
