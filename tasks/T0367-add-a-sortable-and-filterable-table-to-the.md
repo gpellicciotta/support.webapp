@@ -13,11 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 13, duration_s: 7850.9, input: 1792918, output: 571467, cache_read: 92601861, cache_write: 588938}
-review_status: rejected
-review_round: 4
-reviewed_by: "@gpellicciotta"
+review_status: pending
+review_round: 5
 work_duration: 19226.1
 contributors: "@gemini"
+review_requested_at: "2026-12-23T22:18:21Z"
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
@@ -248,6 +248,9 @@ Claude decided this in the user's name, under the user's delegation of final rev
   - Before: [before 390 light](T0367-add-a-sortable-and-filterable-table-to-the/review-wireframe-r8/gallery-table-390-light.png), [before 390 dark](T0367-add-a-sortable-and-filterable-table-to-the/review-wireframe-r8/gallery-table-390-dark.png).
   - After: [after 1280 light](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-desktop-light.png), [after 1280 dark](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-desktop-dark.png).
   - After: [after 390 light](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-mobile-light.png), [after 390 dark](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-mobile-dark.png).
+
+- [2026-12-23] **[Review]**
+  Round 5 requested (mode: agent).
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
