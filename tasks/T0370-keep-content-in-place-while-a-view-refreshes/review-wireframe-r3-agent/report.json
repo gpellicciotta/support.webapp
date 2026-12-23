@@ -1,0 +1,3380 @@
+{
+ "runs": [
+  {
+   "width": 1280,
+   "theme": "light",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 69,
+     "r": 201,
+     "t": 249,
+     "b": 293,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 9,
+     "r": 201,
+     "t": 297,
+     "b": 439,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 1280
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1115,
+     "r": 1159,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 937,
+     "r": 1159,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 1280
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1167,
+     "r": 1211,
+     "t": 800,
+     "b": 844,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 1019,
+     "r": 1211,
+     "t": 698,
+     "b": 796,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 1280
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:18 AM.Retry",
+    "c": 18.41,
+    "r": {
+     "l": 69,
+     "r": 1211,
+     "t": 590,
+     "b": 672,
+     "w": 1142,
+     "h": 82
+    },
+    "btn": {
+     "l": 1100,
+     "r": 1202,
+     "t": 609,
+     "b": 653,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 1280,
+   "theme": "dark",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 69,
+     "r": 201,
+     "t": 249,
+     "b": 293,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 9,
+     "r": 201,
+     "t": 297,
+     "b": 439,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 1280
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1115,
+     "r": 1159,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 937,
+     "r": 1159,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 1280
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1167,
+     "r": 1211,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 1019,
+     "r": 1211,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 1280
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:18 AM.Retry",
+    "c": 15.55,
+    "r": {
+     "l": 69,
+     "r": 1211,
+     "t": 590,
+     "b": 672,
+     "w": 1142,
+     "h": 82
+    },
+    "btn": {
+     "l": 1100,
+     "r": 1202,
+     "t": 609,
+     "b": 653,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 390,
+   "theme": "light",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 161,
+     "t": 552,
+     "b": 596,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 600,
+     "b": 742,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 390
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 317,
+     "r": 361,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 361,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 390
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 73,
+     "t": 800,
+     "b": 844,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 698,
+     "b": 796,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 390
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:19 AM.Retry",
+    "c": 18.41,
+    "r": {
+     "l": 29,
+     "r": 361,
+     "t": 797,
+     "b": 955,
+     "w": 332,
+     "h": 158
+    },
+    "btn": {
+     "l": 250,
+     "r": 352,
+     "t": 902,
+     "b": 946,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 390,
+   "theme": "dark",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 161,
+     "t": 552,
+     "b": 596,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 600,
+     "b": 742,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 390
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 317,
+     "r": 361,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 361,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 390
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 73,
+     "t": 800,
+     "b": 844,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 698,
+     "b": 796,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 390
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:19 AM.Retry",
+    "c": 15.55,
+    "r": {
+     "l": 29,
+     "r": 361,
+     "t": 797,
+     "b": 955,
+     "w": 332,
+     "h": 158
+    },
+    "btn": {
+     "l": 250,
+     "r": 352,
+     "t": 902,
+     "b": 946,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 360,
+   "theme": "light",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 4
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 161,
+     "t": 628,
+     "b": 672,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 676,
+     "b": 818,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 360
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 73,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 226,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 360
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 81,
+     "r": 125,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 360
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 4
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:19 AM.Retry",
+    "c": 18.41,
+    "r": {
+     "l": 29,
+     "r": 331,
+     "t": 797,
+     "b": 955,
+     "w": 302,
+     "h": 158
+    },
+    "btn": {
+     "l": 220,
+     "r": 322,
+     "t": 902,
+     "b": 946,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "~/.local/state/plan/server/server.to/ken",
+      "atHyphen": false,
+      "in": "code.wf-steady-refresh-path"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 360,
+   "theme": "dark",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 4
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 161,
+     "t": 628,
+     "b": 672,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 676,
+     "b": 818,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 360
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 73,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 226,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 360
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 81,
+     "r": 125,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 360
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 4
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:19 AM.Retry",
+    "c": 15.55,
+    "r": {
+     "l": 29,
+     "r": 331,
+     "t": 797,
+     "b": 955,
+     "w": 302,
+     "h": 158
+    },
+    "btn": {
+     "l": 220,
+     "r": 322,
+     "t": 902,
+     "b": 946,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "~/.local/state/plan/server/server.to/ken",
+      "atHyphen": false,
+      "in": "code.wf-steady-refresh-path"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 320,
+   "theme": "light",
+   "log": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 20
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 161,
+     "t": 680,
+     "b": 724,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 534,
+     "b": 676,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 320
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 195,
+     "r": 239,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 17,
+     "r": 239,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 320
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 247,
+     "r": 291,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 291,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 320
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 20
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:19 AM.Retry",
+    "c": 18.41,
+    "r": {
+     "l": 29,
+     "r": 291,
+     "t": 849,
+     "b": 1055,
+     "w": 262,
+     "h": 206
+    },
+    "btn": {
+     "l": 180,
+     "r": 282,
+     "t": 1002,
+     "b": 1046,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "~/.local/state/plan/server/ser/ver.token",
+      "atHyphen": false,
+      "in": "code.wf-steady-refresh-path"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 320,
+   "theme": "dark",
+   "log": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 20
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "times": [
+    {
+     "text": "08:05",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:09",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    },
+    {
+     "text": "08:12",
+     "dt": "",
+     "desc": null,
+     "title": ""
+    }
+   ],
+   "menu-rate-limiter": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 161,
+     "t": 680,
+     "b": 724,
+     "w": 132,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 196,
+     "t": 534,
+     "b": 676,
+     "w": 192,
+     "h": 142
+    },
+    "focus": "rate-limiter",
+    "vw": 320
+   },
+   "keys-rate-limiter": [
+    "billing-exports",
+    "billing-exports",
+    "billing-exports",
+    "rate-limiter",
+    "esc->rate-limiter exp=false"
+   ],
+   "menu-View actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 195,
+     "r": 239,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 17,
+     "r": 239,
+     "t": 448,
+     "b": 643,
+     "w": 222,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 320
+   },
+   "keys-View actions": [
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Open turn 3 agent log",
+    "Copy link",
+    "esc->View actions exp=false"
+   ],
+   "menu-Account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 247,
+     "r": 291,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 291,
+     "t": 448,
+     "b": 546,
+     "w": 192,
+     "h": 98
+    },
+    "focus": "Settings",
+    "vw": 320
+   },
+   "keys-Account": [
+    "Sign out",
+    "Sign out",
+    "Sign out",
+    "Settings",
+    "esc->Account exp=false"
+   ],
+   "menuThroughRefresh": {
+    "open": true,
+    "before": "Open turn 3 agent log",
+    "focus": "Open turn 4 agent log",
+    "items": [
+     "Copy link",
+     "Open turn 4 agent log",
+     "",
+     "Add a note",
+     "Download Execution Log"
+    ]
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 40,
+      "iy": 20
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "failedBanner": {
+    "text": "Task could not be refreshed: Service temporarily unavailable.Showing data from 2:19 AM.Retry",
+    "c": 15.55,
+    "r": {
+     "l": 29,
+     "r": 291,
+     "t": 849,
+     "b": 1055,
+     "w": 262,
+     "h": 206
+    },
+    "btn": {
+     "l": 180,
+     "r": 282,
+     "t": 1002,
+     "b": 1046,
+     "w": 102,
+     "h": 44
+    }
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "overview": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     },
+     {
+      "el": "input.checkbox__control \"on\"",
+      "w": 20,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   },
+   "signedOutState": {
+    "warnings": 0,
+    "notice": true,
+    "req": "7"
+   },
+   "signIn": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "~/.local/state/plan/server/ser/ver.token",
+      "atHyphen": false,
+      "in": "code.wf-steady-refresh-path"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 390,
+   "mode": "text200",
+   "log": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "Impleme/nt",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "[Implem/ent]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "tests/tes/t_limiter.py.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "[Implem/ent]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Impleme/nted",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "middlew/are;",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "integrati/on",
+      "atHyphen": false,
+      "in": "li"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "time \"08:09\"",
+      "b": "button.button.button--primary \"Add log\"",
+      "ix": 80,
+      "iy": 41
+     }
+    ],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 57,
+     "r": 145,
+     "t": 386,
+     "b": 474,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 390,
+     "t": 4,
+     "b": 401,
+     "w": 386,
+     "h": 397
+    },
+    "focus": "Copy link",
+    "vw": 390
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "Impleme/nt",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "[Implem/ent]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "tests/tes/t_limiter.py.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "[Implem/ent]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Impleme/nted",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "middlew/are;",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "integrati/on",
+      "atHyphen": false,
+      "in": "li"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "time \"08:09\"",
+      "b": "button.button.button--primary \"Add log\"",
+      "ix": 80,
+      "iy": 41
+     }
+    ],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "Impleme/nt",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Ag/ent",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "log/s",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "co/uld",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "loa/ded:",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "Ser/vice",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "te/mporarily",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "un/available.",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "R/etry",
+      "atHyphen": false,
+      "in": "button.button"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "Impleme/nt",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Ag/ent",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "log/s",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "co/uld",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "loa/ded:",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "Ser/vice",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "te/mporarily",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "un/available.",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "R/etry",
+      "atHyphen": false,
+      "in": "button.button"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 390,
+   "mode": "spacing",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 50,
+      "iy": 20
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 73,
+     "t": 328,
+     "b": 372,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 273,
+     "t": 376,
+     "b": 571,
+     "w": 269,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 390
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 50,
+      "iy": 20
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 320,
+   "mode": "text200",
+   "log": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "rate-/limiter",
+      "atHyphen": true,
+      "in": "button.button"
+     },
+     {
+      "word": "T010/4:",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "limite/r",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "span.badge"
+     },
+     {
+      "word": "@gemi/ni",
+      "atHyphen": false,
+      "in": "span"
+     },
+     {
+      "word": "08:/05",
+      "atHyphen": false,
+      "in": "time"
+     },
+     {
+      "word": "[Im/plement]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Add/ed",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "toke/n",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "buc/ket",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "test/s",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "test/s/test_limiter.py.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "08:/09",
+      "atHyphen": false,
+      "in": "time"
+     },
+     {
+      "word": "[Im/plement]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Impl/emented",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "mid/dleware;",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "test/s",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "pas/s.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "08:/12",
+      "atHyphen": false,
+      "in": "time"
+     },
+     {
+      "word": "[Ve/rify]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Star/ted",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "inte/gration",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "suit/e",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "agai/nst",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "loca/l",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "Redi/s.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "Ad/d",
+      "atHyphen": false,
+      "in": "button.button"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 57,
+     "r": 145,
+     "t": 339,
+     "b": 427,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 388,
+     "t": 4,
+     "b": 401,
+     "w": 384,
+     "h": 397
+    },
+    "focus": "Copy link",
+    "vw": 320
+   },
+   "failed": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "rate-/limiter",
+      "atHyphen": true,
+      "in": "button.button"
+     },
+     {
+      "word": "T010/4:",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "limite/r",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "span.badge"
+     },
+     {
+      "word": "@gemi/ni",
+      "atHyphen": false,
+      "in": "span"
+     },
+     {
+      "word": "08:/05",
+      "atHyphen": false,
+      "in": "time"
+     },
+     {
+      "word": "[Im/plement]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Add/ed",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "toke/n",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "buc/ket",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "test/s",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "test/s/test_limiter.py.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "08:/09",
+      "atHyphen": false,
+      "in": "time"
+     },
+     {
+      "word": "[Im/plement]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Impl/emented",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "mid/dleware;",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "test/s",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "pas/s.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "08:/12",
+      "atHyphen": false,
+      "in": "time"
+     },
+     {
+      "word": "[Ve/rify]",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Star/ted",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "inte/gration",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "suit/e",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "agai/nst",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "loca/l",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "Redi/s.",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "Ad/d",
+      "atHyphen": false,
+      "in": "button.button"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "agent": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "rate-/limiter",
+      "atHyphen": true,
+      "in": "button.button"
+     },
+     {
+      "word": "T010/4:",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "limite/r",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "span.badge"
+     },
+     {
+      "word": "@gemi/ni",
+      "atHyphen": false,
+      "in": "span"
+     },
+     {
+      "word": "A/gent",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "l/ogs",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "c/ould",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "n/ot",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "b/e",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "l/oaded:",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "S/ervice",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "t/emporarily",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "u/navailable.",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "R/etry",
+      "atHyphen": false,
+      "in": "button.button"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sign-/in,",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "rate-/limiter",
+      "atHyphen": true,
+      "in": "button.button"
+     },
+     {
+      "word": "T010/4:",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "limite/r",
+      "atHyphen": false,
+      "in": "h3"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "span.badge"
+     },
+     {
+      "word": "@gemi/ni",
+      "atHyphen": false,
+      "in": "span"
+     },
+     {
+      "word": "A/gent",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "l/ogs",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "c/ould",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "n/ot",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "b/e",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "l/oaded:",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "S/ervice",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "t/emporarily",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "u/navailable.",
+      "atHyphen": false,
+      "in": "p.banner__text"
+     },
+     {
+      "word": "R/etry",
+      "atHyphen": false,
+      "in": "button.button"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "width": 320,
+   "mode": "spacing",
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 50,
+      "iy": 12
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "actions": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 195,
+     "r": 239,
+     "t": 328,
+     "b": 372,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 4,
+     "r": 273,
+     "t": 376,
+     "b": 571,
+     "w": 269,
+     "h": 195
+    },
+    "focus": "Copy link",
+    "vw": 320
+   },
+   "failed": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [
+     {
+      "a": "time \"08:12\"",
+      "b": "input#wf-steady-refresh-note.field__control \"\"",
+      "ix": 50,
+      "iy": 12
+     }
+    ],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\"",
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "agent": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Task could not be refreshed: S\""
+    ]
+   },
+   "signedOut": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 34,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "div.visually-hidden.wf-steady-refresh-live \"Not signed in. Updates are pau\""
+    ]
+   }
+  },
+  {
+   "start": "empty",
+   "probe": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": [
+     "label.visually-hidden \"Append execution log entry\""
+    ]
+   },
+   "text": "T0104: Implement rate limiter\nactive\nImplement · Turn 3/8\nOwner: @gemini\nOverview & Steps\nExecution Log\nAgent Logs\nDiff\nReviews\n\nNo log entries recorded for this task yet.\n\nAppend execution log entry\nAdd log",
+   "disabled": []
+  },
+  {
+   "start": "loading",
+   "probe": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": []
+   },
+   "text": "Loading task…\n\nOverview & Steps\nExecution Log\nAgent Logs\nDiff\nReviews",
+   "disabled": []
+  },
+  {
+   "start": "error",
+   "probe": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": []
+   },
+   "text": "Task could not be loaded: Service temporarily unavailable.\n\nRetry\nOverview & Steps\nExecution Log\nAgent Logs\nDiff\nReviews",
+   "disabled": []
+  },
+  {
+   "start": "readonly",
+   "probe": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "a \"Diff\"",
+      "w": 26,
+      "h": 44
+     }
+    ],
+    "outside": [],
+    "clipped": []
+   },
+   "text": "T0104: Implement rate limiter\nactive\nImplement · Turn 3/8\nOwner: @gemini\nOverview & Steps\nExecution Log\nAgent Logs\nDiff\nReviews\n08:05 [Implement] Added token bucket tests in tests/test_limiter.py.\n08:09 [Implement] Implemented the middleware; 14 of 14 unit tests pass.\n08:12 [Verify] Started the inte",
+   "disabled": [
+    "input.checkbox__control \"on\" desc=null title=",
+    "input.checkbox__control \"on\" desc=null title=",
+    "input.checkbox__control \"on\" desc=null title="
+   ],
+   "roText": "T0104: Implement rate limiter\nactive\nImplement · Turn 3/8\nOwner: @gemini\nOverview & Steps\nExecution Log\nAgent Logs\nDiff\nReviews\n\nToken-bucket rate limiting middleware per API key with Redis fallback.\n\nExecution Steps\nAdd failing unit tests\nImplement limiter middleware\nVerify integration suite"
+  }
+ ],
+ "poll401": {
+  "r1": "3",
+  "r2": "3"
+ },
+ "errors": []
+}

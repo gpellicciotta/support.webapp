@@ -5,7 +5,7 @@ session: claude-20261222-f95d12
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: suspended
+status: active
 started_at: "2026-12-23T01:02:31Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1784.0, input: 264, output: 151669, cache_read: 23656246, cache_write: 696325}
 review_status: rejected
-review_round: 2
+review_round: 3
 reviewed_by: "@gpellicciotta"
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
@@ -86,4 +86,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Doc]**
   Size note: the screen adds about 900 lines to docs/design/ui-wireframes.html, which main now tracks, so it counts. That is wireframe-only drawing code; the library estimate stays 10 files and 560 lines.
+
+- [2026-12-23] **[Review]**
+  Round 3 rejected by @gpellicciotta: Show local times in time elements with UTC tooltips. At 390 and 320 px with 200% text, stop mid-word breaks, and keep the View actions menu inside the viewport.
 
