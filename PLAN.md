@@ -2,6 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
+- [ ] T0395 Limit the Actions menu rule to view-global actions, and show a row's single action as a button.
 - [x] T0393 Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [!] T0367 [reason: Approve wireframe round 7 at commit ec1bdaea (review.html) or return rework findings] [owner: @gemini] Add a sortable and filterable table to the design system, promoted from modernize.server.
