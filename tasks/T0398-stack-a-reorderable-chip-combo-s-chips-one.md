@@ -1,11 +1,11 @@
 ---
 id: T0398
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0398-stack-a-reorderable-chip-combo-s-chips-one
+worktree: .plan/work/T0398-stack-a-reorderable-chip-combo-s-chips-one
+status: active
+started_at: "2026-12-23T22:47:34Z"
 ended_at: —
 review: agent
 preview: none
