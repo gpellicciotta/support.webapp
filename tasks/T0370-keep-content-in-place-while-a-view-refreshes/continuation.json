@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "completed": [
+    {
+      "item": "Steady-refresh wireframe screen in docs/design/ui-wireframes.html addressing review rounds 1 through 5",
+      "evidence": "commit 4181691 (head of task/T0370-keep-content-in-place-while-a-view-refreshes)"
+    },
+    {
+      "item": "Rebase on main and pass T0382 wireframe and gallery escape checks",
+      "evidence": "commit 4181691 on merge-base e50b2f2; 72 passed in tests/e2e/ui-wireframes.spec.js (review-wireframe-r6-agent/wireframe-suite.log); 0 real failures across 378 layout matrix runs and 66 overlays"
+    }
+  ],
+  "remaining": [
+    "Fix round 6 wireframe findings R6-01 and R6-02 (live-region field error announcements and control-text alignment), then R6-03 to R6-09, and update round 7 review artifacts",
+    "Obtain human approval of the wireframe review entries before modifying library source files",
+    "Author failing unit and Playwright tests for first load, refresh success, refresh failure, unchanged data, and 100 ms no-flicker sampling",
+    "Implement steady-refresh changes in data-loader.js and auto-refresh.js per approved wireframe entries",
+    "Compare app and wireframe side by side at 1280 and 390 px, light and dark, opening every menu, popover, and tooltip",
+    "Verify with full automated test suite (python scripts/devops.py check), update documentation and CHANGELOG.md, and pass final agent review"
+  ],
+  "next_action": "Fix R6-01 and R6-02, then R6-03 to R6-09 in docs/design/ui-wireframes.html and task docs, rerun wireframe tests and probes, and request round 7 wireframe approval.",
+  "blocker": null,
+  "scope": null
+}
