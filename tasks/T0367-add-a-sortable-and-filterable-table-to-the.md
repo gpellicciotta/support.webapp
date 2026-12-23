@@ -220,6 +220,12 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Review]**
   Wireframe round 8 at e5b2bb1 approved by @gpellicciotta in the session: sorting, filtering, phone cards, paging and error handling checked; start building the table component.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main (fe9bd9f6) and implemented sortable, filterable data tables at 720a972c from modernize.server e1f28122.
+  - Extended table-state.js with typed sorting, filtering, and hash sort state.
+  - Added table.js, card layout CSS, shell sticky headers, and single-open tooltips.
+  - Size note: wireframe plus full component pushed diff to 15 files, 3396 lines.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
