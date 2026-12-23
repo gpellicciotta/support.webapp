@@ -1,0 +1,20 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Publish stays in the Actions menu and also shows as a bar button (R5-01)", "evidence": "78cade0; preview.cjs and preview-large-text.cjs exit 0"},
+  {"item": "Delete task last, in a Danger section after a separator (R5-02)", "evidence": "78cade0; preview.cjs asserts last item and separator"},
+  {"item": "Card dates stay whole at 320 px with 200% text (R5-03)", "evidence": "78cade0; preview-large-text.cjs dates whole check, fails on round 5"},
+  {"item": "Bar buttons end-aligned on phones (R5-04)", "evidence": "78cade0; preview.cjs end-edge assert at 1280, 390, 320"},
+  {"item": "Sort by select wraps its option via appearance: base-select (R5-05), noted in T0367 log", "evidence": "78cade0, aae205d; sort select check fails on round 5, passes now"},
+  {"item": "Low findings R5-06 to R5-08 fixed", "evidence": "78cade0"},
+  {"item": "Rebased on main with T0382 probes and T0386; wireframe escape probes pass", "evidence": "a254af5; tests/e2e/ui-wireframes.spec.js 56 passed"},
+  {"item": "Guide rule, Why line source, CHANGELOG, technical-spec, review.html round 6, Human Decision full rule", "evidence": "a254af5; companion files updated"},
+  {"item": "python scripts/devops.py check", "evidence": "exit 0 at aae205d: 2837 Vitest, 1518 Playwright, 68 pytest"}
+ ],
+ "remaining": [
+  "Rebase onto main 6f3b062, which moved after the last check, and rerun devops check and both previews",
+  "Rewrite validation-proof.md for round 6",
+  "Add Execution Log entries and check steps 1 to 4"
+ ],
+ "next_action": "Rebase on main 6f3b062, rerun python scripts/devops.py check, then update validation-proof.md, log, and check steps 1 to 4.",
+ "blocker": null,
+ "scope": null}
