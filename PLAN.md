@@ -2,12 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [x] T0377 Fix the button-alignment gallery checks, which fail on main since the gallery's #form section holds two forms.
-- [x] T0365 Attach the gallery Column form fields so their help hover preview and click toggle work.
-- [x] T0366 Give the field help preview a gap, drop its describedby while expanded, document the mouse-only exception, and test placement.
-- [x] T0374 Stop form labels breaking mid-word at 320 px in the label-column layout.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
-- [x] T0378 Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view.
 - [!] T0367 [reason: needs review: wireframe round 4 in review.html answers X1-X9 and asks Q6; approve before app work] [needs: T0369] [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [~] T0368 [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [!] T0369 [reason: needs review: approve round 4 Actions menu wireframe, action bar design (W3) and size (21 files, 2000 lines) before changing the library] [owner: @claude] Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
