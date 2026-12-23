@@ -127,3 +127,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Suspended]**
   Continuation checkpoint suspended the task: needs human action: A human approves review.html round 5 entries after the remaining docs updates. Next action: A human approves review.html round 5 entries after the remaining docs updates.
 
+- [2026-12-23] **[Decide]**
+  Resumed: finish the turn's own Still-to-do list first (wireframe spec, ESLint, R4-12 renumbering, round 5 review page, evidence); then request approval.
+  - The error banners' unavailable must also break only between words.
+
