@@ -101,3 +101,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Rebased on main at cde3ce8 and reworked the screen at cdb90a4 for round 3 findings S1 to S10. T0382's wireframe and gallery probes pass; see validation-proof.md and review.html round 4.
 
+- [2026-12-23] **[Decide]**
+  Approve review.html round 4 entries W1 to W17 before implementation. W13 adopts the shared time pattern; W5 approval authorizes queuing plan's adoption task.
+
