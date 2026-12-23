@@ -75,3 +75,6 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   - Evidence: [validation-proof.md](T0397-show-field-help-text-without-a-background-in/validation-proof.md), Round 2 Rework section.
   - Before: [mobile](T0397-show-field-help-text-without-a-background-in/before-counter-mobile-light.png); after: [mobile](T0397-show-field-help-text-without-a-background-in/after-counter-mobile-light.png).
 
+- [2026-12-23] **[Doc]**
+  Added a CHANGELOG entry for the counter track fix in column-form fields with a help button.
+
