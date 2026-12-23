@@ -105,3 +105,7 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   Round 3 rejected by @gpellicciotta: Agent-first review by Antigravity (session review-T0384-3): read-only chip labels pin to the top border; short viewports push the list off screen.
   - Findings: [review-findings-3.md](T0384-keep-chip-combo-chips-readable-at-200-text/review-findings-3.md).
 
+- [2026-12-23] **[Implement]**
+  Round 4: only chips with buttons align to the top; a cramped input scrolls to the viewport top so its list fits; screenshots regenerated.
+  - Left F18 nested scrolling, Low: both scrollers stay usable.
+
