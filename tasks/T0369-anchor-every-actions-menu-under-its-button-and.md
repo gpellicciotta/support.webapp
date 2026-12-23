@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 20, duration_s: 15718.3, input: 261205, output: 199688, cache_read: 45313102, cache_write: 690361}
   review: {turns: 2, duration_s: 939.4, input: 376571, output: 52825, cache_read: 6344219}
-review_status: pending
+review_status: approved
 review_round: 8
 work_duration: 9595.4
 size_status: approved
@@ -23,8 +23,9 @@ size_approved: 21 files, 2000 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T07:26:20Z"
 review_requested_at: "2026-12-23T16:35:56Z"
-review_session: antigravity-20261223-b864b0
+review_session: antigravity-20261223-d852b8
 contributors: "@claude"
+reviewed_by: "@gemini"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -49,7 +50,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -227,6 +228,10 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Round 8 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 8 approved by @gemini: Approved (0 blocking defects).** Commit `af0f8cf` resolves every item from Round 7's Required Rework cleanly with no regressions:.
+  - Findings: [review-findings-8.md](T0369-anchor-every-actions-menu-under-its-button-and/review-findings-8.md).
 
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
