@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1800.1, input: 2, output: 16}
 ---
 # T0398: Stack a reorderable chip combo's chips one per row, with up and down move buttons
 
