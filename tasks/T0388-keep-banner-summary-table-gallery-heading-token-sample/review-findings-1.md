@@ -4,10 +4,13 @@ round: 1
 verdict: approved
 blocking: 0
 reviewer: "@claude"
-reviewed_at: 2026-12-23T12:50:28Z
+reviewed_at: 2026-12-23T13:01:20Z
 reviewed_commit: "180a3d1"
 base_commit: "cb32ec0"
 branch: task/T0388-keep-banner-summary-table-gallery-heading-token-sample
+session: claude-20261223-beba59
+session_agent: claude-code
+session_created_at: 2026-12-23T12:50:28Z
 ---
 # Review Findings: Task T0388 (Round 1)
 

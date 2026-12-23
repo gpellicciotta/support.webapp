@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1170.3, input: 339841, output: 62119, cache_read: 11981814}
 work_duration: 47.1
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-23T12:50:28Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-beba59
 ---
 # T0388: Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text
 
@@ -43,7 +45,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [x] **[Implement]** Fix the flagged components in their stylesheets, with gallery and guide updates.
 - [x] **[Verify]**    Run the word-wrap and wireframe specs, then the full devops check.
 - [x] **[Doc]**       Update the visual style guide and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
@@ -68,4 +70,8 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: different-agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 approved by @claude: Approved: the work meets every goal, and all checks pass with every T0388 exclusion removed.
+  - Findings: [review-findings-1.md](T0388-keep-banner-summary-table-gallery-heading-token-sample/review-findings-1.md).
 
