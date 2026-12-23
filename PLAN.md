@@ -11,7 +11,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [!] T0367 [reason: needs review: wireframe round 4 in review.html answers X1-X9 and asks Q6; approve before app work] [needs: T0369] [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [!] T0368 [reason: continuation checkpoint: scope decision needed: split proposal for 1 independent deliverables] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [!] T0369 [reason: needs review: approve round 4 Actions menu wireframe, action bar design (W3) and size (21 files, 2000 lines) before changing the library] [owner: @claude] Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
-- [ ] T0370 [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
+- [~] T0370 [owner: @claude] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 
 ## Backlog
