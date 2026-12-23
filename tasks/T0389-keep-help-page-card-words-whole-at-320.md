@@ -18,7 +18,7 @@ review_status: approved
 review_round: 2
 review_requested_at: "2026-12-23T14:04:16Z"
 review_session: claude-20261223-6f3a2d
-work_duration: 1095.8
+work_duration: 1446.8
 reviewed_by: "@claude"
 ---
 # T0389: Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding
