@@ -226,3 +226,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Suspended]**
   Continuation checkpoint suspended the task: needs human action: Human decides AC1 to AC4 in review.html. Next action: Human decides AC1 to AC4 in review.html.
 
+- [2026-12-23] **[Review]**
+  Round 9 wireframe rejected by @gpellicciotta after a Claude Code review: rebase onto main (AD1), fix AD2, and address AD3 and AD4 in review-findings-wireframe-r9-agent.md.
+
