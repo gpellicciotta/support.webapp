@@ -50,3 +50,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   Wrapped base headings, inline code, top bar, banner, token samples, summary table, and narrow help steps.
   - Size note: 10 files span all bundled T0388 sections and specs.
 
+- [2026-12-23] **[Visual]**
+  Captured 320 px 200% text light and dark before/after screenshots.
+  - Linked all 40 screenshots in T0388 validation-proof.md.
+
