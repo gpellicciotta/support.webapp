@@ -146,6 +146,32 @@ The ⋯ hides while the screen has no actions; if it had focus, focus moves to `
 **[Decided]** The Actions menu holds view-global actions only; controls for part of the screen stay where they act.
 **[Why]** One predictable place for screen actions, without moving row, step and form controls away from what they change.
 
+### Data table
+Use the [Data table section](../../src/demo/visual-style-gallery.html#table) for structured records that users scan, sort, or filter.
+The sortable headers and table sorting pattern are promoted from `modernize.server` (`src/modernize_server/webapp/dom.js` and `webapp/css/app.css` at commit `e1f28122`).
+- Use native `table.table` markup with a `caption`, `<th scope="col">` column headers, and `<th scope="row">` row headers.
+- Wrap tables in `.table__scroll` or `.table__frame`; use `.table__view` for sortable, filterable, card-responsive views.
+- Import `createTable`, `attachTable`, `createTimeCell`, `attachTimeTooltips`, `populateSortSelect`, and `formatTableCsv` from [table.js](../../src/js/table.js).
+- Sortable headers place a full-cell `.table__sort` button inside `<th scope="col">`, setting `aria-sort="ascending"` or `aria-sort="descending"` on the active column only.
+- Text columns start ascending (`A to Z`); numeric, byte-size, and date columns start descending (`highest`, `largest`, or `newest first`).
+- Non-default columns cycle first direction, opposite direction, then default; the default sort column toggles between its two directions only.
+- Missing values (`—`, `null`, `undefined`, `NaN`) stay last in both directions, and ties keep original order.
+- Every sort change announces politely through [live-region.js](../../src/js/live-region.js).
+- Filters, active sort (`sort`, with `-` prefix for descending), page size, and client page persist in the URL hash query through [table-state.js](../../src/js/table-state.js) via `history.replaceState`.
+- Non-default values only appear in the hash; default sort, page 1, and empty filters drop out.
+- Filter text matches every space-separated word across filterable columns; non-sortable Actions columns never sort or filter.
+- Clear filters appears in the toolbar only while a filter is active beside rows; the no-match empty state provides its own Clear filters button and returns focus to the filter input.
+- Below `data-table-cards-below` (`48rem` by default) or whenever the table overflows its frame, `.table__view[data-table-cards]` renders each row as a labeled card and reveals a synchronized "Sort by" select (grouped per column above six sortable columns).
+- Show local times in `<time class="table__time" datetime="{{utc}}" tabindex="0">` with one library UTC tooltip open at a time and a 44 px target on phones.
+- Sticky `thead th` headers live in [shell.css](../../src/css/shell.css) and sit under `--_app-top-offset` in page-scroll shells.
+- A row with one action shows it as a button; a row with two or more uses an anchored ⋯ Actions menu.
+
+**[Decided]** Numeric, byte-size, and date columns sort descending on first click, and the default column toggles two states only.
+**[Why]** Readers usually inspect the largest or newest entries first, and a third unsorted state on the default column is redundant.
+
+**[Decided]** Narrow tables switch to labeled cards with one Sort by select below 48rem or on frame overflow.
+**[Why]** Cards avoid horizontal scrolling and mid-word wrapping on phones while preserving every field label and sort order.
+
 ### Account menu
 Use [the account menu](../../src/demo/visual-style-gallery.html#account-menu) at the end of the top bar ([ADR-0004](../adrs/ADR-0004-app-shell.md)).
 - `.account-menu` holds a round `.account-menu__button` and a `.menu.account-menu__panel` with `popover`.

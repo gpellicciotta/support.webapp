@@ -3,7 +3,8 @@
 import { attachField } from '../js/field.js';
 import { createChipCombo } from '../js/chip-combo.js';
 import { attachForm, fitColumnLabels } from '../js/form.js';
-import { setSpriteUrl } from '../js/icon.js';
+import { createIcon, setSpriteUrl } from '../js/icon.js';
+import { createTable, createTimeCell } from '../js/table.js';
 import { attachAccountMenu } from '../js/account-menu.js';
 import { attachCollapsible } from '../js/collapsible.js';
 import { attachHelpPage } from '../js/help-page.js';
@@ -286,6 +287,150 @@ if (typeof document !== 'undefined' && document.querySelector('.gallery-main')) 
     initGallery(document, window);
     attachLabelTooltips(document);
     initSpecimens(document, window);
+    const liveRegion = createLiveRegion();
+    const sortableHost = document.querySelector('[data-gallery-sortable-table-host]');
+    const tableDemoResult = document.querySelector('[data-table-demo-result]');
+    if (sortableHost) {
+        // Generic example agent sessions, matching the approved #wf-table wireframe.
+        const tableColumns = [
+            { key: 'session', label: 'Session', type: 'text', filter: true },
+            { key: 'status', label: 'Status', type: 'text', filter: true, nowrap: true },
+            { key: 'started', label: 'Started', type: 'date', nowrap: true },
+            { key: 'size', label: 'Log size', csvLabel: 'Log size (bytes)', type: 'bytes', numeric: true },
+            { key: 'task', label: 'Task', type: 'text', filter: true },
+            { key: 'actions', label: 'Actions', sortable: false }
+        ];
+        const tableBadges = { Completed: 'badge--success', Failed: 'badge--danger', Waiting: 'badge--warning', Running: '' };
+        const tableRows = [
+            ['iris-comet', 'Running', '2026-12-22T09:05:00Z', '256 KiB', 262144, 'T0098'],
+            ['birch-lantern', 'Running', '2026-12-22T08:40:00Z', null, null, 'T0031'],
+            ['ember-quartz', 'Waiting', '2026-12-22T07:55:00Z', '12 KiB', 12288, 'T0102'],
+            ['granite-owl', 'Failed', '2026-12-21T19:45:00Z', '2.0 MiB', 2097152, 'T0012'],
+            ['amber-falcon', 'Completed', '2026-12-21T09:15:00Z', '1.2 MiB', 1258291, 'T0012'],
+            ['cobalt-river', 'Failed', '2026-12-20T17:05:00Z', '980 KiB', 1003520, 'T0007'],
+            ['kelp-meadow', 'Waiting', '2026-12-20T08:25:00Z', null, null, 'T0110'],
+            ['dune-sparrow', 'Completed', '2026-12-19T11:30:00Z', '3.4 MiB', 3565158, null],
+            ['fjord-maple', 'Completed', '2026-12-18T15:20:00Z', '48 KiB', 49152, 'T0045'],
+            ['harbor-lynx', 'Completed', '2026-12-17T10:10:00Z', '640 B', 640, null],
+            ['juniper-wolf', 'Completed', '2026-12-16T13:00:00Z', '15.8 MiB', 16567500, 'T0003'],
+            ['lumen-badger', 'Completed', '2026-12-15T16:45:00Z', '5.1 MiB', 5347737, 'T0020']
+        ].map(([session, status, started, sizeText, size, task]) => ({ session, status, started, sizeText, size, task }));
+
+        const sayTable = (message) => {
+            if (tableDemoResult) {
+                tableDemoResult.textContent = `Table status: ${message}`;
+            }
+        };
+
+        const sortableTable = createTable(document, {
+            idPrefix: 'gallery-sessions',
+            caption: 'Example agent sessions',
+            noun: ['session', 'sessions'],
+            filterLabel: 'Filter sessions',
+            filterHelp: 'Matches session, status, or task; every word must match.',
+            columns: tableColumns,
+            rows: tableRows,
+            defaultSort: '-started',
+            filters: {
+                q: { default: '', trim: true },
+                status: { default: '', values: ['', 'running', 'waiting', 'failed', 'completed'] }
+            },
+            extraFilters: [{
+                key: 'status',
+                label: 'Status',
+                options: [
+                    { value: '', label: 'All statuses' },
+                    { value: 'running', label: 'Running' },
+                    { value: 'waiting', label: 'Waiting' },
+                    { value: 'failed', label: 'Failed' },
+                    { value: 'completed', label: 'Completed' }
+                ]
+            }],
+            announce: (message) => liveRegion.announce(message),
+            renderRow: (row) => {
+                const tr = document.createElement('tr');
+
+                const th = document.createElement('th');
+                th.setAttribute('scope', 'row');
+                const link = document.createElement('a');
+                link.href = '#table';
+                const linkText = document.createElement('span');
+                linkText.textContent = row.session;
+                link.append(linkText);
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    sayTable(`opened session ${row.session}.`);
+                });
+                th.append(link);
+
+                const statusTd = document.createElement('td');
+                statusTd.className = 'table__nowrap';
+                statusTd.setAttribute('data-label', 'Status');
+                const badge = document.createElement('span');
+                badge.className = `badge ${tableBadges[row.status] ?? ''}`.trim();
+                badge.textContent = row.status;
+                statusTd.append(badge);
+
+                const startedTd = createTimeCell(document, row.started, { label: 'Started' });
+
+                const sizeTd = document.createElement('td');
+                sizeTd.className = 'table__numeric';
+                sizeTd.setAttribute('data-label', 'Log size');
+                sizeTd.textContent = row.sizeText ?? '—';
+
+                const taskTd = document.createElement('td');
+                taskTd.setAttribute('data-label', 'Task');
+                taskTd.textContent = row.task ?? '—';
+
+                const actionsTd = document.createElement('td');
+                actionsTd.className = 'table__actions';
+                const menuId = `gallery-table-menu-${row.session}`;
+                const trigger = document.createElement('button');
+                trigger.className = 'icon-button';
+                trigger.type = 'button';
+                trigger.setAttribute('popovertarget', menuId);
+                trigger.setAttribute('aria-haspopup', 'menu');
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.setAttribute('aria-label', `Actions for ${row.session}`);
+                trigger.dataset.menuAlign = 'end';
+                trigger.append(createIcon(document, 'more'));
+
+                const menu = document.createElement('div');
+                menu.className = 'menu';
+                menu.id = menuId;
+                menu.setAttribute('role', 'menu');
+                menu.setAttribute('aria-label', `Actions for ${row.session}`);
+                menu.setAttribute('popover', '');
+
+                const openItem = document.createElement('button');
+                openItem.className = 'menu__item';
+                openItem.type = 'button';
+                openItem.setAttribute('role', 'menuitem');
+                openItem.textContent = 'Open log';
+                openItem.addEventListener('click', () => sayTable(`opened log for ${row.session}.`));
+
+                const sep = document.createElement('div');
+                sep.className = 'menu__separator';
+                sep.setAttribute('role', 'separator');
+
+                const running = row.status === 'Running' || row.status === 'Waiting';
+                const dangerItem = document.createElement('button');
+                dangerItem.className = 'menu__item menu__item--danger';
+                dangerItem.type = 'button';
+                dangerItem.setAttribute('role', 'menuitem');
+                dangerItem.textContent = running ? 'Stop session' : 'Delete session';
+                dangerItem.addEventListener('click', () => sayTable(`${running ? 'stopped' : 'deleted'} ${row.session}.`));
+
+                menu.append(openItem, sep, dangerItem);
+                actionsTd.append(trigger, menu);
+
+                tr.append(th, statusTd, startedTd, sizeTd, taskTd, actionsTd);
+                return tr;
+            }
+        });
+        sortableTable.element.setAttribute('data-gallery-sortable-table', '');
+        sortableHost.replaceWith(sortableTable.element);
+    }
     for (const opener of document.querySelectorAll('[data-dialog-open]')) {
         opener.addEventListener('click', async () => {
             const dialog = document.getElementById(opener.dataset.dialogOpen);
@@ -420,7 +565,6 @@ if (typeof document !== 'undefined' && document.querySelector('.gallery-main')) 
         }
         showFilter();
     });
-    const liveRegion = createLiveRegion();
     const toaster = createToast({
         region: document.getElementById('toast-demo-region'),
         liveRegion,

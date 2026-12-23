@@ -16,14 +16,30 @@
 }
 
 .pager__text {
+  min-inline-size: 0;
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.pager__range {
+  white-space: nowrap;
 }
 
 .pager__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.pager__pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }

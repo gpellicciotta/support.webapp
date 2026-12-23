@@ -13,6 +13,382 @@ import { createDomBuilders } from './dom-builders.js';
 
 const SERVER_DIRECTIONS = new Set(['first', 'prev', 'next', 'last']);
 const DEFAULT_NOUN = ['item', 'items'];
+const DESCENDING_FIRST_TYPES = new Set(['number', 'bytes', 'date']);
+const MISSING_TEXT = new Set(['', '—', '–', '·']);
+const SORT_WORDS = {
+    text: { ascending: 'A to Z', descending: 'Z to A' },
+    number: { ascending: 'lowest first', descending: 'highest first' },
+    bytes: { ascending: 'smallest first', descending: 'largest first' },
+    date: { ascending: 'oldest first', descending: 'newest first' }
+};
+const BYTE_UNITS = {
+    b: 1,
+    kb: 1000,
+    mb: 1000 ** 2,
+    gb: 1000 ** 3,
+    tb: 1000 ** 4,
+    kib: 1024,
+    mib: 1024 ** 2,
+    gib: 1024 ** 3,
+    tib: 1024 ** 4
+};
+const DEFAULT_COLLATOR = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+
+/**
+ * Determine a column's normalized data type (`'text'`, `'number'`, `'bytes'`, or `'date'`).
+ * @param {object|null|undefined} column column descriptor
+ * @returns {'text'|'number'|'bytes'|'date'} normalized column type
+ */
+function columnTypeOf(column) {
+    if (column?.type && Object.hasOwn(SORT_WORDS, column.type)) {
+        return column.type;
+    }
+    return column?.numeric ? 'number' : 'text';
+}
+
+/**
+ * Return the opposite sort direction.
+ * @param {'ascending'|'descending'} direction current direction
+ * @returns {'ascending'|'descending'} inverted direction
+ */
+function oppositeDirection(direction) {
+    return direction === 'ascending' ? 'descending' : 'ascending';
+}
+
+/**
+ * Return the first-click sort direction for a column: descending for numbers, bytes, and dates; ascending for text.
+ * @param {object|null|undefined} column column descriptor
+ * @returns {'ascending'|'descending'} initial sort direction
+ */
+export function firstSortDirection(column) {
+    if (column?.firstDirection === 'ascending' || column?.firstDirection === 'descending') {
+        return column.firstDirection;
+    }
+    return DESCENDING_FIRST_TYPES.has(columnTypeOf(column)) ? 'descending' : 'ascending';
+}
+
+/**
+ * Format a column descriptor or key and direction into a URL sort token (`'key'` or `'-key'`).
+ * @param {string|{key?: string}|null|undefined} columnOrKey column descriptor or key
+ * @param {'ascending'|'descending'} [direction] sort direction, `'ascending'` by default
+ * @returns {string} sort token or `''` when absent
+ */
+export function formatSort(columnOrKey, direction = 'ascending') {
+    const key = typeof columnOrKey === 'string' ? columnOrKey : columnOrKey?.key;
+    if (!key) {
+        return '';
+    }
+    return direction === 'descending' ? `-${key}` : key;
+}
+
+/**
+ * Parse a sort token (`'key'`, `'-key'`, or `{ key, direction }`) against optional column definitions.
+ * Non-sortable or unknown columns return `null` when `columns` is supplied.
+ * @param {string|{key: string, direction?: 'ascending'|'descending'}|null|undefined} value candidate sort value
+ * @param {Array<object>|null} [columns] optional column descriptors
+ * @returns {{key: string, direction: 'ascending'|'descending', column: object|null}|null} parsed sort or `null`
+ */
+export function parseSort(value, columns = null) {
+    if (!value) {
+        return null;
+    }
+    let key = '';
+    let direction = 'ascending';
+    if (typeof value === 'object') {
+        key = String(value.key ?? '').trim();
+        direction = value.direction === 'descending' ? 'descending' : 'ascending';
+    }
+    else {
+        const text = String(value).trim();
+        if (!text) {
+            return null;
+        }
+        if (text.startsWith('-')) {
+            direction = 'descending';
+            key = text.slice(1).trim();
+        }
+        else {
+            key = text;
+        }
+    }
+    if (!key) {
+        return null;
+    }
+    if (Array.isArray(columns)) {
+        const column = columns.find((item) => item?.key === key && item.sortable !== false) ?? null;
+        return column ? { key: column.key, direction, column } : null;
+    }
+    return { key, direction, column: null };
+}
+
+/**
+ * Normalize a sort token against columns and `defaultSort`, returning `''` when invalid or equal to the default sort.
+ * @param {unknown} value candidate sort token
+ * @param {{columns?: Array<object>|null, defaultSort?: string|null}} [options] normalization options
+ * @returns {string} normalized sort token or `''`
+ */
+export function normalizeSort(value, options = {}) {
+    const columns = options.columns ?? null;
+    const parsed = parseSort(value, columns);
+    if (!parsed) {
+        return '';
+    }
+    const token = formatSort(parsed.key, parsed.direction);
+    const parsedDefault = parseSort(options.defaultSort, columns);
+    const defaultToken = parsedDefault ? formatSort(parsedDefault.key, parsedDefault.direction) : '';
+    return token === defaultToken ? '' : token;
+}
+
+/**
+ * Compute the next sort token when activating a column header.
+ * The default column toggles between two directions only; other columns cycle first -> opposite -> default (`''`).
+ * @param {string} currentSort current normalized sort token (`''` when default/unsorted)
+ * @param {string|object} columnOrKey activated column descriptor or key
+ * @param {{columns?: Array<object>|null, defaultSort?: string|null}} [options] column and default-sort config
+ * @returns {string} next normalized sort token
+ */
+export function nextSort(currentSort, columnOrKey, options = {}) {
+    const columns = options.columns ?? null;
+    const targetKey = typeof columnOrKey === 'string' ? columnOrKey : columnOrKey?.key;
+    const column = typeof columnOrKey === 'object' && columnOrKey !== null
+        ? (columnOrKey.sortable === false ? null : columnOrKey)
+        : (Array.isArray(columns) ? columns.find((item) => item?.key === targetKey && item.sortable !== false) ?? null : (targetKey ? { key: targetKey } : null));
+    if (!column) {
+        return normalizeSort(currentSort, options);
+    }
+    const defaultSort = options.defaultSort ?? '';
+    const parsedDefault = parseSort(defaultSort, columns);
+    const effective = parseSort(currentSort || defaultSort, columns);
+    const first = firstSortDirection(column);
+    let candidate = '';
+    if (!effective || effective.key !== column.key) {
+        candidate = formatSort(column.key, first);
+    }
+    else if (parsedDefault && parsedDefault.key === column.key) {
+        candidate = formatSort(column.key, oppositeDirection(effective.direction));
+    }
+    else if (effective.direction === first) {
+        candidate = formatSort(column.key, oppositeDirection(effective.direction));
+    }
+    else {
+        candidate = '';
+    }
+    return normalizeSort(candidate, options);
+}
+
+/**
+ * Describe a column sort in plain words for Sort by options and screen-reader announcements.
+ * @param {object} column column descriptor with `label` and optional `type`/`numeric`
+ * @param {'ascending'|'descending'} direction sort direction
+ * @param {{isDefault?: boolean, words?: Record<string, {ascending: string, descending: string}>}} [options] phrasing options
+ * @returns {string} human-readable sort phrase
+ */
+export function describeSort(column, direction, options = {}) {
+    const type = columnTypeOf(column);
+    const table = options.words?.[type] ?? SORT_WORDS[type] ?? SORT_WORDS.text;
+    const phrase = table[direction === 'descending' ? 'descending' : 'ascending'];
+    const label = column?.label ?? column?.key ?? '';
+    return `${label}, ${phrase}${options.isDefault ? ' (default)' : ''}`;
+}
+
+/**
+ * Extract plain text from a raw value or DOM node, reading `<time datetime>` instants verbatim.
+ * @param {unknown} value cell value or DOM node
+ * @returns {string} trimmed text
+ */
+function rawTextOf(value) {
+    if (value === null || value === undefined || value === false) {
+        return '';
+    }
+    if (typeof value === 'string' || typeof value === 'number') {
+        return String(value).trim();
+    }
+    if (typeof value === 'object') {
+        const tag = String(value.tagName ?? '').toLowerCase();
+        if (tag === 'time' && typeof value.getAttribute === 'function' && value.getAttribute('datetime')) {
+            return value.getAttribute('datetime').trim();
+        }
+        if (typeof value.querySelector === 'function') {
+            const time = value.querySelector('time[datetime]');
+            if (time?.getAttribute('datetime')) {
+                return time.getAttribute('datetime').trim();
+            }
+        }
+        if (typeof value.textContent === 'string') {
+            return value.textContent.trim();
+        }
+    }
+    return '';
+}
+
+/**
+ * Parse a human-formatted byte string (such as `'2.0 MiB'` or `'640 B'`) into a byte count.
+ * @param {string} text candidate byte string
+ * @returns {number|null} byte count or `null` when unrecognized
+ */
+function parseByteString(text) {
+    const cleaned = text.replace(/,/g, '').trim();
+    const match = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*(b|kb|mb|gb|tb|kib|mib|gib|tib)?$/i);
+    if (!match) {
+        return null;
+    }
+    const unit = (match[2] ?? 'b').toLowerCase();
+    const factor = BYTE_UNITS[unit];
+    const num = Number(match[1]);
+    return Number.isFinite(num) && factor ? num * factor : null;
+}
+
+/**
+ * Extract a comparable sort key (`number`, `string`, or `null` when missing) from a row for one column.
+ * @param {object} column column descriptor
+ * @param {unknown} row row object or array
+ * @param {number} [index] optional row or column index
+ * @returns {number|string|null} comparable key, or `null` for missing values
+ */
+export function extractSortKey(column, row, index = 0) {
+    const raw = typeof column?.sortValue === 'function'
+        ? column.sortValue(row, index)
+        : (typeof column?.sortKey === 'function'
+            ? column.sortKey(row, index)
+            : (Array.isArray(row) ? row[index] : row?.[column?.sortKey ?? column?.key]));
+    if (raw === null || raw === undefined || raw === false) {
+        return null;
+    }
+    const type = columnTypeOf(column);
+    if (raw instanceof Date) {
+        const ms = raw.getTime();
+        return Number.isFinite(ms) ? ms : null;
+    }
+    if (typeof raw === 'number') {
+        return Number.isFinite(raw) ? raw : null;
+    }
+    const text = rawTextOf(raw);
+    if (MISSING_TEXT.has(text)) {
+        return null;
+    }
+    if (type === 'date') {
+        const parsed = Date.parse(text);
+        return Number.isFinite(parsed) ? parsed : null;
+    }
+    if (type === 'bytes') {
+        return parseByteString(text);
+    }
+    if (type === 'number') {
+        const cleaned = text.replace(/,/g, '');
+        if (/^[+-]?\d+(?:\.\d+)?$/.test(cleaned)) {
+            return Number(cleaned);
+        }
+        const match = cleaned.match(/^[+-]?\d+(?:\.\d+)?/);
+        return match ? Number(match[0]) : null;
+    }
+    return text;
+}
+
+/**
+ * Compare two sort keys in the requested direction, always placing missing (`null`) values last.
+ * @param {number|string|null} a first key
+ * @param {number|string|null} b second key
+ * @param {'ascending'|'descending'} [direction] sort direction
+ * @param {Intl.Collator} [collator] string collator
+ * @returns {number} comparison result
+ */
+export function compareSortKeys(a, b, direction = 'ascending', collator = DEFAULT_COLLATOR) {
+    if (a === null && b === null) {
+        return 0;
+    }
+    if (a === null) {
+        return 1;
+    }
+    if (b === null) {
+        return -1;
+    }
+    const factor = direction === 'descending' ? -1 : 1;
+    if (typeof a === 'number' && typeof b === 'number') {
+        return (a - b) * factor;
+    }
+    return collator.compare(String(a), String(b)) * factor;
+}
+
+/**
+ * Sort rows stably by a sort token (falling back to `options.defaultSort`), keeping missing values last.
+ * @template T
+ * @param {T[]} rows input rows
+ * @param {string|null|undefined} sort active sort token
+ * @param {Array<object>} columns column descriptors
+ * @param {{defaultSort?: string|null, collator?: Intl.Collator}} [options] sort options
+ * @returns {T[]} newly sorted array
+ */
+export function sortRows(rows, sort, columns, options = {}) {
+    const list = Array.isArray(rows) ? rows : [...(rows ?? [])];
+    const effective = parseSort(sort || options.defaultSort, columns);
+    if (!effective?.column) {
+        return [...list];
+    }
+    const collator = options.collator ?? DEFAULT_COLLATOR;
+    const colIndex = Array.isArray(columns) ? columns.indexOf(effective.column) : 0;
+    return list
+        .map((row, index) => ({ row, index, key: extractSortKey(effective.column, row, colIndex >= 0 ? colIndex : index) }))
+        .sort((one, other) => compareSortKeys(one.key, other.key, effective.direction, collator) || (one.index - other.index))
+        .map((entry) => entry.row);
+}
+
+/**
+ * Filter rows by a multi-word text query across filterable columns and by any additional filter fields.
+ * Columns with `filter: true` form the text haystack; if none set `filter: true`, all sortable columns except `filter: false` are searched.
+ * @template T
+ * @param {T[]} rows input rows
+ * @param {Record<string, unknown>} filters current filter values
+ * @param {Array<object>} [columns] column descriptors
+ * @param {{queryKey?: string, textOf?: (row: T) => string, matchers?: Record<string, (row: T, value: unknown) => boolean>}} [options] filter options
+ * @returns {T[]} matching rows in original order
+ */
+export function filterRows(rows, filters = {}, columns = [], options = {}) {
+    const list = Array.isArray(rows) ? rows : [...(rows ?? [])];
+    const queryKey = options.queryKey ?? 'q';
+    const matchers = options.matchers ?? {};
+    const explicitFilterCols = Array.isArray(columns) ? columns.filter((col) => col?.filter === true) : [];
+    const filterCols = explicitFilterCols.length > 0
+        ? explicitFilterCols
+        : (Array.isArray(columns) ? columns.filter((col) => col && col.filter !== false && col.sortable !== false) : []);
+    const terms = String(filters?.[queryKey] ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const activeEntries = Object.entries(filters ?? {}).filter(([key, value]) => (
+        key !== queryKey && value !== '' && value !== null && value !== undefined && value !== false
+    ));
+
+    if (terms.length === 0 && activeEntries.length === 0) {
+        return [...list];
+    }
+
+    return list.filter((row) => {
+        if (terms.length > 0) {
+            const haystack = (typeof options.textOf === 'function'
+                ? String(options.textOf(row) ?? '')
+                : filterCols.map((col, idx) => {
+                    const value = typeof col.filterValue === 'function'
+                        ? col.filterValue(row, idx)
+                        : (Array.isArray(row) ? row[idx] : row?.[col.key]);
+                    return rawTextOf(value);
+                }).join(' ')
+            ).toLowerCase();
+            if (!terms.every((term) => haystack.includes(term))) {
+                return false;
+            }
+        }
+        for (const [key, value] of activeEntries) {
+            if (typeof matchers[key] === 'function') {
+                if (!matchers[key](row, value)) {
+                    return false;
+                }
+                continue;
+            }
+            const actual = rawTextOf(row?.[key]).toLowerCase();
+            if (actual !== String(value).trim().toLowerCase()) {
+                return false;
+            }
+        }
+        return true;
+    });
+}
 
 /**
  * Parse a positive integer value, returning `fallback` when invalid or less than 1.
@@ -424,6 +800,10 @@ export function createTableState(options = {}) {
     const defaultSize = normalizePositiveInt(options.defaultSize ?? sizes?.[0] ?? 20, 20);
     const sizeKey = options.sizeKey === undefined ? 'size' : options.sizeKey;
     const pageKey = options.pageKey === undefined ? (mode === 'server' ? null : 'page') : options.pageKey;
+    const sortKey = options.sortKey === undefined ? 'sort' : options.sortKey;
+    const columns = Array.isArray(options.columns) ? options.columns : null;
+    const defaultSort = options.defaultSort ?? '';
+    const collator = options.collator ?? DEFAULT_COLLATOR;
     const navOptions = {
         window: options.window,
         location: options.location,
@@ -445,6 +825,7 @@ export function createTableState(options = {}) {
 
     const state = {
         filters: {},
+        sort: '',
         size: defaultSize,
         page: 1,
         pages: null,
@@ -453,12 +834,15 @@ export function createTableState(options = {}) {
         params: null
     };
 
-    /** Read filters, page size, and page number from the current URL hash into `state`. */
+    /** Read filters, sort, page size, and page number from the current URL hash into `state`. */
     function loadFromUrl() {
         const saved = readHashQuery(loc);
         for (const [key, spec] of filterSpecs) {
             state.filters[key] = saved.has(key) ? coerceFilterValue(spec, saved.get(key)) : spec.default;
         }
+        state.sort = sortKey && saved.has(sortKey)
+            ? normalizeSort(saved.get(sortKey), { columns, defaultSort })
+            : '';
         const savedSizeRaw = sizeKey && saved.has(sizeKey) ? Number(saved.get(sizeKey)) : Number.NaN;
         state.size = Number.isFinite(savedSizeRaw)
             ? (sizes ? (sizes.includes(savedSizeRaw) ? savedSizeRaw : defaultSize) : normalizePositiveInt(savedSizeRaw, defaultSize))
@@ -497,6 +881,9 @@ export function createTableState(options = {}) {
         for (const [key, spec] of filterSpecs) {
             out[key] = serializeFilterValue(spec, state.filters[key]);
         }
+        if (sortKey && state.sort) {
+            out[sortKey] = state.sort;
+        }
         if (sizeKey) {
             out[sizeKey] = state.size === defaultSize ? '' : state.size;
         }
@@ -513,18 +900,28 @@ export function createTableState(options = {}) {
 
     /**
      * Return a safe snapshot of the current table state.
-     * @returns {{filters: Record<string, unknown>, page: number, size: number, pages: number|null, pageNumber: number|null, envelope: object|null}}
+     * @returns {{filters: Record<string, unknown>, sort: string, effectiveSort: object|null, page: number, size: number, pages: number|null, pageNumber: number|null, envelope: object|null}}
      *   state snapshot
      */
     function getState() {
         return {
             filters: { ...state.filters },
+            sort: state.sort,
+            effectiveSort: parseSort(state.sort || defaultSort, columns),
             page: state.page,
             size: state.size,
             pages: state.pages,
             pageNumber: state.pageNumber,
             envelope: state.envelope
         };
+    }
+
+    /**
+     * Read the normalized sort token (`''` when default or unsorted).
+     * @returns {string} current sort token
+     */
+    function getSort() {
+        return state.sort;
     }
 
     /**
@@ -627,7 +1024,8 @@ export function createTableState(options = {}) {
 
     /**
      * Reset all filters to their defaults and return to page 1.
-     * @param {{includeSize?: boolean, silent?: boolean}} [callOptions] reset options
+     * Preserves the active sort unless `includeSort: true`.
+     * @param {{includeSize?: boolean, includeSort?: boolean, silent?: boolean}} [callOptions] reset options
      * @returns {object} updated state snapshot
      */
     function resetFilters(callOptions = {}) {
@@ -637,13 +1035,73 @@ export function createTableState(options = {}) {
         if (callOptions.includeSize) {
             state.size = defaultSize;
         }
+        if (callOptions.includeSort) {
+            state.sort = '';
+        }
         state.page = 1;
         state.pageNumber = 1;
+        state.params = null;
         syncUrl();
         if (!callOptions.silent) {
             notify('reset');
         }
         return getState();
+    }
+
+    /**
+     * Update the active sort token, resetting to page 1 unless `resetPage: false`.
+     * @param {string|object|null} value target sort token or `{ key, direction }`
+     * @param {{resetPage?: boolean, silent?: boolean}} [callOptions] update options
+     * @returns {object} updated state snapshot
+     */
+    function setSort(value, callOptions = {}) {
+        state.sort = normalizeSort(value, { columns, defaultSort });
+        if (callOptions.resetPage !== false) {
+            state.page = 1;
+            state.pageNumber = 1;
+        }
+        state.params = null;
+        syncUrl();
+        if (!callOptions.silent) {
+            notify('sort');
+        }
+        return getState();
+    }
+
+    /**
+     * Cycle sort state for one column key and sync the URL hash.
+     * @param {string|object} columnOrKey column descriptor or key
+     * @param {{resetPage?: boolean, silent?: boolean}} [callOptions] update options
+     * @returns {object} updated state snapshot
+     */
+    function toggleSort(columnOrKey, callOptions = {}) {
+        return setSort(nextSort(state.sort, columnOrKey, { columns, defaultSort }), callOptions);
+    }
+
+    /**
+     * Sort `rows` using the controller's active sort, columns, and default sort.
+     * @template T
+     * @param {T[]} rows input rows
+     * @param {object} [sortOptions] optional overrides
+     * @returns {T[]} sorted rows
+     */
+    function sortControllerRows(rows, sortOptions = {}) {
+        return sortRows(rows, state.sort, sortOptions.columns ?? columns, {
+            defaultSort,
+            collator,
+            ...sortOptions
+        });
+    }
+
+    /**
+     * Filter `rows` using the controller's active filters and columns.
+     * @template T
+     * @param {T[]} rows input rows
+     * @param {object} [filterOptions] optional overrides
+     * @returns {T[]} matching rows
+     */
+    function filterControllerRows(rows, filterOptions = {}) {
+        return filterRows(rows, state.filters, filterOptions.columns ?? columns, filterOptions);
     }
 
     /**
@@ -821,11 +1279,16 @@ export function createTableState(options = {}) {
     return {
         getState,
         getFilter,
+        getSort,
         query,
         syncUrl,
         setFilter,
         setFilters,
         resetFilters,
+        setSort,
+        toggleSort,
+        sortRows: sortControllerRows,
+        filterRows: filterControllerRows,
         setSize,
         setPage,
         slice,
@@ -863,6 +1326,8 @@ export function attachTableState(root, options = {}) {
     const controller = createTableState({ ...options, document: doc });
 
     const filterControls = [...root.querySelectorAll('[data-table-state-filter]')];
+    const sortSelect = root.querySelector('[data-table-state-sort]');
+    const clearButtons = [...root.querySelectorAll('[data-table-state-clear]')];
     const sizeControl = root.querySelector('[data-table-state-size]');
     const pagerNav = root.querySelector('[data-table-state-pager]');
     const cleanups = [];
@@ -880,7 +1345,7 @@ export function attachTableState(root, options = {}) {
         controller.registerFilter(key, isCheckbox ? false : { default: '', trim: isText });
     }
 
-    /** Synchronize all bound DOM filter and page-size controls with the current state. */
+    /** Synchronize all bound DOM filter, sort, aria-sort, and page-size controls with the current state. */
     function syncControls() {
         const snapshot = controller.getState();
         for (const control of filterControls) {
@@ -897,6 +1362,22 @@ export function attachTableState(root, options = {}) {
                 if (control.value !== next) {
                     control.value = next;
                 }
+            }
+        }
+        if (sortSelect) {
+            const sortText = String(snapshot.sort ?? '');
+            if (sortSelect.value !== sortText) {
+                sortSelect.value = sortText;
+            }
+        }
+        const effective = snapshot.effectiveSort;
+        for (const header of root.querySelectorAll('[data-table-state-sort-col]')) {
+            const colKey = header.getAttribute('data-table-state-sort-col');
+            if (effective && colKey === effective.key) {
+                header.setAttribute('aria-sort', effective.direction);
+            }
+            else {
+                header.removeAttribute('aria-sort');
             }
         }
         if (sizeControl) {
@@ -960,6 +1441,42 @@ export function attachTableState(root, options = {}) {
             control.addEventListener('change', applyNow);
             cleanups.push(() => control.removeEventListener('change', applyNow));
         }
+    }
+
+    if (sortSelect) {
+        const onSortChange = () => {
+            clearTimers();
+            controller.setSort(sortSelect.value);
+            syncControls();
+        };
+        sortSelect.addEventListener('change', onSortChange);
+        cleanups.push(() => sortSelect.removeEventListener('change', onSortChange));
+    }
+
+    const onSortTriggerClick = (event) => {
+        const trigger = event.target?.closest?.('[data-table-state-sort-trigger]');
+        if (!trigger || !root.contains(trigger) || trigger.disabled) {
+            return;
+        }
+        const key = trigger.getAttribute('data-table-state-sort-trigger');
+        if (!key) {
+            return;
+        }
+        clearTimers();
+        controller.toggleSort(key);
+        syncControls();
+    };
+    root.addEventListener('click', onSortTriggerClick);
+    cleanups.push(() => root.removeEventListener('click', onSortTriggerClick));
+
+    for (const clearBtn of clearButtons) {
+        const onClearClick = () => {
+            clearTimers();
+            controller.resetFilters();
+            syncControls();
+        };
+        clearBtn.addEventListener('click', onClearClick);
+        cleanups.push(() => clearBtn.removeEventListener('click', onClearClick));
     }
 
     if (sizeControl) {
@@ -1075,6 +1592,16 @@ export function attachTableState(root, options = {}) {
         resetFilters: (callOptions) => {
             clearTimers();
             const result = controller.resetFilters(callOptions);
+            syncControls();
+            return result;
+        },
+        setSort: (value, callOptions) => {
+            const result = controller.setSort(value, callOptions);
+            syncControls();
+            return result;
+        },
+        toggleSort: (columnKey, callOptions) => {
+            const result = controller.toggleSort(columnKey, callOptions);
             syncControls();
             return result;
         },

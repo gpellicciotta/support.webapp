@@ -5,13 +5,23 @@ import { Window } from 'happy-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     attachTableState,
+    compareSortKeys,
     createPager,
     createTableState,
+    describeSort,
+    extractSortKey,
+    filterRows,
+    firstSortDirection,
     formatHashQuery,
+    formatSort,
+    nextSort,
+    normalizeSort,
     offsetParams,
     pageOf,
     pageParams,
+    parseSort,
     readHashQuery,
+    sortRows,
     writeHashQuery
 } from '../../src/js/table-state.js';
 
@@ -629,6 +639,206 @@ describe('table-state', () => {
             finally {
                 vi.useRealTimers();
             }
+        });
+    });
+
+    describe('sorting, filtering, and sort URL state', () => {
+        const columns = [
+            { key: 'session', label: 'Session', type: 'text', filter: true },
+            { key: 'status', label: 'Status', type: 'text', filter: true },
+            { key: 'started', label: 'Started', type: 'date' },
+            { key: 'size', label: 'Log size', type: 'bytes', numeric: true },
+            { key: 'count', label: 'Runs', type: 'number', numeric: true },
+            { key: 'task', label: 'Task', type: 'text', filter: true },
+            { key: 'actions', label: 'Actions', sortable: false }
+        ];
+
+        const sampleRows = [
+            { session: 'iris-10', status: 'Running', started: '2026-12-22T09:05:00Z', size: 262144, count: 12, task: 'T0098', actions: 'Stop' },
+            { session: 'birch-2', status: 'Running', started: '2026-12-22T08:40:00Z', size: null, count: 2, task: 'T0031', actions: 'Stop' },
+            { session: 'ember-1', status: 'Waiting', started: '2026-12-22T07:55:00Z', size: 12288, count: null, task: 'T0102', actions: 'Stop' },
+            { session: 'amber-2', status: 'Completed', started: null, size: 1258291, count: 12, task: null, actions: 'Delete' }
+        ];
+
+        it('chooses descending first for numbers, bytes, and dates, and ascending first for text', () => {
+            expect(firstSortDirection(columns[0])).toBe('ascending');
+            expect(firstSortDirection(columns[2])).toBe('descending');
+            expect(firstSortDirection(columns[3])).toBe('descending');
+            expect(firstSortDirection(columns[4])).toBe('descending');
+            expect(firstSortDirection({ key: 'rank', label: 'Rank', numeric: true })).toBe('descending');
+            expect(firstSortDirection({ key: 'custom', label: 'Custom', type: 'text', firstDirection: 'descending' })).toBe('descending');
+        });
+
+        it('parses, formats, normalizes, and cycles sort state across default and non-default columns', () => {
+            expect(parseSort('-started', columns)).toMatchObject({ key: 'started', direction: 'descending' });
+            expect(parseSort('session', columns)).toMatchObject({ key: 'session', direction: 'ascending' });
+            expect(parseSort('actions', columns)).toBeNull();
+            expect(parseSort('unknown', columns)).toBeNull();
+            expect(formatSort('started', 'descending')).toBe('-started');
+            expect(formatSort('session', 'ascending')).toBe('session');
+            expect(normalizeSort('-started', { columns, defaultSort: '-started' })).toBe('');
+            expect(normalizeSort('started', { columns, defaultSort: '-started' })).toBe('started');
+
+            // Default column toggles between two states only (descending <-> ascending).
+            expect(nextSort('', 'started', { columns, defaultSort: '-started' })).toBe('started');
+            expect(nextSort('started', 'started', { columns, defaultSort: '-started' })).toBe('');
+
+            // Non-default text column cycles ascending -> descending -> default ('').
+            expect(nextSort('', 'session', { columns, defaultSort: '-started' })).toBe('session');
+            expect(nextSort('session', 'session', { columns, defaultSort: '-started' })).toBe('-session');
+            expect(nextSort('-session', 'session', { columns, defaultSort: '-started' })).toBe('');
+
+            // Non-default numeric/bytes column cycles descending -> ascending -> default ('').
+            expect(nextSort('', 'size', { columns, defaultSort: '-started' })).toBe('-size');
+            expect(nextSort('-size', 'size', { columns, defaultSort: '-started' })).toBe('size');
+            expect(nextSort('size', 'size', { columns, defaultSort: '-started' })).toBe('');
+
+            // Non-sortable column leaves sort unchanged.
+            expect(nextSort('session', 'actions', { columns, defaultSort: '-started' })).toBe('session');
+        });
+
+        it('describes sort orders in words per data type', () => {
+            expect(describeSort(columns[0], 'ascending')).toBe('Session, A to Z');
+            expect(describeSort(columns[0], 'descending')).toBe('Session, Z to A');
+            expect(describeSort(columns[2], 'descending', { isDefault: true })).toBe('Started, newest first (default)');
+            expect(describeSort(columns[2], 'ascending')).toBe('Started, oldest first');
+            expect(describeSort(columns[3], 'descending')).toBe('Log size, largest first');
+            expect(describeSort(columns[3], 'ascending')).toBe('Log size, smallest first');
+            expect(describeSort(columns[4], 'descending')).toBe('Runs, highest first');
+            expect(describeSort(columns[4], 'ascending')).toBe('Runs, lowest first');
+        });
+
+        it('sorts text, numbers, bytes, and dates while keeping missing values last and ties stable', () => {
+            // Text with numeric collation (birch-2 before iris-10, amber-2 first).
+            expect(sortRows(sampleRows, 'session', columns).map((r) => r.session)).toEqual(['amber-2', 'birch-2', 'ember-1', 'iris-10']);
+            expect(sortRows(sampleRows, '-session', columns).map((r) => r.session)).toEqual(['iris-10', 'ember-1', 'birch-2', 'amber-2']);
+
+            // Bytes: missing stays last in both directions.
+            expect(sortRows(sampleRows, '-size', columns).map((r) => r.session)).toEqual(['amber-2', 'iris-10', 'ember-1', 'birch-2']);
+            expect(sortRows(sampleRows, 'size', columns).map((r) => r.session)).toEqual(['ember-1', 'iris-10', 'amber-2', 'birch-2']);
+
+            // Dates: missing stays last in both directions.
+            expect(sortRows(sampleRows, '-started', columns).map((r) => r.session)).toEqual(['iris-10', 'birch-2', 'ember-1', 'amber-2']);
+            expect(sortRows(sampleRows, 'started', columns).map((r) => r.session)).toEqual(['ember-1', 'birch-2', 'iris-10', 'amber-2']);
+
+            // Numbers: ties preserve original server order; missing stays last.
+            expect(sortRows(sampleRows, '-count', columns).map((r) => r.session)).toEqual(['iris-10', 'amber-2', 'birch-2', 'ember-1']);
+            expect(sortRows(sampleRows, 'count', columns).map((r) => r.session)).toEqual(['birch-2', 'iris-10', 'amber-2', 'ember-1']);
+
+            // Formatted byte strings and comma numbers parse cleanly; em-dash is missing.
+            expect(extractSortKey({ key: 'size', type: 'bytes' }, { size: '2.0 MiB' })).toBe(2 * 1024 * 1024);
+            expect(extractSortKey({ key: 'size', type: 'bytes' }, { size: '—' })).toBeNull();
+            expect(extractSortKey({ key: 'count', type: 'number' }, { count: '1,250' })).toBe(1250);
+            expect(compareSortKeys(null, 10, 'ascending')).toBeGreaterThan(0);
+            expect(compareSortKeys(null, 10, 'descending')).toBeGreaterThan(0);
+        });
+
+        it('filters rows by multi-word text across filterable columns only and by exact filters', () => {
+            expect(filterRows(sampleRows, { q: 'running t0031' }, columns).map((r) => r.session)).toEqual(['birch-2']);
+            // Actions column is not filterable, so searching "delete" must not match.
+            expect(filterRows(sampleRows, { q: 'delete' }, columns)).toEqual([]);
+            expect(filterRows(sampleRows, { q: '', status: 'running' }, columns).map((r) => r.session)).toEqual(['iris-10', 'birch-2']);
+            expect(filterRows(sampleRows, { q: 'iris', status: 'waiting' }, columns)).toEqual([]);
+        });
+
+        it('persists non-default sort in the URL hash, drops default sort, resets page, and keeps sort on resetFilters', () => {
+            const env = createMockBrowser('/app/#/sessions?q=run&sort=-size&page=2');
+            const onChange = vi.fn();
+            const controller = createTableState({
+                window: env.window,
+                columns,
+                defaultSort: '-started',
+                filters: { q: { default: '', trim: true }, status: '' },
+                onChange
+            });
+
+            expect(controller.getState()).toMatchObject({
+                filters: { q: 'run', status: '' },
+                sort: '-size',
+                effectiveSort: { key: 'size', direction: 'descending' },
+                page: 2
+            });
+
+            // Cycling -size -> size resets page to 1 and updates hash via replaceState.
+            controller.toggleSort('size');
+            expect(controller.getSort()).toBe('size');
+            expect(controller.getState().page).toBe(1);
+            expect(env.location.hash).toBe('#/sessions?q=run&sort=size');
+            expect(env.history.length).toBe(1);
+
+            // Cycling size -> default drops sort from the hash.
+            controller.toggleSort('size');
+            expect(controller.getSort()).toBe('');
+            expect(controller.getState().effectiveSort).toMatchObject({ key: 'started', direction: 'descending' });
+            expect(env.location.hash).toBe('#/sessions?q=run');
+
+            // Resetting filters preserves sort unless includeSort is requested.
+            controller.setSort('session');
+            controller.resetFilters();
+            expect(controller.getFilter('q')).toBe('');
+            expect(controller.getSort()).toBe('session');
+            expect(env.location.hash).toBe('#/sessions?sort=session');
+
+            controller.resetFilters({ includeSort: true });
+            expect(controller.getSort()).toBe('');
+            expect(env.location.hash).toBe('#/sessions');
+
+            // Invalid sort in hash falls back to default.
+            env.navigateHash('#/sessions?sort=actions');
+            expect(controller.getSort()).toBe('');
+            controller.destroy();
+        });
+
+        it('binds sort headers, Sort by select, and Clear button through data-table-state-* hooks', () => {
+            const env = createMockBrowser('/app/#sessions');
+            const root = document.createElement('div');
+            root.innerHTML = `
+                <input type="search" data-table-state-filter="q">
+                <select data-table-state-sort>
+                    <option value="">Started, newest first (default)</option>
+                    <option value="started">Started, oldest first</option>
+                    <option value="session">Session, A to Z</option>
+                    <option value="-session">Session, Z to A</option>
+                </select>
+                <button type="button" data-table-state-clear>Clear filters</button>
+                <table><thead><tr>
+                    <th scope="col" data-table-state-sort-col="session"><button type="button" data-table-state-sort-trigger="session">Session</button></th>
+                    <th scope="col" data-table-state-sort-col="started"><button type="button" data-table-state-sort-trigger="started">Started</button></th>
+                </tr></thead></table>
+            `;
+            document.body.append(root);
+            const onChange = vi.fn();
+            const controller = attachTableState(root, {
+                window: env.window,
+                document,
+                columns,
+                defaultSort: '-started',
+                onChange
+            });
+
+            const sessionTh = root.querySelector('[data-table-state-sort-col="session"]');
+            const startedTh = root.querySelector('[data-table-state-sort-col="started"]');
+            const sortSelect = root.querySelector('[data-table-state-sort]');
+
+            expect(startedTh.getAttribute('aria-sort')).toBe('descending');
+            expect(sessionTh.hasAttribute('aria-sort')).toBe(false);
+
+            root.querySelector('[data-table-state-sort-trigger="session"]').click();
+            expect(sessionTh.getAttribute('aria-sort')).toBe('ascending');
+            expect(startedTh.hasAttribute('aria-sort')).toBe(false);
+            expect(sortSelect.value).toBe('session');
+            expect(env.location.hash).toBe('#sessions?sort=session');
+
+            sortSelect.value = 'started';
+            sortSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            expect(startedTh.getAttribute('aria-sort')).toBe('ascending');
+            expect(sessionTh.hasAttribute('aria-sort')).toBe(false);
+
+            controller.setFilter('q', 'iris');
+            root.querySelector('[data-table-state-clear]').click();
+            expect(controller.getFilter('q')).toBe('');
+            expect(controller.getSort()).toBe('started');
+            controller.destroy();
         });
     });
 });

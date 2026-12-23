@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 - Docs: Limited the Actions menu rule to view-global actions, and showed a row's single action as one button.
 - Components: Added `role="list"` to the chip combo's markerless chosen-chip list so screen readers keep list semantics.
 - Docs: Removed the manual Refresh item from the Actions menu wireframe's Sessions place, matching the Refresh pattern.
+- Components: Added sortable, filterable data tables with URL hash state, responsive cards, UTC tooltips, and CSV export.
 - Components: Opened the chip combo's full option list on click or tap, so touch users see choices without typing.
 - Docs: Wrapped long chip labels in the chip combo wireframe status line, preventing 320 px overflow at 200% text.
 - Docs: Drew the Actions menu wireframe's more icon as vertical dots, matching `icon-more` and the visual style guide.

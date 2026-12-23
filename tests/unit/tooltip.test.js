@@ -94,6 +94,26 @@ it('generates unique references, avoids duplicates, and ignores disabled trigger
     expect(document.getElementById(id)).toBeNull();
 });
 
+it('keeps only one tooltip open at a time in the same document', () => {
+    const firstTrigger = document.createElement('button');
+    const secondTrigger = document.createElement('button');
+    document.body.append(firstTrigger, secondTrigger);
+    const first = createTooltip(document, { trigger: firstTrigger, text: 'First tip' });
+    const second = createTooltip(document, { trigger: secondTrigger, text: 'Second tip' });
+    try {
+        first.open();
+        expect(first.isOpen()).toBe(true);
+        expect(second.isOpen()).toBe(false);
+        second.open();
+        expect(first.isOpen()).toBe(false);
+        expect(second.isOpen()).toBe(true);
+    }
+    finally {
+        first.destroy();
+        second.destroy();
+    }
+});
+
 describe('attachLabelTooltips', () => {
     const hover = (node, pointerType = 'mouse') => node.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType }));
     const leave = (node, relatedTarget = document.body) => node.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerType: 'mouse', relatedTarget }));

@@ -822,3 +822,14 @@ html[data-pull-refresh] {
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+
+/* Sticky headers for enhanced table views stick to the scroll container, below the top bar in page-scroll shells. */
+[data-table-enhanced] thead th {
+  position: sticky;
+  inset-block-start: var(--_app-table-sticky-offset, 0px);
+  z-index: calc(var(--layer-sticky) - 1);
+}
+
+.app--scroll-page [data-table-enhanced] thead th {
+  inset-block-start: var(--_app-table-sticky-offset, var(--_app-top-offset));
+}

@@ -1,7 +1,79 @@
 /*
- * Native data tables: captions, scoped headers, numeric cells, contained scrolling, and bordered frames.
+ * Native data tables: captions, scoped headers, numeric cells, sortable headers, responsive cards,
+ * contained scrolling, and bordered frames.
  * Body rows show hover feedback and mark aria-selected="true" with the selected ground and a primary start edge.
+ * Sortable column headers place a full-cell `.table__sort` button inside `<th scope="col">`, with `aria-sort`
+ * styling the active direction indicator. Below `data-table-cards-below` (48rem by default) or when the table
+ * would overflow its frame, `.table__view[data-table-cards]` switches rows to cards and reveals `.table__sort-field`.
  */
+.table__view {
+  min-inline-size: 0;
+}
+
+.table__view [hidden]:not([hidden='until-found' i]) {
+  display: none;
+}
+
+.table__sort-field {
+  display: none;
+}
+
+/* Expanded filter help wraps inside the toolbar field's existing column width instead of widening it. */
+.table__field-help {
+  inline-size: 0;
+  min-inline-size: 100%;
+}
+
+.table__count {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-block-size: var(--control-height);
+  margin: 0;
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card-mode selects wrap long option labels when customizable select is supported; desktop keeps native selects. */
+@supports (appearance: base-select) {
+  .table__view[data-table-cards] .table__toolbar select,
+  .table__view[data-table-cards] .table__toolbar select::picker(select) {
+    appearance: base-select;
+  }
+
+  .table__view[data-table-cards] .table__toolbar select {
+    white-space: normal;
+  }
+
+  .table__view[data-table-cards] .table__toolbar select::picker-icon {
+    display: none;
+  }
+
+  .table__view[data-table-cards] .table__toolbar select::picker(select) {
+    max-inline-size: calc(100vw - 2 * var(--space-1));
+    margin-block: var(--space-1);
+    padding: var(--space-1);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--elevation-1);
+  }
+
+  .table__view[data-table-cards] .table__toolbar option {
+    min-block-size: var(--target-min);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-control);
+    white-space: normal;
+  }
+
+  .table__view[data-table-cards] .table__toolbar option:is(:hover, :focus-visible) {
+    background-color: var(--color-surface-hover);
+  }
+}
+
 .table__scroll,
 .table__frame {
   max-inline-size: 100%;
@@ -12,6 +84,11 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
+}
+
+/* Enhanced table views switch to cards before horizontal overflow, so the frame stays overflow: visible for sticky headers. */
+.table__view[data-table-enhanced] .table__frame {
+  overflow: visible;
 }
 
 .table {
@@ -40,8 +117,20 @@
   vertical-align: top;
 }
 
+.table__view .table :is(th, td) {
+  overflow-wrap: normal;
+}
+
 .table__frame > .table tbody tr:last-child :is(th, td) {
   border-block-end: 0;
+}
+
+.table__view .table tbody tr:last-child > :first-child {
+  border-end-start-radius: var(--radius-card);
+}
+
+.table__view .table tbody tr:last-child > :last-child {
+  border-end-end-radius: var(--radius-card);
 }
 
 .table th {
@@ -54,7 +143,8 @@
   padding: var(--space-1) var(--space-2);
 }
 
-.table thead {
+.table thead,
+.table thead th {
   background-color: var(--color-surface-sunken);
 }
 
@@ -77,8 +167,273 @@
   white-space: nowrap;
 }
 
+.table .table__nowrap {
+  white-space: nowrap;
+}
+
+/* Sortable column headers fill their header cell with a native button carrying the direction indicator. */
+.table th:has(> .table__sort) {
+  padding: 0;
+}
+
+.table__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--control-height);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.table__sort--beside {
+  display: inline-flex;
+  justify-content: center;
+  inline-size: auto;
+  min-inline-size: var(--target-min);
+  padding: var(--space-2);
+}
+
+.table__sort:is(:hover, .is-hover) {
+  background-color: var(--color-surface-hover);
+}
+
+.table__sort:is(:focus-visible, .is-focus) {
+  outline: var(--focus-ring-width) solid transparent;
+  box-shadow: var(--focus-glow-inset);
+}
+
+/* Numeric headers place the indicator before the label so the label ends where the cell numbers end. */
+.table__numeric > .table__sort {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  text-align: end;
+}
+
+.table__sort::after {
+  content: '↕' / '';
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+
+.table th[aria-sort='ascending'] > .table__sort::after {
+  content: '▲' / '';
+  color: var(--color-primary);
+}
+
+.table th[aria-sort='descending'] > .table__sort::after {
+  content: '▼' / '';
+  color: var(--color-primary);
+}
+
+/* Row links stay whole in table mode so narrow viewports switch to cards before names wrap, reaching 44 px through cell padding. */
+.table__view .table th[scope='row'] {
+  min-inline-size: max-content;
+  white-space: nowrap;
+}
+
+.table__view .table th[scope='row'] > a {
+  display: inline-block;
+  min-inline-size: var(--target-min);
+  padding-block: var(--space-3);
+  margin-block: calc(-1 * var(--space-3));
+}
+
+.table__view .table td.table__actions > button {
+  margin-block: calc(-1 * var(--space-3));
+}
+
+.table__view .table td.table__actions > button:not([aria-haspopup='menu']) {
+  white-space: nowrap;
+}
+
+/* Local time cells with a UTC tooltip: one tab stop, breaking only between date and time, 44 px target on narrow screens. */
+.table__time {
+  border-radius: var(--radius-control);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.table__time:is(:focus-visible, .is-focus) {
+  outline: var(--focus-ring-width) solid transparent;
+  box-shadow: var(--focus-glow);
+}
+
+.table__time > span > span {
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .table__time {
+    display: inline-block;
+    min-inline-size: var(--target-min);
+    padding-block: var(--space-3);
+    margin-block: calc(-1 * var(--space-3));
+  }
+}
+
+/* Card mode: below data-table-cards-below or on table overflow, rows become cards and the Sort by select appears. */
+.table__view[data-table-cards] .table__sort-field {
+  display: grid;
+}
+
+.table__view[data-table-cards] .table__toolbar > .table__field {
+  flex: 1 1 100%;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table__frame {
+  container-type: inline-size;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table,
+.table__view[data-table-cards]:not([data-table-measure]) .table tbody {
+  display: block;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table caption {
+  display: block;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table thead {
+  display: none;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) min(var(--space-4), 3vw);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table tbody tr:last-child {
+  border-block-end: 0;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table :is(th, td) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  grid-column: 1 / -1;
+  block-size: auto;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  text-align: end;
+  overflow-wrap: break-word;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table th[scope='row'] {
+  grid-column: 1;
+  grid-row: 1;
+  align-items: center;
+  justify-content: flex-start;
+  min-inline-size: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table .table__nowrap {
+  white-space: normal;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table th[scope='row'] > a {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--control-height);
+  margin-block: 0;
+  padding-block: 0;
+  overflow-wrap: break-word;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table th[scope='row'] > a > span {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table__time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  max-inline-size: 100%;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  margin-block: 0;
+  padding-block: 0;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table__time > span {
+  min-inline-size: 0;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table td.table__actions {
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table td.table__actions > button {
+  margin-block: 0;
+  white-space: normal;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table td[data-label]::before {
+  content: attr(data-label);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  text-align: start;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table [hidden] {
+  display: none;
+}
+
+/* Below 12em, stack card icon actions under the card title so titles stay whole. */
+@container (width < 12em) {
+  .table__view[data-table-cards]:not([data-table-measure]) .table th[scope='row'] {
+    grid-column: 1 / -1;
+  }
+
+  .table__view[data-table-cards]:not([data-table-measure]) .table td.table__actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-end;
+  }
+}
+
+/* Below 16em, stack a single labeled row button under the card title so neither label wraps mid-word. */
+@container (width < 16em) {
+  .table__view[data-table-cards]:not([data-table-measure]) .table tr:has(> td.table__actions > button:not([aria-haspopup='menu'])) th[scope='row'] {
+    grid-column: 1 / -1;
+  }
+
+  .table__view[data-table-cards]:not([data-table-measure]) .table tr:has(> td.table__actions > button:not([aria-haspopup='menu'])) td.table__actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-end;
+  }
+}
+
 @media (forced-colors: active) {
   .table tbody tr[aria-selected='true'] > :first-child {
     border-inline-start: max(var(--border-width-strong), var(--focus-ring-width)) solid Highlight;
+  }
+
+  .table__sort:is(:focus-visible, .is-focus) {
+    outline-color: Highlight;
   }
 }

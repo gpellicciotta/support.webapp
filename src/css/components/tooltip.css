@@ -13,6 +13,13 @@
   z-index: var(--layer-popover);
 }
 
+/* Non-label tooltips size to their text up to the cap and wrap cleanly even inside nowrap table cells. */
+.tooltip:not(.tooltip--label) {
+  inline-size: max-content;
+  text-align: start;
+  white-space: normal;
+}
+
 /* Label tooltip (attachLabelTooltips): the name of an icon-only control, on one line, never in the pointer's way. */
 .tooltip--label {
   padding-block: var(--space-1);

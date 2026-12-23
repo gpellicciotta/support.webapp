@@ -52,24 +52,24 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | `selection`     | Multi-select with bulk actions | `selection.js`: `attachSelection`                | list or `--table`; none, some, or all selected; bulk bar                                 | native checkboxes; Shift selects a range; count announced                                  |
 
 ### Containers
-| Key             | Component     | Module and functions                                                                              | Variants and states                                               | Accessibility minimum                                       |
-| :-------------- | :------------ | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------- | :---------------------------------------------------------- |
-| `card`          | Card          | none                                                                                              | static, link card with hover lift, with media                     | a link card nests no other controls                         |
-| `icon-tile`     | Icon tile     | none                                                                                              | tones 1 to 4; sizes sm, md, lg                                    | decorative icon is `aria-hidden`                            |
-| `row`           | Row base      | none                                                                                              | dense row with trailing actions; container query at 36rem         | list semantics; actions reachable by keyboard               |
-| `empty-state`   | Empty state   | none                                                                                              | icon, title, text, at most two actions                            | heading level set by the app                                |
-| `collapsible`   | Collapsible   | `collapsible.js`: `attachCollapsible`                                                             | collapsed, expanded                                               | button with `aria-expanded` and `aria-controls`             |
-| `release-notes` | Release notes | `release-notes.js`: `createReleaseNotes`, `attachReleaseNotes`, using `collapsible.js`, `icon.js` | collapsibles or open blocks; filters, area groups, status, paging | filter group `aria-pressed`; `role="list"`; findable panels |
-| `help-page`     | Help page     | `help-page.js`: `createHelpPage`, `attachHelpPage`, `buildFeedbackMailto`, `parseHelpQuery`       | search, topic chips, FAQ collapsibles, no-results, release notes  | labeled search; `aria-pressed` chips; findable FAQ panels   |
-| `list`          | List          | none                                                                                              | simple list, definition rows, bordered facts, compact facts       | native `ul`, `ol`, or `dl`                                  |
-| `view-header`   | View header   | none                                                                                              | title with optional muted summary; empty summary collapses        | heading level set by the app; `role="status"` when live     |
-| `toolbar`       | Toolbar       | none                                                                                              | wrapping filter fields and actions aligned to the bottom edge     | `role="search"` landmark; labeled native controls           |
-| `table`         | Data table    | none                                                                                              | plain, dense, framed; hover and `aria-selected` rows; numeric     | native table with `caption` and `th scope`                  |
-| `pager`         | Pager         | none                                                                                              | status text with First, Previous, Next, and Last buttons          | labeled `nav`; native `disabled` on boundaries              |
-| `table-state`   | Table state   | `table-state.js`: `createTableState`, `attachTableState`, `createPager`, `pageOf`, `pageParams`   | client slicing, server bookmarks or offsets, URL hash persistence | labeled pager nav; native disabled buttons; `data-*` hooks  |
-| `entry-list`    | Entry list    | none                                                                                              | log or event cards; code message; action; details; hover          | labeled native `ul`; time chip with `time` element          |
-| `detail-panel`  | Detail panel  | none                                                                                              | fixed header, scrolling body, sections, and danger zone           | labeled landmark; focus moves in and returns                |
-| `tabs`          | Tabs          | `tabs.js`: `attachTabs`                                                                           | selected, disabled                                                | `tablist`, `tab`, and `tabpanel` roles; arrow keys          |
+| Key             | Component     | Module and functions                                                                              | Variants and states                                                 | Accessibility minimum                                       |
+| :-------------- | :------------ | :------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------ | :---------------------------------------------------------- |
+| `card`          | Card          | none                                                                                              | static, link card with hover lift, with media                       | a link card nests no other controls                         |
+| `icon-tile`     | Icon tile     | none                                                                                              | tones 1 to 4; sizes sm, md, lg                                      | decorative icon is `aria-hidden`                            |
+| `row`           | Row base      | none                                                                                              | dense row with trailing actions; container query at 36rem           | list semantics; actions reachable by keyboard               |
+| `empty-state`   | Empty state   | none                                                                                              | icon, title, text, at most two actions                              | heading level set by the app                                |
+| `collapsible`   | Collapsible   | `collapsible.js`: `attachCollapsible`                                                             | collapsed, expanded                                                 | button with `aria-expanded` and `aria-controls`             |
+| `release-notes` | Release notes | `release-notes.js`: `createReleaseNotes`, `attachReleaseNotes`, using `collapsible.js`, `icon.js` | collapsibles or open blocks; filters, area groups, status, paging   | filter group `aria-pressed`; `role="list"`; findable panels |
+| `help-page`     | Help page     | `help-page.js`: `createHelpPage`, `attachHelpPage`, `buildFeedbackMailto`, `parseHelpQuery`       | search, topic chips, FAQ collapsibles, no-results, release notes    | labeled search; `aria-pressed` chips; findable FAQ panels   |
+| `list`          | List          | none                                                                                              | simple list, definition rows, bordered facts, compact facts         | native `ul`, `ol`, or `dl`                                  |
+| `view-header`   | View header   | none                                                                                              | title with optional muted summary; empty summary collapses          | heading level set by the app; `role="status"` when live     |
+| `toolbar`       | Toolbar       | none                                                                                              | wrapping filter fields and actions aligned to the bottom edge       | `role="search"` landmark; labeled native controls           |
+| `table`         | Data table    | `table.js`: `createTable`, `attachTable`, `createTimeCell`, `populateSortSelect`                  | plain, dense, framed, sortable, filterable, cards, `aria-selected`  | native table, `caption`, `th scope`, `aria-sort`, announced |
+| `pager`         | Pager         | none                                                                                              | status text with First, Previous, Next, and Last buttons            | labeled `nav`; native `disabled` on boundaries              |
+| `table-state`   | Table state   | `table-state.js`: `createTableState`, `attachTableState`, `sortRows`, `filterRows`, `createPager` | client slicing, sorting, filtering, server paging, URL hash         | labeled pager nav; `aria-sort`; disabled buttons; `data-*`  |
+| `entry-list`    | Entry list    | none                                                                                              | log or event cards; code message; action; details; hover            | labeled native `ul`; time chip with `time` element          |
+| `detail-panel`  | Detail panel  | none                                                                                              | fixed header, scrolling body, sections, and danger zone             | labeled landmark; focus moves in and returns                |
+| `tabs`          | Tabs          | `tabs.js`: `attachTabs`                                                                           | selected, disabled                                                  | `tablist`, `tab`, and `tabpanel` roles; arrow keys          |
 
 ### Feedback
 | Key           | Component           | Module and functions                                                                                                                | Variants and states                                                           | Accessibility minimum                                                  |
@@ -638,31 +638,53 @@ Toolbar. Filter fields and optional actions in one wrapping row above a table or
 ```
 
 ### table
-Data table. Native tabular markup; no JavaScript module.
+Data table ([table.css](../../src/css/components/table.css), [table.js](../../src/js/table.js)), promoted from `modernize.server` (`webapp/dom.js` and `webapp/css/app.css` at `e1f28122`) and built on [table-state.js](../../src/js/table-state.js), [menu.js](../../src/js/menu.js), [tooltip.js](../../src/js/tooltip.js), [field.js](../../src/js/field.js), and [live-region.js](../../src/js/live-region.js).
 - Preserve native table display, captions, column headers, and row headers.
-- Use `.table__numeric` for numeric alignment and tabular figures.
+- Use `.table__numeric` for numeric alignment and tabular figures, and `.table__nowrap` for unbreakable cells in table mode.
 - Use `.table--dense` for reduced cell padding; nested controls keep their normal touch targets.
 - Share row spacing, surface, border, and text tokens without applying flex-based `.row` styling to table rows.
-- Wrap wide tables in `.table__scroll`, or `.table__frame` for a bordered card frame; overflow stays contained.
-- Make the named scroll region focusable for keyboard scrolling, with the global visible focus glow.
-- Tab visits the wrapper and nested controls; cells remain static and have no arrow-key navigation model.
-- Body rows show hover feedback; `tr[aria-selected="true"]` adds the selected ground and a primary inline-start edge.
-- Forced colors keep a `Highlight` inline-start border on selected rows, so selection never relies on color alone.
-- Tables have no disabled or error state themselves; nested controls keep their own component states.
+- Wrap static wide tables in `.table__scroll`, or `.table__frame` for a bordered card frame; overflow stays contained.
+- Body rows show hover feedback; `tr[aria-selected="true"]` adds the selected ground and a primary inline-start edge (with `Highlight` in forced colors).
+- For interactive sortable and filterable tables, use `.table__view` with `createTable(doc, options)` or `attachTable(root, options)`.
+- Sortable headers place `<button type="button" class="table__sort">` inside `<th scope="col" data-table-state-sort-col="{{key}}">`; active headers set `aria-sort="ascending"` or `aria-sort="descending"`.
+- Text columns start ascending; numbers, byte sizes, and dates start descending; missing values sort last in both directions; the default column toggles two states only while others cycle first, opposite, then default.
+- Below `data-table-cards-below` (`48rem` by default) or on frame overflow, `.table__view[data-table-cards]` renders rows as labeled cards (`data-label`) and shows the synchronized `.table__sort-field` `<select>` (`populateSortSelect` groups options per column above six sortable columns).
+- Use `createTimeCell` and `attachTimeTooltips` for local timestamps (`<time class="table__time" tabindex="0">`) with one wrapping UTC tooltip open at a time and a 44 px tap target on phones.
+- Use `formatTableCsv(columns, rows)` for RFC 4180 CSV export omitting non-sortable Actions columns.
+- Sticky `thead th` headers live in [shell.css](../../src/css/shell.css) so only the shell stylesheet sets sticky positioning.
 - Use existing loading, banner, and empty-state patterns for request outcomes, keeping caption and headers meaningful.
-- CSS introduces no sorting or selection behavior; applications must supply behavior before exposing those controls.
 
-The [WAI-ARIA table pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/) recommends native tables for static tabular content.
+The [WAI-ARIA table pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/) recommends native tables for tabular content.
 
 ```html
-<div class="table__frame" role="region" aria-labelledby="accounts-caption" tabindex="0">
-  <table class="table table--dense">
-    <caption class="visually-hidden" id="accounts-caption">Accounts</caption>
-    <thead><tr><th scope="col" class="table__numeric">ID</th><th scope="col">Account</th><th scope="col">Details</th></tr></thead>
-    <tbody>
-      <tr aria-selected="true"><td class="table__numeric">34</td><th scope="row">South relay</th><td><button class="button button--secondary button--small" type="button">Inspect South relay</button></td></tr>
-    </tbody>
-  </table>
+<div class="table__view" data-table-cards-below="48rem">
+  <div class="toolbar table__toolbar" role="search" aria-label="Filter accounts" data-table-toolbar>
+    <div class="field table__field">
+      <label class="field__label" for="accounts-filter">Filter accounts</label>
+      <input class="field__control" id="accounts-filter" type="search" data-table-state-filter="q">
+    </div>
+    <div class="field table__field table__sort-field">
+      <label class="field__label" for="accounts-sort">Sort by</label>
+      <select class="field__control" id="accounts-sort" data-table-state-sort></select>
+    </div>
+    <button class="button button--secondary" type="button" data-table-clear hidden>Clear filters</button>
+    <p class="table__count" data-table-count role="status"></p>
+  </div>
+  <div class="table__frame" data-table-frame>
+    <table class="table">
+      <caption class="table__caption">Accounts</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-table-state-sort-col="account"><button class="table__sort" type="button" data-table-state-sort-trigger="account">Account</button></th>
+          <th scope="col" class="table__numeric" data-table-state-sort-col="id"><button class="table__sort" type="button" data-table-state-sort-trigger="id">ID</button></th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody data-table-body>
+        <tr aria-selected="true"><th scope="row">South relay</th><td class="table__numeric" data-label="ID">34</td><td class="table__actions"><button class="button button--secondary" type="button">Inspect</button></td></tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 ```
 
@@ -1283,8 +1305,8 @@ Upgrading an existing app:
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for Retry, 401, and quiet refresh.
 
 ### table-state
-Paged and filtered table state ([table-state.js](../../src/js/table-state.js)), using [dom-builders.js](../../src/js/dom-builders.js).
-Keeps filters, page size, and page number in the URL hash query without adding a history entry.
+Paged, sorted, and filtered table state ([table-state.js](../../src/js/table-state.js)), using [dom-builders.js](../../src/js/dom-builders.js).
+Keeps filters, sort order, page size, and page number in the URL hash query without adding a history entry.
 
 ```js
 import { attachTableState } from './table-state.js';
@@ -1292,20 +1314,25 @@ import { attachTableState } from './table-state.js';
 const table = attachTableState(section, {
     sizes: [20, 50, 100],
     defaultSize: 20,
+    columns: [{ key: 'name', label: 'Name', type: 'text', filter: true }, { key: 'started', label: 'Started', type: 'date' }],
+    defaultSort: '-started',
     filters: { q: { default: '', trim: true }, status: { default: '', values: ['active', 'marked'] } },
     onChange: () => render()
 });
-const cut = table.slice(filteredRows);
-table.updatePager({ cut, shown: filteredRows.length, loaded: allRows.length, noun: 'user' });
+const filtered = table.filterRows(allRows);
+const sorted = table.sortRows(filtered);
+const cut = table.slice(sorted);
+table.updatePager({ cut, shown: sorted.length, loaded: allRows.length, noun: 'user' });
 ```
 
 - `readHashQuery`, `formatHashQuery`, and `writeHashQuery` round-trip hash parameters via `history.replaceState` without firing `hashchange`.
-- Empty values, `null`, `undefined`, `page <= 1`, and default filter or size values drop out of the hash query.
+- Empty values, `null`, `undefined`, `page <= 1`, and default filter, sort, or size values drop out of the hash query.
+- `firstSortDirection`, `parseSort`, `formatSort`, `normalizeSort`, `nextSort`, `describeSort`, `extractSortKey`, `compareSortKeys`, `sortRows`, and `filterRows` provide data-type sorting (text, number, bytes, date, missing values last, stable ties) and multi-word filtering.
 - `pageOf(rows, page, size)` and `table.slice(rows)` clamp page numbers to `[1, pages]` and sync clamped URLs.
 - `pageParams(direction, envelope, size, extra)` builds bookmark Page envelope parameters; `offsetParams(page, size, extra)` builds `limit` and `offset`.
 - In server mode (`mode: 'server'`), `pageKey` defaults to `null`, and `applyEnvelope` saves the prior request parameters for `serverParams('current')`.
 - `createTableState(options)` manages state headlessly; `attachTableState(root, options)` binds controls via `data-table-state-*` hooks only.
-- Supported hooks: `[data-table-state]`, `[data-table-state-filter="key"]`, `[data-table-state-size]`, `[data-table-state-pager]`, `[data-table-state-text]`, and `[data-table-state-action]`.
+- Supported hooks: `[data-table-state]`, `[data-table-state-filter="key"]`, `[data-table-state-sort]`, `[data-table-state-sort-col="key"]`, `[data-table-state-sort-trigger="key"]`, `[data-table-state-clear]`, `[data-table-state-size]`, `[data-table-state-pager]`, `[data-table-state-text]`, and `[data-table-state-action]`.
 - `createPager(doc, options)` and `updatePager(options)` drive the normative `.pager` skeleton with native `disabled` boundary states.
 - Same-route `hashchange` events reload state and sync controls; different route prefixes are ignored, and `destroy()` cleans up listeners.
 

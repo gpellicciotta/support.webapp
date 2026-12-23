@@ -1,6 +1,34 @@
 /** Noninteractive descriptions, shown on focus or mouse hover without moving focus. */
 import { anchorPanel } from './anchor.js';
 
+// One active tooltip controller per document so description and label tooltips never stack over each other.
+const activeTooltipByDoc = new WeakMap();
+
+/**
+ * Close any other tooltip currently open in `doc`, then record `{ close, trigger }` as the active one.
+ * @param {Document} doc owning document
+ * @param {() => void} close close callback for the opening tooltip
+ * @param {Element} trigger trigger element that opened the tooltip
+ */
+function claimTooltipSlot(doc, close, trigger) {
+    const previous = activeTooltipByDoc.get(doc);
+    if (previous && previous.close !== close) {
+        previous.close();
+    }
+    activeTooltipByDoc.set(doc, { close, trigger });
+}
+
+/**
+ * Release the document's active tooltip slot if `close` currently owns it.
+ * @param {Document} doc owning document
+ * @param {() => void} close close callback for the closing tooltip
+ */
+function releaseTooltipSlot(doc, close) {
+    if (activeTooltipByDoc.get(doc)?.close === close) {
+        activeTooltipByDoc.delete(doc);
+    }
+}
+
 /**
  * Show a manual popover now, or once the show or hide the platform is running has finished.
  * Chromium refuses `showPopover` during another popover's show or hide, such as when hiding a menu returns focus to its trigger.
@@ -83,6 +111,7 @@ export function attachTooltip(trigger, element, { showOnFocus = true, getText, g
         }
         element.hidden = true;
         opened = false;
+        releaseTooltipSlot(doc, close);
     };
     const open = () => {
         view.clearTimeout(timer);
@@ -96,6 +125,7 @@ export function attachTooltip(trigger, element, { showOnFocus = true, getText, g
             }
             element.textContent = text;
         }
+        claimTooltipSlot(doc, close, trigger);
         element.hidden = false;
         opened = true;
         if (nativePopover) {
@@ -289,6 +319,7 @@ export function attachLabelTooltips(root, options = {}) {
         savedTitle = null;
         hovered = false;
         focused = false;
+        releaseTooltipSlot(doc, close);
     };
     const hasOpenPopup = (control) => {
         const popup = control.getAttribute('aria-haspopup');
@@ -317,8 +348,7 @@ export function attachLabelTooltips(root, options = {}) {
     };
     const observer = new view.MutationObserver(refresh);
     const open = (control) => {
-        if (hasOpenPopup(control)) {
-            close();
+        if (hasOpenPopup(control) || activeTooltipByDoc.get(doc)?.trigger === control) {
             return false;
         }
         if (control === current) {
@@ -329,6 +359,7 @@ export function attachLabelTooltips(root, options = {}) {
         if (!name) {
             return false;
         }
+        claimTooltipSlot(doc, close, control);
         current = control;
         savedTitle = control.getAttribute('title');
         control.removeAttribute('title');
