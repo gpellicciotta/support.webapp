@@ -46,3 +46,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Review]**
   Review raised from agent to different-agent.
 
+- [2026-12-23] **[Implement]**
+  Wrapped base headings, inline code, top bar, banner, token samples, summary table, and narrow help steps.
+  - Size note: 10 files span all bundled T0388 sections and specs.
+
