@@ -5,8 +5,8 @@ session: antigravity-20261223-9023cc
 needs: []
 branch: task/T0381-align-the-banner-icon-with-the-first-text
 worktree: .plan/work/T0381-align-the-banner-icon-with-the-first-text
-status: suspended
-started_at: "2026-12-23T11:33:30Z"
+status: ready
+started_at: —
 ended_at: —
 review: agent
 preview: none
