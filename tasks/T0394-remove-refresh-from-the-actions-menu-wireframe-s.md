@@ -40,3 +40,8 @@ Size estimate: 2 files, 30 lines
 - [2026-12-23] **[Implement]**
   Removed the Refresh item and leading separator from the Sessions Actions menu, and added a wireframe regression test.
 
+- [2026-12-23] **[Verify]**
+  Verified failing-first test, all 76 wireframe browser tests, 2895 unit tests, ESLint, Markdown lint, and visual screenshots.
+  - Before: [before-sessions-actions-menu.png](T0394-remove-refresh-from-the-actions-menu-wireframe-s/before-sessions-actions-menu.png).
+  - After: [after-sessions-actions-menu.png](T0394-remove-refresh-from-the-actions-menu-wireframe-s/after-sessions-actions-menu.png).
+
