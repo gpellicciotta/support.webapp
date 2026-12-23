@@ -181,6 +181,7 @@ export function createChipCombo(doc, options) {
     const note = make('div', 'chip-combo__message');
     popup.append(listbox, note);
     const chips = make('ul', 'chip-combo__chips');
+    chips.setAttribute('role', 'list');
     chips.setAttribute('aria-label', messages.chips(label));
     const none = make('p', 'chip-combo__none', messages.none);
     none.hidden = true;

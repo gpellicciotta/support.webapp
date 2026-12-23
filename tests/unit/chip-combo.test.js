@@ -116,6 +116,12 @@ describe('createChipCombo markup', () => {
         expect(hidden.map((input) => [input.name, input.value])).toEqual([['needs', 'plan#T0312'], ['needs', 'support.webapp#T0368']]);
     });
 
+    it('gives the chosen-chip list role="list" so markerless lists keep list semantics', () => {
+        const combo = make({ label: 'Needs', value: ['claude'] });
+        const list = combo.element.querySelector('ul.chip-combo__chips');
+        expect(list.getAttribute('role')).toBe('list');
+    });
+
     it('lets a chip label wrap after each slash, after a dot before a letter, and before each #, keeping its text', () => {
         const combo = make({ value: ['src/main/copy-books', 'C:\\copy', 'support.webapp#T0367', 'gpt-4.1'] });
         const labels = chips(combo).map((chip) => chip.querySelector('.chip-combo__chip-label'));

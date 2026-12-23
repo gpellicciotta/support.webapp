@@ -1504,7 +1504,7 @@
                         if (open && !use.refusal && !['loading', 'error', 'empty'].includes(start)) {
                             input.setAttribute('aria-activedescendant', id + '-option-0');
                         }
-                        const list = el('ul', { className: 'chip-combo__chips', attributes: { 'aria-label': use.title + ' chosen' } },
+                        const list = el('ul', { className: 'chip-combo__chips', attributes: { role: 'list', 'aria-label': use.title + ' chosen' } },
                             ...chips.map((pair, index) => chip(use, pair, index, chips.length)));
                         return el('div', { className: 'field chip-combo', dataset: { chipCombo: '' } },
                             el('label', { className: 'field__label', id: id + '-label', htmlFor: id }, use.title),

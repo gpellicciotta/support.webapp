@@ -264,6 +264,7 @@ While the page scrolls, the list only follows its input.
 - Labels and values may wrap after a slash, after a dot before a letter, and before a `#`.
 - Down and Up move the active option, Enter or a click adds it, and Escape closes the list or clears the text.
 - Backspace in an empty input removes the last chip; each chip's remove button names its label.
+- Chosen chips sit in a labeled `ul.chip-combo__chips` with `role="list"`, keeping list semantics without markers.
 - `choices` is an array of `{value, label}` or strings, or `async (query, {signal}) => candidates`.
   Lookups wait `delay` ms for typing to pause, and a newer query aborts the older one.
 - `labelOf(value)` labels stored values without a candidate; a removed stored value is offered again.
@@ -287,7 +288,7 @@ While the page scrolls, the list only follows its input.
     </ul>
     <div class="chip-combo__message">And 3 more. Type more to narrow the list.</div>
   </div>
-  <ul class="chip-combo__chips" aria-label="Agents chosen">
+  <ul class="chip-combo__chips" role="list" aria-label="Agents chosen">
     <li class="chip chip--removable chip-combo__chip" data-value="claude" draggable="true">
       <span class="chip-combo__chip-label">claude</span>
       <span class="chip-combo__chip-actions">

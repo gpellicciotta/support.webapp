@@ -418,6 +418,28 @@ test('the gallery pairs its refusal line with the chosen chip it refers to', asy
     await expect(refused.locator('.chip-combo__chip-label')).toHaveText('T0105 Draw the review queue');
 });
 
+test('every chosen-chip list in the gallery has role="list" and exposes list semantics', async ({ page }) => {
+    const { problems } = await open(page, 1280);
+    const lists = page.locator('.chip-combo__chips');
+    const count = await lists.count();
+    expect(count).toBeGreaterThanOrEqual(8);
+    let visibleLists = 0;
+    for (let index = 0; index < count; index += 1) {
+        const list = lists.nth(index);
+        await expect(list).toHaveAttribute('role', 'list');
+        const chipCount = await list.locator('.chip-combo__chip').count();
+        if (chipCount > 0) {
+            visibleLists += 1;
+            const label = await list.getAttribute('aria-label');
+            const accessible = page.getByRole('list', { name: label, exact: true });
+            await expect(accessible).toBeVisible();
+            await expect(accessible.getByRole('listitem')).toHaveCount(chipCount);
+        }
+    }
+    expect(visibleLists).toBeGreaterThanOrEqual(7);
+    expect(problems).toEqual([]);
+});
+
 test('at 320 by 256 px with 200% text, scrolling up with the list open moves the page instead of snapping back', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 256 });
     const problems = await openGallery(page);
