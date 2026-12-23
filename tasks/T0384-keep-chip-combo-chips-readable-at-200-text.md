@@ -5,9 +5,9 @@ session: claude-20261223-e3206d
 needs: []
 branch: task/T0384-keep-chip-combo-chips-readable-at-200-text
 worktree: .plan/work/T0384-keep-chip-combo-chips-readable-at-200-text
-status: active
+status: completed
 started_at: "2026-12-23T09:08:50Z"
-ended_at: —
+ended_at: "2026-12-23T16:08:09Z"
 review: human
 preview: none
 protocol: standard
@@ -18,6 +18,7 @@ review_status: approved
 review_round: 5
 review_requested_at: "2026-12-23T15:16:34Z"
 reviewed_by: "@gpellicciotta"
+completion-commit: 030269df056b93579ec80b6c9ab50ef7d1dd4acd
 ---
 # T0384: Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options
 
@@ -138,4 +139,7 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   - Files touched: 15.
   - Lines touched: 922.
   - Reopenings: 0.
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
