@@ -27,6 +27,7 @@
   grid-template-columns: minmax(0, auto) minmax(var(--target-min), 1fr) auto;
 }
 
+.field:has(> .field__help-toggle),
 .field:has(> .field__hint):has(> .field__counter) {
   container: field / inline-size;
 }
@@ -336,8 +337,12 @@ select.field__control:not([multiple], [size]:not([size='1'])):disabled {
   color: var(--color-danger);
 }
 
-/* Below 12em, as on a phone with 200% text, the hint and counter take their own rows so neither squeezes the other. */
+/* Below 12em, as on a phone with 200% text, the label, help toggle, hint, and counter take their own rows so none squeezes its neighbor. */
 @container field (inline-size < 12em) {
+  .field:has(> .field__help-toggle) > :is(.field__label, .field__help-toggle, .field__counter) {
+    grid-column: 1 / -1;
+  }
+
   .field:has(> .field__hint) > :is(.field__hint, .field__counter) {
     grid-column: 1 / -1;
     padding-inline: var(--_field-text-inset);

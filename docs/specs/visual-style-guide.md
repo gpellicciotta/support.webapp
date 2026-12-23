@@ -265,7 +265,7 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
   - `.tooltip--label` ends an overlong icon-button label with an ellipsis so one-line tooltips never escape their box.
   - `.button` caps its inline size and inline padding on narrow screens so long labels stay inside their box.
   - `.form--columns` stacks every label above its control when the form is narrower than 16em.
-  - `.field` stacks its hint above its counter below 12em and reserves the help button width beside its label.
+  - `.field` stacks its help toggle below its label and its hint above its counter below 12em.
   - `.field-group` caps its indent at 5% of the viewport; `.checkbox` and `.radio` stack below 9em.
   - `.switch` stacks its track above its label below 11em, aligning messages with the stacked label.
   - `.inbox__item` stacks its body below the checkbox below 14em, and shrinks metadata chip text tracks beside icons.

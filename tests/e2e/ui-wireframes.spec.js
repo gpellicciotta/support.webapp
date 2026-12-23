@@ -109,17 +109,19 @@ for (const width of [1280, 390, 320]) {
 }
 
 for (const width of [390, 320]) {
-    test(`wraps every screen's text only between words at ${width} px with 200% text`, async ({ page }) => {
+    test(`wraps every screen's text only between words at ${width} px with 200% text and text spacing`, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
         await page.waitForLoadState('networkidle');
-        await page.addStyleTag({ content: TEXT_200 });
-        const broken = [];
-        for (const id of screens) {
-            broken.push(...(await midWordBreaks(page.locator(`#${id}`))).map((entry) => ({ screen: id, ...entry })));
+        for (const content of [TEXT_200, TEXT_SPACING]) {
+            await page.addStyleTag({ content });
+            const broken = [];
+            for (const id of screens) {
+                broken.push(...(await midWordBreaks(page.locator(`#${id}`))).map((entry) => ({ screen: id, ...entry })));
+            }
+            expect(broken).toEqual([]);
         }
-        expect(broken).toEqual([]);
         expect(errors).toEqual([]);
     });
 }

@@ -196,6 +196,42 @@ test('the help page keeps expanded FAQ and release notes words whole at 320 px w
     expect(errors).toEqual([]);
 });
 
+test('a field stacks its help toggle below its label at 320 px with 200% text and text spacing so words stay whole', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    const problems = await openGallery(page);
+    await page.locator('#field').evaluate((section) => {
+        const card = document.createElement('div');
+        card.id = 'field-help-wrap-fixture';
+        card.className = 'card';
+        const row = (id, hint) => `<div class="field" data-field>
+            <label class="field__label" for="${id}">Copybook libraries</label>
+            <button class="field__help-toggle" type="button" aria-expanded="false" aria-controls="${id}-help" aria-label="Help for Copybook libraries"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-help"/></svg></button>
+            <p class="field__help" id="${id}-help" hidden>Folders searched for COBOL copybooks.</p>
+            <input class="field__control" id="${id}" value="copylib">${hint}<p class="field__counter">120 / 200</p></div>`;
+        card.innerHTML = row('fixture-copybook', '<p class="field__hint">Suggested folders or typed paths.</p>') + row('fixture-counter-only', '');
+        section.prepend(card);
+    });
+    const fixture = page.locator('#field-help-wrap-fixture');
+    const besideAt100 = await fixture.locator('.field').evaluateAll((fields) => fields.every((field) => {
+        const label = field.querySelector(':scope > .field__label').getBoundingClientRect();
+        const toggle = field.querySelector(':scope > .field__help-toggle').getBoundingClientRect();
+        return toggle.left >= label.right - 0.5 && toggle.top < label.bottom && toggle.bottom > label.top;
+    }));
+    expect(besideAt100, 'help toggle stays beside its label at 100% text').toBe(true);
+    await page.addStyleTag({ content: TEXT_200 });
+    await page.addStyleTag({ content: TEXT_SPACING });
+    expect(await escapingText(fixture)).toEqual([]);
+    expect(await midWordBreaks(fixture, { allowWideWords: false })).toEqual([]);
+    const stackedAt200 = await fixture.locator('.field').evaluateAll((fields) => fields.every((field) => {
+        const box = field.getBoundingClientRect();
+        const label = field.querySelector(':scope > .field__label').getBoundingClientRect();
+        const toggle = field.querySelector(':scope > .field__help-toggle').getBoundingClientRect();
+        return toggle.top >= label.bottom - 0.5 && toggle.left >= box.left - 0.5 && toggle.right <= box.right + 0.5 && toggle.width >= 43.5 && toggle.height >= 43.5;
+    }));
+    expect(stackedAt200, 'help toggle stacks below its label and keeps its target inside the field at 200% text').toBe(true);
+    expect(problems).toEqual([]);
+});
+
 test('a nested card eases its padding below a narrow container width so its words stay whole', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
