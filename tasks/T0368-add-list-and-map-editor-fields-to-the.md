@@ -106,3 +106,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Split accepted: the chip combo box is T0378, done on main (eeb3137). This task composes it for Needs and agent-model pickers and keeps list and map fields.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto eeb3137 and reworked the wireframe for round 4 findings Q1 to Q8 at a8fecbc.
+  - Needs, Agents, Agent models pickers from the chip combo.
+  - Labeled cards below 40rem; help rows wrap.
+
