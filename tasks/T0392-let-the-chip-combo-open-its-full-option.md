@@ -1,11 +1,11 @@
 ---
 id: T0392
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0392-let-the-chip-combo-open-its-full-option
+worktree: .plan/work/T0392-let-the-chip-combo-open-its-full-option
+status: active
+started_at: "2026-12-23T19:01:44Z"
 ended_at: —
 review: agent
 preview: none
