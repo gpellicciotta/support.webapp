@@ -1,5 +1,67 @@
 ## Walkthrough & Validation
 
+### Wireframe Round 4 (2026-12-23)
+The branch was rebased onto `eeb3137`. The `#wf-table` screen answers round 3 findings X1 to X9.
+Screenshots: [review-wireframe-r4/](review-wireframe-r4/). Review page: [review.html](review.html).
+The app, gallery, guide and `table-state.js` stay unchanged until the wireframe is approved.
+
+#### Failing Checks First
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js --project desktop-light --reporter=line`
+Exit code: 1, against the round 3 screen. The 11 failures are the new X1 to X9 checks.
+
+```text
+  11 failed
+  22 passed (2.1m)
+```
+
+#### Passing Wireframe Checks
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js tests/e2e/ui-wireframes.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+  66 skipped
+  98 passed (15.9s)
+```
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js`
+Exit code: 0.
+
+```text
+      Tests  14 passed (14)
+```
+
+#### Screenshot Pass
+A Playwright script in the Europe/Brussels zone captured 28 views from `file://`, light and dark.
+It covered tooltips on hover and focus, menus near the viewport bottom, a scrolled open menu, read-only menus, paging, and 200% text.
+Every line reported no element of `#wf-table` beyond the viewport and no console errors.
+
+```text
+$ grep -c "overflowing 0 errors 0" shots4.txt
+28
+```
+
+#### Review Page
+A Playwright script decided Q6 by keyboard, reloaded, and checked every evidence link.
+
+```text
+{"q6":"Accept","progress":"1 of 15 decided","rows":15,"frameRows":12,"missing":[],"errors":[]}
+```
+
+#### Full Check
+Command: `python scripts/devops.py check`
+Exit code: 0.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+ Test Files  67 passed (67)
+      Tests  2814 passed (2814)
+  128 skipped
+  1408 passed (5.0m)
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+```
+
 ### Wireframe Round 3 (2026-12-22)
 The `#wf-table` screen applies the human's Q1–Q5 answers and round 2 findings N-01 to N-15.
 Screenshots: [review-wireframe-r3/](review-wireframe-r3/). Review page: [review.html](review.html).

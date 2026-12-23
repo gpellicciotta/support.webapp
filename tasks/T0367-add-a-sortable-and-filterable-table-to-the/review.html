@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0367 wireframe review, round 3</title>
+<title>T0367 wireframe review, round 4</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; max-width: 1340px; }
     table { border-collapse: collapse; width: 100%; margin-block: .5rem 1.5rem; }
@@ -23,9 +23,10 @@
 </style>
 </head>
 <body>
-<h1>T0367 · Sortable and filterable table · Wireframe review, round 3</h1>
+<h1>T0367 · Sortable and filterable table · Wireframe review, round 4</h1>
 <p>
-    The <code>#wf-table</code> screen of <code>docs/design/ui-wireframes.html</code> now applies your Q1–Q5 answers and answers findings N-01 to N-15.
+    The <code>#wf-table</code> screen of <code>docs/design/ui-wireframes.html</code> now answers round 3 findings X1 to X9, on top of your Q1–Q5 answers.
+    The branch is rebased onto <code>eeb3137</code>. Q6 is new and needs your answer.
     Decide each row; decisions and notes are kept in this browser. Press <kbd>?</kbd> for shortcuts.
 </p>
 <div id="help" hidden>
@@ -46,25 +47,27 @@
     </tbody>
 </table>
 
-<h2>Round 2 findings</h2>
-<table id="findings">
-    <thead><tr><th>ID</th><th>Severity</th><th>Resolution in round 3</th><th>Evidence</th><th>Decision</th></tr></thead>
+<h2>New question</h2>
+<table id="new-questions">
+    <thead><tr><th>ID</th><th>Question</th><th>Current proposal</th><th>Decision</th></tr></thead>
     <tbody>
-        <tr data-id="N-01"><td>N-01</td><td>High</td><td>Cards below 48rem. Status and Started never wrap; cells use <code>overflow-wrap: normal</code>. A check finds no wrapped cell text at 820, 1024 and 1280 px.</td><td><a href="review-wireframe-r3/default-820-light.png">820</a>, <a href="review-wireframe-r3/default-767-light.png">767 cards</a></td></tr>
-        <tr data-id="N-02"><td>N-02</td><td>High</td><td>The screen's ⋯ "Session actions" menu, anchored under its button, holds Refresh and Download CSV. CSV writes every filtered row in the shown order. No visible CSV button.</td><td><a href="review-wireframe-r3/screen-menu-1280-light.png">1280</a>, <a href="review-wireframe-r3/screen-menu-390-light.png">390</a></td></tr>
-        <tr data-id="N-03"><td>N-03</td><td>Medium</td><td>View is gone; the name link opens the row. Each row has a ⋯ menu: Open log, then Stop or Delete session, destructive last. In cards the ⋯ shares the title row.</td><td><a href="review-wireframe-r3/row-menu-1280-light.png">1280</a>, <a href="review-wireframe-r3/row-menu-390-dark.png">390</a></td></tr>
-        <tr data-id="N-04"><td>N-04</td><td>Medium</td><td>Header clicks and Sort by both announce "Sorted by Log size, largest first." in the component's polite status.</td><td>Playwright spec</td></tr>
-        <tr data-id="N-05"><td>N-05</td><td>Medium</td><td>Paged modes make the pager text the polite status, so filtering is announced in every mode.</td><td><a href="review-wireframe-r3/client-pages-1280-light.png">client pages</a></td></tr>
-        <tr data-id="N-06"><td>N-06</td><td>Medium</td><td>"Clear filters" shows only while a filter is active and rows remain. On no match only the empty state's button shows.</td><td><a href="review-wireframe-r3/no-match-390-light.png">no match</a></td></tr>
-        <tr data-id="N-07"><td>N-07</td><td>Medium</td><td>Added a Status select as a second filter, kept as <code>status</code> in the hash. Total row, header help or links, and Load more move to follow-up task T0379.</td><td><a href="review-wireframe-r3/filtered-1280-light.png">filtered</a></td></tr>
-        <tr data-id="N-08"><td>N-08</td><td>Medium</td><td>Loading shows the <code>.loading</code> placeholder with "Loading sessions…". Error shows "Sessions did not load" with Retry. Read-only shows one plain Open log button per row.</td><td><a href="review-wireframe-r3/start-loading-390-light.png">loading</a>, <a href="review-wireframe-r3/start-error-390-light.png">error</a>, <a href="review-wireframe-r3/start-readonly-1280-light.png">read-only</a></td></tr>
-        <tr data-id="N-09"><td>N-09</td><td>Medium</td><td>Row links reach 48 px through the cell padding, so rows keep their height.</td><td>Playwright spec</td></tr>
-        <tr data-id="N-10"><td>N-10</td><td>Low</td><td>No nested scroll: Q3 removed the bounded frame.</td><td><a href="review-wireframe-r3/default-1280-light.png">1280</a></td></tr>
-        <tr data-id="N-11"><td>N-11</td><td>Low</td><td>In cards every field takes the full width; Clear filters and the count share the last row.</td><td><a href="review-wireframe-r3/default-320-dark.png">320</a></td></tr>
-        <tr data-id="N-12"><td>N-12</td><td>Low</td><td>The screen's controls sit in a dashed, sunken frame and their labels wrap. Intro code paths wrap. No page overflow at 320 px with 200% text.</td><td><a href="review-wireframe-r3/text-200-320-light.png">200% at 320</a></td></tr>
-        <tr data-id="N-13"><td>N-13</td><td>Low</td><td>The count uses <code>margin-inline-start: auto</code>.</td><td>Source</td></tr>
-        <tr data-id="N-14"><td>N-14</td><td>Low</td><td>The intro states that server pages restart at page 1 on reload, since bookmarks expire.</td><td>Source</td></tr>
-        <tr data-id="N-15"><td>N-15</td><td>Medium</td><td>This page: decisions per row, kept in <code>localStorage</code>, with keyboard shortcuts. The 320 option says it shows the 390 gallery capture.</td><td>This page</td></tr>
+        <tr data-id="Q6"><td>Q6</td><td>Each Started time is a tab stop, so keyboard users can open its UTC tooltip. That adds one tab stop per row. Keep it?</td><td>Keep. The alternative shows UTC on hover only and exposes it to screen readers through <code>aria-describedby</code>, leaving sighted keyboard users without it.</td></tr>
+    </tbody>
+</table>
+
+<h2>Round 3 findings</h2>
+<table id="findings">
+    <thead><tr><th>ID</th><th>Severity</th><th>Resolution in round 4</th><th>Evidence</th><th>Decision</th></tr></thead>
+    <tbody>
+        <tr data-id="X1"><td>X1</td><td>High</td><td>Example times are UTC (<code>2026-12-22T09:05Z</code>) and show in the reader's zone. Hover or focus shows "2026-12-22 09:05 UTC" in a <code>.tooltip</code>; Escape closes it. A dotted underline marks it. CSV keeps UTC.</td><td><a href="review-wireframe-r4/tooltip-hover-1280-light.png">hover</a>, <a href="review-wireframe-r4/tooltip-focus-390-light.png">focus</a></td></tr>
+        <tr data-id="X2"><td>X2</td><td>High</td><td>Menus open above their button when the room below is short, and stay 8 px inside the viewport.</td><td><a href="review-wireframe-r4/row-menu-bottom-1280-light.png">1280</a>, <a href="review-wireframe-r4/row-menu-bottom-390-light.png">390</a>, <a href="review-wireframe-r4/row-menu-bottom-320-dark.png">320</a></td></tr>
+        <tr data-id="X3"><td>X3</td><td>Medium</td><td>Open menus and tooltips follow their anchor on scroll and resize. The intro says T0369's menu replaces this sketch in the app; T0367 now needs T0369.</td><td><a href="review-wireframe-r4/screen-menu-scrolled-1280-light.png">scrolled</a></td></tr>
+        <tr data-id="X4"><td>X4</td><td>Medium</td><td>The title uses <code>break-word</code> and the bar wraps, so "Sessions" stays whole at 320 px with 200% text. Card values break at hyphens and spaces first, and stay inside the card.</td><td><a href="review-wireframe-r4/text-200-320-light.png">200% at 320</a>, <a href="review-wireframe-r4/text-200-390-dark.png">200% at 390</a></td></tr>
+        <tr data-id="X5"><td>X5</td><td>Low</td><td>The card title row is 44 px tall; the link and ⋯ no longer use negative margins in cards and clear the Status line.</td><td><a href="review-wireframe-r4/default-390-light.png">390</a></td></tr>
+        <tr data-id="X6"><td>X6</td><td>Low</td><td>Read-only rows keep the ⋯ menu, holding Open log only, as you asked.</td><td><a href="review-wireframe-r4/readonly-menu-390-light.png">read-only</a></td></tr>
+        <tr data-id="X7"><td>X7</td><td>Low</td><td>The pager buttons wrap as two pairs: First and Previous, Next and Last.</td><td><a href="review-wireframe-r4/client-pages-320-light.png">320</a></td></tr>
+        <tr data-id="X8"><td>X8</td><td>Low</td><td>Server pages log <code>table-state</code> bookmark requests: <code>page=next&amp;page-size=5&amp;page-bookmark=…</code>.</td><td><a href="review-wireframe-r4/server-next-1280-light.png">next page</a></td></tr>
+        <tr data-id="X9"><td>X9</td><td>Low</td><td>Intro code names are atomic inline blocks: they move to the next line whole, and break only when wider than a line.</td><td>Playwright spec</td></tr>
     </tbody>
 </table>
 
@@ -87,7 +90,7 @@
 </div>
 <script>
     const worktree = '../../work/T0367-add-a-sortable-and-filterable-table-to-the/';
-    const storageKey = 'T0367-wireframe-review-r3';
+    const storageKey = 'T0367-wireframe-review-r4';
     const choices = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
     const rows = [...document.querySelectorAll('tr[data-id]')];
@@ -157,14 +160,14 @@
     });
 
     document.querySelector('#export').addEventListener('click', () => {
-        const lines = ['# T0367 Wireframe Review, Round 3', ''];
+        const lines = ['# T0367 Wireframe Review, Round 4', ''];
         for (const row of rows) {
             const notes = row.querySelector('textarea').value.trim();
             lines.push(`- ${row.dataset.id}: ${row.querySelector('select').value}.${notes ? ` ${notes}` : ''}`);
         }
         const link = document.createElement('a');
         link.href = URL.createObjectURL(new Blob([`${lines.join('\n')}\n`], { type: 'text/markdown' }));
-        link.download = 'T0367-wireframe-review-r3.md';
+        link.download = 'T0367-wireframe-review-r4.md';
         link.click();
     });
 
