@@ -36,7 +36,7 @@ Size estimate: 6 files, 40 lines
 - [x] **[Verify]**    Run the unit test and confirm it fails.
 - [x] **[Implement]** Set role list in chip-combo.js and in the static chip lists.
 - [x] **[Verify]**    Run the chip combo and wireframe tests and record the evidence.
-- [ ] **[Doc]**       Update the component spec and CHANGELOG.md.
+- [x] **[Doc]**       Update the component spec and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
