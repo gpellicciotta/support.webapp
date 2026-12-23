@@ -16,7 +16,7 @@ usage:
 review_status: rejected
 review_round: 5
 reviewed_by: "@gpellicciotta"
-work_duration: 5367.8
+work_duration: 7608.7
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
