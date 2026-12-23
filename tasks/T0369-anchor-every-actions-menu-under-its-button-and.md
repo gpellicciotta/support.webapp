@@ -197,7 +197,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Verify]**
   Verified cc2c536: lint, 68 pytest, 2872 Vitest, 662 affected Playwright, 7 integration, pack dry-run, and side-by-side portal pairs passed.
-  - Side-by-side captures: phase-2-portal-{1280,390,320}-{light,dark}.png.
+  - After captures linked in validation-proof.md at 1280, 390, and 320 px.
   - Files touched: 29.
   - Lines touched: 2740.
   - Reopenings: 0.

@@ -93,8 +93,8 @@ gpellicciotta-support.webapp-0.7.0-pre.tgz
 
 ### Screenshots
 - Before screenshots: [before-toolbar-1280-light.png](before-toolbar-1280-light.png), [before-toolbar-1280-dark.png](before-toolbar-1280-dark.png), [before-toolbar-390-light.png](before-toolbar-390-light.png), [before-toolbar-390-dark.png](before-toolbar-390-dark.png).
-- Phase 2 side-by-side wireframe vs. running `shell-portal.html` captures at `cc2c536`:
-  - [phase-2-portal-1280-light.png](phase-2-portal-1280-light.png), [phase-2-portal-1280-dark.png](phase-2-portal-1280-dark.png)
-  - [phase-2-portal-390-light.png](phase-2-portal-390-light.png), [phase-2-portal-390-dark.png](phase-2-portal-390-dark.png)
-  - [phase-2-portal-320-light.png](phase-2-portal-320-light.png), [phase-2-portal-320-dark.png](phase-2-portal-320-dark.png)
-- Wireframe captures: `wireframe-{place}-{width}-{theme}.png` and `wireframe-{mode}-{place}-{width}.png`, linked from [review.html](review.html).
+- After screenshots (side-by-side wireframe vs. running `shell-portal.html` at `cc2c536`):
+  - [after-portal-1280-light.png](after-portal-1280-light.png), [after-portal-1280-dark.png](after-portal-1280-dark.png)
+  - [after-portal-390-light.png](after-portal-390-light.png), [after-portal-390-dark.png](after-portal-390-dark.png)
+  - [after-portal-320-light.png](after-portal-320-light.png), [after-portal-320-dark.png](after-portal-320-dark.png)
+- Wireframe captures are linked directly from [review.html](review.html).
