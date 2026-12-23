@@ -15,6 +15,8 @@
 - src/css/components/chip-combo.css
 - src/css/components/list.css
 - src/css/components/entry-list.css
+- src/css/components/chip.css
+- src/css/components/selection.css
 - tests/e2e/gallery-helpers.js
 - tests/e2e/ui-wireframes.spec.js
 - docs/specs/components.md
@@ -23,9 +25,12 @@
 Added files: `tests/e2e/word-wrap.spec.js`, `tests/unit/word-wrap.test.js`.
 
 Mechanical command: sed -i 's/overflow-wrap: anywhere;/overflow-wrap: break-word;/' src/css/components/*.css src/demo/gallery.css
-Mechanical files: src/css/components/account-menu.css, src/css/components/badge.css, src/css/components/empty-state.css, src/css/components/help-page.css, src/css/components/inbox.css, src/css/components/release-notes.css, src/css/components/row.css, src/css/components/selection.css, src/css/components/tabs.css, src/css/components/tooltip.css, src/css/components/view-header.css, src/demo/gallery.css
+Mechanical files: src/css/components/account-menu.css, src/css/components/badge.css, src/css/components/empty-state.css, src/css/components/help-page.css, src/css/components/inbox.css, src/css/components/release-notes.css, src/css/components/row.css, src/css/components/tabs.css, src/css/components/tooltip.css, src/css/components/view-header.css, src/demo/gallery.css
 
 Size estimate: 8 files, 170 lines
+
+Size note: round 2 adds chip.css, selection.css, and the escaping-text probe, for 11 files and about 360 lines.
+The probe and both fixes answer the round 1 rejection together; the probe has no other user.
 
 Size note: the entry-list track fix, found by the full check, adds a ninth file; splitting it would leave main overflowing.
 
@@ -37,6 +42,10 @@ The hand fixes are fix-ups the sweep requires: without them, squeezed chips and 
 - Integration: `tests/e2e/word-wrap.spec.js` probes the whole gallery at 390 and 320 px with 200% text for mid-word breaks.
 - Integration: it also checks a card with three buttons, and a Retry button inside an `anywhere` flex banner, at 320 px.
 - Integration: `tests/e2e/ui-wireframes.spec.js` probes every wireframe screen at 390 and 320 px with 200% text.
+- Integration: `escapingText` in `tests/e2e/gallery-helpers.js` fails on text past its box or clipped without an ellipsis.
+  A fixture test proves it flags both and spares ellipsis text with a title and scroll containers.
+- Integration: selection, chip, and entry-list sections pass both probes at 390 and 320 px, with and without text spacing.
+- Integration: page-wide gallery and wireframe escape checks pass, minus sections owned by T0385 to T0388.
 
 The probe, `midWordBreaks` in `tests/e2e/gallery-helpers.js`, flags a word that spans two lines.
 It allows a path, URL, or ID wider than its line, and a plain word wider than a line at least half the viewport wide.

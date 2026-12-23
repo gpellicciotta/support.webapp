@@ -233,3 +233,42 @@ Command: `npx playwright test tests/e2e/account-menu.spec.js:7 tests/e2e/admin-c
 - Facts lists now stack each term above its value; "Status" and "Running" stay whole.
 - Chip move and remove buttons wrap below the label instead of squeezing it to 20 px.
 - Card padding drops from 48 px to 24 px at 320 px with 200% text; the default look is unchanged.
+
+## Round 2
+
+Red phase, before the selection and entry-list fixes, on the mobile-light project:
+
+```text
+$ npx playwright test tests/e2e/word-wrap.spec.js --project mobile-light -g "selection rows|escaping text probe"
+exit 1
+  1) [mobile-light] › tests/e2e/word-wrap.spec.js:98:9 › selection rows, chips, and entry-list chips keep their text inside at 390 px with 200% text 
+  2) [mobile-light] › tests/e2e/word-wrap.spec.js:98:9 › selection rows, chips, and entry-list chips keep their text inside at 320 px with 200% text 
+  3) [mobile-light] › tests/e2e/word-wrap.spec.js:98:9 › selection rows, chips, and entry-list chips keep their text inside at 390 px with 200% text and text spacing 
+  4) [mobile-light] › tests/e2e/word-wrap.spec.js:98:9 › selection rows, chips, and entry-list chips keep their text inside at 320 px with 200% text and text spacing 
+  4 failed
+  1 passed (4.5s)
+```
+
+Green phase, word-wrap and wireframe specs on all four projects:
+
+```text
+$ npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ui-wireframes.spec.js
+exit 0
+108 passed (34.7s)
+```
+
+Full check after the last code change:
+
+```text
+$ python scripts/devops.py check
+exit 0
+All 29 markdown files passed linting.
+Tests  2828 passed (2828)
+1418 passed (7.5m)
+```
+
+Screenshots at 320 px with 200% text and text spacing, before (main) and after:
+
+- Selection: [before](round2-before-selection-320-200sp-light.png), [after](round2-after-selection-320-200sp-light.png); dark: [before](round2-before-selection-320-200sp-dark.png), [after](round2-after-selection-320-200sp-dark.png).
+- Entry list: [before](round2-before-entry-list-320-200sp-light.png), [after](round2-after-entry-list-320-200sp-light.png); dark: [before](round2-before-entry-list-320-200sp-dark.png), [after](round2-after-entry-list-320-200sp-dark.png).
+- Chip: [before](round2-before-chip-320-200sp-light.png), [after](round2-after-chip-320-200sp-light.png); dark: [before](round2-before-chip-320-200sp-dark.png), [after](round2-after-chip-320-200sp-dark.png).
