@@ -679,3 +679,25 @@ Captured the running admin console Overview screen before and after refresh fail
 - Before refresh failure: [before-refresh-failed-1280-light.png](before-refresh-failed-1280-light.png), [before-refresh-failed-1280-dark.png](before-refresh-failed-1280-dark.png)
 - After loaded: [after-loaded-1280-light.png](after-loaded-1280-light.png), [after-loaded-1280-dark.png](after-loaded-1280-dark.png), [after-loaded-390-light.png](after-loaded-390-light.png), [after-loaded-390-dark.png](after-loaded-390-dark.png)
 - After refresh failure (content kept + inline warning + UTC tooltip): [after-refresh-failed-1280-light.png](after-refresh-failed-1280-light.png), [after-refresh-failed-1280-dark.png](after-refresh-failed-1280-dark.png), [after-refresh-failed-390-light.png](after-refresh-failed-390-light.png), [after-refresh-failed-390-dark.png](after-refresh-failed-390-dark.png)
+
+
+### Shell scroll fix and integration checks
+Command: `npx playwright test tests/e2e/shell.spec.js tests/e2e/data-loader.spec.js --project=desktop-light --project=desktop-dark --reporter=line` (exit code: 0)
+
+```text
+Running 104 tests using 2 workers
+[... 102 lines omitted ...]
+  4 skipped
+  100 passed (44.6s)
+```
+
+Command: `npm run test:integration` (exit code: 0)
+
+```text
+> @gpellicciotta/support.webapp@0.7.0-pre test:integration
+> vitest run --config vitest.integration.config.js
+
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+   Duration  27.09s (tests 100%)
+```
