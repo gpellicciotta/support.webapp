@@ -72,7 +72,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  padding: var(--space-3);
+  padding: var(--space-3) min(var(--space-3), 3.75vw);
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-control);

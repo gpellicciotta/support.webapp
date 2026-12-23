@@ -38,8 +38,9 @@
 }
 
 .account-menu__name {
+  min-inline-size: 0;
   margin: 0 0 var(--space-1);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) min(var(--space-3), 3.75vw);
   border-block-end: var(--border-width) solid var(--color-border);
   font-weight: var(--weight-semibold);
   overflow-wrap: break-word;

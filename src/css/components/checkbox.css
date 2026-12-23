@@ -12,10 +12,14 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   min-block-size: var(--target-min);
-  padding-inline: var(--space-1);
+  padding-inline: min(var(--space-1), 1.25vw);
   border-radius: var(--radius-control);
   overflow-wrap: break-word;
   cursor: pointer;
+}
+
+.checkbox__label {
+  min-inline-size: 0;
 }
 
 .checkbox:is(:hover, .is-hover) {

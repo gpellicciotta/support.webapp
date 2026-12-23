@@ -8,12 +8,14 @@
  */
 .button {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-inline-size: var(--target-min);
+  max-inline-size: 100%;
   min-block-size: var(--target-min);
-  padding-inline: var(--space-4);
+  padding-inline: min(var(--space-4), 5vw);
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-button);
   background-color: var(--color-primary);
@@ -21,6 +23,7 @@
   font: inherit;
   font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
+  text-align: center;
   text-decoration: none;
   overflow-wrap: break-word;
   word-break: normal;
@@ -28,6 +31,12 @@
   transition-property: background-color, border-color, color;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-standard);
+}
+
+/* Bare-text buttons use block layout so a word wider than max-inline-size wraps inside the button without shrinking its min-content width. */
+.button:not(:has(*)) {
+  display: inline-block;
+  align-content: center;
 }
 
 .button:is(:hover, .is-hover) {
@@ -76,7 +85,7 @@
 }
 
 .button--quiet {
-  padding-inline: var(--space-3);
+  padding-inline: min(var(--space-3), 3.75vw);
   background-color: transparent;
   color: var(--color-link);
 }
@@ -106,7 +115,7 @@
 }
 
 .button--small {
-  padding-inline: var(--space-3);
+  padding-inline: min(var(--space-3), 3.75vw);
   font-size: var(--text-sm);
 }
 

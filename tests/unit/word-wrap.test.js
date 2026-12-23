@@ -27,6 +27,25 @@ it('keeps button labels whole inside a container that breaks anywhere', () => {
     expect(button).toMatch(/word-break:\s*normal;/u);
 });
 
+it('clamps menu, popover, toast, tooltip, and detail panel boxes to narrow viewports without clipping titles', () => {
+    const menuCss = readFileSync(join(root, 'css', 'components', 'menu.css'), 'utf8');
+    expect(menuCss).toMatch(/\.menu\s*\{[^}]*min-inline-size:\s*min\(100%,/su);
+    expect(menuCss).toMatch(/\.menu__item\s*\{[^}]*overflow-wrap:\s*break-word;/su);
+
+    const popoverCss = readFileSync(join(root, 'css', 'components', 'popover.css'), 'utf8');
+    expect(popoverCss).toMatch(/\.popover\s*\{[^}]*min-inline-size:\s*min\(100%,/su);
+
+    const toastCss = readFileSync(join(root, 'css', 'components', 'toast.css'), 'utf8');
+    expect(toastCss).toMatch(/\.toast\s*\{[^}]*flex-wrap:\s*wrap;/su);
+    expect(toastCss).toMatch(/\.toast\s*>\s*button\s*\{[^}]*flex:\s*none;/su);
+
+    const detailCss = readFileSync(join(root, 'css', 'components', 'detail-panel.css'), 'utf8');
+    expect(detailCss).toMatch(/\.detail-panel\s*\{[^}]*min-inline-size:\s*0;/su);
+    const title = detailCss.match(/\.detail-panel__title\s*\{([^}]*)\}/su)[1];
+    expect(title).toMatch(/overflow-wrap:\s*break-word;/u);
+    expect(title).not.toMatch(/white-space:\s*nowrap/u);
+});
+
 it('stacks narrow column forms, field hint-counter rows, field-group choices, and switches before text escapes', () => {
     const read = (...parts) => readFileSync(join(root, ...parts), 'utf8').replace(/\/\*[\s\S]*?\*\//gu, '');
     expect(read('css', 'components', 'form.css')).toMatch(/@container\s+form\s*\(inline-size\s*>=\s*16em\)/u);

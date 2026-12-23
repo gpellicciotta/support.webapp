@@ -257,6 +257,11 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
   - `.chip-combo__chip` wraps its move and remove buttons below the label when they do not fit beside it.
   - `.selection` and `.entry-list__item` padding and the selection row gap stop at a share of the viewport width.
   - `.selection__row` stacks its checkbox above its words when the fieldset is narrower than 9em.
+  - `.menu` and `.popover` clamp their minimum width to their container and viewport, and menu items wrap beside icons.
+  - `.toast` wraps its action button onto a new end-aligned row instead of shrinking it narrower than its label.
+  - `.detail-panel__title` wraps between words inside a flex header instead of clipping behind `white-space: nowrap`.
+  - `.tooltip--label` ends an overlong icon-button label with an ellipsis so one-line tooltips never escape their box.
+  - `.button` caps its inline size and inline padding on narrow screens so long labels stay inside their box.
   - `.form--columns` stacks every label above its control when the form is narrower than 16em.
   - `.field` stacks its hint above its counter below 12em and reserves the help button width beside its label.
   - `.field-group` caps its indent at 5% of the viewport; `.checkbox` and `.radio` stack below 9em.

@@ -2,11 +2,6 @@
 import { expect, test } from '@playwright/test';
 import { TEXT_200, TEXT_SPACING, escapingText, midWordBreaks, openGallery } from './gallery-helpers.js';
 
-// Gallery sections whose text still escapes its boxes with 200% text, each with the task that fixes it.
-const KNOWN_ESCAPES = {
-    menu: 'T0386', popover: 'T0386', tooltip: 'T0386', toast: 'T0386', 'account-menu': 'T0386', 'detail-panel': 'T0386'
-};
-
 for (const width of [390, 320]) {
     test(`gallery text wraps only between words at ${width} px with 200% text`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
@@ -23,8 +18,7 @@ for (const width of [390, 320]) {
             for (const content of styles) {
                 await page.addStyleTag({ content });
             }
-            const escaped = await escapingText(page.locator('main'));
-            expect(escaped.filter((entry) => !KNOWN_ESCAPES[entry.section])).toEqual([]);
+            expect(await escapingText(page.locator('main'))).toEqual([]);
             expect(problems).toEqual([]);
         });
     }
@@ -219,6 +213,74 @@ test('a hidden entry-list chip stays hidden', async ({ page }) => {
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+        test(`open menu, popover, tooltip, toast, account menu, and detail panel keep text inside at ${width} px with ${name}`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 });
+            const problems = await openGallery(page);
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            const expectInsideViewport = async (locator, label) => {
+                const box = await locator.boundingBox();
+                expect(box.x, `${label} left`).toBeGreaterThanOrEqual(0);
+                expect(box.x + box.width, `${label} right`).toBeLessThanOrEqual(width + 0.5);
+                expect(await escapingText(locator), `${label} escaping text`).toEqual([]);
+                if (styles.length === 1) {
+                    expect(await midWordBreaks(locator), `${label} mid-word breaks`).toEqual([]);
+                }
+            };
+
+            const menuTrigger = page.locator('#menu-demo-trigger');
+            const menu = page.locator('#menu-demo');
+            await menuTrigger.scrollIntoViewIfNeeded();
+            await menuTrigger.click();
+            await expect(menu).toBeVisible();
+            await expectInsideViewport(menu, 'open menu');
+            await page.keyboard.press('Escape');
+            await expect(menu).toBeHidden();
+
+            const popoverTrigger = page.locator('#popover-demo-trigger');
+            const popover = page.locator('#popover-demo');
+            await popoverTrigger.scrollIntoViewIfNeeded();
+            await popoverTrigger.click();
+            await expect(popover).toBeVisible();
+            await expectInsideViewport(popover, 'open popover');
+            await page.keyboard.press('Escape');
+            await expect(popover).toBeHidden();
+
+            const tooltipTrigger = page.locator('#tooltip-demo-trigger');
+            const tooltip = page.locator('#tooltip-demo');
+            await tooltipTrigger.scrollIntoViewIfNeeded();
+            await tooltipTrigger.focus();
+            await expect(tooltip).toBeVisible();
+            await expectInsideViewport(tooltip, 'open tooltip');
+            await page.keyboard.press('Escape');
+            await expect(tooltip).toBeHidden();
+
+            const toastTrigger = page.locator('#toast-demo-delete');
+            await toastTrigger.scrollIntoViewIfNeeded();
+            await toastTrigger.click();
+            const toast = page.locator('#toast-demo-region .toast').first();
+            await expect(toast).toBeVisible();
+            await expectInsideViewport(toast, 'open toast');
+            await toast.getByRole('button', { name: 'Undo' }).click();
+
+            const accountTrigger = page.locator('#account-menu-demo-button');
+            const accountPanel = page.locator('#account-menu-demo');
+            await accountTrigger.scrollIntoViewIfNeeded();
+            await accountTrigger.click();
+            await expect(accountPanel).toBeVisible();
+            await expectInsideViewport(accountPanel, 'open account menu');
+            await page.keyboard.press('Escape');
+            await expect(accountPanel).toBeHidden();
+
+            const detailPanel = page.locator('#detail-panel .detail-panel:not([hidden])').first();
+            await detailPanel.scrollIntoViewIfNeeded();
+            await expectInsideViewport(detailPanel, 'detail panel');
+            expect(await detailPanel.locator('.detail-panel__body').evaluate((el) => el.scrollWidth - el.clientWidth), 'detail panel body horizontal overflow').toBe(0);
+
+            expect(problems).toEqual([]);
+        });
+
         test(`inbox and expanded release notes keep their text inside at ${width} px with ${name}`, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 });
             const problems = await openGallery(page);

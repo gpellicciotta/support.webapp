@@ -24,17 +24,24 @@
 /* A sample top bar that holds the account menu at its end, as the app shell does. */
 .top-bar-frame {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  gap: var(--space-1) min(var(--space-3), 3.75vw);
+  padding: var(--space-1) min(var(--space-2), 2.5vw) var(--space-1) min(var(--space-4), 5vw);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
 }
 
 .top-bar-frame__title {
+  min-inline-size: 0;
   font-weight: var(--weight-semibold);
+  overflow-wrap: break-word;
+}
+
+.top-bar-frame > .account-menu {
+  margin-inline-start: auto;
 }
 
 .toast-specimens {
@@ -96,7 +103,10 @@
 .gallery-header h1 { font-size: var(--text-3xl); }
 .gallery-section > h2 { font-size: var(--text-xl); }
 .gallery-header p,
-.gallery-section > p:not(.demo-status) { margin: 0 0 var(--space-4); }
+.gallery-section > p:not(.demo-status) {
+  margin: 0 0 var(--space-4);
+  overflow-wrap: break-word;
+}
 
 /* Header and main column. */
 .gallery-header {
