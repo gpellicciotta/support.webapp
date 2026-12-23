@@ -11,6 +11,8 @@ ended_at: —
 review: human
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1800.1, input: 2, output: 6}
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
