@@ -122,26 +122,28 @@ Menus and popovers use the native `popover` attribute, so open panels sit in the
 - Closed panels no longer use `hidden`; the modules remove it, and the styles still hide it.
 
 #### Actions menu
-Each screen lists its actions and view options in one Actions menu.
+Each screen lists its view-global actions and view options in one Actions menu.
 A ⋯ icon button in the top bar, before the account menu, opens it with its end edge under the button's end edge.
 The ⋯ hides while the screen has no actions; if it had focus, focus moves to `#main`.
 - Actions do something, such as Download, Load more, Open task, or Delete.
 - View options change what the screen shows, such as a sort order or a filter.
-- Put every action and view option of the screen in its Actions menu by default.
+- A view-global action acts on the whole screen, such as Download or Delete of the screen's item.
+- Keep controls that act on part of the screen where they act, such as a step's checkbox, a form's submit, or a row's button; never list them in the Actions menu.
+- Put every view-global action and view option in the Actions menu by default.
 - Keep a control visible only where it adds a lot of value, and state that reason in the screen's spec.
-- A visible action stays in the Actions menu too, so the menu always lists every action.
+- A visible view-global action stays in the Actions menu too, so the menu lists every view-global action.
 - Put downloads after a separator, below the other actions.
 - Put a destructive action, such as Delete, last, in its own Danger section after a separator.
 - Give a disabled item a `.menu__hint` that says why; it stays focusable, so keyboard users can read the reason.
 - A log page keeps its mode switch and Live toggle visible, since readers use them while reading.
 - A table keeps its sortable column headers, and below 48rem its cards keep a Sort by select, since sorting belongs to the rows it orders.
-- A row or card with actions of its own gets its own ⋯ menu, which holds only those actions.
+- A row or card with one action shows it as one button; with two or more, it gets its own ⋯ menu holding only those actions.
 - A screen action also shows as an action bar button only with `visible: true` and a non-empty `visible-reason`.
 - The screen action bar warns in the console about `visible: true` without a reason, and shows that action only in the menu.
 - The action bar groups its buttons at its end edge, and the group wraps as a whole under the footer.
 
-**[Decided]** Every action and view option of a screen goes in its Actions menu; each visible control states its reason.
-**[Why]** Each screen keeps its actions in one predictable place, as modernize.server#T0089 set out.
+**[Decided]** The Actions menu holds view-global actions only; controls for part of the screen stay where they act.
+**[Why]** One predictable place for screen actions, without moving row, step and form controls away from what they change.
 
 ### Account menu
 Use [the account menu](../../src/demo/visual-style-gallery.html#account-menu) at the end of the top bar ([ADR-0004](../adrs/ADR-0004-app-shell.md)).
