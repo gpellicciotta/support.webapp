@@ -14,7 +14,22 @@ protocol: standard
 # T0390: Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing
 
 ## Goals
-Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing.
+Keep a field label beside its help toggle whole at 320 px with 200% text and WCAG 1.4.12 text spacing.
+`.field:has(> .field__help-toggle)` leaves the label 156 px, so `Copybook` (177 px) breaks mid-word.
+Found as X6 in T0368's round 6 wireframe review; it reproduces on main 6f3b062.
+Fix it in `src/css/components/field.css`, for example by moving the toggle below a container threshold.
+Then drop the `Copybook libraries` exemption in `tests/e2e/ui-wireframes.spec.js`.
+Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js tests/e2e/gallery*.spec.js`.
+
+### Declared Files
+- src/css/components/field.css
+- tests/e2e/ui-wireframes.spec.js
+
+### Tests
+- Unit: none (a layout change; the browser checks measure it)
+- Integration: the gallery and wireframe midWordBreaks checks at 320 px with 200% text and text spacing.
+
+Size estimate: 3 files, 60 lines
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0390.
