@@ -2,10 +2,10 @@
 id: T0380
 owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0380-stop-the-chip-combo-wireframe-s-remove-buttons
+worktree: .plan/work/T0380-stop-the-chip-combo-wireframe-s-remove-buttons
+status: active
+started_at: "2026-12-23T16:56:55Z"
 ended_at: —
 review: different-agent
 preview: none
