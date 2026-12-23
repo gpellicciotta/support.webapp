@@ -14,12 +14,20 @@ protocol: standard
 # T0380: Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text
 
 ## Goals
-Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.
+Make sure the chip combo wireframe's remove buttons stay inside 320 px screens at 200% text.
+T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies the result and fixes any leftover.
+
+## Requirements
+- After T0384 merges, open `docs/design/ui-wireframes.html#wf-chip-combo` at 320 and 390 px with 200% text, light and dark.
+- Assert in `tests/e2e/ui-wireframes.spec.js` that every remove and move button stays inside its chip and the viewport.
+- Fix any remaining overflow in the wireframe section; capture before and after screenshots.
+- Remove `wf-chip-combo` from the wireframe escape exclusion if T0388 has not already done so.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0380.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Implement]** Add the button containment assertion and record its first run.
+- [ ] **[Implement]** Fix any leftover overflow in the wireframe section.
+- [ ] **[Verify]**    Run the wireframe spec, then the full devops check.
+- [ ] **[Doc]**       Update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
