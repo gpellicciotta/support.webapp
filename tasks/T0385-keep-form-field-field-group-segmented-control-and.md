@@ -44,3 +44,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Review]**
   Review raised from agent to different-agent.
 
+- [2026-12-23] **[Implement]**
+  Removed T0385 exclusions, fixed form, field, field-group, checkbox, radio, segmented, switch, and heading wrapping, and added regression tests.
+  - Size note: 12 files, 429 lines across five coupled form-family sections and reindented form.css.
+
