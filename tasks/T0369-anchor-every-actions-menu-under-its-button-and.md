@@ -129,6 +129,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Human Q6: each time is one tab stop. Use one shared pattern across T0367, T0369 and T0370: time element with datetime plus the library tooltip, one open at a time, wrapping, 44 px tap area on phones.
 
+- [2026-12-23] **[Doc]**
+  Round 5 wireframe at 751d4cf fits menus and toasts at 200% text, stops mid-word breaks, draws the reasoned action bar, and drops the fallback.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
