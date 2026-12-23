@@ -16,7 +16,7 @@ usage:
   review: {turns: 1, duration_s: 288.0, input: 177770, output: 23833, cache_read: 2577162}
 review_status: rejected
 review_round: 6
-work_duration: 6065.8
+work_duration: 7866.0
 size_status: approved
 size_estimate: 21 files, 2000 lines
 size_approved: 21 files, 2000 lines
