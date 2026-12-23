@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 19, duration_s: 15106.2, input: 187012, output: 180982, cache_read: 40756064, cache_write: 690361}
   review: {turns: 1, duration_s: 288.0, input: 177770, output: 23833, cache_read: 2577162}
-review_status: pending
+review_status: rejected
 review_round: 7
 work_duration: 8885.5
 size_status: approved
@@ -23,8 +23,9 @@ size_approved: 21 files, 2000 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T07:26:20Z"
 review_requested_at: "2026-12-23T16:14:45Z"
-review_session: antigravity-20261223-e3bcc0
+review_session: antigravity-20261223-b864b0
 contributors: "@claude"
+reviewed_by: "@gemini"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -207,6 +208,10 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Round 7 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 7 rejected by @gemini: Rejected (1 blocking defect).** Phase 2 cleanly delivers menu anchoring (`anchor.js`, `menu.js`, `attachMenus`, `data-menu-align`), `downloadAction` (`file-download.js`, `toast.js`), the Actions-menu `screen-action-bar.js`,.
+  - Findings: [review-findings-7.md](T0369-anchor-every-actions-menu-under-its-button-and/review-findings-7.md).
 
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.

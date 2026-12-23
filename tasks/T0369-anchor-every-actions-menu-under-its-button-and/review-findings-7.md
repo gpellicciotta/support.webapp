@@ -4,10 +4,13 @@ round: 7
 verdict: rejected
 blocking: 1
 reviewer: "@gemini"
-reviewed_at: 2026-12-23T16:14:46Z
+reviewed_at: 2026-12-23T16:25:40Z
 reviewed_commit: "752f735"
 base_commit: "030269d"
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
+session: antigravity-20261223-b864b0
+session_agent: antigravity
+session_created_at: 2026-12-23T16:14:46Z
 ---
 # Review Findings: Task T0369 (Round 7)
 
