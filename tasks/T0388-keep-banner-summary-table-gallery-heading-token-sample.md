@@ -51,8 +51,8 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - Size note: 10 files span all bundled T0388 sections and specs.
 
 - [2026-12-23] **[Visual]**
-  Captured 320 px 200% text light and dark before/after screenshots.
-  - Linked all 40 screenshots in T0388 validation-proof.md.
+  Captured 320 px 200% text light and dark screenshots in [validation-proof.md](T0388-keep-banner-summary-table-gallery-heading-token-sample/validation-proof.md).
+  - Banner: [before](T0388-keep-banner-summary-table-gallery-heading-token-sample/before-gallery-banner-320-light.png), [after](T0388-keep-banner-summary-table-gallery-heading-token-sample/after-gallery-banner-320-light.png); help: [before](T0388-keep-banner-summary-table-gallery-heading-token-sample/before-help-page-320-light.png), [after](T0388-keep-banner-summary-table-gallery-heading-token-sample/after-help-page-320-light.png).
 
 - [2026-12-23] **[Verify]**
   Full devops check passed with all T0388 exclusions removed.
