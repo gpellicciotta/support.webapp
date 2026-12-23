@@ -5,7 +5,7 @@ session: claude-20261222-d46870
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: active
+status: suspended
 started_at: "2026-12-23T00:24:09Z"
 ended_at: —
 review: agent
@@ -17,6 +17,8 @@ review_status: rejected
 review_round: 3
 reviewed_by: "@gpellicciotta"
 work_duration: 1845.9
+size_status: requested
+size_estimate: 21 files, 2000 lines
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -108,6 +110,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Size]**
   Size note: 21 counted files and an estimated 2000 lines exceed the large line, so we request size approval.
+
+- [2026-12-23] **[Size]**
+  Size approval requested for 21 files, 2000 lines.
 
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
