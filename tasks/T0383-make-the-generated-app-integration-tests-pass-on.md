@@ -37,3 +37,7 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Decide]**
+  Root causes: the test spawned PATH python3, which lacks support_python, and symlinked the worktree's cache-only node_modules instead of the main checkout's.
+
