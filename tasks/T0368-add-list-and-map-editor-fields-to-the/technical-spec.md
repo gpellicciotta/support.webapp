@@ -2,15 +2,32 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
-Rounds 1 to 3 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), and [round 3](review-findings-wireframe-r3.md).
-The round 4 decisions awaiting approval are in [review.html](review.html), entries P1 to P11, L1, and M1.
-The consumers are plan `views/config.js` and modernize.server `views/profile.js`.
+Rounds 1 to 4 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), and [round 4](review-findings-wireframe-r4.md).
+The round 5 decisions awaiting approval are in [review.html](review.html), entries R1 to R8 and questions S1 to S3.
+The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize.server `views/profile.js`.
+
+### Pickers for Plan's Task Pages
+- The chip combo box of T0378, `createChipCombo` in `src/js/chip-combo.js`, serves plan#T0926's three pickers.
+- This task adds no picker module: the wireframe and gallery compose `createChipCombo` with plan's options.
+- Needs: `choices` is an async lookup of `{ value, label }` tasks; the label is the task ID and title.
+- Needs: other projects' tasks read `{{project}}#{{task-id}}`; the edited task never offers itself.
+- Needs: lookups show `Loading tasks…`, `No matching tasks.`, or `Could not load tasks. Type again to retry.`.
+- Agents: `reorderable` chips move with Move earlier and Move later, and a mouse drag.
+- Agents: each move is announced as `codex moved to 1 of 2`, through the `moved` message.
+- Agent models: one combo box of `{{agent}}={{model}}` values, labeled `{{agent}} {{model}}`, from `/api/agents`.
+- Agent models: `exclude` hides pairs of an agent with a model, and of agents outside a set Agents list.
+- Agent models: the adapter turns the values into a `{ agent: model }` map, the same shape a map field emits.
+- Agent models: `validate` refuses a model whose agent left Agents: `codex is not in Agents: add it there or remove its model.`.
+- Agent models: a change of Agents calls `validate()` on Agent models, so the error shows at once.
+- The wireframe loads the module with `import()` over http; opened as a file, it draws the same data statically.
+- Known gap: the chip combo cannot explain refusals such as "T0105 is already chosen"; see question S2.
 
 ### Proposed Behavior
 - Both fields sit in a `.field` with a `span.field__label`, an optional help toggle, and a hint.
 - Each editor is a `role="group"` node named by `aria-labelledby` and described by its hint and help ids.
 - Both editors set `white-space: normal`, so they wrap inside nowrap table cells such as plan's.
-- List field: one sunken row per item, in insertion order; item text wraps anywhere; a remove icon button ends each row.
+- List field: one sunken row per item, in insertion order; a remove icon button ends each row.
+- List field: item text has a `<wbr>` break chance after each `/`, `.`, `:`, and `-`, and wraps anywhere as a last resort.
 - List field: remove hover raises the button to the surface, as the removable chip does.
 - List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
 - List field: `Add` is disabled while blank; a duplicate, or an item `validate(item)` refuses, shows an error line.
@@ -44,8 +61,13 @@ The consumers are plan `views/config.js` and modernize.server `views/profile.js`
 - The editors do not join `attachForm` in this task; apps read `get()`, as plan and modernize do.
 - The `.form--columns` placement rule lives in the editor stylesheets; `form.css` stays unchanged.
 - In a table cell, the consumer gives the editor `min-inline-size: var(--width-text-min)`.
-- On phones, a consumer's settings table shows each row as a card: name, full-width editor, then Context and Help.
+- A settings table shows cards below 40rem of frame width, or when the table would overflow its frame, as T0367 does.
+- Each card puts the name and Help on the first line, then Value and Context, each captioned by its `data-label`.
+- The Value caption takes its own line, and the editor below it spans the card width.
 - The cards reset the `.table` cell `block-size`, which a block cell would otherwise keep as a fixed height.
+- Help rows set `white-space: normal`, as plan's `.app__row-help td` does, so long help wraps in table and cards.
+- The view's danger banner has `tabindex="-1"`, so focus can move to it.
+- The editors take their help toggle, with its desktop hover tooltip, from `field.js` in the app phase.
 - Plan's adapter sends `get().value`, refuses Save while `error` is set, and compares JSON text.
 - Plan's adapter puts server errors on rows with `setError`, and errors without a row in the view's danger banner.
 - Plan's adapter needs agent aliases from `/api/agents` before it can pass `keyOf`; that plan change awaits approval.

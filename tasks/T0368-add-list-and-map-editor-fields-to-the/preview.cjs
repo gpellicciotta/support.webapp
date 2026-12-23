@@ -1,11 +1,27 @@
 // Checks the T0368 wireframe at 1280, 390 and 320 px in light and dark, and saves screenshots beside this script.
 // Run from the task worktree: node {{companion-dir}}/preview.cjs
+// The page is served over http from the worktree, so the pickers load the real chip combo module; one run opens it as a file.
 const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
 const path = require('node:path');
 
 const shots = __dirname;
-const url = (theme, start) => 'file://' + process.cwd() + '/docs/design/ui-wireframes.html?theme=' + theme + '&start=' + start + '#wf-list-map';
+const root = process.cwd();
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+const server = http.createServer((request, response) => {
+    const file = path.join(root, decodeURIComponent(new URL(request.url, 'http://x').pathname));
+    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+        response.writeHead(404).end();
+        return;
+    }
+    response.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' }).end(fs.readFileSync(file));
+});
+let base = '';
+const url = (theme, start) => base + '/docs/design/ui-wireframes.html?theme=' + theme + '&start=' + start + '#wf-list-map';
+const fileUrl = (theme, start) => 'file://' + root + '/docs/design/ui-wireframes.html?theme=' + theme + '&start=' + start + '#wf-list-map';
+const REM = 16;
 
 // Fails when the page scrolls sideways, or any element inside an editor ends past the editor, in forms and table cells.
 async function assertNoOverflow(page, width, label) {
@@ -67,9 +83,128 @@ const lineOf = async (page, prefix) => JSON.parse((await panel(page))
 const read = (page, key) => lineOf(page, 'form ' + key);
 const changes = async page => Number((await panel(page)).match(/form change events: (\d+)/)[1]);
 
+// Fails when the settings frame scrolls sideways, or shows the wrong layout for its width: cards below 40rem.
+async function assertTableLayout(page, label) {
+    const state = await page.locator('.wf-list-map-table').evaluate(node => ({
+        width: node.clientWidth, scroll: node.scrollWidth, cards: node.classList.contains('wf-list-map-table--cards'),
+        narrow: [...node.querySelectorAll('.wf-list-map-value-cell > :is(.list-field, .map-field)')]
+            .filter(editor => editor.getBoundingClientRect().width < editor.parentElement.getBoundingClientRect().width - 40)
+            .map(editor => editor.parentElement.parentElement.querySelector('code').textContent),
+        labels: [...node.querySelectorAll('tbody > tr:not(.wf-list-map-help-row) > td[data-label]')]
+            .filter(cell => cell.getClientRects().length).map(cell => getComputedStyle(cell, '::before').content)
+    }));
+    assert.ok(state.scroll <= state.width, label + ': table frame scrolls sideways ' + state.scroll + ' > ' + state.width);
+    if (state.width < 40 * REM) {
+        assert.ok(state.cards, label + ': no cards at frame width ' + state.width);
+    }
+    if (state.cards) {
+        assert.deepEqual([...new Set(state.labels)], ['"Value"', '"Context"'], label + ': card labels ' + state.labels);
+        assert.deepEqual(state.narrow, [], label + ': card editors narrower than their card');
+    }
+    else {
+        assert.ok(state.labels.every(content => content === 'none' || content === 'normal'), label + ': table cells show card labels');
+    }
+    return state;
+}
+
+// Checks the plan New Task and Edit Task pickers, composed from the real chip combo over http.
+async function checkPickers(page, label) {
+    const pickers = page.locator('#wf-list-map-pickers');
+    const needs = pickers.getByRole('combobox', { name: 'Needs' });
+    const agents = pickers.getByRole('combobox', { name: 'Agents' });
+    const models = pickers.getByRole('combobox', { name: 'Agent models' });
+    assert.deepEqual((await lineOf(page, 'pickers needs')).value, ['support.webapp#T0367']);
+    assert.deepEqual((await lineOf(page, 'pickers agents')).value, ['claude-code', 'codex']);
+    assert.deepEqual((await lineOf(page, 'pickers models')).value, { 'claude-code': 'claude-opus-4-1' });
+    assert.ok(await pickers.getByText('T0367 Add a sortable and filterable table', { exact: false }).first().isVisible(), label + ': chip shows the task label');
+
+    // Needs: async, labeled candidates narrow as you type; the edited task never offers itself.
+    await needs.fill('T01');
+    assert.ok(await pickers.getByText('Loading tasks…').isVisible(), label + ': no loading line');
+    const option = pickers.getByRole('option', { name: /T0102 Draw the review queue/ });
+    await option.waitFor();
+    assert.equal(await pickers.getByRole('option', { name: /T0104/ }).count(), 0, label + ': the task offers itself');
+    await needs.fill('T0102');
+    await pickers.getByRole('option', { name: /T0102 Draw/ }).waitFor();
+    await needs.press('Enter');
+    assert.deepEqual((await lineOf(page, 'pickers needs')).value, ['support.webapp#T0367', 'T0102']);
+    await needs.fill('modernize');
+    await pickers.getByRole('option', { name: /modernize\.server#T0201/ }).waitFor();
+    await pickers.getByRole('option', { name: /modernize\.server#T0201/ }).click();
+    assert.equal((await lineOf(page, 'pickers needs')).value.length, 3);
+
+    // Agents: chips move with Move earlier and Move later, and the move is announced.
+    await pickers.getByRole('button', { name: 'Move codex earlier' }).click();
+    assert.deepEqual((await lineOf(page, 'pickers agents')).value, ['codex', 'claude-code']);
+    // The shared live region sets its text 100 ms after clearing it, so the check waits for the message.
+    await page.getByText('codex moved to 1 of 2').waitFor({ state: 'attached', timeout: 2000 });
+
+    // Models: one combo box of agent and model pairs; an agent with a model offers no other pair.
+    await models.fill('claude');
+    await page.waitForTimeout(50);
+    assert.equal(await pickers.getByRole('option').count(), 0, label + ': claude-code offers a second model');
+    await models.fill('gpt');
+    await pickers.getByRole('option', { name: /codex gpt-5-codex/ }).waitFor();
+    await models.press('ArrowDown');
+    assert.equal((await lineOf(page, 'pickers models')).value.codex, undefined, label + ': ArrowDown added a model');
+    await models.press('Enter');
+    assert.deepEqual((await lineOf(page, 'pickers models')).value, { 'claude-code': 'claude-opus-4-1', codex: 'gpt-5-codex' });
+
+    // Removing an agent that still has a model flags the models field.
+    await pickers.getByRole('button', { name: 'Remove codex', exact: true }).click();
+    assert.equal((await lineOf(page, 'pickers models')).error, 'codex is not in Agents: add it there or remove its model.');
+    assert.ok(await pickers.getByText('codex is not in Agents: add it there or remove its model.').isVisible(), label + ': models error hidden');
+}
+
 (async () => {
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    base = 'http://127.0.0.1:' + server.address().port;
     const browser = await chromium.launch();
     try {
+        // Opened as a file, the pickers are drawn from the same data, and say that typing needs http.
+        {
+            const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+            const errors = [];
+            page.on('pageerror', e => errors.push(e.message));
+            page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); } });
+            await page.goto(fileUrl('light', 'filled'));
+            const pickers = page.locator('#wf-list-map-pickers');
+            assert.ok(await pickers.getByText('Opened as a file, the pickers are drawn: serve the page over http to type in them.').isVisible());
+            assert.equal(await pickers.locator('.chip-combo__chip').count(), 4);
+            assert.ok(await pickers.getByRole('button', { name: 'Move codex earlier' }).isVisible());
+            await page.screenshot({ path: path.join(shots, 'wireframe-pickers-file-390-light.png'), fullPage: true });
+            assert.deepEqual(errors, []);
+            await page.close();
+            console.log('file 390 light passed');
+        }
+
+        // The settings table: one layout per frame width, from 560 to 1100 px viewports, with text spacing too.
+        {
+            const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+            await page.goto(url('light', 'filled'));
+            for (let width = 560; width <= 1100; width += 20) {
+                await page.setViewportSize({ width, height: 900 });
+                await assertTableLayout(page, 'sweep ' + width);
+            }
+            await page.addStyleTag({ content: '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-block-end: 2em !important; }' });
+            for (let width = 560; width <= 1100; width += 20) {
+                await page.setViewportSize({ width, height: 900 });
+                await assertTableLayout(page, 'sweep spacing ' + width);
+            }
+            // A long help text wraps inside its help row at 1280 px.
+            await page.setViewportSize({ width: 1280, height: 900 });
+            await page.getByRole('button', { name: 'Help for work-agent-max-usage' }).click();
+            await page.locator('#wf-list-map-table-work-agent-max-usage-help > td').evaluate(cell => {
+                cell.textContent = 'Quota usage limits per agent that override work-max-usage. '.repeat(4);
+            });
+            const help = await page.locator('#wf-list-map-table-work-agent-max-usage-help > td').evaluate(cell => getComputedStyle(cell).whiteSpace);
+            assert.equal(help, 'normal', 'help rows keep nowrap');
+            await assertTableLayout(page, 'long help 1280');
+            await page.screenshot({ path: path.join(shots, 'wireframe-table-long-help-1280-light.png'), fullPage: false });
+            await page.close();
+            console.log('table sweep passed');
+        }
+
         for (const width of [1280, 390, 320]) {
             for (const theme of ['light', 'dark']) {
                 const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -86,6 +221,9 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.ok(await form.getByText('No agent limits; work-max-usage applies.').isVisible());
                 assert.deepEqual(await read(page, 'server-project-roots'), { value: [], edited: false });
                 assert.deepEqual(await read(page, 'work-agent-max-usage'), { value: {}, edited: false });
+                await page.locator('#wf-list-map-pickers .chip-combo').first().waitFor();
+                assert.deepEqual(await lineOf(page, 'pickers needs'), { value: [] });
+                assert.deepEqual(await lineOf(page, 'pickers models'), { value: {} });
                 await assertNoOverflow(page, width, label + ' empty');
                 await assertNoOverlap(page, label + ' empty');
                 await page.screenshot({ path: path.join(shots, `wireframe-empty-${width}-${theme}.png`), fullPage: true });
@@ -95,6 +233,10 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 assert.equal(await page.locator('.list-field__add, .map-field > .button, .list-field .icon-button, .map-field .icon-button').count(), 0);
                 assert.equal(await page.locator('.map-field__value:not([readonly])').count(), 0);
                 assert.ok(await page.getByRole('button', { name: 'Save' }).isDisabled());
+                await page.locator('#wf-list-map-pickers .chip-combo').first().waitFor();
+                assert.equal(await page.locator('#wf-list-map-pickers').getByRole('combobox').count(), 0, label + ': read-only pickers keep inputs');
+                assert.equal(await page.locator('#wf-list-map-pickers .chip-combo__chip button').count(), 0, label + ': read-only chips keep buttons');
+                assert.equal(await page.locator('#wf-list-map-pickers .chip-combo__chip').count(), 4);
                 assert.ok(await form.getByText('old-agent is not a configured agent; plan keeps its value.').isVisible());
                 const edges = await page.evaluate(() => {
                     const row = document.querySelector('#wf-list-map-form .list-field__item');
@@ -114,6 +256,14 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 await assertNoOverflow(page, width, label + ' filled');
                 await assertNoOverlap(page, label + ' filled');
                 await assertTextFits(page, label + ' filled', width);
+
+                // Paths and origins offer break chances after / . : and -, so they never break mid-word first.
+                const chances = await page.locator('#wf-list-map-form .list-field__text').first().evaluate(node => [node.querySelectorAll('wbr').length, node.textContent]);
+                assert.ok(chances[0] >= 6, label + ': break chances ' + chances);
+                assert.equal(chances[1], '/srv/example-team/repositories/modernization-reference-software-options/checkouts');
+
+                await checkPickers(page, label);
+                await page.goto(url(theme, 'filled'));
 
                 // Each screen script keeps its names in its own scope.
                 assert.ok(await page.evaluate(() => ['theme', 'start', 'params', 'body', 'fields'].every(name => !(name in window))), label + ': names leak');
@@ -254,6 +404,7 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 // A server error without a matching row shows in the view banner.
                 await page.getByRole('button', { name: 'Server error without a row' }).click();
                 assert.ok(await page.getByRole('alert').filter({ hasText: "Invalid work_agent_max_usage entry for 'copilot': empty quota limit" }).isVisible());
+                assert.ok(await page.locator('#wf-list-map-form-banner').evaluate(node => node === document.activeElement), label + ': banner not focused');
                 await assertNoOverflow(page, width, label + ' banner');
 
                 // Save reports blank new rows and focuses the first; Add disables when every agent has a row.
@@ -296,17 +447,14 @@ const changes = async page => Number((await panel(page)).match(/form change even
                 // Table: the frame stays inside the page; on phones it shows cards, so nothing scrolls inside it.
                 const frame = await page.locator('.wf-list-map-table').boundingBox();
                 assert.ok(frame.x + frame.width <= width + 0.5, label + ': table frame wider than the page');
-                if (width < 600) {
-                    const scroll = await page.locator('.wf-list-map-table').evaluate(node => [node.scrollWidth, node.clientWidth]);
-                    assert.ok(scroll[0] <= scroll[1], label + ': table frame scrolls sideways ' + scroll);
-                    const outside = await page.locator('.wf-list-map-table').evaluate(node => {
-                        const box = node.getBoundingClientRect();
-                        return [...node.querySelectorAll('button, select, input:not([type=hidden])')]
-                            .filter(control => control.getClientRects().length && (control.getBoundingClientRect().right > box.right + 0.5 || control.getBoundingClientRect().left < box.left - 0.5))
-                            .map(control => control.getAttribute('aria-label') || control.textContent);
-                    });
-                    assert.deepEqual(outside, [], label + ': table controls outside the frame');
-                }
+                await assertTableLayout(page, label + ' edited');
+                const outside = await page.locator('.wf-list-map-table').evaluate(node => {
+                    const box = node.getBoundingClientRect();
+                    return [...node.querySelectorAll('button, select, input:not([type=hidden])')]
+                        .filter(control => control.getClientRects().length && (control.getBoundingClientRect().right > box.right + 0.5 || control.getBoundingClientRect().left < box.left - 0.5))
+                        .map(control => control.getAttribute('aria-label') || control.textContent);
+                });
+                assert.deepEqual(outside, [], label + ': table controls outside the frame');
                 await page.getByRole('button', { name: 'Help for work-agent-max-usage' }).click();
                 assert.ok(await page.locator('#wf-list-map-table-work-agent-max-usage-help').isVisible());
 
@@ -318,6 +466,7 @@ const changes = async page => Number((await panel(page)).match(/form change even
     }
     finally {
         await browser.close();
+        server.close();
     }
 })().catch(error => {
     console.error(error);

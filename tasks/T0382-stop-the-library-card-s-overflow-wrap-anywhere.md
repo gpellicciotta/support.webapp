@@ -14,7 +14,18 @@ protocol: standard
 # T0382: Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text
 
 ## Goals
-Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text.
+Keep every word whole in library cards on phones with large text.
+
+## Source
+Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at 390 and 320 px with 200% text, words broke mid-word across the screen (Retry read R/e/t/r/y); the library `.card` rule `overflow-wrap: anywhere` contributes. T0367 and T0369 reviews saw the same at 200% text.
+
+## Requirements
+- Replace `overflow-wrap: anywhere` on `.card` and other library containers with rules that wrap at spaces and only break long unbreakable tokens such as paths and IDs, with a tooltip or truncation where needed.
+- Never let a button label wrap inside a word; let buttons grow or stack instead.
+- Document the rule in the style guide.
+
+## Verification
+- Browser tests at 390 and 320 px with 200% text on the gallery and the shared wireframe page assert no breaks inside words.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0382.
