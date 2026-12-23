@@ -31,3 +31,8 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Implement]**
+  Added --color-text-help to contract and all looks, and styled .field__help without background in --color-text-help.
+  - Size note: 14 files needed for atomic contract, look, gallery, doc, and test parity.
+
