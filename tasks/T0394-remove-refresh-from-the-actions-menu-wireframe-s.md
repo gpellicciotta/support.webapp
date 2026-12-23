@@ -45,3 +45,6 @@ Size estimate: 2 files, 30 lines
   - Before: [before-sessions-actions-menu.png](T0394-remove-refresh-from-the-actions-menu-wireframe-s/before-sessions-actions-menu.png).
   - After: [after-sessions-actions-menu.png](T0394-remove-refresh-from-the-actions-menu-wireframe-s/after-sessions-actions-menu.png).
 
+- [2026-12-23] **[Doc]**
+  Updated CHANGELOG.md under v0.7.0-pre and recorded verification output in validation-proof.md.
+
