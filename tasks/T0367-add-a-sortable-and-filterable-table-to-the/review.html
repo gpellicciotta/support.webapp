@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0367 wireframe review, round 5</title>
+<title>T0367 wireframe review, round 6</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; max-width: 1440px; }
     table { border-collapse: collapse; width: 100%; margin-block: .5rem 1.5rem; }
@@ -24,10 +24,10 @@
 </style>
 </head>
 <body>
-<h1>T0367 · Sortable and filterable table · Wireframe review, round 5</h1>
+<h1>T0367 · Sortable and filterable table · Wireframe review, round 6</h1>
 <p>
-    The <code>#wf-table</code> screen of <code>docs/design/ui-wireframes.html</code> is rebased onto <code>main</code> (<code>aca9e92</code>),
-    passes T0382's escape and word-wrap probes, applies your Q6 decision, and answers round 4 findings Y1–Y10 plus T0369 R5-05.
+    The <code>#wf-table</code> screen of <code>docs/design/ui-wireframes.html</code> is rebased onto <code>main</code> (<code>9097fab</code>),
+    applies the round 5 decisions on Z4 and Y8, and resolves round 5 findings Z1–Z15 across all widths, themes, paging modes, and text modes.
     Decide each row; decisions and notes stay in this browser. Press <kbd>?</kbd> for shortcuts.
 </p>
 <div id="help" hidden>
@@ -36,55 +36,60 @@
 </div>
 <p><span id="progress"></span> · <button type="button" id="export">Export Markdown</button> <button type="button" id="reset">Reset decisions</button></p>
 
-<h2>Your answers to Q1–Q6, as applied</h2>
+<h2>Decisions Q1–Q6, Z4, and Y8, as applied</h2>
 <table id="questions">
-    <thead><tr><th>ID</th><th>Your answer</th><th>How the wireframe applies it</th><th>Decision</th></tr></thead>
+    <thead><tr><th>ID</th><th>Decision</th><th>How the wireframe applies it</th><th>Decision</th></tr></thead>
     <tbody>
-        <tr data-id="Q1"><td>Q1</td><td>One Sort by select with column and direction in words; group per column above six sortable columns.</td><td>Ten options for five columns, switching to one <code>optgroup</code> per column above six. Uses <code>appearance: base-select</code> (T0369 R5-05) so the chosen option wraps at 320 px with 200% text.</td></tr>
-        <tr data-id="Q2"><td>Q2</td><td>Cards below 48rem by default, overridable per table.</td><td><code>data-cards-below="48rem"</code> on <code>.table-view</code>; the screen's "Cards below" control tries 40rem and 64rem.</td></tr>
-        <tr data-id="Q3"><td>Q3</td><td>Header sticky to the page; no 32rem frame.</td><td><code>.wf-table-frame</code> uses <code>overflow: clip</code> and <code>.table__frame</code> stays unclipped, so <code>thead th</code> sticks under <code>--table-sticky-offset</code>.</td></tr>
+        <tr data-id="Q1"><td>Q1</td><td>One Sort by select with column and direction in words; group per column above six sortable columns.</td><td>Ten options for five columns, switching to one <code>optgroup</code> per column above six. Uses <code>appearance: base-select</code> in card mode only so the chosen option wraps at 320 px with 200% text.</td></tr>
+        <tr data-id="Q2"><td>Q2</td><td>Cards below 48rem by default, overridable per table.</td><td><code>data-cards-below="48rem"</code> on <code>.table-view</code>; also switches to cards automatically whenever the table would overflow its frame (e.g. 40rem at 700 px or 1440 px at 200% text).</td></tr>
+        <tr data-id="Q3"><td>Q3</td><td>Header sticky to the page; no 32rem frame.</td><td><code>.wf-table-frame</code> uses <code>overflow: clip</code> and <code>.table__frame</code> stays unclipped, so <code>thead th</code> sticks under <code>--table-sticky-offset</code> with an opaque <code>--color-surface-sunken</code> ground matching <code>thead</code>.</td></tr>
         <tr data-id="Q4"><td>Q4</td><td>The default column toggles two states.</td><td>Started toggles newest first and oldest first with no third state.</td></tr>
         <tr data-id="Q5"><td>Q5</td><td>Dates descending first, like numbers.</td><td>Text starts A to Z; numbers, sizes and dates start descending.</td></tr>
         <tr data-id="Q6"><td>Q6</td><td>Each time is one tab stop; share one pattern across T0367, T0369 and T0370.</td><td><code>&lt;time datetime tabindex="0"&gt;</code> with date/time spans, one open wrapping tooltip at a time, and a 44 px tap target on phones and in cards.</td></tr>
+        <tr data-id="Z4"><td>Z4</td><td>Drop Refresh from the screen's Actions menu (ADR-0003).</td><td>Top-bar Actions menu holds Download CSV only, with no Refresh and no leading separator. Auto-refresh and the error state's Retry cover reloads.</td></tr>
+        <tr data-id="Y8"><td>Y8</td><td>Accept hyphenated identifiers wrapping at hyphens, never mid-word.</td><td>Matches <code>main</code>'s word-break rule and <code>midWordBreaks</code> probe.</td></tr>
     </tbody>
 </table>
 
-<h2>Round 4 findings &amp; T0382 / T0369 R5-05</h2>
+<h2>Round 5 findings (Z1–Z15)</h2>
 <table id="findings">
-    <thead><tr><th>ID</th><th>Severity</th><th>Resolution in round 5</th><th>Evidence</th><th>Decision</th></tr></thead>
+    <thead><tr><th>ID</th><th>Severity</th><th>Resolution in round 6</th><th>Evidence</th><th>Decision</th></tr></thead>
     <tbody>
-        <tr data-id="Y1"><td>Y1</td><td>High</td><td>Rebased onto <code>main</code>'s capped <code>.menu</code> width and copied T0369's <code>place()</code>; row and screen menus stay inside the 320 px viewport at 200% text with zero escaping text.</td><td><a href="review-wireframe-r5/text-200-320-row-menu-light.png">row menu 320 @200%</a>, <a href="review-wireframe-r5/text-200-320-screen-menu-light.png">screen menu 320 @200%</a></td></tr>
-        <tr data-id="Y2"><td>Y2</td><td>Medium</td><td>Dropped <code>white-space: nowrap</code> on <code>.tooltip</code>; uses <code>inline-size: max-content; overflow-wrap: break-word</code> so the UTC tooltip wraps between words and never clips at 320 px with 200% text.</td><td><a href="review-wireframe-r5/text-200-320-tooltip-light.png">tooltip 320 @200%</a></td></tr>
-        <tr data-id="Y3"><td>Y3</td><td>Medium</td><td>Bounded card session links to <code>max-inline-size: 100%</code> and stacked the card ⋯ button below the title below <code>12em</code> (as main's field help toggle does), eliminating overlap and mid-word breaks at 320 px with 200% text + WCAG text spacing.</td><td><a href="review-wireframe-r5/text-200-320-light.png">cards 320 @200%</a>, <a href="review-wireframe-r5/text-200-390-dark.png">cards 390 @200%</a></td></tr>
-        <tr data-id="Y4"><td>Y4</td><td>Medium</td><td>Copied <code>#wf-actions-menu</code>'s <code>place()</code> and <code>attach()</code> verbatim (4 px gap, flip above or scroll with <code>data-scroll</code>, toggle on click, type-ahead over enabled and disabled items, <code>.menu__hint</code> reasons).</td><td><a href="review-wireframe-r5/screen-menu-disabled-320-light.png">disabled hint</a>, <a href="review-wireframe-r5/row-menu-bottom-320-dark.png">flipped menu</a></td></tr>
-        <tr data-id="Y5"><td>Y5</td><td>Medium</td><td>Removed the view-level ⋯ beside Sessions. Placed screen actions (Refresh, separator, Download CSV) in the top bar's ⋯ Actions menu directly before the account menu, matching T0369's style guide.</td><td><a href="review-wireframe-r5/screen-menu-1280-light.png">top bar light</a>, <a href="review-wireframe-r5/screen-menu-1280-dark.png">top bar dark</a></td></tr>
-        <tr data-id="Y6"><td>Y6</td><td>Low</td><td>Copied <code>#wf-actions-menu</code>'s <code>tip()</code> with <code>hideOpenTip</code> so opening a second UTC tooltip closes the first.</td><td><a href="review-wireframe-r5/tooltip-hover-1280-light.png">hover</a>, <a href="review-wireframe-r5/tooltip-focus-390-light.png">focus</a></td></tr>
-        <tr data-id="Y7"><td>Y7</td><td>Low</td><td>Started times are at least 44 by 44 px on phones (<code>max-width: 48rem</code>) and in cards, wrapping only between date and time.</td><td><a href="review-wireframe-r5/default-390-light.png">390 cards</a>, <a href="review-wireframe-r5/default-320-light.png">320 cards</a></td></tr>
-        <tr data-id="Y8"><td>Y8</td><td>Low</td><td>Matches main's <code>midWordBreaks</code> rule (hyphenated identifiers may wrap at hyphens, never mid-word); added <code>modernize.&lt;wbr&gt;server</code> so intro prose never overflows.</td><td>T0382 probes green</td></tr>
-        <tr data-id="Y9"><td>Y9</td><td>Low</td><td>Verbatim T0369 <code>place()</code> lets an open menu travel with its scrolled button instead of clamping it on screen when its button leaves the viewport.</td><td>Playwright spec</td></tr>
-        <tr data-id="Y10"><td>Y10</td><td>Low</td><td>This review page embeds the live round 4 wireframe beside the live round 5 wireframe below, plus the current gallery captures.</td><td>Below</td></tr>
-        <tr data-id="R5-05"><td>R5-05</td><td>Low</td><td>Added T0369's <code>@supports (appearance: base-select)</code> rules on toolbar selects (Status and Sort by) so chosen options wrap in supporting browsers at 320 px with 200% text.</td><td><a href="review-wireframe-r5/text-200-320-light.png">selects 320 @200%</a></td></tr>
-        <tr data-id="T0382"><td>T0382</td><td>High</td><td>All four <code>ui-wireframes.spec.js</code> escape and word-wrap probes pass on <code>#wf-table</code> at 390 and 320 px with 200% text and WCAG 1.4.12 text spacing.</td><td>144 Playwright checks</td></tr>
+        <tr data-id="Z1"><td>Z1</td><td>High</td><td>Added <code>flex-wrap: wrap</code> and <code>min-inline-size: 0</code> to <code>.wf-table-pager-pair</code> (and bounded <code>.pager__text</code> and <code>.pager__buttons</code>). Pairs stay paired at 320 px 100% text and wrap cleanly without clipping at 200% text + WCAG spacing in both client and server paging.</td><td><a href="review-wireframe-r6/pager-client-320-200s-light.png">client pager 320 @200%+s</a>, <a href="review-wireframe-r6/pager-server-320-200s-light.png">server pager 320 @200%+s</a></td></tr>
+        <tr data-id="Z2"><td>Z2</td><td>High</td><td><code>syncLayout()</code> now measures <code>table.scrollWidth &gt; frame.clientWidth</code> (using <code>.table-view--measure</code> so Sort by never loses focus) and switches to cards whenever the table would overflow its frame, in addition to <code>data-cards-below</code>.</td><td><a href="review-wireframe-r6/cards40-700-100-light.png">40rem at 700 px</a>, <a href="review-wireframe-r6/cards40-1440-200s-light.png">40rem at 1440 px @200%+s</a></td></tr>
+        <tr data-id="Z3"><td>Z3</td><td>Medium</td><td>Copied T0369's <code>toast()</code>, <code>download()</code>, and <code>downloadItem()</code> into <code>#wf-table</code> with a <code>.toast-region</code>. Shows <code>Preparing sessions.csv…</code>, page progress in server paging (<code>page N of 3…</code>), <code>Preparing the file…</code> while busy, and <code>Downloaded sessions.csv.</code>.</td><td><a href="review-wireframe-r6/download-toast-1280-light.png">downloaded toast</a>, <a href="review-wireframe-r6/download-server-progress-1280-light.png">server progress toast</a></td></tr>
+        <tr data-id="Z4-fix"><td>Z4</td><td>Medium</td><td>Removed manual Refresh and its separator from the top-bar Actions menu per ADR-0003 and the round 5 decision.</td><td><a href="review-wireframe-r6/screen-menu-1280-light.png">screen menu light</a>, <a href="review-wireframe-r6/screen-menu-1280-dark.png">screen menu dark</a></td></tr>
+        <tr data-id="Z5"><td>Z5</td><td>Medium</td><td>Added <code>min-inline-size: 0; max-inline-size: 100%</code> to <code>.wireframe-controls &gt; label</code> and its selects; zero sideways page scroll at 320 px with 200% text and spacing in all five start states.</td><td><a href="review-wireframe-r6/text-200s-320-title-light.png">controls 320 @200%+s</a></td></tr>
+        <tr data-id="Z6"><td>Z6</td><td>Medium</td><td>Added <code>#wf-table .wireframe-log { overflow-wrap: break-word; }</code> matching <code>e50b2f2</code>; server-paging query URLs wrap inside their box at 320 px with 200% text and spacing.</td><td><a href="review-wireframe-r6/pager-server-320-200s-light.png">server log 320 @200%+s</a></td></tr>
+        <tr data-id="Z7"><td>Z7</td><td>Low</td><td>Rebased onto <code>main</code> (<code>9097fab</code>), resolved the changelog conflict, reran all probes, and updated both this page and <code>validation-proof.md</code>.</td><td><code>git log</code> / proof</td></tr>
+        <tr data-id="Z8"><td>Z8</td><td>Low</td><td>Froze round 5 (<code>7283c7c</code>) into <code>review-wireframe-r5/ui-wireframes-r5.html</code> (CSS unchanged since <code>7283c7c</code>) and recaptured fresh gallery toolbar and table screenshots from current <code>main</code>.</td><td>Below</td></tr>
+        <tr data-id="Z9"><td>Z9</td><td>Low</td><td>Documented in the screen intro that sticky <code>thead th</code> carries <code>thead</code>'s <code>--color-surface-sunken</code> ground opaquely so scrolling rows never bleed through.</td><td><a href="review-wireframe-r6/default-1280-light.png">1280 light</a>, <a href="review-wireframe-r6/default-1280-dark.png">1280 dark</a></td></tr>
+        <tr data-id="Z10"><td>Z10</td><td>Low</td><td>Added explicit <code>white-space: normal</code> on <code>#wf-table .tooltip:not(.tooltip--label)</code> so UTC tooltips do not inherit <code>nowrap</code> from <code>td.table__nowrap</code> in table mode.</td><td><a href="review-wireframe-r6/tooltip-hover-1280-light.png">hover 1280</a>, <a href="review-wireframe-r6/text-200-320-tooltip-light.png">320 @200%</a></td></tr>
+        <tr data-id="Z11"><td>Z11</td><td>Low</td><td>Scoped <code>@supports (appearance: base-select)</code> to <code>.table-view--cards .toolbar select</code> only, so desktop selects remain native like the gallery while card-mode selects wrap.</td><td><a href="review-wireframe-r6/default-1280-light.png">native desktop</a>, <a href="review-wireframe-r6/text-200-320-light.png">wrapping cards</a></td></tr>
+        <tr data-id="Z12"><td>Z12</td><td>Low</td><td>Eased <code>#wf-table</code> inline padding to <code>min(var(--space-4), 3vw)</code> so the view title "Sessions" stays on one whole line even at 320 px with 200% text and WCAG 1.4.12 text spacing.</td><td><a href="review-wireframe-r6/text-200s-320-title-light.png">Sessions 320 @200%+s</a></td></tr>
+        <tr data-id="Z13"><td>Z13</td><td>Low</td><td>Removed native <code>title</code> attributes from icon-only buttons, added <code>.tooltip--label</code> behavior on hover/focus (hiding when menus open), and named <code>attachLabelTooltips</code> in the intro.</td><td><a href="review-wireframe-r6/label-tooltip-1280-light.png">label tooltip</a></td></tr>
+        <tr data-id="Z14"><td>Z14</td><td>Low</td><td>Dropped the filter input placeholder so it never clips at 390 px with 200% text; the visible <code>Filter sessions</code> label names the control cleanly.</td><td><a href="review-wireframe-r6/text-200-390-dark.png">filter 390 @200%</a></td></tr>
+        <tr data-id="Z15"><td>Z15</td><td>Low</td><td>Relabeled the sample app bar to <code>Example app</code> and explained in the intro that the rows are generic example data independent of plan's Sessions screen in <code>#wf-actions-menu</code>.</td><td><a href="review-wireframe-r6/default-1280-light.png">Example app bar</a></td></tr>
     </tbody>
 </table>
 
-<h2>Round 4 vs Round 5, live</h2>
+<h2>Round 5 vs Round 6, live</h2>
 <div class="controls">
     <label>Width <select id="width"><option>1280</option><option>820</option><option>390</option><option value="320">320</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
 </div>
 <div class="compare compare--side">
     <section>
-        <h3>Previous wireframe: live round 4 (<code>a7003b6</code>)</h3>
-        <iframe id="previous" title="Round 4 table wireframe"></iframe>
+        <h3>Previous wireframe: live round 5 (<code>7283c7c</code>)</h3>
+        <iframe id="previous" title="Round 5 table wireframe"></iframe>
     </section>
     <section>
-        <h3>New proposal: live round 5 (rebased on <code>aca9e92</code>)</h3>
-        <iframe id="proposal" title="Round 5 table wireframe"></iframe>
+        <h3>New proposal: live round 6 (rebased on <code>9097fab</code>)</h3>
+        <iframe id="proposal" title="Round 6 table wireframe"></iframe>
     </section>
 </div>
 
-<h2>Current gallery reference (<code>src/demo/visual-style-gallery.html</code>)</h2>
+<h2>Current gallery reference (<code>src/demo/visual-style-gallery.html</code> at <code>9097fab</code>)</h2>
 <div class="compare">
     <section>
         <p id="capture-note"></p>
@@ -94,7 +99,7 @@
 </div>
 <script>
     const worktree = '../../work/T0367-add-a-sortable-and-filterable-table-to-the/';
-    const storageKey = 'T0367-wireframe-review-r5';
+    const storageKey = 'T0367-wireframe-review-r6';
     const choices = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
     const rows = [...document.querySelectorAll('tr[data-id]')];
@@ -164,14 +169,14 @@
     });
 
     document.querySelector('#export').addEventListener('click', () => {
-        const lines = ['# T0367 Wireframe Review, Round 5', ''];
+        const lines = ['# T0367 Wireframe Review, Round 6', ''];
         for (const row of rows) {
             const notes = row.querySelector('textarea').value.trim();
             lines.push(`- ${row.dataset.id}: ${row.querySelector('select').value}.${notes ? ` ${notes}` : ''}`);
         }
         const link = document.createElement('a');
         link.href = URL.createObjectURL(new Blob([`${lines.join('\n')}\n`], { type: 'text/markdown' }));
-        link.download = 'T0367-wireframe-review-r5.md';
+        link.download = 'T0367-wireframe-review-r6.md';
         link.click();
     });
 
@@ -182,11 +187,11 @@
         document.querySelector('#capture-note').textContent = width.value === galleryWidth
             ? ''
             : `The gallery was captured at ${galleryWidth} px; this capture stands in for ${width.value} px.`;
-        document.querySelector('#current-toolbar').src = `review-wireframe-r2/gallery-toolbar-${galleryWidth}-${theme.value}.png`;
-        document.querySelector('#current-table').src = `review-wireframe-r2/gallery-table-${galleryWidth}-${theme.value}.png`;
+        document.querySelector('#current-toolbar').src = `review-wireframe-r6/gallery-toolbar-${galleryWidth}-${theme.value}.png`;
+        document.querySelector('#current-table').src = `review-wireframe-r6/gallery-table-${galleryWidth}-${theme.value}.png`;
         const previous = document.querySelector('#previous');
         previous.width = width.value;
-        previous.src = `review-wireframe-r4/ui-wireframes-r4.html?theme=${theme.value}#wf-table`;
+        previous.src = `review-wireframe-r5/ui-wireframes-r5.html?theme=${theme.value}#wf-table`;
         const frame = document.querySelector('#proposal');
         frame.width = width.value;
         frame.src = `${worktree}docs/design/ui-wireframes.html?theme=${theme.value}#wf-table`;

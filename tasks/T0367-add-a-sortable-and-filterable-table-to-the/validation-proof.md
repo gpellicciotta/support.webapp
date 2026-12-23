@@ -1,5 +1,82 @@
 ## Walkthrough & Validation
 
+### Wireframe Round 6 (2026-12-23)
+The branch was rebased onto `main` (`9097fab`). The `#wf-table` screen applies round 5 decisions Z4 and Y8 and resolves findings Z1–Z15 across all widths, themes, paging modes, and text modes.
+Screenshots: [review-wireframe-r6/](review-wireframe-r6/). Review page: [review.html](review.html) (live round 5 beside live round 6, plus fresh gallery captures at `9097fab`).
+The app, gallery, guide and `table-state.js` stay unchanged until the wireframe is approved.
+
+#### Failing Checks First (Red Phase)
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js --project desktop-light --reporter=line --timeout=5000`
+Exit code: 1, against the rebased round 5 screen (`1e40010b`). All 8 failures are the new/updated Z1–Z15 checks.
+
+```text
+  8 failed
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:52:1 › composes the filters from the toolbar and shows Clear filters only while a filter is active 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:295:1 › places Download CSV in the top-bar Actions menu without Refresh and reports progress in toasts 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:450:1 › shows Started in local time, with the UTC time in a tooltip on hover and focus 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:597:1 › keeps the view title and the intro code names whole 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:645:1 › keeps paged tables, scaffolding controls, and server logs inside the viewport at 320 and 390 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:667:1 › switches to cards whenever the table would overflow its frame, including Cards below 40rem and 1440 px at 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:687:1 › keeps desktop toolbar selects native and enables wrapping selects in card mode 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:698:1 › shows icon-button names in label tooltips instead of native title 
+  32 passed (20.4s)
+```
+
+#### Passing Wireframe, Escape, Lint, and Fast Suite Checks
+Command: `npx vitest run tests/unit/ui-wireframes.test.js && npx playwright test tests/e2e/ui-wireframes.spec.js tests/e2e/ui-wireframes-table.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+[... 230 lines omitted ...]
+[231/232] …n's text only between words at 390 px with 200% text and text spacing
+[232/232] …n's text only between words at 320 px with 200% text and text spacing
+  80 skipped
+  152 passed (53.1s)
+```
+
+Command: `python3 scripts/devops.py versions && python3 scripts/devops.py lint && python3 scripts/devops.py tests`
+Exit code: 0.
+
+```text
+Version file: 0.7.0-pre
+CHANGELOG.md: 0.7.0-pre
+Versions agree.
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 0.64s ==============================
+ Test Files  70 passed (70)
+      Tests  2895 passed (2895)
+```
+
+#### Screenshot, Sweep, and Review Page Pass
+All 26 wireframe views, 8 fresh gallery captures, and 180 sweep renders (5 start states × 3 widths × 3 text modes × 2 themes, plus client/server paging and 40/48/64rem card thresholds across 640–1440 px) passed with zero overflow, escaped text, mid-word breaks, or console errors.
+
+```text
+default-1280-light overflowing 0 escaped 0 broken 0 errors 0
+[... 21 lines omitted ...]
+cards40-700-100-light overflowing 0 escaped 0 broken 0 errors 0
+cards40-1440-200s-light overflowing 0 escaped 0 broken 0 errors 0
+readonly-menu-390-light overflowing 0 escaped 0 broken 0 errors 0
+screen-menu-disabled-320-light overflowing 0 escaped 0 broken 0 errors 0
+SWEEP_TOTAL 180 FAILURES 0
+gallery-1280-light errors 0
+gallery-1280-dark errors 0
+gallery-390-light errors 0
+gallery-390-dark errors 0
+ALL_OK
+```
+
+Review page verification (live round 5 + round 6 iframes, fresh gallery captures, keyboard persistence, all evidence links):
+
+```text
+{"progress":"1 of 23 decided","rows":23,"prevRows":12,"nextRows":12,"prevApp":"plan","nextApp":"Example app","imgWidths":[1136,1136],"missing":[],"errors":[]}
+```
+
 ### Wireframe Round 5 (2026-12-23)
 The branch was rebased onto `main` (`aca9e92`). The `#wf-table` screen answers round 4 findings Y1–Y10, Human Q6, T0369 R5-05, and T0382's escape probes.
 Screenshots: [review-wireframe-r5/](review-wireframe-r5/). Review page: [review.html](review.html) (live round 4 beside live round 5).

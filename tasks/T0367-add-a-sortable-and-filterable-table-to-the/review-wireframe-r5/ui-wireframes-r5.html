@@ -1,0 +1,2618 @@
+<!doctype html>
+<html lang="en">
+<!--
+    UI wireframes of the screens the design system proposes, shown for design approval.
+    The page is static: open it as a file or over http, with classic inline scripts only.
+
+    Adding a screen:
+    - Each screen is one <section id="wf-{{name}}" class="wireframe-screen">, listed in the screen index.
+    - Prefix every id and class the screen adds with its section name, such as #wf-table-filter or .wf-table-row.
+      Design system classes, such as .table or .button, keep their own names.
+    - Put the screen's styles in its <style data-screen="wf-{{name}}"> block, starting each selector with #wf-{{name}}.
+    - Put the screen's script in the one classic <script> at the end of its section.
+      The script runs in its own scope, an arrow function called at once, and declares no top-level name.
+      It reaches its markup only through wireframe.screen('wf-{{name}}'), never through document queries.
+    - Put screen-only controls in a .wireframe-controls bar inside the screen, with prefixed ids.
+    - Show the filled state for a start state the screen does not have.
+    - Mark invented data as examples, and never use real user data.
+
+    Shared helpers on window.wireframe, defined once by the page script:
+    - wireframe.theme: the shown theme, light or dark.
+    - wireframe.start: the chosen start state: filled, empty, loading, error, or readonly.
+    - wireframe.params: a fresh copy of the page's query parameters.
+    - wireframe.onTheme(listener): calls listener(theme) after each theme change.
+    - wireframe.screen(id): returns { root, $, $$, say } for one screen; say(text) sets its status line.
+    - wireframe.element(tag, props, ...children): builds an element; props may hold dataset and attributes.
+-->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../../work/T0367-add-a-sortable-and-filterable-table-to-the/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed and sunken, so it stays apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-header {
+            padding: var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+        }
+        .wireframe-header > h1 { margin: 0; }
+        .wireframe-header > p {
+            margin: var(--space-2) 0 0;
+            color: var(--color-text-muted);
+        }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            margin-block-start: var(--space-3);
+            font-size: var(--text-sm);
+        }
+        .wireframe-controls > label {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .wireframe-controls select {
+            min-block-size: 44px;
+            font: inherit;
+        }
+        .wireframe-index {
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            font-size: var(--text-sm);
+        }
+        .wireframe-index > ol {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2) var(--space-4);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .wireframe-index a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+        }
+        .wireframe-screen {
+            max-inline-size: var(--width-content);
+            margin-inline: auto;
+            padding: var(--space-6) var(--space-4);
+        }
+        .wireframe-screen + .wireframe-screen { border-block-start: var(--border-width) dashed var(--color-border-strong); }
+        .wireframe-screen > h2 { margin-block-start: 0; }
+        .wireframe-placeholder {
+            padding: var(--space-4);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            color: var(--color-text-muted);
+        }
+        .wireframe-log {
+            margin: var(--space-3) 0 0;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        .wireframe-log:empty { display: none; }
+    </style>
+    <style data-screen="wf-table">
+        /*
+         * Screen styles of #wf-table: draft .table-view and .table__sort rules, drawn from modernize.server's
+         * webapp/css/app.css at e1f28122 and the package tokens, inside a sample app frame matching #wf-actions-menu.
+         */
+        #wf-table .wf-table-sprite { display: none; }
+        #wf-table .wireframe-controls {
+            padding: var(--space-2) var(--space-3);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+        }
+        #wf-table .wireframe-controls > label { flex-wrap: wrap; }
+        #wf-table .wireframe-controls select { max-inline-size: 100%; }
+        #wf-table .wf-table-intro { overflow-wrap: break-word; }
+        /* Atomic code names move to the next line whole, and break only when wider than a line. */
+        #wf-table .wf-table-intro code {
+            display: inline-block;
+            max-inline-size: 100%;
+            overflow-wrap: break-word;
+        }
+        /* Sample app frame: top bar holds the screen Actions menu before the account menu, as T0369's guide requires.
+           overflow: clip keeps rounded corners on the bar without breaking position: sticky on table headers. */
+        #wf-table .wf-table-frame {
+            margin-block-start: var(--space-4);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-card);
+            background-color: var(--color-surface);
+            overflow: clip;
+        }
+        #wf-table .wf-table-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-1) var(--space-3);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-table .wf-table-app {
+            margin-inline-end: auto;
+            font-weight: var(--weight-medium);
+        }
+        #wf-table .wf-table-bar-end {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        #wf-table .table-view { padding: var(--space-4) min(var(--space-4), 3vw); }
+        #wf-table .table-view > .view-header { margin: 0 0 var(--space-3); }
+        #wf-table .table-view .view-header__title { overflow-wrap: break-word; }
+        #wf-table .table-view__count {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-block-size: var(--control-height);
+            margin: 0;
+            margin-inline-start: auto;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            font-variant-numeric: tabular-nums;
+        }
+        /* .empty-state and .loading set display, so hidden parts need this rule until those components add their own. */
+        #wf-table .table-view [hidden],
+        #wf-table .table-view__sort { display: none; }
+        /* Where the browser offers a customizable select, toolbar selects (Status and Sort by) wrap their chosen
+           option between words instead of clipping at 320 px with 200% text. Other browsers keep the native select. */
+        @supports (appearance: base-select) {
+            #wf-table .toolbar select,
+            #wf-table .toolbar select::picker(select) { appearance: base-select; }
+            #wf-table .toolbar select { white-space: normal; }
+            #wf-table .toolbar select::picker-icon { display: none; }
+            #wf-table .toolbar select::picker(select) {
+                max-inline-size: calc(100vw - 2 * 4px);
+                margin-block: 4px;
+                padding: var(--space-1);
+                border: var(--border-width) solid var(--color-border);
+                border-radius: var(--radius-card);
+                background-color: var(--color-surface);
+                color: var(--color-text);
+                box-shadow: var(--elevation-1);
+            }
+            #wf-table .toolbar option {
+                min-block-size: var(--target-min);
+                padding: var(--space-1) var(--space-2);
+                border-radius: var(--radius-control);
+                white-space: normal;
+            }
+            #wf-table .toolbar option:hover,
+            #wf-table .toolbar option:focus-visible { background-color: var(--color-surface-hover); }
+        }
+        /* The frame never scrolls in table mode, so the header can stick to the page under --table-sticky-offset. */
+        #wf-table .table-view .table__frame { overflow: visible; }
+        #wf-table .table-view .table tbody tr:last-child > :first-child { border-end-start-radius: var(--radius-card); }
+        #wf-table .table-view .table tbody tr:last-child > :last-child { border-end-end-radius: var(--radius-card); }
+        #wf-table .table thead th {
+            position: sticky;
+            inset-block-start: var(--table-sticky-offset, 0px);
+            z-index: 1;
+            background-color: var(--color-surface-sunken);
+        }
+        #wf-table .table th,
+        #wf-table .table td { overflow-wrap: normal; }
+        #wf-table .table .table__nowrap { white-space: nowrap; }
+        #wf-table .table th:has(> .table__sort) { padding: 0; }
+        #wf-table .table__sort {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            box-sizing: border-box;
+            inline-size: 100%;
+            min-block-size: var(--control-height);
+            margin: 0;
+            padding: var(--space-3) var(--space-4);
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: start;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        #wf-table .table__sort:hover { background-color: var(--color-surface-hover); }
+        #wf-table .table__sort:focus-visible {
+            outline: var(--focus-ring-width) solid transparent;
+            box-shadow: var(--focus-glow-inset);
+        }
+        /* Numeric headers put the indicator before the label, so the label ends where the cell values end. */
+        #wf-table .table__numeric > .table__sort {
+            flex-direction: row-reverse;
+            justify-content: flex-start;
+            text-align: end;
+        }
+        #wf-table .table__sort::after {
+            content: '↕' / '';
+            color: var(--color-text-muted);
+            font-size: var(--text-xs);
+            line-height: 1;
+        }
+        #wf-table th[aria-sort='ascending'] > .table__sort::after {
+            content: '▲' / '';
+            color: var(--color-primary);
+        }
+        #wf-table th[aria-sort='descending'] > .table__sort::after {
+            content: '▼' / '';
+            color: var(--color-primary);
+        }
+        /* Row links and row actions reach 44 px through the cell padding, so rows keep their height. */
+        #wf-table .table th[scope='row'] > a {
+            display: inline-block;
+            padding-block: var(--space-3);
+            margin-block: calc(-1 * var(--space-3));
+        }
+        #wf-table .table td > .icon-button { margin-block: calc(-1 * var(--space-3)); }
+        /* Local times carry their UTC instant in a tooltip, which opens on hover or focus and closes on Escape.
+           Each time is one tab stop. On phones it is a 44 px target and wraps between its date and its time. */
+        #wf-table time[tabindex] {
+            text-decoration: underline dotted;
+            text-underline-offset: 0.2em;
+            border-radius: var(--radius-control);
+        }
+        #wf-table time[tabindex]:focus-visible {
+            outline: var(--focus-ring-width) solid transparent;
+            box-shadow: var(--focus-glow);
+        }
+        /* A time with a date breaks only between its date and its time, each kept whole. */
+        #wf-table time > span > span { white-space: nowrap; }
+        @media (max-width: 48rem) {
+            #wf-table time[tabindex] {
+                display: inline-flex;
+                align-items: center;
+                min-block-size: var(--target-min);
+                min-inline-size: var(--target-min);
+                vertical-align: middle;
+            }
+        }
+        /* A placed tooltip sizes to its text, up to the library's cap, and wraps between words. */
+        #wf-table .tooltip {
+            inline-size: max-content;
+            text-align: start;
+            overflow-wrap: break-word;
+        }
+        #wf-table .wf-table-pager-pair {
+            display: flex;
+            gap: var(--space-2);
+        }
+        /* Cards: below data-cards-below (48rem by default), rows become cards and a Sort by select replaces the headers. */
+        #wf-table .table-view--cards .table-view__sort { display: grid; }
+        #wf-table .table-view--cards .toolbar > .field { flex: 1 1 100%; }
+        #wf-table .table-view--cards .table__frame { container-type: inline-size; }
+        #wf-table .table-view--cards .table,
+        #wf-table .table-view--cards .table tbody { display: block; }
+        #wf-table .table-view--cards .table caption { display: block; }
+        #wf-table .table-view--cards .table thead { display: none; }
+        #wf-table .table-view--cards .table tr {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: var(--space-2) var(--space-3);
+            padding: var(--space-3) min(var(--space-4), 3vw);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-table .table-view--cards .table tbody tr:last-child { border-block-end: 0; }
+        #wf-table .table-view--cards .table th,
+        #wf-table .table-view--cards .table td {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--space-1) var(--space-3);
+            grid-column: 1 / -1;
+            block-size: auto;
+            min-inline-size: 0;
+            padding: 0;
+            border: 0;
+            text-align: end;
+            overflow-wrap: break-word;
+        }
+        #wf-table .table-view--cards .table th[scope='row'] {
+            grid-column: 1;
+            grid-row: 1;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: start;
+        }
+        /* In cards, a value too wide for its line wraps between words instead of leaving the card. */
+        #wf-table .table-view--cards .table .table__nowrap { white-space: normal; }
+        /* The title row is 44 px tall; max-inline-size keeps wrapped session links clear of the ⋯ button. */
+        #wf-table .table-view--cards .table th[scope='row'] > a {
+            display: inline-flex;
+            align-items: center;
+            max-inline-size: 100%;
+            min-inline-size: 0;
+            min-block-size: var(--control-height);
+            margin-block: 0;
+            padding-block: 0;
+            overflow-wrap: break-word;
+        }
+        #wf-table .table-view--cards .table th[scope='row'] > a > span {
+            min-inline-size: 0;
+            overflow-wrap: break-word;
+        }
+        #wf-table .table-view--cards time[tabindex] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            max-inline-size: 100%;
+            min-block-size: var(--target-min);
+            min-inline-size: var(--target-min);
+        }
+        #wf-table .table-view--cards time[tabindex] > span { min-inline-size: 0; }
+        #wf-table .table-view--cards .table td > .icon-button { margin-block: 0; }
+        #wf-table .table-view--cards .table td:last-child {
+            grid-column: 2;
+            grid-row: 1;
+            align-items: center;
+        }
+        #wf-table .table-view--cards .table td[data-label]::before {
+            content: attr(data-label);
+            color: var(--color-text-muted);
+            font-weight: var(--weight-medium);
+            text-align: start;
+        }
+        /* Below 12em (e.g. 320 px at 200% text), stack the card ⋯ button below the title so words stay whole. */
+        @container (width < 12em) {
+            #wf-table .table-view--cards .table th[scope='row'] { grid-column: 1 / -1; }
+            #wf-table .table-view--cards .table td:last-child {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+
+    <style data-screen="wf-list-map">
+        /* Screen styles of #wf-list-map. */
+    </style>
+
+    <style data-screen="wf-actions-menu">
+        /* Screen styles of #wf-actions-menu: a sample plan frame with anchored Actions menus and download states. */
+        #wf-actions-menu .wf-actions-menu-sprite { display: none; }
+        /* Words wrap only between words; a token wider than its line breaks rather than overflow. T0382 makes this the library rule. */
+        #wf-actions-menu .tabs__panel,
+        #wf-actions-menu .tooltip,
+        #wf-actions-menu .wf-actions-menu-log { overflow-wrap: break-word; }
+        /* An identifier or a hyphenated word, such as s-0042 or read-only, stays on one line. */
+        #wf-actions-menu .wf-actions-menu-whole { white-space: nowrap; }
+        #wf-actions-menu .wf-actions-menu-intro { margin-block: 0 var(--space-3); }
+        #wf-actions-menu .wf-actions-menu-controls { margin-block-end: var(--space-4); }
+        #wf-actions-menu .wf-actions-menu-controls > .segmented { flex: 0 1 auto; }
+        #wf-actions-menu .wf-actions-menu-frame {
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-card);
+            background-color: var(--color-surface);
+            overflow: hidden;
+        }
+        /* With large text the bar wraps: the switcher keeps its own line, and the ⋯ and account buttons move under it, at the end. */
+        #wf-actions-menu .wf-actions-menu-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-1) var(--space-3);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-actions-menu .wf-actions-menu-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            min-inline-size: var(--target-min);
+            max-inline-size: 100%;
+            min-block-size: var(--target-min);
+            margin-inline-end: auto;
+            padding-inline: var(--space-2);
+            border: 0;
+            border-radius: var(--radius-control);
+            background: none;
+            color: inherit;
+            font: inherit;
+            font-weight: var(--weight-medium);
+            cursor: pointer;
+        }
+        /* The ⋯ and account buttons wrap as one group, so they stay side by side. */
+        #wf-actions-menu .wf-actions-menu-bar-end { display: flex; align-items: center; gap: var(--space-2); }
+        /* A name longer than the whole bar ends in an ellipsis; its title shows it in full. */
+        #wf-actions-menu .wf-actions-menu-switcher > span {
+            min-inline-size: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        /* The frame stands for a whole app window inside the page's own margin, so its side padding shrinks on narrow screens. */
+        #wf-actions-menu .wf-actions-menu-place { padding: var(--space-4) min(var(--space-4), 3vw); }
+        #wf-actions-menu .wf-actions-menu-place[hidden] { display: none; }
+        #wf-actions-menu .wf-actions-menu-place h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
+        #wf-actions-menu .wf-actions-menu-lede { margin: 0 0 var(--space-3); color: var(--color-text-muted); }
+        #wf-actions-menu .wf-actions-menu-log-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: var(--space-3) var(--space-5);
+            margin-block-end: var(--space-3);
+        }
+        #wf-actions-menu .wf-actions-menu-log-controls > .segmented { flex: 1 1 18rem; max-inline-size: 26rem; }
+        #wf-actions-menu .wf-actions-menu-raw-hint { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+        /* Raw stays focusable for readers, so its reason is heard; it looks disabled and never gets checked. */
+        #wf-actions-menu .segmented__option:has(> input[aria-disabled='true']) { color: var(--color-text-disabled); cursor: not-allowed; }
+        #wf-actions-menu .wf-actions-menu-raw-hint[hidden] { display: none; }
+        #wf-actions-menu .wf-actions-menu-log {
+            margin: 0;
+            list-style: none;
+            padding: var(--space-3);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            white-space: pre-wrap;
+        }
+        #wf-actions-menu .wf-actions-menu-log > li { margin: 0; }
+        #wf-actions-menu .wf-actions-menu-page { margin: var(--space-2) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+        #wf-actions-menu .wf-actions-menu-cards {
+            display: none;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        /* A card's title shares its row with the ⋯ button; the meta line spans the card's full width below them. */
+        #wf-actions-menu .wf-actions-menu-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0 var(--space-2);
+            padding-block: var(--space-2);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-actions-menu .wf-actions-menu-card p { margin: 0; }
+        #wf-actions-menu .wf-actions-menu-card-meta { grid-column: 1 / -1; color: var(--color-text-muted); font-size: var(--text-sm); }
+        /* Row cells center on the row's ⋯ button, which needs no block padding to keep the 44 px target. */
+        #wf-actions-menu .wf-actions-menu-table th,
+        #wf-actions-menu .wf-actions-menu-table td { vertical-align: middle; }
+        #wf-actions-menu .wf-actions-menu-row-actions { inline-size: 1%; padding-block: 0; text-align: end; }
+        #wf-actions-menu .wf-actions-menu-entries { margin: 0; padding: 0; list-style: none; }
+        #wf-actions-menu .wf-actions-menu-entries > li + li { margin-block-start: var(--space-2); }
+        /* The field and its button share a row while the field gets 12rem; otherwise the button moves under the field. */
+        #wf-actions-menu .wf-actions-menu-add-log {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            align-items: end;
+            margin-block-start: var(--space-4);
+        }
+        #wf-actions-menu .wf-actions-menu-add-log > .field { flex: 1 1 12rem; min-inline-size: 0; }
+        #wf-actions-menu .wf-actions-menu-add-log > .button { flex: none; }
+        #wf-actions-menu .wf-actions-menu-entries time { margin-inline-end: var(--space-2); }
+        /* Sortable headers, as in the table screen: the header button sorts, and aria-sort marks the sorted column. */
+        #wf-actions-menu .table th:has(> .wf-actions-menu-sort-button) { padding: 0; }
+        #wf-actions-menu .wf-actions-menu-sort-button {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            box-sizing: border-box;
+            inline-size: 100%;
+            min-block-size: var(--control-height);
+            margin: 0;
+            padding: var(--space-3) var(--space-4);
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: start;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        #wf-actions-menu .wf-actions-menu-sort-button:hover { background-color: var(--color-surface-hover); }
+        #wf-actions-menu .wf-actions-menu-sort-button:focus-visible {
+            outline: var(--focus-ring-width) solid transparent;
+            box-shadow: var(--focus-glow-inset);
+        }
+        #wf-actions-menu .wf-actions-menu-sort-button::after { content: '↕' / ''; color: var(--color-text-muted); font-size: var(--text-xs); }
+        #wf-actions-menu th[aria-sort='ascending'] > .wf-actions-menu-sort-button::after { content: '▲' / ''; color: var(--color-primary); }
+        #wf-actions-menu th[aria-sort='descending'] > .wf-actions-menu-sort-button::after { content: '▼' / ''; color: var(--color-primary); }
+        #wf-actions-menu .wf-actions-menu-sort { display: none; margin-block-end: var(--space-3); max-inline-size: 20rem; }
+        /* Proposed for T0367: where the browser offers a customizable select, the chosen option wraps between words
+           instead of clipping at 320 px with 200% text. Other browsers keep the native select. */
+        @supports (appearance: base-select) {
+            #wf-actions-menu .wf-actions-menu-sort select,
+            #wf-actions-menu .wf-actions-menu-sort select::picker(select) { appearance: base-select; }
+            #wf-actions-menu .wf-actions-menu-sort select { white-space: normal; }
+            #wf-actions-menu .wf-actions-menu-sort select::picker-icon { display: none; }
+            #wf-actions-menu .wf-actions-menu-sort select::picker(select) {
+                max-inline-size: calc(100vw - 2 * 4px);
+                margin-block: 4px;
+                padding: var(--space-1);
+                border: var(--border-width) solid var(--color-border);
+                border-radius: var(--radius-card);
+                background-color: var(--color-surface);
+                color: var(--color-text);
+                box-shadow: var(--elevation-1);
+            }
+            #wf-actions-menu .wf-actions-menu-sort option {
+                min-block-size: var(--target-min);
+                padding: var(--space-1) var(--space-2);
+                border-radius: var(--radius-control);
+                white-space: normal;
+            }
+            #wf-actions-menu .wf-actions-menu-sort option:hover,
+            #wf-actions-menu .wf-actions-menu-sort option:focus-visible { background-color: var(--color-surface-hover); }
+        }
+        /* Local times carry their UTC instant in a tooltip, which opens on hover or focus and closes on Escape.
+           Each time is one tab stop. On phones it is a 44 px target and wraps between its date and its time. */
+        #wf-actions-menu time[tabindex] {
+            text-decoration: underline dotted;
+            text-underline-offset: 0.2em;
+            border-radius: var(--radius-control);
+        }
+        #wf-actions-menu time[tabindex]:focus-visible {
+            outline: var(--focus-ring-width) solid transparent;
+            box-shadow: var(--focus-glow);
+        }
+        /* A time with a date breaks only between its date and its time, each kept whole. */
+        #wf-actions-menu time > span > span { white-space: nowrap; }
+        @media (max-width: 48rem) {
+            #wf-actions-menu time[tabindex] {
+                display: inline-flex;
+                align-items: center;
+                min-block-size: var(--target-min);
+                min-inline-size: var(--target-min);
+                vertical-align: middle;
+            }
+        }
+        /* A placed tooltip sizes to its text, up to the library's cap, and wraps between words. */
+        #wf-actions-menu .tooltip { inline-size: max-content; }
+        /* As in the table screen: below 48rem of the sessions' width they show as cards, with a Sort by select for the headers. */
+        #wf-actions-menu .wf-actions-menu-place[data-place='sessions'] { container-type: inline-size; }
+        @container (width < 48rem) {
+            #wf-actions-menu .wf-actions-menu-table { display: none; }
+            #wf-actions-menu .wf-actions-menu-cards { display: block; }
+            #wf-actions-menu .wf-actions-menu-sort { display: grid; }
+        }
+        #wf-actions-menu .wf-actions-menu-toasts {
+            position: fixed;
+            inset-inline: var(--space-4);
+            inset-block-end: var(--space-4);
+            z-index: var(--layer-popover);
+        }
+        /* A file name moves to the next line whole while it fits a line; when wider, it wraps only between its parts,
+           such as session- | s-0042- | raw.log, each kept whole. */
+        #wf-actions-menu .wf-actions-menu-file { display: inline-block; max-inline-size: 100%; }
+        #wf-actions-menu .wf-actions-menu-file > span { white-space: nowrap; }
+        #wf-actions-menu .wf-actions-menu-file-end { white-space: nowrap; }
+        /* Proposed: while toasts show, the page reserves their height at its end, so nothing stays covered. */
+        #wf-actions-menu { padding-block-end: calc(var(--space-6) + var(--wf-actions-menu-toast-room, 0px)); }
+
+
+        /* Portal place: the library's shell portal sample view, with the proposed action bar at the frame's end. */
+        #wf-actions-menu .wf-actions-menu-views { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-end: var(--space-3); }
+        #wf-actions-menu .wf-actions-menu-views > [aria-current='page'] { border-color: var(--color-primary); }
+        #wf-actions-menu .wf-actions-menu-registered { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+        #wf-actions-menu .wf-actions-menu-registered > li + li { margin-block-start: var(--space-2); }
+        /* An action id moves to the next line whole, and wraps inside itself only when wider than the line. */
+        #wf-actions-menu .wf-actions-menu-registered code { display: inline-block; max-inline-size: 100%; overflow-wrap: break-word; }
+        #wf-actions-menu .wf-actions-menu-frame > .app__action-bar { padding-inline: var(--space-4); }
+        #wf-actions-menu .wf-actions-menu-frame > .app__action-bar[hidden] { display: none; }
+        #wf-actions-menu .wf-actions-menu-footer { margin: 0 auto 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+    </style>
+
+    <style data-screen="wf-steady-refresh">
+        /* Screen styles of #wf-steady-refresh. */
+    </style>
+
+    <style data-screen="wf-chip-combo">
+        /* Screen styles of #wf-chip-combo: the example uses side by side, and drawn popups in the flow. */
+        #wf-chip-combo .wf-chip-combo-uses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+            gap: var(--space-6);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-chip-combo .wf-chip-combo-use > h3 { margin-block: 0 var(--space-1); }
+        #wf-chip-combo .wf-chip-combo-use > p {
+            margin-block: 0 var(--space-3);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        /* The drawing keeps the open popup in the flow under its input; the component opens it in the top layer. */
+        #wf-chip-combo .chip-combo__popup { position: static; }
+        /* The open list sits in the page flow here, so it shows every example option instead of scrolling them away. */
+        #wf-chip-combo .chip-combo__listbox { max-block-size: none; }
+    </style>
+</head>
+<body>
+    <header class="wireframe-header">
+        <h1>UI wireframes</h1>
+        <p>Wireframe · example data only</p>
+        <div class="wireframe-controls" role="group" aria-label="Wireframe controls">
+            <label>Theme
+                <select id="wireframe-theme"><option value="light">light</option><option value="dark">dark</option></select>
+            </label>
+            <label>Start state
+                <select id="wireframe-start">
+                    <option value="filled">filled</option>
+                    <option value="empty">empty</option>
+                    <option value="loading">loading</option>
+                    <option value="error">error</option>
+                    <option value="readonly">read-only</option>
+                </select>
+            </label>
+        </div>
+    </header>
+
+    <nav class="wireframe-index" aria-label="Screens">
+        <ol>
+            <li><a href="#wf-table">Sortable and filterable table</a></li>
+            <li><a href="#wf-list-map">List and map editor fields</a></li>
+            <li><a href="#wf-actions-menu">Anchored Actions menu</a></li>
+            <li><a href="#wf-steady-refresh">View that refreshes in place</a></li>
+            <li><a href="#wf-chip-combo">Chip combo box</a></li>
+        </ol>
+    </nav>
+
+    <script>
+        // Page script: the shared theme and start-state controls, and the helpers every screen script uses.
+        (() => {
+            const root = document.documentElement;
+            const themeControl = document.querySelector('#wireframe-theme');
+            const startControl = document.querySelector('#wireframe-start');
+            const query = new URLSearchParams(location.search);
+            const starts = [...startControl.options].map(option => option.value);
+            const themeListeners = [];
+
+            const asked = query.get('theme');
+            const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            let theme = ['light', 'dark'].includes(asked) ? asked : system;
+            const start = starts.includes(query.get('start')) ? query.get('start') : 'filled';
+
+            root.dataset.theme = theme;
+            root.dataset.wireframeStart = start;
+            themeControl.value = theme;
+            startControl.value = start;
+
+            // A theme change applies in place and stays in the address, so a shared link shows the same theme.
+            themeControl.addEventListener('change', () => {
+                theme = themeControl.value;
+                root.dataset.theme = theme;
+                const url = new URL(location.href);
+                url.searchParams.set('theme', theme);
+                history.replaceState(history.state, '', url);
+                for (const listener of themeListeners) {
+                    listener(theme);
+                }
+            });
+
+            // A start state applies on load, so every screen starts from it; the reload keeps the screen anchor.
+            startControl.addEventListener('change', () => {
+                const url = new URL(location.href);
+                url.searchParams.set('start', startControl.value);
+                location.assign(url);
+            });
+
+            function element(tag, props = {}, ...children) {
+                const node = document.createElement(tag);
+                const { dataset = {}, attributes = {}, ...rest } = props;
+                Object.assign(node, rest);
+                Object.assign(node.dataset, dataset);
+                for (const [name, value] of Object.entries(attributes)) {
+                    node.setAttribute(name, value);
+                }
+                node.append(...children);
+                return node;
+            }
+
+            function screen(id) {
+                const section = document.getElementById(id);
+                if (!section || !section.classList.contains('wireframe-screen')) {
+                    throw new Error(`No wireframe screen #${id}.`);
+                }
+                const log = section.querySelector('.wireframe-log');
+                return Object.freeze({
+                    root: section,
+                    $: selector => section.querySelector(selector),
+                    $$: selector => [...section.querySelectorAll(selector)],
+                    say: text => {
+                        log.textContent = text;
+                    }
+                });
+            }
+
+            window.wireframe = Object.freeze({
+                get theme() {
+                    return theme;
+                },
+                start,
+                get params() {
+                    return new URLSearchParams(location.search);
+                },
+                onTheme: listener => {
+                    themeListeners.push(listener);
+                },
+                screen,
+                element
+            });
+        })();
+    </script>
+
+    <main>
+        <section id="wf-table" class="wireframe-screen" aria-labelledby="wf-table-title">
+            <h2 id="wf-table-title">Sortable and filterable table</h2>
+            <svg class="wf-table-sprite" aria-hidden="true" focusable="false">
+                <symbol id="wf-table-icon-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+            </svg>
+            <div class="wf-table-intro">
+                <p>
+                    Proposed table view: filter toolbar, sortable headers from modernize.<wbr>server <code>webapp/dom.js</code>
+                    and <code>webapp/css/app.css</code> at <code>e1f28122</code>, Actions menus, and cards on narrow screens.
+                    Example data only.
+                </p>
+                <ul>
+                    <li>A header sorts its first direction, then the other, then the table's default. Text starts A to Z; numbers, sizes and dates start descending.</li>
+                    <li>The default column, Started, toggles between its two directions. Missing values (—) stay last. Every sort is announced.</li>
+                    <li>The text filter matches Session, Status and Task; every word must match. Row actions never sort or filter.</li>
+                    <li>Screen actions (Refresh, then Download CSV after a separator) live in the top bar's ⋯ Actions menu before the account menu, as T0369 specifies. Each row keeps its own ⋯ menu, destructive last, even with one action.</li>
+                    <li>Menus copy <code>#wf-actions-menu</code>'s <code>place()</code> and <code>attach()</code> behavior verbatim: 4 px gap, flip above or scroll on the roomier side, toggle on click, type-ahead, and disabled hints. T0369's <code>menu.js</code> replaces this sketch in the app.</li>
+                    <li>Started uses the shared Q6 pattern: local time as one tab stop with a 44 px target on phones, opening one wrapping UTC tooltip at a time.</li>
+                    <li>Cards replace the table below <code>data-cards-below</code>, 48rem by default; <code>appearance: base-select</code> lets the phone Sort by option wrap where supported. The header sticks to the page under <code>--table-sticky-offset</code>.</li>
+                    <li>The hash keeps <code>q</code>, <code>status</code>, <code>sort</code> (<code>-</code> for descending) and the client <code>page</code>. Server pages use <code>table-state</code> bookmark parameters and restart at page 1 on reload, since bookmarks expire.</li>
+                </ul>
+            </div>
+            <div class="wireframe-controls" role="group" aria-label="Table screen controls">
+                <label>Paging
+                    <select id="wf-table-paging">
+                        <option value="all">All rows</option>
+                        <option value="client">Client pages</option>
+                        <option value="server">Server pages</option>
+                    </select>
+                </label>
+                <label>Cards below
+                    <select id="wf-table-cards">
+                        <option value="40rem">40rem</option>
+                        <option value="48rem" selected>48rem (default)</option>
+                        <option value="64rem">64rem</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="wf-table-frame">
+                <header class="wf-table-bar">
+                    <span class="wf-table-app">plan</span>
+                    <div class="wf-table-bar-end">
+                        <button class="icon-button" id="wf-table-screen-actions" type="button" popovertarget="wf-table-actions" aria-haspopup="menu" aria-expanded="false" aria-label="Actions" title="Actions" data-menu-align="end">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-table-icon-more"/></svg>
+                        </button>
+                        <div class="menu" id="wf-table-actions" role="menu" aria-label="Actions" popover></div>
+                        <div class="account-menu">
+                            <button class="account-menu__button" type="button" popovertarget="wf-table-account" aria-haspopup="menu" aria-expanded="false" aria-label="Alex North" title="Alex North" data-menu-align="end"><span class="avatar avatar--sm avatar--initials" aria-hidden="true">AN</span></button>
+                            <div class="menu account-menu__panel" id="wf-table-account" role="menu" aria-label="Account" popover>
+                                <button class="menu__item" type="button" role="menuitem">Settings</button>
+                                <button class="menu__item" type="button" role="menuitem">Help</button>
+                                <div class="menu__separator" role="separator"></div>
+                                <button class="menu__item" type="button" role="menuitem">Sign out</button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="table-view" data-cards-below="48rem">
+                    <header class="view-header"><h3 class="view-header__title">Sessions</h3></header>
+
+                    <div class="toolbar" role="search" aria-label="Filter sessions">
+                        <div class="field">
+                            <label class="field__label" for="wf-table-filter">Filter sessions</label>
+                            <input class="field__control" id="wf-table-filter" type="search" placeholder="Session, status, or task" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="wf-table-status">Status</label>
+                            <select class="field__control" id="wf-table-status">
+                                <option value="">All statuses</option>
+                                <option value="running">Running</option>
+                                <option value="waiting">Waiting</option>
+                                <option value="failed">Failed</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="field table-view__sort">
+                            <label class="field__label" for="wf-table-sort">Sort by</label>
+                            <select class="field__control" id="wf-table-sort"></select>
+                        </div>
+                        <button class="button button--secondary" id="wf-table-clear" type="button" hidden>Clear filters</button>
+                        <p class="table-view__count" id="wf-table-count" role="status"></p>
+                    </div>
+                    <p class="visually-hidden" id="wf-table-sort-status" role="status"></p>
+
+                    <div class="table__frame" id="wf-table-frame">
+                        <table class="table">
+                            <caption class="table__caption" id="wf-table-caption">Example agent sessions</caption>
+                            <thead><tr id="wf-table-head"></tr></thead>
+                            <tbody id="wf-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="empty-state" id="wf-table-no-match" hidden>
+                        <h3 class="empty-state__title">No sessions match</h3>
+                        <p class="empty-state__text" id="wf-table-no-match-text"></p>
+                        <div class="empty-state__actions"><button class="button" id="wf-table-no-match-clear" type="button">Clear filters</button></div>
+                    </div>
+
+                    <div class="empty-state" id="wf-table-no-data" hidden>
+                        <h3 class="empty-state__title">No sessions yet</h3>
+                        <p class="empty-state__text">Sessions appear here once an agent starts work.</p>
+                    </div>
+
+                    <section class="loading" id="wf-table-loading" aria-label="Sessions" hidden>
+                        <p class="loading__status" role="status" aria-live="polite" aria-atomic="true">Loading sessions…</p>
+                        <div class="loading__content" aria-busy="true">
+                            <div class="loading__skeleton" aria-hidden="true">
+                                <div class="loading__placeholder"></div>
+                                <div class="loading__placeholder"></div>
+                                <div class="loading__placeholder"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="empty-state" id="wf-table-error" hidden>
+                        <h3 class="empty-state__title">Sessions did not load</h3>
+                        <p class="empty-state__text">The server did not answer. Your filters are kept.</p>
+                        <div class="empty-state__actions"><button class="button" id="wf-table-retry" type="button">Retry</button></div>
+                    </div>
+
+                    <nav class="pager" id="wf-table-pager" aria-label="Session pages" hidden>
+                        <p class="pager__text" id="wf-table-pager-text" role="status"></p>
+                        <div class="pager__buttons">
+                            <span class="wf-table-pager-pair">
+                                <button class="button button--secondary" type="button" data-page="first">First</button>
+                                <button class="button button--secondary" type="button" data-page="prev">Previous</button>
+                            </span>
+                            <span class="wf-table-pager-pair">
+                                <button class="button button--secondary" type="button" data-page="next">Next</button>
+                                <button class="button button--secondary" type="button" data-page="last">Last</button>
+                            </span>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-table, in its own scope.
+                (() => {
+                    const { root, $, $$, say } = wireframe.screen('wf-table');
+                    const { element } = wireframe;
+                    const GAP = 4;
+                    const pageSize = 5;
+                    const defaultSort = '-started';
+                    const readOnly = wireframe.start === 'readonly';
+                    const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+                    const owners = new WeakMap();
+                    let ids = 0;
+                    const newId = name => `wf-table-${name}-${++ids}`;
+
+                    // Columns declare their sort type; text starts ascending, everything else descending. Actions opts out.
+                    const columns = [
+                        { key: 'session', label: 'Session', type: 'text', filter: true },
+                        { key: 'status', label: 'Status', type: 'text', filter: true, nowrap: true },
+                        { key: 'started', label: 'Started', type: 'date', nowrap: true },
+                        { key: 'size', label: 'Log size', type: 'bytes', numeric: true },
+                        { key: 'task', label: 'Task', type: 'text', filter: true },
+                        { key: 'actions', label: 'Actions', sortable: false }
+                    ];
+                    const sortable = columns.filter(column => column.sortable !== false);
+                    const words = {
+                        text: { ascending: 'A to Z', descending: 'Z to A' },
+                        date: { ascending: 'oldest first', descending: 'newest first' },
+                        bytes: { ascending: 'smallest first', descending: 'largest first' }
+                    };
+                    const badges = { Completed: 'badge--success', Failed: 'badge--danger', Waiting: 'badge--warning', Running: '' };
+
+                    // Example rows, in the order a server returns them: newest first. Times are UTC; Log size keeps raw bytes to sort by.
+                    const data = [
+                        ['iris-comet', 'Running', '2026-12-22T09:05Z', '256 KiB', 262144, 'T0098'],
+                        ['birch-lantern', 'Running', '2026-12-22T08:40Z', null, null, 'T0031'],
+                        ['ember-quartz', 'Waiting', '2026-12-22T07:55Z', '12 KiB', 12288, 'T0102'],
+                        ['granite-owl', 'Failed', '2026-12-21T19:45Z', '2.0 MiB', 2097152, 'T0012'],
+                        ['amber-falcon', 'Completed', '2026-12-21T09:15Z', '1.2 MiB', 1258291, 'T0012'],
+                        ['cobalt-river', 'Failed', '2026-12-20T17:05Z', '980 KiB', 1003520, 'T0007'],
+                        ['kelp-meadow', 'Waiting', '2026-12-20T08:25Z', null, null, 'T0110'],
+                        ['dune-sparrow', 'Completed', '2026-12-19T11:30Z', '3.4 MiB', 3565158, null],
+                        ['fjord-maple', 'Completed', '2026-12-18T15:20Z', '48 KiB', 49152, 'T0045'],
+                        ['harbor-lynx', 'Completed', '2026-12-17T10:10Z', '640 B', 640, null],
+                        ['juniper-wolf', 'Completed', '2026-12-16T13:00Z', '15.8 MiB', 16567500, 'T0003'],
+                        ['lumen-badger', 'Completed', '2026-12-15T16:45Z', '5.1 MiB', 5347737, 'T0020']
+                    ].map(([session, status, started, sizeText, size, task]) => ({ session, status, started, sizeText, size, task }));
+
+                    const view = $('.table-view');
+                    const toolbar = $('.toolbar');
+                    const input = $('#wf-table-filter');
+                    const statusSelect = $('#wf-table-status');
+                    const sortSelect = $('#wf-table-sort');
+                    const clearButton = $('#wf-table-clear');
+                    const count = $('#wf-table-count');
+                    const sortStatus = $('#wf-table-sort-status');
+                    const frame = $('#wf-table-frame');
+                    const body = $('#wf-table-body');
+                    const noMatch = $('#wf-table-no-match');
+                    const pager = $('#wf-table-pager');
+                    const paging = $('#wf-table-paging');
+                    const state = { q: '', status: '', sort: '', page: 1, paging: 'all', request: { action: 'first', bookmark: '' }, mode: wireframe.start };
+
+                    const opposite = direction => (direction === 'ascending' ? 'descending' : 'ascending');
+                    const firstDirection = column => (column.type === 'text' ? 'ascending' : 'descending');
+                    const formatSort = (column, direction) => `${direction === 'descending' ? '-' : ''}${column.key}`;
+                    const describe = (column, direction) => `${column.label}, ${words[column.type][direction]}`;
+                    const sessions = total => `${total} ${total === 1 ? 'session' : 'sessions'}`;
+                    const filtering = () => Boolean(state.q.trim() || state.status);
+
+                    function moreIcon() {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'icon');
+                        svg.setAttribute('aria-hidden', 'true');
+                        svg.setAttribute('focusable', 'false');
+                        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                        use.setAttribute('href', '#wf-table-icon-more');
+                        svg.append(use);
+                        return svg;
+                    }
+
+                    // Menu items: copied from #wf-actions-menu; disabled items stay focusable and are described by their hint.
+                    function item(label, { run, reason, danger = false } = {}) {
+                        const labelId = newId('label');
+                        const node = element('button', {
+                            className: `menu__item${danger ? ' menu__item--danger' : ''}`,
+                            type: 'button',
+                            attributes: { role: 'menuitem', 'aria-labelledby': labelId }
+                        }, element('span', { id: labelId }, label));
+                        if (reason) {
+                            const hintId = newId('hint');
+                            node.append(element('span', { className: 'menu__hint', id: hintId }, reason));
+                            node.setAttribute('aria-disabled', 'true');
+                            node.setAttribute('aria-describedby', hintId);
+                        }
+                        node.run = run;
+                        return node;
+                    }
+                    const separator = () => element('div', { className: 'menu__separator', attributes: { role: 'separator' } });
+
+                    // Placement: copied verbatim from #wf-actions-menu (T0369).
+                    // 4 px under the button, above it when only that side fits, otherwise on the roomier
+                    // side, scrolling; 4 px inside every viewport edge; data-menu-align picks the aligned edge.
+                    function place(menu, button, align = button.dataset.menuAlign ?? 'start') {
+                        Object.assign(menu.style, { position: 'fixed', margin: '0', inset: '0 auto auto 0', maxBlockSize: '' });
+                        delete menu.dataset.scroll;
+                        const box = button.getBoundingClientRect();
+                        const size = menu.getBoundingClientRect();
+                        const roomBelow = innerHeight - box.bottom - 2 * GAP;
+                        const roomAbove = box.top - 2 * GAP;
+                        let top = box.bottom + GAP;
+                        if (size.height > roomBelow) {
+                            if (size.height <= roomAbove) {
+                                top = box.top - GAP - size.height;
+                            }
+                            else {
+                                menu.style.maxBlockSize = `${Math.max(roomAbove, roomBelow)}px`;
+                                menu.dataset.scroll = '';
+                                top = roomAbove > roomBelow ? GAP : box.bottom + GAP;
+                            }
+                        }
+                        const end = align === 'end';
+                        const rtl = getComputedStyle(button).direction === 'rtl';
+                        const start = end === rtl ? box.left : box.right - size.width;
+                        menu.style.top = `${top}px`;
+                        menu.style.left = `${Math.max(GAP, Math.min(start, innerWidth - size.width - GAP))}px`;
+                    }
+
+                    // Menu behavior: copied verbatim from #wf-actions-menu (T0369).
+                    // One owner per trigger, focus on open, arrows, Home, End, type-ahead over every item
+                    // including disabled ones, Tab and Escape close, selection skips disabled.
+                    function attach(button, menu, build) {
+                        if (owners.has(button)) {
+                            return;
+                        }
+                        owners.set(button, menu);
+                        const items = () => [...menu.querySelectorAll('[role^="menuitem"]')];
+                        const reposition = () => place(menu, button);
+                        function open(at) {
+                            if (build) {
+                                menu.replaceChildren(...build());
+                            }
+                            for (const node of items()) {
+                                node.tabIndex = -1;
+                            }
+                            menu.showPopover();
+                            reposition();
+                            button.setAttribute('aria-expanded', 'true');
+                            (at === 'last' ? items().at(-1) : items()[0])?.focus();
+                            addEventListener('scroll', reposition, true);
+                            addEventListener('resize', reposition);
+                        }
+                        function close() {
+                            if (menu.matches(':popover-open')) {
+                                menu.hidePopover();
+                            }
+                        }
+                        button.addEventListener('click', event => {
+                            event.preventDefault();
+                            if (menu.matches(':popover-open')) {
+                                close();
+                            }
+                            else {
+                                open('first');
+                            }
+                        });
+                        button.addEventListener('keydown', event => {
+                            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                open(event.key === 'ArrowUp' ? 'last' : 'first');
+                            }
+                        });
+                        menu.addEventListener('toggle', event => {
+                            if (event.newState === 'closed') {
+                                button.setAttribute('aria-expanded', 'false');
+                                removeEventListener('scroll', reposition, true);
+                                removeEventListener('resize', reposition);
+                            }
+                        });
+                        menu.addEventListener('keydown', event => {
+                            const list = items();
+                            const index = list.indexOf(event.target.closest('[role^="menuitem"]'));
+                            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                list[(index + (event.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].focus();
+                            }
+                            else if (event.key === 'Home' || event.key === 'End') {
+                                event.preventDefault();
+                                (event.key === 'Home' ? list[0] : list.at(-1)).focus();
+                            }
+                            else if (event.key === 'Escape') {
+                                event.preventDefault();
+                                close();
+                                button.focus();
+                            }
+                            else if (event.key === 'Tab') {
+                                close();
+                            }
+                            else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && event.key !== ' ') {
+                                const wanted = event.key.toLowerCase();
+                                for (let step = 1; step <= list.length; step += 1) {
+                                    const next = list[(index + step) % list.length];
+                                    if (next.textContent.trim().toLowerCase().startsWith(wanted)) {
+                                        next.focus();
+                                        break;
+                                    }
+                                }
+                            }
+                        });
+                        menu.addEventListener('click', event => {
+                            const chosen = event.target.closest('[role^="menuitem"]');
+                            if (!chosen || chosen.getAttribute('aria-disabled') === 'true') {
+                                return;
+                            }
+                            close();
+                            button.focus();
+                            chosen.run?.();
+                        });
+                    }
+
+                    function parseSort(value) {
+                        const text = String(value ?? '');
+                        const descending = text.startsWith('-');
+                        const column = sortable.find(item => item.key === (descending ? text.slice(1) : text));
+                        return column ? { column, direction: descending ? 'descending' : 'ascending' } : null;
+                    }
+
+                    // A sort equal to the declared default is stored as no sort, so the hash drops it.
+                    function normalizeSort(value) {
+                        const parsed = parseSort(value);
+                        const text = parsed ? formatSort(parsed.column, parsed.direction) : '';
+                        return text === defaultSort ? '' : text;
+                    }
+
+                    function sortKey(column, row) {
+                        const value = row[column.key];
+                        if (value === null || value === undefined) {
+                            return null;
+                        }
+                        return column.type === 'date' ? Date.parse(value) : value;
+                    }
+
+                    // Missing values sort last in both directions; ties keep the server order.
+                    function compareRows(one, other, column, direction) {
+                        const a = sortKey(column, one.row);
+                        const b = sortKey(column, other.row);
+                        let order = 0;
+                        if (a === null || b === null) {
+                            order = (a === null) - (b === null);
+                        }
+                        else {
+                            const factor = direction === 'descending' ? -1 : 1;
+                            order = (typeof a === 'number' ? a - b : collator.compare(a, b)) * factor;
+                        }
+                        return order || one.index - other.index;
+                    }
+
+                    function actionsCell(row) {
+                        const menuId = `wf-table-menu-${row.session}`;
+                        const trigger = element('button', {
+                            className: 'icon-button',
+                            type: 'button',
+                            dataset: { menuAlign: 'end' },
+                            attributes: {
+                                popovertarget: menuId,
+                                'aria-haspopup': 'menu',
+                                'aria-expanded': 'false',
+                                'aria-label': `Actions for ${row.session}`
+                            }
+                        }, moreIcon());
+                        const menu = element('div', {
+                            className: 'menu',
+                            id: menuId,
+                            attributes: { role: 'menu', 'aria-label': `Actions for ${row.session}`, popover: '' }
+                        });
+                        const cell = element('td', {}, trigger, menu);
+                        const running = row.status === 'Running' || row.status === 'Waiting';
+                        // Read-only rows keep the menu with Open log only, so the layout does not change with permissions.
+                        attach(trigger, menu, () => {
+                            const nodes = [item('Open log', { run: () => say(`Opens the log of ${row.session}.`) })];
+                            if (!readOnly) {
+                                nodes.push(separator(), item(running ? 'Stop session' : 'Delete session', {
+                                    danger: true,
+                                    run: () => say(`Asks to confirm, then ${running ? 'stops' : 'deletes'} ${row.session}.`)
+                                }));
+                            }
+                            return nodes;
+                        });
+                        return cell;
+                    }
+
+                    // Formats an ISO time as YYYY-MM-DD HH:mm, in the reader's zone or in UTC.
+                    function formatTime(iso, timeZone) {
+                        const format = new Intl.DateTimeFormat('en', {
+                            timeZone,
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hourCycle: 'h23'
+                        });
+                        const part = Object.fromEntries(format.formatToParts(new Date(iso)).map(item => [item.type, item.value]));
+                        return `${part.year}-${part.month}-${part.day} ${part.hour}:${part.minute}`;
+                    }
+
+                    // One tooltip shows at a time, as in #wf-actions-menu and attachTooltip:
+                    // follows scroll and resize, wraps inside the viewport, and stays while the pointer is over it.
+                    let hideOpenTip = null;
+                    function tip(trigger, text, id = newId('tip')) {
+                        const tooltip = element('span', {
+                            className: 'tooltip',
+                            id,
+                            textContent: text,
+                            attributes: { role: 'tooltip', popover: 'manual' }
+                        });
+                        trigger.after(tooltip);
+                        trigger.setAttribute('aria-describedby', [trigger.getAttribute('aria-describedby'), tooltip.id].filter(Boolean).join(' '));
+                        let hideTimer = 0;
+                        const reposition = () => place(tooltip, trigger, 'start');
+                        const onKey = event => {
+                            if (event.key === 'Escape') {
+                                hide();
+                            }
+                        };
+                        function show() {
+                            clearTimeout(hideTimer);
+                            if (hideOpenTip && hideOpenTip !== hide) {
+                                hideOpenTip();
+                            }
+                            hideOpenTip = hide;
+                            if (!tooltip.matches(':popover-open')) {
+                                tooltip.showPopover();
+                                reposition();
+                                addEventListener('keydown', onKey);
+                                addEventListener('scroll', reposition, true);
+                                addEventListener('resize', reposition);
+                            }
+                        }
+                        function hide() {
+                            clearTimeout(hideTimer);
+                            if (tooltip.matches(':popover-open')) {
+                                tooltip.hidePopover();
+                            }
+                            removeEventListener('keydown', onKey);
+                            removeEventListener('scroll', reposition, true);
+                            removeEventListener('resize', reposition);
+                            if (hideOpenTip === hide) {
+                                hideOpenTip = null;
+                            }
+                        }
+                        // The tooltip stays while the pointer moves onto it, so its text can be read and selected.
+                        const hideSoon = () => {
+                            clearTimeout(hideTimer);
+                            hideTimer = setTimeout(() => {
+                                if (document.activeElement !== trigger) {
+                                    hide();
+                                }
+                            }, 150);
+                        };
+                        trigger.addEventListener('pointerenter', show);
+                        trigger.addEventListener('pointerleave', hideSoon);
+                        tooltip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+                        tooltip.addEventListener('pointerleave', hideSoon);
+                        trigger.addEventListener('focus', show);
+                        trigger.addEventListener('blur', hide);
+                        return tooltip;
+                    }
+
+                    // Shared Q6 time pattern: local time breaking only between date and time, with a UTC tooltip.
+                    function timeCell(row) {
+                        const parts = formatTime(row.started).split(' ').map(part => element('span', {}, part));
+                        const time = element('time', { dateTime: row.started, tabIndex: 0 },
+                            element('span', {}, ...parts.flatMap((part, index) => (index ? [' ', part] : [part]))));
+                        const cell = element('td', { className: 'table__nowrap', dataset: { label: 'Started' } }, time);
+                        tip(time, `${formatTime(row.started, 'UTC')} UTC`, `wf-table-utc-${row.session}`);
+                        return cell;
+                    }
+
+                    function buildRow(row) {
+                        const link = element('a', { href: '#' }, element('span', {}, row.session));
+                        link.addEventListener('click', event => {
+                            event.preventDefault();
+                            say(`Opens session ${row.session}.`);
+                        });
+                        return element('tr', {},
+                            element('th', { attributes: { scope: 'row' } }, link),
+                            element('td', { className: 'table__nowrap', dataset: { label: 'Status' } },
+                                element('span', { className: `badge ${badges[row.status]}`.trim(), textContent: row.status })),
+                            timeCell(row),
+                            element('td', { className: 'table__numeric', dataset: { label: 'Log size' }, textContent: row.sizeText ?? '—' }),
+                            element('td', { dataset: { label: 'Task' }, textContent: row.task ?? '—' }),
+                            actionsCell(row));
+                    }
+
+                    const entries = data.map((row, index) => ({
+                        row,
+                        index,
+                        tr: buildRow(row),
+                        text: columns.filter(column => column.filter).map(column => row[column.key] ?? '').join(' ').toLowerCase()
+                    }));
+
+                    function nextSort(column) {
+                        const current = parseSort(state.sort || defaultSort);
+                        if (current.column !== column) {
+                            return formatSort(column, firstDirection(column));
+                        }
+                        if (!state.sort || current.direction === firstDirection(column)) {
+                            return formatSort(column, opposite(current.direction));
+                        }
+                        return '';
+                    }
+
+                    function announceSort() {
+                        const parsed = parseSort(state.sort || defaultSort);
+                        sortStatus.textContent = `Sorted by ${describe(parsed.column, parsed.direction)}${state.sort ? '' : ' (default)'}.`;
+                    }
+
+                    const headers = columns.map(column => {
+                        const classes = [column.numeric ? 'table__numeric' : '', column.nowrap ? 'table__nowrap' : ''].filter(Boolean).join(' ');
+                        const th = element('th', { className: classes, attributes: { scope: 'col' } });
+                        if (column.sortable === false) {
+                            th.textContent = column.label;
+                            return th;
+                        }
+                        const button = element('button', { className: 'table__sort', type: 'button', textContent: column.label });
+                        button.addEventListener('click', () => {
+                            state.sort = normalizeSort(nextSort(column));
+                            state.page = 1;
+                            render();
+                            announceSort();
+                        });
+                        th.append(button);
+                        return th;
+                    });
+                    $('#wf-table-head').append(...headers);
+
+                    // One Sort by option per column and direction, in words; above six sortable columns, one group per column.
+                    const defaultParsed = parseSort(defaultSort);
+                    sortSelect.append(element('option', { value: '', textContent: `${describe(defaultParsed.column, defaultParsed.direction)} (default)` }));
+                    for (const column of sortable) {
+                        const host = sortable.length > 6 ? element('optgroup', { label: column.label }) : sortSelect;
+                        for (const direction of [firstDirection(column), opposite(firstDirection(column))]) {
+                            if (formatSort(column, direction) !== defaultSort) {
+                                host.append(element('option', { value: formatSort(column, direction), textContent: describe(column, direction) }));
+                            }
+                        }
+                        if (host !== sortSelect) {
+                            sortSelect.append(host);
+                        }
+                    }
+
+                    function readHash() {
+                        const hash = location.hash;
+                        if (!hash.startsWith('#wf-table?')) {
+                            return false;
+                        }
+                        const params = new URLSearchParams(hash.slice(hash.indexOf('?') + 1));
+                        state.q = params.get('q') ?? '';
+                        const status = params.get('status') ?? '';
+                        state.status = [...statusSelect.options].some(option => option.value === status) ? status : '';
+                        state.sort = normalizeSort(params.get('sort'));
+                        state.page = Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1);
+                        return true;
+                    }
+
+                    // Keeps the state in the hash query with replaceState, as table-state does: no history entry, no hashchange.
+                    function writeHash(page) {
+                        const params = new URLSearchParams();
+                        for (const [key, value] of [['q', state.q], ['status', state.status], ['sort', state.sort]]) {
+                            if (value) {
+                                params.set(key, value);
+                            }
+                        }
+                        if (page > 1) {
+                            params.set('page', String(page));
+                        }
+                        const query = params.toString();
+                        const url = new URL(location.href);
+                        url.hash = query ? `wf-table?${query}` : 'wf-table';
+                        history.replaceState(history.state, '', url);
+                    }
+
+                    function matches(entry) {
+                        const terms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                        return terms.every(term => entry.text.includes(term))
+                            && (!state.status || entry.row.status.toLowerCase() === state.status);
+                    }
+
+                    function found() {
+                        const effective = parseSort(state.sort || defaultSort);
+                        return entries.filter(matches).sort((one, other) => compareRows(one, other, effective.column, effective.direction));
+                    }
+
+                    function render({ write = true } = {}) {
+                        const effective = parseSort(state.sort || defaultSort);
+                        const rows = found();
+                        const total = entries.length;
+                        const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+                        state.page = Math.min(state.page, pages);
+                        const shown = state.paging === 'all' ? rows : rows.slice((state.page - 1) * pageSize, state.page * pageSize);
+                        body.replaceChildren(...shown.map(entry => entry.tr));
+
+                        for (const [index, th] of headers.entries()) {
+                            if (columns[index] === effective.column) {
+                                th.setAttribute('aria-sort', effective.direction);
+                            }
+                            else {
+                                th.removeAttribute('aria-sort');
+                            }
+                        }
+                        sortSelect.value = state.sort;
+
+                        frame.hidden = rows.length === 0;
+                        noMatch.hidden = rows.length > 0;
+                        const parts = [];
+                        if (state.q.trim()) {
+                            parts.push(`“${state.q.trim()}”`);
+                        }
+                        if (state.status) {
+                            parts.push(`status ${statusSelect.selectedOptions[0].textContent}`);
+                        }
+                        $('#wf-table-no-match-text').textContent = `No session matches ${parts.join(' with ')}.`;
+                        // The empty state brings its own Clear filters, so the toolbar shows one only beside rows.
+                        clearButton.hidden = !filtering() || rows.length === 0;
+                        count.hidden = state.paging !== 'all';
+                        count.textContent = rows.length === total ? sessions(total) : `${rows.length} of ${sessions(total)}`;
+
+                        pager.hidden = state.paging === 'all' || rows.length === 0;
+                        if (state.paging === 'client') {
+                            const from = (state.page - 1) * pageSize + 1;
+                            const filtered = rows.length < total ? ` (filtered from ${total})` : '';
+                            $('#wf-table-pager-text').textContent =
+                                `Page ${state.page} of ${pages} · ${from}–${from + shown.length - 1} of ${sessions(rows.length)}${filtered}`;
+                        }
+                        else if (state.paging === 'server') {
+                            $('#wf-table-pager-text').textContent = `Page ${state.page} · ${sessions(shown.length)} shown`;
+                            // Bookmark paging as table-state's pageParams builds it; any change other than paging starts over.
+                            const { action, bookmark } = state.request;
+                            state.request = { action: 'first', bookmark: '' };
+                            const request = new URLSearchParams({ page: action, 'page-size': String(pageSize) });
+                            if (bookmark) {
+                                request.set('page-bookmark', bookmark);
+                            }
+                            for (const [key, value] of [['q', state.q.trim()], ['status', state.status], ['sort', state.sort]]) {
+                                if (value) {
+                                    request.set(key, value);
+                                }
+                            }
+                            say(`Server paging: requested GET /api/sessions?${request}, which sorts and filters every row.`);
+                        }
+                        for (const button of $$('[data-page]')) {
+                            const back = ['first', 'prev'].includes(button.dataset.page);
+                            button.disabled = back ? state.page === 1 : state.page === pages;
+                        }
+                        if (write) {
+                            writeHash(state.paging === 'client' ? state.page : 1);
+                        }
+                    }
+
+                    function csvCell(value) {
+                        const text = String(value ?? '');
+                        return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+                    }
+
+                    // Download CSV writes every filtered row in the shown order, across pages.
+                    function downloadCsv() {
+                        const rows = found();
+                        const lines = [['Session', 'Status', 'Started', 'Log size (bytes)', 'Task'],
+                            ...rows.map(({ row }) => [row.session, row.status, row.started, row.size, row.task])];
+                        const blob = new Blob([`${lines.map(cells => cells.map(csvCell).join(',')).join('\r\n')}\r\n`], { type: 'text/csv' });
+                        const url = URL.createObjectURL(blob);
+                        element('a', { href: url, download: 'sessions.csv' }).click();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        say(`Downloaded sessions.csv: ${sessions(rows.length)} in the shown order.`);
+                    }
+
+                    // Screen Actions menu in the top bar: Refresh, then Download CSV after a separator.
+                    function retryLoad() {
+                        state.mode = 'filled';
+                        $('#wf-table-error').hidden = true;
+                        toolbar.hidden = false;
+                        render({ write: false });
+                    }
+                    function downloadReason() {
+                        if (state.mode === 'empty') {
+                            return 'No sessions to download';
+                        }
+                        if (state.mode === 'loading') {
+                            return 'Sessions are loading';
+                        }
+                        if (state.mode === 'error') {
+                            return 'Sessions did not load';
+                        }
+                        return found().length === 0 ? 'No matching sessions' : '';
+                    }
+                    attach($('#wf-table-screen-actions'), $('#wf-table-actions'), () => [
+                        item('Refresh', { run: () => (state.mode === 'error' ? retryLoad() : say('Reloads the sessions in place.')) }),
+                        separator(),
+                        item('Download CSV', { reason: downloadReason(), run: downloadCsv })
+                    ]);
+                    attach($('[popovertarget="wf-table-account"]'), $('#wf-table-account'));
+
+                    // Cards below data-cards-below, measured on the table view, so each table can set its own width.
+                    function syncLayout() {
+                        const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+                        const limit = Number.parseFloat(view.dataset.cardsBelow || '48') * rem;
+                        view.classList.toggle('table-view--cards', view.clientWidth < limit);
+                    }
+                    new ResizeObserver(syncLayout).observe(view);
+                    syncLayout();
+                    $('#wf-table-cards').addEventListener('change', event => {
+                        view.dataset.cardsBelow = event.target.value;
+                        syncLayout();
+                    });
+
+                    input.addEventListener('input', () => {
+                        state.q = input.value;
+                        state.page = 1;
+                        render();
+                    });
+                    statusSelect.addEventListener('change', () => {
+                        state.status = statusSelect.value;
+                        state.page = 1;
+                        render();
+                    });
+                    function clearFilters() {
+                        input.value = '';
+                        statusSelect.value = '';
+                        state.q = '';
+                        state.status = '';
+                        state.page = 1;
+                        render();
+                        input.focus();
+                    }
+                    clearButton.addEventListener('click', clearFilters);
+                    $('#wf-table-no-match-clear').addEventListener('click', clearFilters);
+                    sortSelect.addEventListener('change', () => {
+                        state.sort = normalizeSort(sortSelect.value);
+                        state.page = 1;
+                        render();
+                        announceSort();
+                    });
+                    paging.addEventListener('change', () => {
+                        state.paging = paging.value;
+                        state.page = 1;
+                        say('');
+                        render();
+                    });
+                    pager.addEventListener('click', event => {
+                        const action = event.target.closest('[data-page]')?.dataset.page;
+                        const pages = Math.max(1, Math.ceil(found().length / pageSize));
+                        const next = { first: 1, prev: state.page - 1, next: state.page + 1, last: pages }[action];
+                        if (next) {
+                            if (state.paging === 'server') {
+                                // The page's end bookmark leads to the next page, its start bookmark to the previous one.
+                                const shown = found().slice((state.page - 1) * pageSize, state.page * pageSize);
+                                const bookmark = { next: shown.at(-1)?.row.session, prev: shown[0]?.row.session }[action] ?? '';
+                                state.request = { action, bookmark };
+                            }
+                            state.page = next;
+                            render();
+                        }
+                    });
+
+                    const fromHash = readHash();
+                    input.value = state.q;
+                    statusSelect.value = state.status;
+                    if (fromHash) {
+                        // The hash names no element while it holds a query, so the screen scrolls itself into view.
+                        addEventListener('DOMContentLoaded', () => root.scrollIntoView());
+                    }
+                    if (wireframe.start === 'empty') {
+                        toolbar.hidden = true;
+                        frame.hidden = true;
+                        $('#wf-table-no-data').hidden = false;
+                        return;
+                    }
+                    if (wireframe.start === 'loading' || wireframe.start === 'error') {
+                        toolbar.hidden = true;
+                        frame.hidden = true;
+                        $(wireframe.start === 'loading' ? '#wf-table-loading' : '#wf-table-error').hidden = false;
+                        $('#wf-table-retry').addEventListener('click', retryLoad);
+                        return;
+                    }
+                    // The first render leaves the address alone, so another screen's anchor survives the load.
+                    render({ write: false });
+                })();
+            </script>
+        </section>
+
+        <section id="wf-list-map" class="wireframe-screen" aria-labelledby="wf-list-map-title">
+            <h2 id="wf-list-map-title">List and map editor fields</h2>
+            <p class="wireframe-placeholder">Screen to come: list and per-key settings editor fields.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-list-map, in its own scope.
+                (() => {
+                    wireframe.screen('wf-list-map');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-actions-menu" class="wireframe-screen" aria-labelledby="wf-actions-menu-title">
+            <h2 id="wf-actions-menu-title">Anchored Actions menu</h2>
+            <svg class="wf-actions-menu-sprite" aria-hidden="true" focusable="false">
+                <symbol id="wf-actions-menu-icon-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+                <symbol id="wf-actions-menu-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+                <symbol id="wf-actions-menu-icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+            </svg>
+            <p class="wf-actions-menu-intro">Plan's web UI after plan#T0934, with its Sessions page, a session's log page, and a task's Execution Log tab.
+                The Portal place draws the library's shell portal sample view with the proposed screen action bar.
+                Every action stays in its Actions menu; a bar button only repeats one with a stated reason.
+                Every Actions menu opens 4 px under its ⋯ button, end edges aligned; the project switcher aligns start edges.
+                Promoted from the modernize.<wbr>server Actions menu, commit <code>4bf44532</code>.</p>
+            <div class="wireframe-controls wf-actions-menu-controls" role="group" aria-label="Actions menu wireframe controls">
+                <fieldset class="segmented">
+                    <legend class="segmented__legend">Place</legend>
+                    <div class="segmented__options">
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-place" value="sessions" checked>Sessions</label>
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-place" value="log">Log page</label>
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-place" value="task">Task log tab</label>
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-place" value="portal">Portal</label>
+                    </div>
+                </fieldset>
+                <fieldset class="segmented">
+                    <legend class="segmented__legend">Realm</legend>
+                    <div class="segmented__options">
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-realm" value="operator" checked>Operator</label>
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-realm" value="reader">Reader</label>
+                    </div>
+                </fieldset>
+                <fieldset class="segmented">
+                    <legend class="segmented__legend">Downloads</legend>
+                    <div class="segmented__options">
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-outcome" value="fast" checked>Fast</label>
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-outcome" value="slow">Slow</label>
+                        <label class="segmented__option"><input type="radio" name="wf-actions-menu-outcome" value="fail">Fail</label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="wf-actions-menu-frame">
+                <header class="wf-actions-menu-bar">
+                    <button class="wf-actions-menu-switcher" type="button" popovertarget="wf-actions-menu-projects" aria-haspopup="menu" aria-expanded="false" data-menu-align="start" title="Project: plan">
+                        <span class="wf-actions-menu-project">plan</span>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-actions-menu-icon-chevron-down"/></svg>
+                    </button>
+                    <div class="menu" id="wf-actions-menu-projects" role="menu" aria-label="Projects" popover>
+                        <button class="menu__item" type="button" role="menuitemradio" aria-checked="true"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-actions-menu-icon-check"/></svg>plan</button>
+                        <button class="menu__item" type="button" role="menuitemradio" aria-checked="false"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-actions-menu-icon-check"/></svg><span>support.<wbr>webapp</span></button>
+                        <button class="menu__item" type="button" role="menuitemradio" aria-checked="false"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-actions-menu-icon-check"/></svg><span>modernize.<wbr>server</span></button>
+                    </div>
+                    <div class="wf-actions-menu-bar-end">
+                        <button class="icon-button" type="button" popovertarget="wf-actions-menu-actions" aria-haspopup="menu" aria-expanded="false" aria-label="Actions" title="Actions" data-menu-align="end">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-actions-menu-icon-more"/></svg>
+                        </button>
+                        <div class="menu" id="wf-actions-menu-actions" role="menu" aria-label="Actions" popover></div>
+                        <div class="account-menu">
+                            <button class="account-menu__button" type="button" popovertarget="wf-actions-menu-account" aria-haspopup="menu" aria-expanded="false" aria-label="Alex North" title="Alex North" data-menu-align="end"><span class="avatar avatar--sm avatar--initials" aria-hidden="true">AN</span></button>
+                            <div class="menu account-menu__panel" id="wf-actions-menu-account" role="menu" aria-label="Account" popover>
+                                <button class="menu__item" type="button" role="menuitem">Settings</button>
+                                <button class="menu__item" type="button" role="menuitem">Help</button>
+                                <div class="menu__separator" role="separator"></div>
+                                <button class="menu__item" type="button" role="menuitem">Sign out</button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="wf-actions-menu-place" data-place="sessions">
+                    <h3>Sessions</h3>
+                    <p class="wf-actions-menu-lede">Agent sessions of this project, newest first. Times are local; hover or focus one for UTC. Example data.</p>
+                    <div class="field wf-actions-menu-sort">
+                        <label class="field__label" for="wf-actions-menu-sort-by">Sort by</label>
+                        <select class="field__control" id="wf-actions-menu-sort-by"></select>
+                    </div>
+                    <p class="visually-hidden wf-actions-menu-sort-status" role="status"></p>
+                    <div class="table__frame wf-actions-menu-table">
+                        <table class="table">
+                            <thead><tr class="wf-actions-menu-head"></tr></thead>
+                            <tbody class="wf-actions-menu-rows"></tbody>
+                        </table>
+                    </div>
+                    <ul class="wf-actions-menu-cards" aria-label="Sessions"></ul>
+                </div>
+
+                <div class="wf-actions-menu-place" data-place="log" hidden>
+                    <h3>Session <span class="wf-actions-menu-whole">s-0042</span> log</h3>
+                    <p class="wf-actions-menu-lede wf-actions-menu-log-lede">The agent session of task T0123. Example data.</p>
+                    <div class="wf-actions-menu-log-controls">
+                        <fieldset class="segmented" aria-describedby="wf-actions-menu-raw-hint">
+                            <legend class="segmented__legend">Mode</legend>
+                            <div class="segmented__options">
+                                <label class="segmented__option"><input type="radio" name="wf-actions-menu-mode" value="formatted" checked data-tip="Readable lines without color codes">Formatted</label>
+                                <label class="segmented__option"><input type="radio" name="wf-actions-menu-mode" value="conversation" data-tip="The agent's messages and notes per turn">Conversation</label>
+                                <label class="segmented__option"><input type="radio" name="wf-actions-menu-mode" value="raw" class="wf-actions-menu-raw" data-tip="The lines exactly as received">Raw</label>
+                            </div>
+                            <p class="wf-actions-menu-raw-hint" id="wf-actions-menu-raw-hint" hidden>Raw: operators and humans only.</p>
+                        </fieldset>
+                        <label class="switch"><input class="switch__control wf-actions-menu-live" type="checkbox" role="switch" data-tip="Stream new lines and stay at the end"><span class="switch__label">Live</span></label>
+                    </div>
+                    <ol class="wf-actions-menu-log" aria-label="Log lines"></ol>
+                    <p class="wf-actions-menu-page">Page 7 of 7 · 680 entries</p>
+                </div>
+
+                <div class="wf-actions-menu-place" data-place="task" hidden>
+                    <h3>T0123 · Anchor every Actions menu</h3>
+                    <p class="wf-actions-menu-lede">Active · owner @claude. Example data.</p>
+                    <div class="tabs">
+                        <div class="tabs__list" role="tablist" aria-label="Task">
+                            <button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Overview &amp; Steps</button>
+                            <button type="button" class="tabs__tab" role="tab" id="wf-actions-menu-tab-log" aria-controls="wf-actions-menu-tab-log-panel" aria-selected="true" tabindex="0">Execution Log</button>
+                            <button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Agent Logs</button>
+                            <button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Diff</button>
+                            <button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Reviews</button>
+                        </div>
+                        <div class="tabs__panel" role="tabpanel" id="wf-actions-menu-tab-log-panel" aria-labelledby="wf-actions-menu-tab-log" tabindex="0">
+                            <ol class="wf-actions-menu-entries"></ol>
+                            <form class="wf-actions-menu-add-log" novalidate>
+                                <div class="field">
+                                    <label class="field__label" for="wf-actions-menu-log-text">Log entry</label>
+                                    <input class="field__control" id="wf-actions-menu-log-text" autocomplete="off" aria-describedby="wf-actions-menu-log-hint">
+                                    <p class="field__hint" id="wf-actions-menu-log-hint" hidden><span class="wf-actions-menu-whole">Read-only</span> access: you cannot add log entries.</p>
+                                </div>
+                                <button class="button button--secondary" type="submit">Add log</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wf-actions-menu-place" data-place="portal" hidden>
+                    <h3 class="wf-actions-menu-view-title">Sample</h3>
+                    <p class="wf-actions-menu-lede">The library's shell portal demo, a routed view host. Example data.</p>
+                    <div class="wf-actions-menu-views" role="group" aria-label="Sample views">
+                        <button class="button button--secondary" type="button" data-view="sample" aria-current="page">Sample</button>
+                        <button class="button button--secondary" type="button" data-view="notes">Notes</button>
+                    </div>
+                    <p class="wf-actions-menu-view-text">Sample data loaded on attempt 2.</p>
+                    <p class="wf-actions-menu-lede">Registered screen actions and where each lands:</p>
+                    <ul class="wf-actions-menu-registered"></ul>
+                </div>
+
+                <div class="app__action-bar" data-screen-action-bar hidden>
+                    <p class="wf-actions-menu-footer">Placeholder footer of a sample portal.</p>
+                </div>
+            </div>
+            <div class="toast-region wf-actions-menu-toasts" role="region" aria-label="Notifications"></div>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-actions-menu, in its own scope.
+                (() => {
+                    const { root, $, $$, say } = wireframe.screen('wf-actions-menu');
+                    const el = wireframe.element;
+                    const GAP = 4;
+                    let ids = 0;
+                    const newId = name => `wf-actions-menu-${name}-${++ids}`;
+                    const choice = name => $(`input[name="wf-actions-menu-${name}"]:checked`).value;
+                    const owners = new WeakMap();
+
+                    // Example data, times in UTC as the server sends them: twelve sessions, newest first, half an hour apart,
+                    // a raw log with color codes, and the task's Execution Log entries.
+                    const SESSIONS = Array.from({ length: 12 }, (_, i) => ({
+                        id: `s-${String(42 - i).padStart(4, '0')}`,
+                        task: `T0${123 - (i % 4)}`,
+                        status: i === 0 ? 'active' : 'finished',
+                        started: new Date(Date.UTC(2026, 11, 22, 10, 30) - i * 30 * 60000).toISOString()
+                    }));
+                    const LINES = Array.from({ length: 18 }, (_, i) => ({
+                        time: new Date(Date.UTC(2026, 11, 22, 10, 30, i * 20)).toISOString(),
+                        level: i % 7 === 3 ? 'WARN' : 'INFO',
+                        text: `step ${i + 1} of 18 finished`
+                    }));
+                    const RAW = LINES.map(line => `${line.time} \u001b[${line.level === 'WARN' ? 33 : 32}m${line.level}\u001b[0m ${line.text}`).join('\n') + '\n';
+                    const CONVERSATION = ['agent: I will anchor the menu under its button.', 'note: placement checked at 320 px.', 'agent: Both downloads now sit in the Actions menu.'];
+                    const ENTRIES = [
+                        { time: '2026-12-22T10:32:00Z', tag: 'Implement', text: 'Anchored the Actions menu.' },
+                        { time: '2026-12-22T10:40:00Z', tag: 'Verify', text: 'Placement passed at 1280, 390 and 320 px.' }
+                    ];
+
+                    // Times: the reader's local time, with the UTC instant in a design system tooltip on hover or focus.
+                    function formatTime(iso, timeZone, withDate = false) {
+                        const options = { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+                        if (withDate) {
+                            Object.assign(options, { year: 'numeric', month: '2-digit', day: '2-digit' });
+                        }
+                        const part = Object.fromEntries(new Intl.DateTimeFormat('en', options).formatToParts(new Date(iso)).map(item => [item.type, item.value]));
+                        return withDate ? `${part.year}-${part.month}-${part.day} ${part.hour}:${part.minute}` : `${part.hour}:${part.minute}`;
+                    }
+                    const FORMATTED = LINES.map(line => `${formatTime(line.time)}  ${line.level} ${line.text}`).join('\n') + '\n';
+                    // One tooltip shows at a time, so a hovered control's tip closes when another control takes focus.
+                    // As the library's attachTooltip: it follows scroll and resize, and stays while the pointer is over it.
+                    let hideOpenTip = null;
+                    function tip(trigger, text) {
+                        const tooltip = el('span', { className: 'tooltip', id: newId('tip'), attributes: { role: 'tooltip', popover: 'manual' } }, text);
+                        // The tooltip sits after the trigger's label, so it never joins the label's accessible name.
+                        const hover = trigger.closest('label') ?? trigger;
+                        hover.after(tooltip);
+                        trigger.setAttribute('aria-describedby', [trigger.getAttribute('aria-describedby'), tooltip.id].filter(Boolean).join(' '));
+                        let hideTimer = 0;
+                        const reposition = () => place(tooltip, hover, 'start');
+                        const onKey = event => {
+                            if (event.key === 'Escape') {
+                                hide();
+                            }
+                        };
+                        function show() {
+                            clearTimeout(hideTimer);
+                            if (hideOpenTip && hideOpenTip !== hide) {
+                                hideOpenTip();
+                            }
+                            hideOpenTip = hide;
+                            if (!tooltip.matches(':popover-open')) {
+                                tooltip.showPopover();
+                                reposition();
+                                addEventListener('keydown', onKey);
+                                addEventListener('scroll', reposition, true);
+                                addEventListener('resize', reposition);
+                            }
+                        }
+                        function hide() {
+                            clearTimeout(hideTimer);
+                            if (tooltip.matches(':popover-open')) {
+                                tooltip.hidePopover();
+                            }
+                            removeEventListener('keydown', onKey);
+                            removeEventListener('scroll', reposition, true);
+                            removeEventListener('resize', reposition);
+                            if (hideOpenTip === hide) {
+                                hideOpenTip = null;
+                            }
+                        }
+                        // Leaving the trigger waits a moment, so the pointer can move onto the tooltip to read it.
+                        const hideSoon = () => {
+                            clearTimeout(hideTimer);
+                            hideTimer = setTimeout(() => {
+                                if (document.activeElement !== trigger) {
+                                    hide();
+                                }
+                            }, 150);
+                        };
+                        hover.addEventListener('pointerenter', show);
+                        hover.addEventListener('pointerleave', hideSoon);
+                        tooltip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+                        tooltip.addEventListener('pointerleave', hideSoon);
+                        trigger.addEventListener('focus', show);
+                        trigger.addEventListener('blur', hide);
+                        return tooltip;
+                    }
+                    function timeNode(iso, withDate = false) {
+                        const parts = formatTime(iso, undefined, withDate).split(' ').map(part => el('span', {}, part));
+                        const node = el('time', { dateTime: iso, tabIndex: 0 }, el('span', {}, ...parts.flatMap((part, index) => (index ? [' ', part] : [part]))));
+                        queueMicrotask(() => tip(node, `${formatTime(iso, 'UTC', true)} UTC`));
+                        return node;
+                    }
+
+                    // Toasts: one per running download, at most three, each kept until its result has shown for eight seconds.
+                    const region = $('.wf-actions-menu-toasts');
+                    function reserve() {
+                        root.style.setProperty('--wf-actions-menu-toast-room', `${region.offsetHeight}px`);
+                    }
+                    new ResizeObserver(reserve).observe(region);
+                    // Identifiers and hyphenated words stay on one line.
+                    const whole = text => el('span', { className: 'wf-actions-menu-whole' }, text);
+                    // A file name wraps only between its parts: after a hyphen that ends a word, or before a word,
+                    // so session-s-0042-raw.log may wrap as session- | s-0042- | raw.log.
+                    function fileName(name) {
+                        const parts = name.split(/(?<=[a-z]{2}-)|(?<=-)(?=[a-z]{2})/i);
+                        return el('span', { className: 'wf-actions-menu-file' }, ...parts.flatMap((part, index) => [index ? el('wbr') : '', el('span', {}, part)]));
+                    }
+                    // A message is text with one file name: [before, file name, after]. Punctuation right after the name,
+                    // such as a colon, stays on the line of the name's last part.
+                    function toast(node, [before, file, after], action) {
+                        const toastNode = node ?? el('div', { className: 'toast', attributes: { role: 'status' } });
+                        clearTimeout(toastNode.expiry);
+                        const [, mark = '', rest = ''] = after.match(/^([^\s\w]*)([\s\S]*)$/u);
+                        const name = fileName(file);
+                        const end = el('span', { className: 'wf-actions-menu-file-end' });
+                        name.lastElementChild.before(end);
+                        end.append(end.nextElementSibling, mark);
+                        toastNode.replaceChildren(el('p', { className: 'toast__text' }, before, name, rest));
+                        if (action) {
+                            const button = el('button', { className: 'button button--quiet', type: 'button', dataset: { toastAction: 'other' } }, action.label);
+                            button.addEventListener('click', () => action.run(toastNode));
+                            toastNode.append(button);
+                        }
+                        if (!node) {
+                            region.append(toastNode);
+                            while (region.children.length > 3) {
+                                region.firstElementChild.remove();
+                            }
+                        }
+                        return toastNode;
+                    }
+                    function expire(node) {
+                        node.expiry = setTimeout(() => node.remove(), 8000);
+                    }
+
+                    // As downloadAction: keyed by source, named at run time, with a disabled reason, progress,
+                    // and a Save button when the work outlasts the click's user activation.
+                    const running = new Set();
+                    function save(filename, text) {
+                        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+                        const link = el('a', { href: url, download: filename, hidden: true });
+                        root.append(link);
+                        link.click();
+                        link.remove();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    }
+                    async function download(spec, trigger, existing) {
+                        const key = `${spec.source}:${spec.kind}`;
+                        if (running.has(key)) {
+                            return;
+                        }
+                        const filename = spec.filename();
+                        const outcome = choice('outcome');
+                        const started = performance.now();
+                        running.add(key);
+                        const pages = outcome === 'fast' ? 0 : 7;
+                        const node = toast(existing, ['Preparing ', filename, '…']);
+                        try {
+                            for (let page = 1; page <= pages; page += 1) {
+                                toast(node, ['Preparing ', filename, `, page ${page} of ${pages}…`]);
+                                await new Promise(resolve => setTimeout(resolve, 800));
+                                if (outcome === 'fail' && page === 4) {
+                                    throw new Error('the server stopped responding');
+                                }
+                            }
+                            // Browsers may block a save after the click's activation window, about five seconds.
+                            const late = performance.now() - started > 5000 || navigator.userActivation?.isActive === false;
+                            if (!late) {
+                                save(filename, spec.text());
+                                toast(node, ['Downloaded ', filename, '.']);
+                            }
+                            else {
+                                toast(node, ['', filename, ' is ready.'], { label: 'Save', run: done => {
+                                    save(filename, spec.text());
+                                    toast(done, ['Downloaded ', filename, '.']);
+                                    expire(done);
+                                    trigger.focus();
+                                } });
+                            }
+                            expire(node);
+                        }
+                        catch (error) {
+                            toast(node, ['Could not download ', filename, `: ${error.message}.`], { label: 'Try again', run: again => {
+                                trigger.focus();
+                                download(spec, trigger, again);
+                            } });
+                            expire(node);
+                        }
+                        finally {
+                            running.delete(key);
+                        }
+                    }
+
+                    // Menu items: buttons with role menuitem; a disabled one stays focusable and is described by its hint.
+                    function item(label, { run, reason, danger = false, role = 'menuitem', checked } = {}) {
+                        const labelId = newId('label');
+                        const node = el('button', { className: `menu__item${danger ? ' menu__item--danger' : ''}`, type: 'button', attributes: { role, 'aria-labelledby': labelId } },
+                            el('span', { id: labelId }, label));
+                        if (checked !== undefined) {
+                            node.setAttribute('aria-checked', String(checked));
+                            node.insertAdjacentHTML('afterbegin', '<svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-actions-menu-icon-check"/></svg>');
+                        }
+                        if (reason) {
+                            const hintId = newId('hint');
+                            node.append(el('span', { className: 'menu__hint', id: hintId }, reason));
+                            node.setAttribute('aria-disabled', 'true');
+                            node.setAttribute('aria-describedby', hintId);
+                        }
+                        node.run = run;
+                        return node;
+                    }
+                    const separator = () => el('div', { className: 'menu__separator', attributes: { role: 'separator' } });
+                    function group(label, ...items) {
+                        return el('div', { attributes: { role: 'group', 'aria-label': label } },
+                            el('p', { className: 'menu__group-label', attributes: { 'aria-hidden': 'true' } }, label), ...items);
+                    }
+                    // A download item: disabled with "Preparing the file…" while its source and kind run.
+                    function downloadItem(label, spec, trigger, reason = '') {
+                        const busy = running.has(`${spec.source}:${spec.kind}`);
+                        return item(label, { reason: busy ? 'Preparing the file…' : reason, run: () => download(spec, trigger) });
+                    }
+                    function downloadItems(source, title, trigger) {
+                        const reader = choice('realm') === 'reader';
+                        return ['formatted', 'raw'].map(kind => downloadItem(kind === 'raw' ? 'Download raw' : 'Download formatted', {
+                            source, kind,
+                            filename: () => `${title}-${kind}.${kind === 'raw' ? 'log' : 'txt'}`,
+                            text: () => (kind === 'raw' ? RAW : FORMATTED)
+                        }, trigger, kind === 'raw' && reader ? 'Operators and humans only' : ''));
+                    }
+
+                    // Sessions: a table with sortable headers on wide screens, cards with a Sort by select below 48rem;
+                    // each row has its own ⋯ menu. Sorting follows the table screen, which owns it: newest first by default,
+                    // and a header goes to its first direction, then the other, then back to the default.
+                    const COLUMNS = [
+                        { key: 'started', label: 'Started', first: 'descending', words: ['newest first', 'oldest first'] },
+                        { key: 'id', label: 'Session', first: 'ascending', words: ['A to Z', 'Z to A'] },
+                        { key: 'task', label: 'Task', first: 'ascending', words: ['A to Z', 'Z to A'] },
+                        { key: 'status', label: 'Status', first: 'ascending', words: ['A to Z', 'Z to A'] }
+                    ];
+                    const DEFAULT_SORT = { key: 'started', direction: 'descending' };
+                    let sort = null;
+                    const shownSort = () => sort ?? DEFAULT_SORT;
+                    function rowMenu(session, holder) {
+                        const menuId = newId('row-menu');
+                        const button = el('button', { className: 'icon-button', type: 'button', attributes: {
+                            popovertarget: menuId, 'aria-haspopup': 'menu', 'aria-expanded': 'false',
+                            'aria-label': `Actions for session ${session.id}`, 'data-menu-align': 'end'
+                        } });
+                        button.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-actions-menu-icon-more"/></svg>';
+                        const menu = el('div', { className: 'menu', id: menuId, attributes: { role: 'menu', 'aria-label': `Actions for session ${session.id}`, popover: '' } });
+                        holder.append(button, menu);
+                        attach(button, menu, () => [
+                            item('Open log', { run: () => show('log') }),
+                            item(`Open task ${session.task}`, { run: () => show('task') }),
+                            separator(),
+                            ...downloadItems(session.id, `session-${session.id}`, button)
+                        ]);
+                    }
+                    function sortWords(column, direction) {
+                        return `${column.label}, ${column.words[direction === column.first ? 0 : 1]}`;
+                    }
+                    const isDefault = (key, direction) => key === DEFAULT_SORT.key && direction === DEFAULT_SORT.direction;
+                    function setSort(key, direction) {
+                        sort = key && !isDefault(key, direction) ? { key, direction } : null;
+                        drawSessions();
+                        const shown = shownSort();
+                        const column = COLUMNS.find(item => item.key === shown.key);
+                        $('.wf-actions-menu-sort-status').textContent = `Sorted by ${sortWords(column, shown.direction)}${sort ? '' : ' (default)'}.`;
+                    }
+                    const opposite = direction => (direction === 'ascending' ? 'descending' : 'ascending');
+                    const sortSelect = $('#wf-actions-menu-sort-by');
+                    const defaultColumn = COLUMNS.find(column => column.key === DEFAULT_SORT.key);
+                    sortSelect.replaceChildren(el('option', { value: '' }, `${sortWords(defaultColumn, DEFAULT_SORT.direction)} (default)`),
+                        ...COLUMNS.flatMap(column => [column.first, opposite(column.first)]
+                            .filter(direction => !isDefault(column.key, direction))
+                            .map(direction => el('option', { value: `${column.key} ${direction}` }, sortWords(column, direction)))));
+                    sortSelect.addEventListener('change', () => setSort(...sortSelect.value.split(' ')));
+                    $('.wf-actions-menu-head').replaceChildren(...COLUMNS.map(column => {
+                        const button = el('button', { className: 'wf-actions-menu-sort-button', type: 'button' }, column.label);
+                        button.addEventListener('click', () => {
+                            const current = shownSort();
+                            if (current.key !== column.key) {
+                                setSort(column.key, column.first);
+                            }
+                            else if (!sort || current.direction === column.first) {
+                                setSort(column.key, opposite(current.direction));
+                            }
+                            else {
+                                setSort();
+                            }
+                        });
+                        return el('th', { attributes: { scope: 'col' }, dataset: { key: column.key } }, button);
+                    }), el('th', { attributes: { scope: 'col' } }, el('span', { className: 'visually-hidden' }, 'Actions')));
+                    function shownSessions() {
+                        const shown = shownSort();
+                        const sign = shown.direction === 'ascending' ? 1 : -1;
+                        return [...SESSIONS].sort((a, b) => sign * String(a[shown.key]).localeCompare(String(b[shown.key])) || b.started.localeCompare(a.started));
+                    }
+                    function drawSessions() {
+                        const shown = shownSort();
+                        const list = shownSessions();
+                        for (const th of $$('.wf-actions-menu-head th[data-key]')) {
+                            if (th.dataset.key === shown.key) {
+                                th.setAttribute('aria-sort', shown.direction);
+                            }
+                            else {
+                                th.removeAttribute('aria-sort');
+                            }
+                        }
+                        sortSelect.value = sort ? `${sort.key} ${sort.direction}` : '';
+                        $('.wf-actions-menu-rows').replaceChildren(...list.map(session => {
+                            const cell = el('td', { className: 'wf-actions-menu-row-actions' });
+                            rowMenu(session, cell);
+                            return el('tr', {}, el('td', {}, timeNode(session.started, true)), el('td', {}, whole(session.id)), el('td', {}, session.task), el('td', {}, session.status), cell);
+                        }));
+                        $('.wf-actions-menu-cards').replaceChildren(...list.map(session => {
+                            const card = el('li', { className: 'wf-actions-menu-card' }, el('p', {}, whole(session.id), ` · ${session.task}`));
+                            rowMenu(session, card);
+                            card.append(el('p', { className: 'wf-actions-menu-card-meta' }, `${session.status} · started `, timeNode(session.started, true)));
+                            return card;
+                        }));
+                    }
+
+                    // The screen's Actions menu: rebuilt for each place, as plan rebuilds its View actions menu per route.
+                    const actionsButton = $('[popovertarget="wf-actions-menu-actions"]');
+                    function screenItems() {
+                        const place = choice('place');
+                        if (place === 'sessions') {
+                            // As in the table screen: Refresh, and Download CSV of the rows in the shown order.
+                            return [
+                                item('Refresh', { run: () => say('Reloaded the sessions in place.') }),
+                                separator(),
+                                downloadItem('Download CSV', {
+                                    source: 'sessions', kind: 'csv', filename: () => 'sessions.csv',
+                                    text: () => ['started,session,task,status', ...shownSessions().map(row => [row.started, row.id, row.task, row.status].join(','))].join('\r\n') + '\r\n'
+                                }, actionsButton)
+                            ];
+                        }
+                        if (place === 'portal') {
+                            // As attachScreenActionBar orders them: plain actions, then downloads after a separator.
+                            const menu = portalActions().menu;
+                            const plain = menu.filter(action => !action.download)
+                                .map(action => item(action.title, { reason: action['disabled-reason'], run: () => say(action.done) }));
+                            const downloads = menu.filter(action => action.download)
+                                .map(action => downloadItem(action.title, action.download, actionsButton, action['disabled-reason']));
+                            return [...plain, ...(plain.length && downloads.length ? [separator()] : []), ...downloads];
+                        }
+                        const liveSwitch = $('.wf-actions-menu-live');
+                        const live = liveSwitch.checked;
+                        const paging = live ? 'Turn off Live to page' : '';
+                        if (place === 'log') {
+                            return [
+                                item('Open task T0123', { run: () => show('task') }),
+                                separator(),
+                                // The visible Mode switch and Live switch keep their twins here, as every visible control does.
+                                group('Mode', ...[['formatted', 'Formatted'], ['conversation', 'Conversation'], ['raw', 'Raw']].map(([value, label]) =>
+                                    item(label, {
+                                        role: 'menuitemradio', checked: choice('mode') === value,
+                                        reason: value === 'raw' && choice('realm') === 'reader' ? 'Operators and humans only' : '',
+                                        run: () => {
+                                            $(`input[name="wf-actions-menu-mode"][value="${value}"]`).checked = true;
+                                            drawLog();
+                                        }
+                                    }))),
+                                separator(),
+                                item('Live', { role: 'menuitemcheckbox', checked: live, run: () => {
+                                    liveSwitch.checked = !live;
+                                    liveSwitch.dispatchEvent(new Event('change'));
+                                } }),
+                                item('Load earlier', { reason: paging, run: () => say('Loaded page 6 of 7.') }),
+                                item('Load more', { reason: paging || 'This is the last page', run: () => say('Loaded more.') }),
+                                separator(),
+                                ...downloadItems('log-s-0042', 'session-s-0042', actionsButton)
+                            ];
+                        }
+                        const readOnly = choice('realm') === 'reader' ? 'Read-only access' : '';
+                        // A destructive action sits last, in its own Danger section after a separator.
+                        return [
+                            group('Task', item('Add to queue', { reason: readOnly, run: () => say('Added T0123 to the queue.') })),
+                            separator(),
+                            group('Execution log', item('Load earlier', { run: () => say('Loaded earlier entries.') }),
+                                downloadItem('Download formatted', {
+                                    source: 'task-T0123', kind: 'formatted', filename: () => 'task-T0123-execution-log.txt',
+                                    text: () => ENTRIES.map(entry => `${formatTime(entry.time, undefined, true)} [${entry.tag}] ${entry.text}`).join('\n') + '\n'
+                                }, actionsButton)),
+                            separator(),
+                            group('Danger', item('Delete task', { danger: true, reason: readOnly, run: () => say('Delete asks to confirm first.') }))
+                        ];
+                    }
+
+                    // Portal place: the shell portal's routed views and the actions they register, as the proposed
+                    // attachScreenActionBar sorts them. Only visible: true with a visible-reason renders as a bar button;
+                    // every other action goes to the Actions menu, and visible: true without a reason warns in the console.
+                    const PORTAL = {
+                        sample: { title: 'Sample', text: 'Sample data loaded on attempt 2.', actions: [
+                            { id: 'sample-view.publish', title: 'Publish', visible: true,
+                                'visible-reason': 'Publishing is the step this view exists for', done: 'Published the sample data.' },
+                            { id: 'sample-view.calendar', title: 'Calendar', visible: true, done: 'Opened the sample calendar.' },
+                            { id: 'sample-view.export', title: 'Download summary', download: {
+                                source: 'sample-view', kind: 'summary', filename: () => 'sample-summary.txt', text: () => 'Sample data loaded on attempt 2.\n'
+                            } },
+                            { id: 'sample-view.archive', title: 'Archive', 'disabled-reason': 'Publish before archiving', done: 'Archived the sample.' }
+                        ] },
+                        notes: { title: 'Notes', text: 'Placeholder notes view switched through the view router.', actions: [
+                            { id: 'sample-notes-view.archive', title: 'Archive notes', done: 'Archived the sample notes.' }
+                        ] }
+                    };
+                    let portalView = 'sample';
+                    const warned = new Set();
+                    function portalActions() {
+                        const actions = PORTAL[portalView].actions;
+                        const reasoned = action => action.visible === true && Boolean(action['visible-reason']);
+                        for (const action of actions) {
+                            if (action.visible === true && !action['visible-reason'] && !warned.has(action.id)) {
+                                warned.add(action.id);
+                                console.warn(`screen-action-bar: ${action.id} sets visible without a visible-reason, so it shows only in the Actions menu.`);
+                            }
+                        }
+                        // Every registered action stays in the Actions menu; a reasoned one also shows as a bar button.
+                        return { bar: actions.filter(reasoned), menu: actions };
+                    }
+                    function landing(action, bar) {
+                        if (bar.includes(action)) {
+                            return ['Actions menu and a bar button; ', whole('visible-reason'), `: "${action['visible-reason']}"`];
+                        }
+                        if (action.visible === true) {
+                            return ['Actions menu; visible: true without a ', whole('visible-reason'), ', so the console warns'];
+                        }
+                        if (action['disabled-reason']) {
+                            return [`Actions menu, disabled: "${action['disabled-reason']}"`];
+                        }
+                        return [action.download ? 'Actions menu, as a download action' : 'Actions menu'];
+                    }
+                    function drawPortal() {
+                        const view = PORTAL[portalView];
+                        const { bar } = portalActions();
+                        $('.wf-actions-menu-view-title').textContent = view.title;
+                        $('.wf-actions-menu-view-text').textContent = view.text;
+                        for (const button of $$('.wf-actions-menu-views > button')) {
+                            if (button.dataset.view === portalView) {
+                                button.setAttribute('aria-current', 'page');
+                            }
+                            else {
+                                button.removeAttribute('aria-current');
+                            }
+                        }
+                        $('.wf-actions-menu-registered').replaceChildren(...view.actions.map(action =>
+                            el('li', {}, el('strong', {}, action.title), ' ', el('code', {}, action.id), ': ', ...landing(action, bar), '.')));
+                        // The bar keeps the portal's footer and adds the reasoned buttons in one group at its end edge;
+                        // with none, only the footer shows.
+                        const actionBar = $('.app__action-bar');
+                        const buttons = bar.map(action => {
+                            const button = el('button', { className: 'button button--secondary', type: 'button', dataset: { action: action.id } }, action.title);
+                            button.addEventListener('click', () => say(action.done));
+                            return button;
+                        });
+                        actionBar.replaceChildren(actionBar.querySelector('.wf-actions-menu-footer'),
+                            ...(buttons.length ? [el('div', { className: 'app__action-group' }, ...buttons)] : []));
+                    }
+                    for (const button of $$('.wf-actions-menu-views > button')) {
+                        button.addEventListener('click', () => {
+                            portalView = button.dataset.view;
+                            drawPortal();
+                            say(`Switched to the ${PORTAL[portalView].title} view.`);
+                        });
+                    }
+
+                    // Placement: 4 px under the button, above it when only that side fits, otherwise on the roomier
+                    // side, scrolling; 4 px inside every viewport edge; data-menu-align picks the aligned edge.
+                    function place(menu, button, align = button.dataset.menuAlign ?? 'start') {
+                        Object.assign(menu.style, { position: 'fixed', margin: '0', inset: '0 auto auto 0', maxBlockSize: '' });
+                        delete menu.dataset.scroll;
+                        const box = button.getBoundingClientRect();
+                        const size = menu.getBoundingClientRect();
+                        const roomBelow = innerHeight - box.bottom - 2 * GAP;
+                        const roomAbove = box.top - 2 * GAP;
+                        let top = box.bottom + GAP;
+                        if (size.height > roomBelow) {
+                            if (size.height <= roomAbove) {
+                                top = box.top - GAP - size.height;
+                            }
+                            else {
+                                menu.style.maxBlockSize = `${Math.max(roomAbove, roomBelow)}px`;
+                                menu.dataset.scroll = '';
+                                top = roomAbove > roomBelow ? GAP : box.bottom + GAP;
+                            }
+                        }
+                        const end = align === 'end';
+                        const rtl = getComputedStyle(button).direction === 'rtl';
+                        const start = end === rtl ? box.left : box.right - size.width;
+                        menu.style.top = `${top}px`;
+                        menu.style.left = `${Math.max(GAP, Math.min(start, innerWidth - size.width - GAP))}px`;
+                    }
+
+                    // Menu behavior, as menu.js would give it: one owner per trigger, focus on open, arrows, Home, End,
+                    // type-ahead over every item including disabled ones, Tab and Escape close, selection skips disabled.
+                    function attach(button, menu, build) {
+                        if (owners.has(button)) {
+                            return;
+                        }
+                        owners.set(button, menu);
+                        const items = () => [...menu.querySelectorAll('[role^="menuitem"]')];
+                        const reposition = () => place(menu, button);
+                        function open(at) {
+                            if (build) {
+                                menu.replaceChildren(...build());
+                            }
+                            for (const node of items()) {
+                                node.tabIndex = -1;
+                            }
+                            menu.showPopover();
+                            reposition();
+                            button.setAttribute('aria-expanded', 'true');
+                            (at === 'last' ? items().at(-1) : items()[0])?.focus();
+                            addEventListener('scroll', reposition, true);
+                            addEventListener('resize', reposition);
+                        }
+                        function close() {
+                            if (menu.matches(':popover-open')) {
+                                menu.hidePopover();
+                            }
+                        }
+                        button.addEventListener('click', event => {
+                            event.preventDefault();
+                            if (menu.matches(':popover-open')) {
+                                close();
+                            }
+                            else {
+                                open('first');
+                            }
+                        });
+                        button.addEventListener('keydown', event => {
+                            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                open(event.key === 'ArrowUp' ? 'last' : 'first');
+                            }
+                        });
+                        menu.addEventListener('toggle', event => {
+                            if (event.newState === 'closed') {
+                                button.setAttribute('aria-expanded', 'false');
+                                removeEventListener('scroll', reposition, true);
+                                removeEventListener('resize', reposition);
+                            }
+                        });
+                        menu.addEventListener('keydown', event => {
+                            const list = items();
+                            const index = list.indexOf(event.target.closest('[role^="menuitem"]'));
+                            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                list[(index + (event.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].focus();
+                            }
+                            else if (event.key === 'Home' || event.key === 'End') {
+                                event.preventDefault();
+                                (event.key === 'Home' ? list[0] : list.at(-1)).focus();
+                            }
+                            else if (event.key === 'Escape') {
+                                event.preventDefault();
+                                close();
+                                button.focus();
+                            }
+                            else if (event.key === 'Tab') {
+                                close();
+                            }
+                            else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && event.key !== ' ') {
+                                const wanted = event.key.toLowerCase();
+                                for (let step = 1; step <= list.length; step += 1) {
+                                    const next = list[(index + step) % list.length];
+                                    if (next.textContent.trim().toLowerCase().startsWith(wanted)) {
+                                        next.focus();
+                                        break;
+                                    }
+                                }
+                            }
+                        });
+                        menu.addEventListener('click', event => {
+                            const chosen = event.target.closest('[role^="menuitem"]');
+                            if (!chosen || chosen.getAttribute('aria-disabled') === 'true') {
+                                return;
+                            }
+                            close();
+                            button.focus();
+                            if (chosen.getAttribute('role') === 'menuitemradio' && !chosen.run) {
+                                for (const radio of menu.querySelectorAll('[role="menuitemradio"]')) {
+                                    radio.setAttribute('aria-checked', String(radio === chosen));
+                                }
+                                $('.wf-actions-menu-project').textContent = chosen.textContent.trim();
+                                button.title = `Project: ${chosen.textContent.trim()}`;
+                            }
+                            chosen.run?.();
+                        });
+                    }
+
+                    // The tab list scrolls sideways on phones; the selected tab scrolls into its view, never the page.
+                    function revealSelectedTab() {
+                        const list = $('.tabs__list');
+                        const tab = list.querySelector('[aria-selected="true"]');
+                        const box = list.getBoundingClientRect();
+                        const at = tab.getBoundingClientRect();
+                        if (at.right > box.right) {
+                            list.scrollLeft += at.right - box.right;
+                        }
+                        else if (at.left < box.left) {
+                            list.scrollLeft -= box.left - at.left;
+                        }
+                    }
+                    function show(placeName) {
+                        $(`input[name="wf-actions-menu-place"][value="${placeName}"]`).checked = true;
+                        for (const node of $$('.wf-actions-menu-place')) {
+                            node.hidden = node.dataset.place !== placeName;
+                        }
+                        $('.app__action-bar').hidden = placeName !== 'portal';
+                        if (placeName === 'task') {
+                            revealSelectedTab();
+                        }
+                    }
+                    new ResizeObserver(() => {
+                        if (choice('place') === 'task') {
+                            revealSelectedTab();
+                        }
+                    }).observe($('.tabs__list'));
+                    function applyRealm() {
+                        const reader = choice('realm') === 'reader';
+                        const raw = $('.wf-actions-menu-raw');
+                        if (reader) {
+                            raw.setAttribute('aria-disabled', 'true');
+                        }
+                        else {
+                            raw.removeAttribute('aria-disabled');
+                        }
+                        if (reader && raw.checked) {
+                            $('input[name="wf-actions-menu-mode"][value="formatted"]').checked = true;
+                            drawLog();
+                        }
+                        $('.wf-actions-menu-raw-hint').hidden = !reader;
+                        // For readers Raw's own description names why it is unavailable, beside its tooltip.
+                        const described = (raw.getAttribute('aria-describedby') ?? '').split(' ').filter(id => id && id !== 'wf-actions-menu-raw-hint');
+                        raw.setAttribute('aria-describedby', (reader ? ['wf-actions-menu-raw-hint', ...described] : described).join(' '));
+                        const form = $('.wf-actions-menu-add-log');
+                        for (const control of form.querySelectorAll('input, button')) {
+                            control.disabled = reader;
+                        }
+                        $('#wf-actions-menu-log-hint').hidden = !reader;
+                    }
+                    // Raw for readers: focusable and described, but a click or arrow key never checks it.
+                    $('.wf-actions-menu-raw').addEventListener('click', event => {
+                        if (event.currentTarget.getAttribute('aria-disabled') === 'true') {
+                            event.preventDefault();
+                            say('Raw is for operators and humans only.');
+                        }
+                    });
+                    function drawLog() {
+                        const mode = choice('mode');
+                        const rows = mode === 'raw' ? RAW.trimEnd().split('\n').map(text => el('li', {}, text))
+                            : mode === 'conversation' ? CONVERSATION.map(text => el('li', {}, text))
+                                : LINES.map(line => el('li', {}, timeNode(line.time), `  ${line.level} ${line.text}`));
+                        $('.wf-actions-menu-log').replaceChildren(...rows);
+                    }
+
+                    for (const input of $$('input[name="wf-actions-menu-place"]')) {
+                        input.addEventListener('change', () => show(choice('place')));
+                    }
+                    for (const input of $$('input[name="wf-actions-menu-realm"]')) {
+                        input.addEventListener('change', applyRealm);
+                    }
+                    for (const input of $$('input[name="wf-actions-menu-mode"]')) {
+                        input.addEventListener('change', drawLog);
+                    }
+                    $('.wf-actions-menu-live').addEventListener('change', event => say(event.target.checked ? 'Live: streaming new lines.' : 'Live is off.'));
+                    $('.wf-actions-menu-add-log').addEventListener('submit', event => {
+                        event.preventDefault();
+                        say('Added the log entry.');
+                    });
+                    // Execution Log entries render as plan renders them: time, bold tag, text.
+                    $('.wf-actions-menu-entries').replaceChildren(...ENTRIES.map(entry => el('li', {}, timeNode(entry.time), el('strong', {}, entry.tag), ` ${entry.text}`)));
+                    $('.wf-actions-menu-log-lede').replaceChildren('Example data. The agent session of task T0123, started ', timeNode('2026-12-22T10:30:00Z'));
+                    for (const control of $$('[data-tip]')) {
+                        tip(control, control.dataset.tip);
+                    }
+                    attach($('[popovertarget="wf-actions-menu-projects"]'), $('#wf-actions-menu-projects'));
+                    attach(actionsButton, $('#wf-actions-menu-actions'), screenItems);
+                    attach($('[popovertarget="wf-actions-menu-account"]'), $('#wf-actions-menu-account'));
+                    drawSessions();
+                    drawLog();
+                    drawPortal();
+                    applyRealm();
+                })();
+            </script>
+        </section>
+
+        <section id="wf-steady-refresh" class="wireframe-screen" aria-labelledby="wf-steady-refresh-title">
+            <h2 id="wf-steady-refresh-title">View that refreshes in place</h2>
+            <p class="wireframe-placeholder">Screen to come: a task detail that keeps its content in place while it refreshes.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-steady-refresh, in its own scope.
+                (() => {
+                    wireframe.screen('wf-steady-refresh');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-chip-combo" class="wireframe-screen" aria-labelledby="wf-chip-combo-title">
+            <h2 id="wf-chip-combo-title">Chip combo box</h2>
+            <p>
+                Chosen values show as chips under the input; typing narrows the candidates, and Enter or a click adds one.
+                Down and Up move through the list, Escape closes it, and Backspace in an empty input removes the last chip.
+                Typing a chosen or refused value shows why it cannot be chosen, and Enter announces the reason.
+                At large text sizes, chip buttons wrap below a label they would squeeze, so words never break.
+            </p>
+            <!-- Inline copies of the neutral sprite's glyphs, so the page also works when opened as a file. -->
+            <svg hidden>
+                <symbol id="wf-chip-combo-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+                <symbol id="wf-chip-combo-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            </svg>
+            <ol class="wf-chip-combo-uses"></ol>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-chip-combo, in its own scope: draws each use in the page's start state.
+                (() => {
+                    const screen = wireframe.screen('wf-chip-combo');
+                    const el = wireframe.element;
+                    const start = wireframe.start;
+                    const readOnly = start === 'readonly';
+                    const glyph = (name) => {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'icon');
+                        svg.setAttribute('aria-hidden', 'true');
+                        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                        use.setAttribute('href', '#wf-chip-combo-icon-' + name);
+                        svg.append(use);
+                        return svg;
+                    };
+
+                    // Example data only: invented tasks, agents, models, and folders.
+                    const uses = [
+                        {
+                            id: 'needs', title: 'Needs', source: 'plan New Task and Edit Task',
+                            note: 'Async candidates from every project; the label adds the task title to the project#Txxxx value. '
+                                + 'A same-project label already starts with its ID, so the option shows the ID once.',
+                            placeholder: 'Add a task by ID or title…', query: 'T03', popup: true,
+                            chips: [['support.webapp#T0367', 'support.webapp#T0367 Sortable table']],
+                            options: [
+                                ['support.webapp#T0368', 'T0368 Add list and map editor fields'],
+                                ['support.webapp#T0369', 'T0369 Anchor every Actions menu'],
+                                ['T0106', 'T0106 Show refusal reasons']
+                            ],
+                            more: 'And 9 more. Type more to narrow the list.'
+                        },
+                        {
+                            id: 'agents', title: 'Agents', source: 'plan New Task and Edit Task', reorderable: true,
+                            note: 'Order is preference, so chips move with the back and forward buttons or a mouse drag.',
+                            placeholder: 'Add an agent…',
+                            chips: [['claude-code', 'claude-code'], ['codex', 'codex'], ['gemini', 'gemini']]
+                        },
+                        {
+                            id: 'refused', title: 'Needs', source: 'plan New Task and Edit Task, refused choice',
+                            note: 'The typed T0105 is already a chip, so the message line says so; Enter announces it and adds nothing.',
+                            placeholder: 'Add a task by ID or title…', query: 'T0105', popup: true,
+                            refusal: 'T0105 Draw the review queue is already chosen.',
+                            chips: [['T0105', 'T0105 Draw the review queue']],
+                            options: []
+                        },
+                        {
+                            id: 'models', title: 'Agent models', source: 'plan New Task and Edit Task',
+                            note: 'Each value pairs an agent with a model; an agent with a model leaves the list through exclude.',
+                            placeholder: 'Add an agent and model…',
+                            chips: [['claude=opus', 'claude · opus'], ['codex=gpt-5', 'codex · gpt-5']]
+                        },
+                        {
+                            id: 'folders', title: 'Copybook libraries', source: 'modernize.server profile view',
+                            note: 'Suggested folders, plus allowNew for any typed folder.',
+                            placeholder: 'Add a folder…',
+                            chips: [['copylib', 'copylib'], ['src/main/cobol/copy-books-from-the-old-mainframe', 'src/main/cobol/copy-books-from-the-old-mainframe']]
+                        }
+                    ];
+
+                    // A label starting with its value as a whole word, such as "T0106 Show…" for T0106, needs no value line.
+                    const labelShowsValue = (value, label) => label === value
+                        || (label.startsWith(value) && !/^[\p{L}\p{N}]/u.test(label.slice(value.length)));
+
+                    // Word breaks after each slash, after a dot before a letter, and before each # let a value wrap between parts, as the component does.
+                    const breakable = (text) => text.split(/(?<=[/\\])|(?<=\.)(?=\p{L})|(?=#)/u).flatMap((part, at) => (at > 0 ? [el('wbr', {}), part] : [part]));
+
+                    function chip(use, [value, label], index, count) {
+                        const buttons = [];
+                        if (!readOnly && use.reorderable) {
+                            buttons.push(
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === 0,
+                                    attributes: { 'aria-label': 'Move ' + label + ' earlier', 'data-chip-combo-move': 'earlier' } }, glyph('chevron-down')),
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === count - 1,
+                                    attributes: { 'aria-label': 'Move ' + label + ' later', 'data-chip-combo-move': 'later' } }, glyph('chevron-down')));
+                        }
+                        if (!readOnly) {
+                            buttons.push(el('button', { className: 'chip__remove', type: 'button', attributes: { 'aria-label': 'Remove ' + label } }, glyph('close')));
+                        }
+                        const parts = [el('span', { className: 'chip-combo__chip-label' }, ...breakable(label))];
+                        if (buttons.length) {
+                            parts.push(el('span', { className: 'chip-combo__chip-actions' }, ...buttons));
+                        }
+                        return el('li', { className: readOnly ? 'chip chip-combo__chip' : 'chip chip--removable chip-combo__chip', dataset: { value } }, ...parts);
+                    }
+
+                    function popup(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const listbox = el('ul', { className: 'chip-combo__listbox', id: id + '-listbox', attributes: { role: 'listbox', 'aria-labelledby': id + '-label' } });
+                        const message = el('div', { className: 'chip-combo__message' });
+                        if (start === 'loading') {
+                            message.textContent = 'Loading tasks…';
+                        }
+                        else if (start === 'error') {
+                            message.textContent = 'Could not load tasks. Type again to retry.';
+                        }
+                        else if (start === 'empty') {
+                            message.textContent = 'No matching tasks.';
+                        }
+                        else if (use.refusal) {
+                            message.className += ' chip-combo__message--refusal';
+                            message.textContent = use.refusal;
+                        }
+                        else {
+                            listbox.append(...use.options.map(([value, label], index) => el('li', {
+                                className: 'chip-combo__option', id: id + '-option-' + index,
+                                attributes: { role: 'option', 'aria-selected': String(index === 0) }
+                            }, el('span', { className: 'chip-combo__option-label' }, ...breakable(label)),
+                            ...(labelShowsValue(value, label) ? [] : [el('span', { className: 'chip-combo__option-value' }, ...breakable(value))]))));
+                            message.textContent = use.more;
+                        }
+                        return el('div', { className: 'chip-combo__popup', id: id + '-popup' }, listbox, message);
+                    }
+
+                    function field(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const chips = start === 'empty' ? [] : use.chips;
+                        const open = use.popup && !readOnly;
+                        const input = el('input', {
+                            className: 'field__control chip-combo__input' + (open ? ' is-focus' : ''), id, placeholder: use.placeholder, autocomplete: 'off', spellcheck: false,
+                            value: open && start !== 'empty' ? use.query : open ? 'T9' : '',
+                            attributes: { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': String(open), 'aria-controls': id + '-listbox' }
+                        });
+                        if (open && !use.refusal && !['loading', 'error', 'empty'].includes(start)) {
+                            input.setAttribute('aria-activedescendant', id + '-option-0');
+                        }
+                        const list = el('ul', { className: 'chip-combo__chips', attributes: { 'aria-label': use.title + ' chosen' } },
+                            ...chips.map((pair, index) => chip(use, pair, index, chips.length)));
+                        return el('div', { className: 'field chip-combo', dataset: { chipCombo: '' } },
+                            el('label', { className: 'field__label', id: id + '-label', htmlFor: id }, use.title),
+                            ...(readOnly ? [] : [input]),
+                            ...(open ? [popup(use)] : []),
+                            ...(chips.length ? [list] : []),
+                            ...(readOnly && !chips.length ? [el('p', { className: 'chip-combo__none' }, 'None')] : []));
+                    }
+
+                    screen.$('.wf-chip-combo-uses').append(...uses.map(use => el('li', { className: 'wf-chip-combo-use' },
+                        el('h3', {}, use.source), el('p', {}, use.note), field(use))));
+
+                    // Buttons only report what the component does, so the drawing stays static.
+                    screen.root.addEventListener('click', event => {
+                        const button = event.target.closest('button');
+                        if (button) {
+                            screen.say(button.getAttribute('aria-label') + ': the component updates the chips and announces the change.');
+                        }
+                    });
+                })();
+            </script>
+        </section>
+    </main>
+</body>
+</html>
