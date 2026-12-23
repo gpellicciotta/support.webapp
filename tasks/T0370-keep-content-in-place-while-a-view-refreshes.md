@@ -16,7 +16,7 @@ usage:
 review_status: rejected
 review_round: 3
 reviewed_by: "@gpellicciotta"
-work_duration: 1847.2
+work_duration: 1865.3
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
