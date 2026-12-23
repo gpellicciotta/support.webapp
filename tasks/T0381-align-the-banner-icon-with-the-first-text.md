@@ -39,3 +39,10 @@ Found as N12 in the T0370 round 2 wireframe review.
 - [2026-12-23] **[Implement]**
   Top-aligned .banner items, offset .banner > .icon to the first text line, and preserved inline action centering with unit and Playwright tests.
 
+- [2026-12-23] **[Verify]**
+  Passed Vitest (2830), pytest (68), Playwright alignment (36), verify-ui (61), ESLint, and markdown lint; inspected before and after gallery screenshots.
+  - Before 320px: [before-banner-320-light.png](T0381-align-the-banner-icon-with-the-first-text/before-banner-320-light.png).
+  - After 320px: [after-banner-320-light.png](T0381-align-the-banner-icon-with-the-first-text/after-banner-320-light.png).
+  - Before 1440px: [before-banner-1440-light.png](T0381-align-the-banner-icon-with-the-first-text/before-banner-1440-light.png).
+  - After 1440px: [after-banner-1440-light.png](T0381-align-the-banner-icon-with-the-first-text/after-banner-1440-light.png).
+
