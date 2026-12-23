@@ -11,6 +11,8 @@ ended_at: —
 review: different-agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1125.8, input: 327926, output: 60529, cache_read: 10925435}
 ---
 # T0388: Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text
 
