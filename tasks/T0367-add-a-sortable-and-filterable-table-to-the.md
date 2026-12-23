@@ -158,6 +158,11 @@ Claude decided these in the user's name, under the user's delegation of final re
   - Top-bar Download CSV with T0369 toasts, label tooltips, and no manual Refresh.
   - Size note: review rework pushed ui-wireframes.html to 1,323 changed lines.
 
+- [2026-12-23] **[Verify]**
+  Red-phase checks failed 8 Z1–Z15 tests; after rework, 152 wireframe checks, lint, 2,963 fast tests, and 180 sweep renders passed.
+  - 26 wireframe views and 8 fresh gallery captures in review-wireframe-r6/.
+  - Updated review.html with live round 5 beside live round 6.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
