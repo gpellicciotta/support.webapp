@@ -53,3 +53,9 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - Before: [form](T0385-keep-form-field-field-group-segmented-control-and/before-form-320-200pct-light.png), [field](T0385-keep-form-field-field-group-segmented-control-and/before-field-320-200pct-light.png), [switch](T0385-keep-form-field-field-group-segmented-control-and/before-switch-320-200pct-light.png), [field-group](T0385-keep-form-field-field-group-segmented-control-and/before-field-group-320-200pct-light.png), [segmented](T0385-keep-form-field-field-group-segmented-control-and/before-segmented-320-200pct-light.png).
   - After: [form](T0385-keep-form-field-field-group-segmented-control-and/after-form-320-200pct-light.png), [field](T0385-keep-form-field-field-group-segmented-control-and/after-field-320-200pct-light.png), [switch](T0385-keep-form-field-field-group-segmented-control-and/after-switch-320-200pct-light.png), [field-group](T0385-keep-form-field-field-group-segmented-control-and/after-field-group-320-200pct-light.png), [segmented](T0385-keep-form-field-field-group-segmented-control-and/after-segmented-320-200pct-light.png).
 
+- [2026-12-23] **[Verify]**
+  Verified ESLint, 2831 Vitest unit tests, 29 Markdown files, 68 pytest, pack/vendor integration, and 1466 Playwright tests.
+  - Files touched: 12.
+  - Lines touched: 429.
+  - Reopenings: 0.
+
