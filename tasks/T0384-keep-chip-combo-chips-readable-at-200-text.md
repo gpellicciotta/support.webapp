@@ -119,3 +119,7 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   Round 4 rejected by @gpellicciotta: Agent-first review by Antigravity (session review-T0384-4): place() scrolls the input on every scroll event, trapping upward scrolling in short viewports.
   - Findings: [review-findings-4.md](T0384-keep-chip-combo-chips-readable-at-200-text/review-findings-4.md).
 
+- [2026-12-23] **[Implement]**
+  Round 5: scroll and resize only re-place the list, never scroll the input; the input keeps a scroll margin for its glow.
+  - 2864 unit and 394 related browser tests passed.
+
