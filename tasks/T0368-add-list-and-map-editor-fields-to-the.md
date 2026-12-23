@@ -1,6 +1,6 @@
 ---
 id: T0368
-owner: "@gemini"
+owner: "@claude"
 session: antigravity-20261223-554011
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
@@ -17,7 +17,7 @@ review_status: rejected
 review_round: 5
 reviewed_by: "@gpellicciotta"
 work_duration: 20128.8
-contributors: "@claude"
+contributors: "@claude, @gemini"
 size_status: approved
 size_estimate: 2 files, 1911 lines
 size_approved: 2 files, 1911 lines
