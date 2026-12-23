@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1170.3, input: 339841, output: 62119, cache_read: 11981814}
-work_duration: 2544.4
+work_duration: 2588.9
 ---
 # T0388: Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text
 
