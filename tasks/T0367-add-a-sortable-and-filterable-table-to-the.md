@@ -199,6 +199,13 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Review]**
   Round 7 wireframe rejected by @gpellicciotta: fix R7-02 and the Lows; R7-01 is settled by the round 7 Human Decision, so add no pager or Retry menu items.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main (1da3ec4e) and resolved round 7 findings R7-02–R7-05, R7-01 decision, and T0395 read-only row buttons at commit e5b2bb14.
+  - Live Retry loading status populates while visible and clears on completion.
+  - Compact 4-column variant proves 40rem vs 48rem switching and aligned Started.
+  - Account button keeps title stepped aside by tooltips; read-only rows show Open log.
+  - Size note: review rework pushed ui-wireframes.html to 1,549 changed lines.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
