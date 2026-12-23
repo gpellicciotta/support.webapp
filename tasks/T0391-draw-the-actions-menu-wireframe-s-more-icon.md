@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 289.3, input: 139896, output: 19835, cache_read: 2356882}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T16:52:13Z"
 ---
 # T0391: Draw the Actions menu wireframe's more icon as vertical dots, matching icon-more and the style guide
 
@@ -53,4 +56,7 @@ Size estimate: 2 files, 20 lines
   - Files touched: 2.
   - Lines touched: 26.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
