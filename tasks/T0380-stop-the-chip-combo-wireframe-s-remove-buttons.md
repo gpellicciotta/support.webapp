@@ -38,3 +38,8 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
 - [2026-12-23] **[Review]**
   Review raised from agent to different-agent.
 
+- [2026-12-23] **[Implement]**
+  Added button containment and status-line overflow assertions, and wrapped #wf-chip-combo .wireframe-log to fix 320 px overflow.
+  - Confirmed T0384 kept all remove and move buttons inside chips.
+  - Confirmed T0388 already removed wf-chip-combo from wireframe escape exclusions.
+
