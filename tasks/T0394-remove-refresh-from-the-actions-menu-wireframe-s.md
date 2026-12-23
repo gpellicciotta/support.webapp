@@ -15,10 +15,20 @@ protocol: standard
 # T0394: Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh
 
 ## Goals
-Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh.
+Remove the Refresh item from the `#wf-actions-menu` wireframe's Sessions place in `docs/design/ui-wireframes.html`.
+ADR-0003 and the style guide's Refresh pattern say screens have no manual Refresh; auto-refresh and Retry cover it.
+T0369 copied the item from T0367's unapproved table wireframe; T0367's round 5 review found it as Z4.
+Add a wireframe test asserting no Actions menu on the page offers a Refresh item.
+Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
+
+### Declared Files
+- docs/design/ui-wireframes.html
+- tests/e2e/ui-wireframes.spec.js
+
+Size estimate: 2 files, 30 lines
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0394.
+- [x] **[Implement]** Implement required changes for T0394.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
