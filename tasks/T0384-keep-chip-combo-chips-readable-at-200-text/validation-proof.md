@@ -133,3 +133,42 @@ $ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.
 exit 0
 318 passed (1.5m)
 ```
+
+### Round 3: agent review findings F10 to F14
+
+New tests, run before the fixes (desktop-light):
+
+```text
+$ npx playwright test tests/e2e/chip-combo.spec.js -g "44 px targets|keeps its message inside|pairs its refusal" --project desktop-light
+exit 1
+1) [desktop-light] › tests/e2e/chip-combo.spec.js:233:9 › at 1280 px › chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below 
+2) [desktop-light] › tests/e2e/chip-combo.spec.js:233:9 › at 390 px › chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below 
+3) [desktop-light] › tests/e2e/chip-combo.spec.js:233:9 › at 320 px › chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below 
+4) [desktop-light] › tests/e2e/chip-combo.spec.js:346:5 › at 320 by 568 px with 200% text, the open list keeps its message inside and at least one option in view 
+5) [desktop-light] › tests/e2e/chip-combo.spec.js:346:5 › at 1280 by 220 px with 200% text, the open list keeps its message inside and at least one option in view 
+6) [desktop-light] › tests/e2e/chip-combo.spec.js:346:5 › at 320 by 200 px with 200% text, the open list keeps its message inside and at least one option in view 
+7) [desktop-light] › tests/e2e/chip-combo.spec.js:346:5 › at 320 by 140 px with 200% text, the open list keeps its message inside and at least one option in view 
+8) [desktop-light] › tests/e2e/chip-combo.spec.js:386:1 › the gallery pairs its refusal line with the chosen chip it refers to 
+Error: read-only chip height
+
+expect(received).toBe(expected) // Object.is equality
++   "messageInside": false,
+[desktop-light] › tests/e2e/chip-combo.spec.js:386:1 › the gallery pairs its refusal line with the chosen chip it refers to 
+3 passed (9.2s)
+```
+
+After the fixes, the full check, then the related specs after rebasing onto T0385, T0386, and T0387:
+
+```text
+$ python scripts/devops.py check
+exit 0
+All 29 markdown files passed linting.
+Tests  2851 passed (2851)
+1546 passed (7.2m)
+$ npx vitest run tests/unit
+exit 0
+Tests  2856 passed (2856)
+$ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/word-wrap.spec.js tests/e2e/button-alignment.spec.js
+exit 0
+418 passed (1.9m)
+```
