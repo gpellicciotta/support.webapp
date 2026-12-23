@@ -41,3 +41,10 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 - [2026-12-23] **[Verify]**
   Unit tests failed 6 times first, then 2917 fast tests and the new gallery browser test passed in four projects.
 
+- [2026-12-23] **[Visual]**
+  Captured the gallery table before and after at 1440 and 390 px, light and dark, plus 320 px with 200% text.
+  - Before: [1440 light](T0379-add-a-sticky-total-row-header-help-or/before/gallery-table-desktop-light.png), [390 dark](T0379-add-a-sticky-total-row-header-help-or/before/gallery-table-mobile-dark.png).
+  - After: [1440 light](T0379-add-a-sticky-total-row-header-help-or/after/gallery-table-desktop-light.png), [390 dark](T0379-add-a-sticky-total-row-header-help-or/after/gallery-table-mobile-dark.png).
+  - After: [sticky scrolled](T0379-add-a-sticky-total-row-header-help-or/after/totals-sticky-scrolled-desktop-light.png), [help open](T0379-add-a-sticky-total-row-header-help-or/after/totals-help-open-desktop-light.png).
+  - After: [last page](T0379-add-a-sticky-total-row-header-help-or/after/totals-last-page-mobile-light.png), [320 px 200%](T0379-add-a-sticky-total-row-header-help-or/after/totals-320-text200-mobile-light.png).
+
