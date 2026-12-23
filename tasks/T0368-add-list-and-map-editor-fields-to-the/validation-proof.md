@@ -1,47 +1,79 @@
 ## Walkthrough & Validation
-The round 5 wireframe is verified on the task branch, rebased onto `main` at `eeb3137` (T0378's chip combo box).
-It answers [round 4](review-findings-wireframe-r4.md) findings Q1 to Q8 in screen `#wf-list-map`.
-Implementation waits for approval of [review.html](review.html), entries R1 to R8 and questions S1 to S3.
+The round 6 wireframe is verified at commit `6faa4a2`, rebased onto `main` at `843fb01`.
+It answers [round 5](review-findings-wireframe-r5.md) findings V1 to V3 in screen `#wf-list-map`.
+Implementation waits for approval of [review.html](review.html), entries T1 to T7.
 
-### Wireframe check, round 5
+### Red phase: main's escape probes on the rebased round 5 wireframe
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js`, before the round 6 changes.
+Exit code: 1.
+Only `#wf-list-map` failed: `span.list-field__text` broke mid-word, and card name `code` escaped its `th`.
+
+```text
+  16 failed
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:88:5 › wraps every screen's text only between words at 390 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:88:5 › wraps every screen's text only between words at 320 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:105:9 › keeps every screen's text inside its boxes at 320 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:105:9 › keeps every screen's text inside its boxes at 320 px with 200% text and text spacing 
+[... 12 lines omitted: the same four tests in desktop-dark, mobile-light and mobile-dark ...]
+  40 passed (21.3s)
+```
+
+### Red phase: the new label test
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project=mobile-light -g "form labels whole"`.
+Exit code: 1.
+`data-label-fit` was missing, labels broke mid-word, and at 200% text editors sat above their labels.
+
+```text
+[... 254 lines omitted ...]
+    - Expected  - 1
+    + Received  + 6
+    - Array []
+    + Array [
+    +   "Project roots",
+    +   "Embed origins",
+    +   "Agent usage limits",
+    +   "Agent default models",
+    + ]
+[... 231 lines omitted ...]
+  8 failed
+[... 8 lines omitted ...]
+```
+
+### Green phase: the shared page checks
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
+Exit code: 0.
+
+```text
+[87/88] [mobile-dark] › tests/e2e/ui-wireframes.spec.js:126:13 › keeps list and map form labels whole, beside or above their editors, at 390 px with 200% text over http
+[88/88] [mobile-dark] › tests/e2e/ui-wireframes.spec.js:126:13 › keeps list and map form labels whole, beside or above their editors, at 390 px with 200% text over file
+  88 passed (15.4s)
+```
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js`.
+Exit code: 0.
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+```
+
+### Wireframe check, round 6
 Command, run from the task worktree: `node {{companion-dir}}/preview.cjs`.
-It serves the worktree over http, so the pickers load `src/js/chip-combo.js`; one run opens the page as a file.
-New round 5 checks:
-- file origin: the pickers are drawn, with chips and move buttons, and say that typing needs http;
-- table sweep, 560 to 1100 px viewports, with and without WCAG 1.4.12 text spacing:
-  - no sideways frame scroll;
-  - cards below 40rem of frame width, with Value and Context captions;
-  - card editors as wide as their card;
-- a 240-character help row wraps at 1280 px and keeps the frame from scrolling;
-- list paths carry `<wbr>` break chances after `/ . : -`;
-- the danger banner takes focus for a server error without a row;
-- Needs: loading line, labeled async options, no self task, Enter and click add;
-- Agents: Move earlier reorders and announces `codex moved to 1 of 2`;
-- Agent models: a taken agent offers no pair, ArrowDown adds nothing, Enter adds, and the value is a map;
-- removing an agent that has a model shows `codex is not in Agents: add it there or remove its model.`;
-- empty and read-only starts: empty values, then chips without inputs or buttons.
+New round 6 checks, at 390 and 320 px with 200% text, in light and dark:
+- no page scroll, no editor spill, no overlapping row parts, and the table layout holds;
+- every control inside the viewport, and every form label beside or above its editor;
+- every form help toggle opens inside the viewport, and the Needs list opens under its input.
 
-All round 4 checks still run at 1280, 390, and 320 px in light and dark.
-
-Failing first, before the wireframe change, exit code 1:
-
-```text
-AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
-  assert.ok(await pickers.getByText('Opened as a file, the pickers are drawn: serve the page over http to type in them.').isVisible())
-```
-
-The card width check was added after a screenshot showed a 42 px wide map editor in cards.
-With the fix reverted it failed, exit code 1:
-
-```text
-AssertionError [ERR_ASSERTION]: sweep 560: card editors narrower than their card
-```
-
-After the change, exit code 0:
+The 320 px input text check no longer skips label-column value inputs.
+Exit code: 0.
 
 ```text
 file 390 light passed
 table sweep passed
+390 light 200% text passed
+390 dark 200% text passed
+320 light 200% text passed
+320 dark 200% text passed
 1280 light passed
 1280 dark passed
 390 light passed
@@ -50,35 +82,15 @@ table sweep passed
 320 dark passed
 ```
 
-Screenshots, each at 1280, 390, and 320 px in light and dark:
-- Filled after edits: [1280 light](wireframe-filled-1280-light.png), [390 dark](wireframe-filled-390-dark.png), [320 light](wireframe-filled-320-light.png).
-- Read-only: [1280 dark](wireframe-readonly-1280-dark.png), [390 light](wireframe-readonly-390-light.png), [320 dark](wireframe-readonly-320-dark.png).
-- Empty: [1280 light](wireframe-empty-1280-light.png), [390 dark](wireframe-empty-390-dark.png), [320 light](wireframe-empty-320-light.png).
-- [Pickers drawn from a file at 390 px](wireframe-pickers-file-390-light.png), and a [long help row at 1280 px](wireframe-table-long-help-1280-light.png).
-- [Review page](review-page.png), comparing round 4 with round 5.
+Screenshots: [320 light, 200% text](wireframe-filled-320-light-text200.png), [390 dark, 200% text](wireframe-filled-390-dark-text200.png), [320 light](wireframe-filled-320-light.png).
 
-### Shared page checks
-Command: `npx vitest run tests/unit/ui-wireframes.test.js`.
-Exit code: 0.
+### Review page
+A Playwright probe opened [review.html](review.html) over http at 1440 px; see [review-page.png](review-page.png).
 
 ```text
-      Tests  14 passed (14)
-```
-
-The first full check failed in `tests/e2e/ui-wireframes.spec.js:106`: navigating away aborted the pickers' icon sprite request.
-
-```text
-    + Array [
-    +   "failed http://127.0.0.1:40477/src/looks/neutral/icons.svg",
-    + ]
-```
-
-The spec now ignores only `net::ERR_ABORTED` failures; 404 responses still fail it.
-Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --repeat-each 5`.
-Exit code: 0.
-
-```text
-  160 passed (30.2s)
+entries 7 errors []
+.plan/tasks/T0368-add-list-and-map-editor-fields-to-the/wireframe-r5.html?theme=light&start=filled#wf-list-map 4 fields 0 stacked
+.plan/work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html?theme=light&start=filled#wf-list-map 4 fields 0 stacked
 ```
 
 ### Full check
@@ -88,10 +100,12 @@ Exit code: 0.
 ```text
 All 29 markdown files passed linting.
 All checks passed!
-============================== 66 passed in 0.66s ==============================
- Test Files  67 passed (67)
-      Tests  2814 passed (2814)
-  1342 passed (4.9m)
+============================== 68 passed in 1.26s ==============================
+ Test Files  70 passed (70)
+      Tests  2836 passed (2836)
+[... Playwright run omitted ...]
+  62 skipped
+  1534 passed (6.6m)
  Test Files  3 passed (3)
       Tests  7 passed (7)
 ```

@@ -27,6 +27,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Each editor is a `role="group"` node named by `aria-labelledby` and described by its hint and help ids.
 - Both editors set `white-space: normal`, so they wrap inside nowrap table cells such as plan's.
 - List field: one sunken row per item, in insertion order; a remove icon button ends each row.
+- List field: below 14em of field width, as at 200% text on phones, remove takes its own line at the row end.
 - List field: item text has a `<wbr>` break chance after each `/`, `.`, `:`, and `-`, and wraps anywhere as a last resort.
 - List field: remove hover raises the button to the surface, as the removable chip does.
 - List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
@@ -60,9 +61,12 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - A `name` option adds a hidden input holding the JSON value, so `FormData` carries it.
 - The editors do not join `attachForm` in this task; apps read `get()`, as plan and modernize do.
 - The `.form--columns` placement rule lives in the editor stylesheets; `form.css` stays unchanged.
+- That rule applies only at 16em of form width and up, and skips `.field--stacked`, as `form.css` does.
+- Label-column forms run `fitColumnLabels`, so a label whose word does not fit stacks above its editor.
 - In a table cell, the consumer gives the editor `min-inline-size: var(--width-text-min)`.
 - A settings table shows cards below 40rem of frame width, or when the table would overflow its frame, as T0367 does.
 - Each card puts the name and Help on the first line, then Value and Context, each captioned by its `data-label`.
+- Below 10em of card width, Help takes its own line below the name; card padding stops at 5vw.
 - The Value caption takes its own line, and the editor below it spans the card width.
 - The cards reset the `.table` cell `block-size`, which a block cell would otherwise keep as a fixed height.
 - Help rows set `white-space: normal`, as plan's `.app__row-help td` does, so long help wraps in table and cards.
@@ -72,7 +76,6 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Plan's adapter puts server errors on rows with `setError`, and errors without a row in the view's danger banner.
 - Plan's adapter needs agent aliases from `/api/agents` before it can pass `keyOf`; that plan change awaits approval.
 - The browser copy of plan's limit grammar rounds window minutes half to even, as Python does.
-- Known limit: at 320 px a label-column field leaves 130 px of input text; T0375 stacks labels below a container width.
 
 ### Declared Files
 - src/js/list-field.js (new)
@@ -102,6 +105,7 @@ The counted files are `style.css`, the gallery page, `gallery.js`, `visual-style
 - Unit: map touched blank and invalid values return errors, error is absent when valid, setError marks a row, key order is kept.
 - Unit: one change event per edit, hidden input JSON, read-only hides edits, and `set` round-trips objects.
 - Integration: Playwright drives both gallery fields at 1280, 390, and 320 px in light and dark, in a label-column form and a table cell.
+- Integration: at 390 and 320 px with 200% text and text spacing, no word breaks mid-word and no text escapes its box.
 - Integration: it checks value shape, overflow in nowrap cells, select and value text fit, label alignment, read-only, help, and events.
 
 Completion check: `python scripts/devops.py check`, including the new unit and Playwright specs.

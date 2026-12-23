@@ -1,4 +1,4 @@
-// Checks the T0368 wireframe at 1280, 390 and 320 px in light and dark, and saves screenshots beside this script.
+// Checks the T0368 wireframe at 1280, 390 and 320 px in light and dark, and at 390 and 320 px with 200% text, and saves screenshots beside this script.
 // Run from the task worktree: node {{companion-dir}}/preview.cjs
 // The page is served over http from the worktree, so the pickers load the real chip combo module; one run opens it as a file.
 const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));
@@ -50,9 +50,9 @@ async function assertNoOverlap(page, label) {
 }
 
 // Fails when the text of a key select or a value input is wider than the space inside it.
-// At 320 px the label column leaves label-column value inputs 130 px of text, as for any text input there; W13 and T0375 cover it.
-async function assertTextFits(page, label, width) {
-    const skip = width <= 320 ? '#wf-list-map-form input.map-field__value' : ':not(*)';
+// fitColumnLabels stacks label-column fields whose label does not fit, so no width skips an input.
+async function assertTextFits(page, label) {
+    const skip = ':not(*)';
     const clipped = await page.evaluate(skip => [...document.querySelectorAll('select.map-field__key, input.map-field__value')].filter(control => !control.matches(skip)).filter(control => {
         const text = control.matches('select') ? control.selectedOptions[0].textContent : control.value;
         if (!text) {
@@ -205,6 +205,46 @@ async function checkPickers(page, label) {
             console.log('table sweep passed');
         }
 
+        // 200% text, as a browser text-size setting: no page scroll, every control inside the viewport, parts apart, labels whole.
+        for (const width of [390, 320]) {
+            for (const theme of ['light', 'dark']) {
+                const page = await browser.newPage({ viewport: { width, height: 900 } });
+                const errors = [];
+                page.on('pageerror', e => errors.push(e.message));
+                page.on('requestfailed', r => errors.push('failed ' + r.url()));
+                page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); } });
+                const label = width + ' ' + theme + ' 200% text';
+                await page.goto(url(theme, 'filled'));
+                await page.locator('#wf-list-map-pickers .chip-combo').first().waitFor();
+                await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+                await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+                await assertNoOverflow(page, width, label);
+                await assertNoOverlap(page, label);
+                await assertTableLayout(page, label);
+                const outside = await page.evaluate(width => [...document.querySelectorAll('#wf-list-map :is(button, select, input:not([type=hidden]))')]
+                    .filter(control => control.getClientRects().length && control.getBoundingClientRect().right > width + 0.5)
+                    .map(control => control.getAttribute('aria-label') || control.textContent), width);
+                assert.deepEqual(outside, [], label + ': controls outside the viewport');
+                const besideOrAbove = await page.locator('#wf-list-map-form').evaluate(form => [...form.querySelectorAll(':scope > .field')].filter(field => {
+                    const name = field.querySelector(':scope > .field__label').getBoundingClientRect();
+                    const editor = field.querySelector(':scope > :is(.list-field, .map-field)').getBoundingClientRect();
+                    return name.bottom > editor.top + 0.5 && name.right > editor.left + 0.5;
+                }).map(field => field.querySelector('.field__label').textContent));
+                assert.deepEqual(besideOrAbove, [], label + ': labels overlap their editors');
+                // Every help toggle opens its help inside the viewport, and the pickers' Needs list opens under its input.
+                for (const toggle of await page.locator('#wf-list-map-form .field__help-toggle').all()) {
+                    await toggle.click();
+                    const help = await page.locator('#' + await toggle.getAttribute('aria-controls')).boundingBox();
+                    assert.ok(help && help.x >= 0 && help.x + help.width <= width + 0.5, label + ': help outside the viewport');
+                }
+                await checkPickers(page, label);
+                await page.screenshot({ path: path.join(shots, `wireframe-filled-${width}-${theme}-text200.png`), fullPage: true });
+                assert.deepEqual(errors, []);
+                console.log(label, 'passed');
+                await page.close();
+            }
+        }
+
         for (const width of [1280, 390, 320]) {
             for (const theme of ['light', 'dark']) {
                 const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -255,7 +295,7 @@ async function checkPickers(page, label) {
                 assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
                 await assertNoOverflow(page, width, label + ' filled');
                 await assertNoOverlap(page, label + ' filled');
-                await assertTextFits(page, label + ' filled', width);
+                await assertTextFits(page, label + ' filled');
 
                 // Paths and origins offer break chances after / . : and -, so they never break mid-word first.
                 const chances = await page.locator('#wf-list-map-form .list-field__text').first().evaluate(node => [node.querySelectorAll('wbr').length, node.textContent]);
@@ -441,7 +481,7 @@ async function checkPickers(page, label) {
 
                 await assertNoOverflow(page, width, label + ' edited');
                 await assertNoOverlap(page, label + ' edited');
-                await assertTextFits(page, label + ' edited', width);
+                await assertTextFits(page, label + ' edited');
                 await page.screenshot({ path: path.join(shots, `wireframe-filled-${width}-${theme}.png`), fullPage: true });
 
                 // Table: the frame stays inside the page; on phones it shows cards, so nothing scrolls inside it.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0368 · List and map editor fields · Design approval, round 5</title>
+<title>T0368 · List and map editor fields · Design approval, round 6</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,9 +24,10 @@
 </style>
 </head>
 <body>
-<h1>T0368 · List and map editor fields · Design approval, round 5</h1>
-<p>Left: the round 4 wireframe you rejected. Right: the round 5 wireframe in the shared page's List and map screen, now with plan's New Task and Edit Task pickers.
-Each entry answers findings of <a href="review-findings-wireframe-r4.md">round 4</a>; S1 to S3 are questions. The panes stay in view, and scale down to fit side by side at 1280 px.</p>
+<h1>T0368 · List and map editor fields · Design approval, round 6</h1>
+<p>Left: the round 5 wireframe you rejected. Right: the round 6 wireframe in the shared page's List and map screen.
+Both panes load the stylesheets of the current worktree, which is rebased on main at 843fb01. Each entry answers findings of <a href="review-findings-wireframe-r5.md">round 5</a>.
+To see 200% text, set your browser's text size to 200%, or zoom the page; the panes keep their pixel widths.</p>
 <p>The pickers load <code>src/js/chip-combo.js</code>, which needs http. Opened as a file, they are drawn only.
 To type in them, serve the project root, for example <code>python -m http.server 8000</code>, and open <code>http://localhost:8000/.plan/tasks/T0368-add-list-and-map-editor-fields-to-the/review.html</code>.</p>
 <header>
@@ -36,53 +37,41 @@ To type in them, serve the project root, for example <code>python -m http.server
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 4 wireframe</h3><div class="pane"><iframe id="before" title="Round 4 wireframe"></iframe></div></div>
-    <div><h3>Round 5 wireframe</h3><div class="pane"><iframe id="after" title="Round 5 wireframe"></iframe></div></div>
+    <div><h3>Round 5 wireframe</h3><div class="pane"><iframe id="before" title="Round 5 wireframe"></iframe></div></div>
+    <div><h3>Round 6 wireframe</h3><div class="pane"><iframe id="after" title="Round 6 wireframe"></iframe></div></div>
 </section>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0368-review-r5.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0368-review-r6.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0368-add-list-and-map-editor-fields-to-the/';
 const ENTRIES = [
-    { id: 'R1', severity: 'major', title: 'Plan’s Needs, Agents, and Agent models pickers drawn',
-      observed: 'Q1: the list field had no chips, type-ahead, async candidates or labels, and plan#T0926’s pickers were not drawn.',
-      proposed: 'A new “In plan’s New Task and Edit Task pickers” part composes T0378’s chip combo box. Needs loads labeled tasks as you type, after a 400 ms example delay; other projects read project#Txxxx, and the edited task T0104 never offers itself. Agents chips move with ← → buttons or a drag, announced as “codex moved to 1 of 2”. The loading and error starts show the lookup states.' },
-    { id: 'R2', severity: 'major', title: 'Agent models emit one map',
-      observed: 'Q1: agent-model pairs fitted a list field emitting an array, not plan’s models map.',
-      proposed: 'One combo box lists agent and model pairs from /api/agents. An agent with a model, or outside a set Agents list, offers no pair. Arrow keys only browse; Enter or a click adds. The emitted value is { agent: model }, the map field’s shape. Removing an agent that has a model shows “codex is not in Agents: add it there or remove its model.”' },
-    { id: 'R3', severity: 'minor', title: 'T0367’s cards at 40rem, with labels',
-      observed: 'Q2, Q3: cards switched at 36rem, so 620 to 660 px viewports scrolled sideways; Context had no visible label.',
-      proposed: 'Cards use T0367’s pattern: name and Help on the first line, then Value and Context captioned by data-label. They switch below 40rem of frame width, or whenever the table would overflow. The check sweeps 560 to 1100 px viewports, also with text spacing, and asserts no sideways scroll and full-width card editors.' },
-    { id: 'R4', severity: 'minor', title: 'Help rows wrap',
-      observed: 'Q4: a long help text kept nowrap and pushed 21 controls out of the 1280 px frame.',
-      proposed: 'Help rows set white-space: normal, as plan’s .app__row-help td does. The check opens a 240-character help text at 1280 px.' },
-    { id: 'R5', severity: 'nit', title: 'Paths break after separators',
-      observed: 'Q5: checkout|s and example.com:84|43 broke mid-word on phones.',
-      proposed: 'List items get a break chance after each / . : and -; breaking anywhere stays the last resort.' },
-    { id: 'R6', severity: 'nit', title: 'The banner takes focus',
-      observed: 'Q7: focus() on the banner did nothing without tabindex.',
-      proposed: 'The banner has tabindex="-1"; the check asserts it holds focus after an error without a row.' },
-    { id: 'R7', severity: 'nit', title: 'Help toggles come from field.js',
-      observed: 'Q8: the wireframe’s own toggle lacks the desktop hover tooltip from b532389.',
-      proposed: 'The spec states the editors take help, with its hover tooltip, from field.js in the app phase.' },
-    { id: 'R8', severity: 'nit', title: 'Rebased on the chip combo box',
-      observed: 'The branch predated T0378.',
-      proposed: 'Rebased onto main at eeb3137. The wireframe page check now ignores requests a navigation aborts, such as the pickers’ icon sprite.' },
-    { id: 'S1', severity: 'question', title: 'Remove on its own line below 16rem?',
-      observed: 'Q6: below 16rem remove takes its own line, as you asked in round 3; each row grows by 44 px.',
-      proposed: 'Keep it. Alternative: put remove beside the value input. Choose Accept to keep, or Change for the alternative.' },
-    { id: 'S2', severity: 'question', title: 'Refusal reasons in the chip combo',
-      observed: 'Plan’s spec wants “T0105 is already chosen” and “T0104 cannot need itself”; the chip combo only says “No matching tasks.”',
-      proposed: 'Let messages.empty take the query and return a reason, in a small follow-up task on chip-combo.js. Choose Accept to queue it, or Change to fold it into this task.' },
-    { id: 'S3', severity: 'question', title: 'Repeated ID under same-project options',
-      observed: 'A same-project option reads “T0102 Draw the review queue”, then “T0102” again on its value line.',
-      proposed: 'Keep it for now: the value line is the chip combo’s rule whenever label and value differ. Choose Change to drop the ID from the label instead.' }
+    { id: 'T1', severity: 'major', title: 'Labels that do not fit stack above their editors',
+      observed: 'V1: at 320 px, labels broke mid-word: Proje|ct roots, Embe|d origin|s, Agent defaul|t models.',
+      proposed: 'The label-column form runs main’s fitColumnLabels from form.js; opened as a file, a drawn copy of its measure runs instead. At 320 px, Project roots, Embed origins and Agent default models stack; Agent usage limits stays in the column. The known limit L1 is gone from the spec.' },
+    { id: 'T2', severity: 'major', title: '200% text keeps the form inside the page',
+      observed: 'V2: with 200% text the page scrolled 144 px at 390 and 214 px at 320; 31 controls sat outside the viewport.',
+      proposed: 'Below 16em of form width, main’s form.css stacks every label, so nothing scrolls sideways and every control stays inside. The wireframe’s own placement rule now follows form.css: only at 16em and up, and never for stacked fields. After the rebase, it had put each editor above its label once the form stacked.' },
+    { id: 'T3', severity: 'minor', title: 'List rows give the text the full row',
+      observed: 'V2: paths wrapped every three or four letters, beside a 44 px remove button.',
+      proposed: 'Below 14em of field width, 224 px at normal text, remove takes its own line at the row end, inside its row. That covers phones with 200% text, and the label-column list rows at 390 px with normal text. Paths still break after / . : and -; a part longer than the row, such as modernization in a 320 px card, still breaks as the last resort.' },
+    { id: 'T4', severity: 'minor', title: 'Setting names in cards stay whole',
+      observed: 'Main’s new escape probe: at 320 px with 200% text, server-project-roots escaped its card name cell by 34 px beside an 88 px Help button.',
+      proposed: 'Below 10em of card width, Help takes its own line below the name, at the end. Card padding stops at 5vw, as main’s entry lists do.' },
+    { id: 'T5', severity: 'nit', title: 'The intro breaks after modernize.',
+      observed: 'Main’s escape probe: with 200% text and text spacing at 320 px, modernize.server ran 43 px past the intro.',
+      proposed: 'A break chance after the dot.' },
+    { id: 'T6', severity: 'nit', title: 'Rebased, with the 200% text checks',
+      observed: 'R8 sat on eeb3137; the round 5 checks never ran 200% text.',
+      proposed: 'Rebased onto main at 843fb01. Main’s mid-word and escape probes now pass for this screen, at 390 and 320 px with 200% text and text spacing. A new page test checks the form labels at 390 and 320 px, with normal and 200% text, over file and http. The preview script adds 200% text runs, opening every help toggle and the Needs list.' },
+    { id: 'T7', severity: 'nit', title: 'Chip combo follow-up queued',
+      observed: 'V3: Agents chips broke letter by letter at 200% text; S2 and S3 wanted refusal reasons and no repeated IDs.',
+      proposed: 'T0384 holds V3, S2 and S3, and awaits your review. On main since 9209b0d, chip buttons wrap below the label, so Agents chips no longer break letter by letter; their remaining layout stays with T0384.' }
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0368-review-r5') || '{}');
+const store = JSON.parse(localStorage.getItem('T0368-review-r6') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -117,8 +106,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0368-review-r5', JSON.stringify(store));
-    const lines = ['# T0368 review decisions, round 5', ''];
+    localStorage.setItem('T0368-review-r6', JSON.stringify(store));
+    const lines = ['# T0368 review decisions, round 6', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': **' + saved.choice + '**' + (saved.note ? ' — ' + saved.note.replace(/\s+/g, ' ') : ''));
@@ -164,7 +153,7 @@ window.addEventListener('resize', fit);
 function show() {
     fit();
     const oldStart = start.value;
-    before.src = 'wireframe-r4.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
+    before.src = 'wireframe-r5.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#wf-list-map';
 }
 width.onchange = theme.onchange = start.onchange = show;
