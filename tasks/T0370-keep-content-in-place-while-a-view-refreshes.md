@@ -57,6 +57,12 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - **[Decided]** R5-03: keep Add log and Sign in disabled until their field has text, but with `aria-disabled` and a stated reason.
   **[Why]** The user's UI guidelines disable a submit until required fields are filled; `aria-disabled` keeps it focusable and explained.
 
+## Human Decision (2026-12-23, round 8)
+- **[Decided]** The sample task detail is given content copied from plan's web UI; its Actions menu and label issues (R8-01, R8-03) move to plan#T0981.
+  **[Why]** This task changes how a view refreshes; the sample screen only demonstrates that behavior.
+- **[Decided]** Reviews of this task cover the refresh behavior and the library code it changes, not the sample screen's own design.
+  **[Why]** Rounds 5 to 8 drifted into reviewing plan's screen; the refresh behavior has passed since round 5.
+
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
@@ -172,4 +178,7 @@ Claude decided this in the user's name, under the user's delegation of final rev
 
 - [2026-12-23] **[Decide]**
   Approve review.html round 8 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
+
+- [2026-12-23] **[Review]**
+  Round 8 wireframe rejected by @gpellicciotta only for R8-02, the turn badge maximum; R8-01 and R8-03 moved to plan#T0981 by the round 8 Human Decision.
 
