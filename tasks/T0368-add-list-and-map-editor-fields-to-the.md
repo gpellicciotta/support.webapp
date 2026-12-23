@@ -338,3 +338,9 @@ The human reviewed round 12 in the session and asked for these changes.
 - [2026-12-23] **[Decide]**
   Human added: list fields get an opt-in reorderable option with Move up and Move down per row; use it for Project roots.
 
+- [2026-12-23] **[Implement]**
+  Applied the round 12 decisions to the wireframe at 11bc3f0, on main fe9bd9f.
+  - Add rows first; reorderable Project roots; full picker lists.
+  - Plain help with tooltips, opened under names; no Help column.
+  - Phone headings below 40rem; stacked Agents chips with up and down.
+
