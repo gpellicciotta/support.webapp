@@ -56,3 +56,9 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - After light: [menu](T0386-keep-menu-popover-tooltip-toast-account-menu-and/after-menu-320-light.png), [detail-panel](T0386-keep-menu-popover-tooltip-toast-account-menu-and/after-detail-panel-320-light.png), [toast](T0386-keep-menu-popover-tooltip-toast-account-menu-and/after-toast-320-light.png).
   - Full set of 24 screenshots linked in validation-proof.md.
 
+- [2026-12-23] **[Verify]**
+  Verified word-wrap, wireframes, component, verify-ui, integration, unit, pytest, and lint checks. Size note: spans six sections plus shared styles and tests.
+  - Files touched: 14.
+  - Lines touched: 228.
+  - Reopenings: 0.
+
