@@ -131,6 +131,11 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Shared Q6 time tooltip, wrapping base-select controls, and non-overlapping cards at 320 px.
   - Size note: review rework pushed ui-wireframes.html to 1,092 changed lines.
 
+- [2026-12-23] **[Verify]**
+  Red-phase probes failed 3 escape and 5 table checks; after rework, 144 wireframe checks, lint, and 2,960 fast tests passed.
+  - 27 screenshots captured with zero overflow or errors in review-wireframe-r5/.
+  - Updated review.html with live round 4 beside live round 5.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
