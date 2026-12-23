@@ -17,4 +17,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370, T0379, T0380, T0384] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 
 ## Backlog
-*(Currently no tasks)*
+- [ ] T0390 Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing.
