@@ -84,3 +84,6 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
   Round 1 rejected by @claude: Rejected for one blocking defect: async choices can show stale results, and Enter then adds the wrong value.
   - Findings: [review-findings-1.md](T0378-add-a-chip-multi-select-combo-box-with/review-findings-1.md).
 
+- [2026-12-23] **[Review]**
+  Reworked round 1 at ff9c3ca: a new query aborts the running lookup before its debounce; Escape clears silently; added the agent-model gallery specimen.
+
