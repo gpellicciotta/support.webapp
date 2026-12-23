@@ -5,7 +5,7 @@ session: claude-20261223-a51716
 needs: []
 branch: task/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
-status: active
+status: suspended
 started_at: "2026-12-23T07:31:32Z"
 ended_at: —
 review: human
@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1948.7, input: 38, output: 9777, cache_read: 3539041, cache_write: 24397}
 work_duration: 1864.9
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T08:04:59Z"
 ---
 # T0382: Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text
 
@@ -66,4 +69,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 
 - [2026-12-23] **[Verify]**
   Size note: the entry-list track fix adds a ninth counted file; it fixes a regression this sweep caused, so it stays.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: human).
 
