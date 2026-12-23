@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GALLERY } from './gallery-helpers.js';
+import { GALLERY, TEXT_200 } from './gallery-helpers.js';
 
 const AREAS = ['top-bar', 'sidebar', 'banners', 'main', 'side-panel', 'action-bar', 'bottom-nav', 'overlays'];
 // The one layout breakpoint, 64rem at the 16 px root size.
@@ -516,6 +516,23 @@ test('admin-console opens its navigation as a drawer under the bar below 64rem',
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     expect(problems).toEqual([]);
 });
+
+for (const width of [320, 390]) {
+    test(`admin-console drawer glyphs line up with the nav toggle at ${width} px with 200% text`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 844 });
+        const problems = await openDemo(page, demos[4].path);
+        await page.locator('[data-demo-panel-close]').click();
+        await page.addStyleTag({ content: TEXT_200 });
+        await page.locator('.app__nav-toggle').click();
+        await expect(page.locator('.app__sidebar')).toBeVisible();
+        const glyphs = await page.evaluate(() => ({
+            toggle: document.querySelector('.app__nav-toggle .icon').getBoundingClientRect().left,
+            nav: document.querySelector('.app__sidebar .app__nav-item .icon').getBoundingClientRect().left
+        }));
+        expect(Math.abs(glyphs.toggle - glyphs.nav)).toBeLessThan(0.5);
+        expect(problems).toEqual([]);
+    });
+}
 
 test('the toolbar overflow button sits at the bar end and opens its sample menu', async ({ page }) => {
     const problems = await openDemo(page, demos[1].path);

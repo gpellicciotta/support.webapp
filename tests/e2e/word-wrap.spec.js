@@ -172,11 +172,50 @@ for (const width of [390, 320]) {
                 await page.addStyleTag({ content });
             }
             expect(await escapingText(page.locator('body'))).toEqual([]);
-            expect(await midWordBreaks(page.locator('body'))).toEqual([]);
+            expect(await midWordBreaks(page.locator('body'), { allowWideWords: false })).toEqual([]);
             expect(errors).toEqual([]);
         });
     }
 }
+
+test('the help page keeps expanded FAQ and release notes words whole at 320 px with 200% text and text spacing', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(String(error)));
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/demo/help-page.html');
+    await page.waitForLoadState('networkidle');
+    await page.locator('[data-help-page-faq-toggle]').click();
+    await page.locator('[data-release-notes-filter="all"]').click();
+    while (await page.locator('[data-help-page-release-notes] button[aria-expanded="false"]').count() > 0) {
+        await page.locator('[data-help-page-release-notes] button[aria-expanded="false"]').first().click();
+    }
+    await page.addStyleTag({ content: TEXT_200 });
+    await page.addStyleTag({ content: TEXT_SPACING });
+    expect(await escapingText(page.locator('body'))).toEqual([]);
+    expect(await midWordBreaks(page.locator('body'), { allowWideWords: false })).toEqual([]);
+    expect(errors).toEqual([]);
+});
+
+test('a nested card eases its padding below a narrow container width so its words stay whole', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    const problems = await openGallery(page);
+    await page.addStyleTag({ content: TEXT_200 });
+    await page.addStyleTag({ content: TEXT_SPACING });
+    await page.locator('#card').evaluate((section) => {
+        const outer = document.createElement('div');
+        outer.id = 'nested-card-fixture';
+        outer.className = 'card';
+        const inner = document.createElement('a');
+        inner.className = 'card';
+        inner.href = '#card';
+        inner.innerHTML = '<span class="card__body"><span class="card__title">Portal Shell Demo</span><span class="card__text">Explore the portal shell, notices, and notifications inbox.</span></span>';
+        outer.append(inner);
+        section.prepend(outer);
+    });
+    expect(await escapingText(page.locator('#nested-card-fixture'))).toEqual([]);
+    expect(await midWordBreaks(page.locator('#nested-card-fixture'), { allowWideWords: false })).toEqual([]);
+    expect(problems).toEqual([]);
+});
 
 for (const width of [1280, 390]) {
     test(`chip-combo chips keep their buttons beside a wrapped label at ${width} px with 100% text`, async ({ page }) => {

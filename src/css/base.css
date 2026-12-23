@@ -42,7 +42,8 @@
   --width-content: 75rem;
   --width-narrow: 55rem;
   --width-reading: 47.5rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  /* The gutter stops growing past 5% of the viewport, so 200% text on a 320 px phone keeps room for words. */
+  --gutter: min(clamp(1rem, 4vw, 2rem), 5vw);
   --offset-press: 1px;
   --offset-lift: -2px;
   /* Focus glow: a solid contour of --focus-ring-width plus a halo at 20%, which keeps the contour at 3:1.

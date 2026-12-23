@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.5.2-pre
+- Components: Kept help page and nested card words whole at 320 px with 200% text and text spacing.
 - Components: Kept menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes at 200% text.
 - Components: Kept form, field, field-group, segmented, and switch text inside its boxes at 320 px with 200% text.
 - Components: Kept inbox rows, release notes, and page headings inside their boxes on phones with 200% text.

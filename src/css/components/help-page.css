@@ -8,6 +8,7 @@
 .help-page {
   container: help-page / inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   min-inline-size: 0;
 }
@@ -18,6 +19,7 @@
 
 .help-page__toolbar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
@@ -41,6 +43,7 @@
 
 .help-page__sections {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   min-inline-size: 0;
 }
@@ -60,8 +63,16 @@
   padding-inline-start: var(--space-6);
 }
 
-/* Below 12em, as on a phone with 200% text, move markers inside so step words keep room. */
+/* Below 12em, as on a phone with 200% text, ease section and FAQ toggle padding and move step markers inside so words keep room. */
 @container help-page (inline-size < 12em) {
+  .help-page .help-page__section {
+    padding: min(var(--space-4), 5vw) min(var(--space-2), 2.5vw);
+  }
+
+  .help-page .help-page__faq-question {
+    padding-inline: min(var(--space-2), 2.5vw);
+  }
+
   .help-page .help-page__steps {
     padding-inline-start: 0;
     list-style-position: inside;
@@ -83,6 +94,7 @@
 
 .help-page__faq-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
 }
 

@@ -335,15 +335,16 @@ export const TEXT_200 = 'html { font-size: 200% !important; }';
 /**
  * List the words inside a root that wrap across lines where no wrap is needed.
  * Words split at spaces, hyphens, dashes, slashes, question marks, soft hyphens, and zero-width spaces, where browsers may wrap.
- * A path- or ID-like token, such as a URL or file path, may break when it is wider than its line.
- * A plain word may break only when it is wider than a line at least half the viewport wide.
+ * A path- or ID-like token, such as a URL or file path, may break when it is wider than its line; trailing sentence punctuation is stripped before that check.
+ * A plain word may break only when `allowWideWords` is true and it is wider than a line at least half the viewport wide.
  * A narrower line means a squeezed layout, such as a column or chip shrunk below its words.
  * Text inside visually hidden elements, one pixel wide, is skipped.
  * @param {import('@playwright/test').Locator} root element whose rendered text to probe
+ * @param {{allowWideWords?: boolean}} [options] set `allowWideWords: false` to report every broken plain word
  * @returns {Promise<Array<{word: string, element: string, text: string, size: string}>>} one entry per broken word
  */
-export function midWordBreaks(root) {
-    return root.evaluate((element) => {
+export function midWordBreaks(root, { allowWideWords = true } = {}) {
+    return root.evaluate((element, allowWide) => {
         const hidden = (node) => {
             for (let current = node; current && current !== element.parentElement; current = current.parentElement) {
                 const box = current.getBoundingClientRect();
@@ -406,12 +407,13 @@ export function midWordBreaks(root) {
             const line = contentWidth(block) - besideWidth(block, text);
             for (const token of text.data.matchAll(/\S+/gu)) {
                 const whole = measure(text, token.index, token[0].length);
-                if (whole.lines < 2 || (/[./_@:\\#?=&\d]/u.test(token[0]) && whole.width > line - 1)) {
+                const bare = token[0].replace(/[.,;:!?)]+$/u, '');
+                if (whole.lines < 2 || (/[./_@:\\#?=&\d]/u.test(bare) && whole.width > line - 1)) {
                     continue;
                 }
                 for (const word of token[0].matchAll(/[^\-\u00ad\u200b\u2010-\u2015/?]+/gu)) {
                     const { lines, width } = measure(text, token.index + word.index, word[0].length);
-                    if (lines < 2 || (width > line - 1 && line >= window.innerWidth / 2)) {
+                    if (lines < 2 || (allowWide && width > line - 1 && line >= window.innerWidth / 2)) {
                         continue;
                     }
                     broken.push({
@@ -424,7 +426,7 @@ export function midWordBreaks(root) {
             }
         }
         return broken;
-    });
+    }, allowWideWords);
 }
 
 /** WCAG 1.4.12 text spacing: line height 1.5, paragraph spacing 2em, letter spacing 0.12em, and word spacing 0.16em. */

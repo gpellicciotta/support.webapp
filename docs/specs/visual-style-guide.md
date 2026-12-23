@@ -251,7 +251,9 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
 - A button label never breaks inside a word, even inside a container that breaks anywhere.
   The button grows instead, and `.card__actions` or the row around it wraps the button to a new line.
 - A layout gives each text box room for its words, rather than squeezing a column narrower than a word:
-  - Card padding stops at 7.5% of the viewport width, so large text keeps room on a 320 px phone.
+  - `--gutter` stops at 5% of the viewport width, so 200% text on a 320 px phone keeps room.
+  - Card padding stops at 7.5% of the viewport width, and nested cards ease padding below 12em for inner text.
+    A card holding nested cards uses inline-size containment, so place it in a parent with a definite width.
   - Banner inline padding and icon gap stop at a viewport share, so text keeps room beside the icon.
   - `.list--facts` stacks each term above its value when the list is narrower than 16em.
   - `.chip-combo__chip` wraps its move and remove buttons below the label when they do not fit beside it.
@@ -268,7 +270,7 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
   - `.switch` stacks its track above its label below 11em, aligning messages with the stacked label.
   - `.inbox__item` stacks its body below the checkbox below 14em, and shrinks metadata chip text tracks beside icons.
   - `.release-notes` constrains its grid tracks to `minmax(0, 1fr)` and stacks status chip icons above text below 9em.
-  - `.help-page__steps` moves its list markers inside below 12em, so step words keep the card width.
+  - Below 12em, `.help-page` eases section and FAQ toggle padding and moves step markers inside so words stay whole.
   - `.app__top-bar` wraps its actions to a new row when brand and actions exceed the bar width.
   - Headings and inline `code` wrap with `overflow-wrap: break-word` in [page.css](../../src/css/page.css).
 

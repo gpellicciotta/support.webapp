@@ -322,6 +322,7 @@
  * Its glyphs line up with the nav toggle's glyph on the bar gutter; the backdrop leaves the bar uncovered.
  */
 .app > .app__sidebar:popover-open {
+  --_app-drawer-item-inset: min(var(--space-3), max(var(--gutter), env(safe-area-inset-left)));
   position: fixed;
   inset: var(--_app-top-offset) auto 0 0;
   display: flex;
@@ -331,7 +332,7 @@
   block-size: auto;
   margin: 0;
   padding-block: var(--space-2) max(var(--space-2), env(safe-area-inset-bottom));
-  padding-inline: calc(max(var(--gutter), env(safe-area-inset-left)) - var(--space-3)) var(--space-2);
+  padding-inline: calc(max(var(--gutter), env(safe-area-inset-left)) - var(--_app-drawer-item-inset)) var(--space-2);
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 0;
@@ -350,6 +351,7 @@
 }
 
 .app__sidebar:popover-open .app__nav-item {
+  padding-inline-start: var(--_app-drawer-item-inset);
   border-radius: var(--radius-control);
 }
 
