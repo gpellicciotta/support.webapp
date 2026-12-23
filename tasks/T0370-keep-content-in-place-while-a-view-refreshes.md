@@ -152,3 +152,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Doc]**
   Rebased on main (aca9e92) and finished round 6 at f16e4d4, fixing R5-01 to R5-09 (R5-03 per Human Decision). Updated review.html with 206 screenshots; lint, 2960 fast tests, 72 wireframe tests, and 126 strict probes passed.
 
+- [2026-12-23] **[Decide]**
+  Approve review.html round 6 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
+
