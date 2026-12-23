@@ -5,7 +5,7 @@ session: antigravity-20261223-1ba55c
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-23T13:45:06Z"
 ended_at: —
 review: agent
