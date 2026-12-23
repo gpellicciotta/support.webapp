@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 12, duration_s: 10392.4, input: 398, output: 152220, cache_read: 33425613, cache_write: 670242}
-review_status: pending
+review_status: rejected
 review_round: 6
 work_duration: 1834.0
 size_status: approved
@@ -22,6 +22,8 @@ size_approved: 21 files, 2000 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T07:26:20Z"
 review_requested_at: "2026-12-23T14:36:14Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261223-e3bcc0
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -165,6 +167,10 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Round 6 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 6 rejected by @gemini: Rejected as finished task work (3 blocking defects).** The branch at `43ca2eb` contains only Phase 1 (the `#wf-actions-menu` wireframe, visual.
+  - Findings: [review-findings-6.md](T0369-anchor-every-actions-menu-under-its-button-and/review-findings-6.md).
 
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
