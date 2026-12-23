@@ -700,3 +700,51 @@ Successfully rebased and updated refs/heads/task/T0368-add-list-and-map-editor-f
       Tests  2910 passed (2910)
 320 dark passed
 ```
+
+## Round 14 (Round 13 Decisions on AJ6)
+
+### Red phase
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js -g "opens form help right under|keeps a side label column|puts each settings table help button|opens settings table help inline" --reporter=line`, before the CSS change.
+Exit code: 1.
+
+```text
+    Error: setting 0: help off the Name column end edge
+    Received:    35
+    Error: help buttons on one edge
+    Received:    35
+    Error: field 0: help above the label line
+    Received:    428
+    Error: field 0: help past the label column
+    Received:    1224
+    Error: field 0: editor moved
+    Received:    48
+    Error: field 4: help start
+    Received:    13
+  24 failed
+  20 passed (47.6s)
+```
+
+### Green phase
+Command: the same four tests on `desktop-light` after the CSS change, then the whole spec, `preview.cjs`, the fast suite, and `python scripts/devops.py lint`.
+Exit code: 0, 0, 0, 0, 0.
+
+```text
+  11 passed (10.5s)
+  448 passed (5.3m)
+320 dark passed
+ Test Files  70 passed (70)
+      Tests  2910 passed (2910)
+All checks passed!
+10 files already formatted
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` after the screen copy update at `5331f01`.
+Exit code: 0.
+
+```text
+  448 passed (5.6m)
+```
+
+### Screenshots
+After: [table help closed](r14-table-help-closed-1280-light.png), [table help open](r14-table-help-open-1280-light.png), [table help open, dark](r14-table-help-open-1280-dark.png), [form help open](r14-form-help-open-1280-light.png), [form help open, dark](r14-form-help-open-1280-dark.png), [form help at 200% text](r14-form-help-open-1280-light-200.png), [phone headings help open](r14-form-help-open-390-light.png), [cards help open](r14-cards-help-open-390-light.png), [review page](r14-review-page.png).
+Before: the round 13 wireframe, [wireframe-r13.html](wireframe-r13.html), with [table help open](r13-table-help-open-1280-light.png) and [form help open](r13-form-help-open-1280-light.png).
