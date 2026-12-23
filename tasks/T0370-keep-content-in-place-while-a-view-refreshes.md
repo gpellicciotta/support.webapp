@@ -37,7 +37,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that samples a refreshing view every 100 ms and never sees the loading state after the first load.
 
 ## Task Execution Steps
-- [ ] **[Decide]**    Obtain human approval of the round 2 wireframe review entries before changing the library.
+- [ ] **[Decide]**    Obtain human approval of the round 3 wireframe review entries before changing the library.
 - [ ] **[Implement]** Author unit and browser tests for the approved entries and prove they fail.
 - [ ] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
@@ -74,4 +74,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Decide]**
   Waits for T0376, a shared wireframe page skeleton; rebase onto it and move this task's screen into its own scoped section.
+
+- [2026-12-23] **[Doc]**
+  Rebased on main and redrew the screen as #wf-steady-refresh in the shared page at 15c5a56, answering round 2 findings N1 to N13. Preview passed at 1280, 390 and 320 px.
 
