@@ -255,3 +255,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 10 wireframe rejected by @gpellicciotta after a Claude Code review: add role=list (AF1), and fix AF2, AF3 and AF4 in review-findings-wireframe-r10-agent.md.
 
+- [2026-12-23] **[Implement]**
+  Fixed round 10 findings AF1 to AF4 at 9e7bb6b (based on main e50b2f2).
+  - Added role=list to wireframe lists; queued T0393 for chip-combo.js.
+  - Moved open card help above Value and scrolled open table help into view.
+  - Added visually hidden value labels and kept dotted version numbers whole.
+
