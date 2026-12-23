@@ -1,6 +1,7 @@
 ---
 id: T0383
 owner: "@claude"
+session: claude-20261223-af29d1
 needs: []
 branch: task/T0383-make-the-generated-app-integration-tests-pass-on
 worktree: .plan/work/T0383-make-the-generated-app-integration-tests-pass-on
