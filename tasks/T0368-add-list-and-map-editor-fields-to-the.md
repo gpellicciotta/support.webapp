@@ -287,3 +287,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Made hint and help tokens breakable, updated pickers copy, and scrolled form help into view.
   - Dropped the T0393 test exemption on 22462dd and recorded the AH4 table exception.
 
+- [2026-12-23] **[Verify]**
+  New AH1, AH3, AH5 tests failed first (10/10), then passed (12/12 with role=list); wireframe spec 332/332, preview.cjs 12/12, fast suite 2896/2896.
+
