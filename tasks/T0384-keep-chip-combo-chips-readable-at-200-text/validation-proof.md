@@ -279,3 +279,16 @@ $ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.
 exit 0
 394 passed (5.2m)
 ```
+
+Final full check on the round 5 commit:
+
+```text
+$ python scripts/devops.py check
+exit 0
+All 29 markdown files passed linting.
+Test Files  70 passed (70)
+Tests  2864 passed (2864)
+1650 passed (32.8m)
+Test Files  3 passed (3)
+Tests  7 passed (7)
+```
