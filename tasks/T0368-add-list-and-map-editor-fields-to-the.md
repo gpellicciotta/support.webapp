@@ -264,3 +264,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   New AF1 to AF4 tests failed first (9 of 9), then passed; wireframe spec 288/288, preview.cjs 12/12, fast suite 2892/2892. See validation-proof.md.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 11 awaits human approval in review.html, entries AG1 to AG5, beside round 10's wireframe-r10.html.
+
