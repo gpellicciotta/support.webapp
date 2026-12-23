@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "completed": [
+    {
+      "item": "Rebase on main and pass T0382 escape probes for wf-list-map",
+      "evidence": "commits b665399 and f17fa2a; step 5 checked"
+    },
+    {
+      "item": "Fix round 8 findings AB1-AB3 and prepare wireframe round 9 review",
+      "evidence": "commits 4c543c1 and 4992f54; review.html entries AC1-AC4 updated; preview.cjs passed"
+    },
+    {
+      "item": "Pass full devops check on wireframe round 9",
+      "evidence": "run 20261223T161705-1034281-067da7 at 4992f54 exited 0: pytest 68/68, vitest 2845/2845, playwright 1694 passed 62 skipped 0 failed, pack tests 7/7"
+    }
+  ],
+  "remaining": [
+    "Get human approval of wireframe round 9 (AC1-AC4 in review.html)",
+    "Implement list-field and map-field JS/CSS components and add them to visual-style-gallery",
+    "Add unit and Playwright gallery tests, compare app vs wireframe at 1280 and 390 px light/dark, and pass devops check",
+    "Update docs (visual-style-guide.md, components.md, contract.json, docs/index.md) and CHANGELOG.md",
+    "Obtain final agent review approval"
+  ],
+  "next_action": "Human decides AC1 to AC4 in companion review.html before component implementation starts.",
+  "blocker": {
+    "code": "awaiting-wireframe-approval",
+    "actor": "human",
+    "item": "Get human approval of wireframe round 9 in companion review.html before changing the app",
+    "unblock": "Human decides AC1 to AC4 in review.html"
+  },
+  "scope": null
+}
