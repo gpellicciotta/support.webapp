@@ -24,3 +24,8 @@
 Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wireframes.spec.js` and the CSS contract unit tests.
 Size estimate: 17 files, 200 lines
 Size note: Adding one required look token (`--color-text-help`) and unifying field help placement and focus preview must update `src/contract.json`, all four look stylesheets, field/form CSS and JS, gallery specimens, docs, and tests together because `tokens.test.js` and `gallery.test.js` enforce cross-file parity on every commit.
+
+### Help placement (human decision, 2026-12-23)
+- Opened help always appears right under its label, starting at the label's text start.
+- In a side label column (`form--columns`), it wraps inside that column, never beside the field.
+- Integration check: at 1280 px in a column form, the opened help's top is below the label row and its left edge matches the label's text start.
