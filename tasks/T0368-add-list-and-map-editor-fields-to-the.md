@@ -139,3 +139,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Wireframe round 6 awaits approval in review.html, entries T1 to T7.
 
+- [2026-12-23] **[Review]**
+  Round 6 rejected by @gpellicciotta after Antigravity's agent review: fix X1 to X5 in review-findings-wireframe-r6-agent.md; X7 is T0384's; recheck X6 on the latest main.
+
