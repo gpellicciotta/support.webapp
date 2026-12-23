@@ -219,6 +219,13 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Size]**
   Size note: Round 7 rework adds src/js/tooltip.js and tests/unit/tooltip.test.js, bringing totals to 31 counted files and 2823 lines.
 
+- [2026-12-23] **[Verify]**
+  Verified e2f9dd5: lint, 68 pytest, 2892 Vitest, 48 menu.spec.js plus 248 affected Playwright tests, 7 integration, pack dry-run, and side-by-side pairs passed.
+  - Side-by-side after captures confirm zero protruding tooltip at 1280, 390, and 320 px.
+  - Files touched: 31.
+  - Lines touched: 2823.
+  - Reopenings: 0.
+
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
 - **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
