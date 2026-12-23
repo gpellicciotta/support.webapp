@@ -206,3 +206,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Wireframe round 9 awaits approval in review.html, entries AC1 to AC4, beside round 8's wireframe-r8.html.
 
+- [2026-12-23] **[Doc]**
+  Size note: the counted diff is 2 files, 1516 lines, past the large line; the whole screen lives in the shared wireframe page.
+
