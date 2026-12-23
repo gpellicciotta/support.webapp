@@ -84,3 +84,6 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
   - Commit: 75cb03a and follow-ups.
   - Chip-combo button grouping, review F3, stays with T0384.
 
+- [2026-12-23] **[Verify]**
+  Red phase: new probe tests failed on selection rows and entry-list chips; word-wrap and wireframe specs then passed, 108 of 108.
+
