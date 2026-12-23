@@ -147,6 +147,8 @@ async function closeMenu(page, id) {
                 // Times are local (Brussels, UTC+1) with the UTC instant in a tooltip on focus; Escape closes it.
                 const time = screen.locator('time[datetime="2026-12-22T10:30:00.000Z"]').locator('visible=true').first();
                 assert.equal(await time.innerText(), '2026-12-22 11:30');
+                // The pointer rests away from every time, since hovering another time would show that one instead.
+                await page.mouse.move(0, 0);
                 await time.focus();
                 const tipId = await time.getAttribute('aria-describedby');
                 await page.waitForFunction(id => document.getElementById(id).matches(':popover-open'), tipId);
@@ -236,6 +238,8 @@ async function closeMenu(page, id) {
                 assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(),
                     ['Open task T0123', 'Load earlier', 'Load more', 'Download formatted', 'Download raw']);
                 assert.match(await screen.getByRole('menuitem', { name: 'Load earlier' }).innerText(), /Turn off Live to page/);
+                // The visible Live switch keeps its twin in the menu, checked as the switch is.
+                assert.equal(await screen.getByRole('menuitemcheckbox', { name: 'Live' }).getAttribute('aria-checked'), 'true');
                 await shot('log');
 
                 // A slow download outlasts the click's activation: progress, then a Save button in its own toast.
@@ -297,7 +301,14 @@ async function closeMenu(page, id) {
                 m = await openMenu(page, actions);
                 assertPlaced(m, { align: 'end' }, 'task actions');
                 results.push({ width, theme, where: 'task actions', ...m });
-                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="group"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))), ['Task', 'Execution log']);
+                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="group"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))), ['Task', 'Execution log', 'Danger']);
+                // Delete task sits last, alone in its Danger section after a separator.
+                const lastItems = await screen.locator('#wf-actions-menu-actions').evaluate(menu => {
+                    const items = [...menu.querySelectorAll('[role^="menuitem"]')];
+                    const last = items.at(-1);
+                    return { last: last.querySelector('span').textContent, before: last.closest('[role="group"]').previousElementSibling?.getAttribute('role') };
+                });
+                assert.deepEqual(lastItems, { last: 'Delete task', before: 'separator' });
                 await shot('task');
                 // The entry reads time, tag, text; an open tooltip under the pointer is left out.
                 const entryText = await screen.locator('.wf-actions-menu-entries li').first().evaluate(node => [...node.childNodes]
@@ -329,10 +340,17 @@ async function closeMenu(page, id) {
                 await page.evaluate(() => document.querySelector('.wf-actions-menu-frame').scrollIntoView({ block: 'start' }));
                 const bar = screen.locator('.app__action-bar');
                 assert.deepEqual(await bar.getByRole('button').allInnerTexts(), ['Publish']);
+                // The bar's buttons sit at its end edge at every width.
+                const endGap = await bar.evaluate(node => {
+                    const style = getComputedStyle(node);
+                    const button = node.querySelector('.button').getBoundingClientRect();
+                    return node.getBoundingClientRect().right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth) - button.right;
+                });
+                assert.ok(Math.abs(endGap) < 0.5, `Publish sits at the bar's end edge: ${endGap}`);
                 await shot('portal');
                 m = await openMenu(page, actions);
                 assertPlaced(m, { align: 'end' }, 'portal actions');
-                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(), ['Calendar', 'Download summary', 'Archive']);
+                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(), ['Publish', 'Calendar', 'Download summary', 'Archive']);
                 await shot('portal-actions');
                 await closeMenu(page, m.id);
                 await screen.getByRole('button', { name: 'Notes', exact: true }).click();

@@ -4,6 +4,7 @@
 // It also asserts that time tooltips follow scroll and stay open while the pointer moves onto them.
 // Run from the task worktree: node {{companion-dir}}/preview-large-text.cjs
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { chromium } = require(require.resolve('playwright', { paths: [process.cwd(), path.resolve(__dirname, '../../..')] }));
 const assert = require('node:assert/strict');
 
@@ -117,7 +118,10 @@ function assertMenu(m, label) {
     assert.ok(Math.abs(m.menu.right - m.button.right) < 0.5 || Math.abs(m.menu.left - GAP) < 0.5, `${label} end-aligned or clamped: ${where}`);
 }
 
+let escapingText;
+
 (async () => {
+    ({ escapingText } = await import(pathToFileURL(path.resolve('tests/e2e/gallery-helpers.js')).href));
     const browser = await chromium.launch();
     const report = [];
     const failures = [];
@@ -147,6 +151,9 @@ function assertMenu(m, label) {
             const breaks = async where => {
                 const found = await midWordBreaks(page, '#wf-actions-menu');
                 check(label(`${where} breaks`), () => assert.deepEqual(found, []));
+                // T0382's probe: no text escapes its box, in the screen and its open popovers.
+                const escaped = await escapingText(screen);
+                check(label(`${where} escapes`), () => assert.deepEqual(escaped, []));
             };
             await page.goto(pageUrl('light'));
             await page.addStyleTag({ content: css });
@@ -225,7 +232,7 @@ function assertMenu(m, label) {
             assert.ok(await bar.getByText('Placeholder footer of a sample portal.').isVisible(), label('bar footer'));
             m = await openMenu(page, actions);
             const menuItems = await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts();
-            assert.deepEqual(menuItems, ['Calendar', 'Download summary', 'Archive'], label('portal menu'));
+            assert.deepEqual(menuItems, ['Publish', 'Calendar', 'Download summary', 'Archive'], label('portal menu'));
             assert.equal(await screen.getByRole('menuitem', { name: 'Archive', exact: true }).getAttribute('aria-disabled'), 'true');
             await closeMenu(page, m.id);
             await screen.getByRole('button', { name: 'Notes', exact: true }).click();
@@ -236,6 +243,47 @@ function assertMenu(m, label) {
             assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(), ['Archive notes'], label('notes menu'));
             await closeMenu(page, m.id);
             }
+
+            // Sessions: each card's date and time stay whole, and the Sort by select shows its option without clipping.
+            await radio('place', 'sessions').check();
+            await top();
+            const sessions = await page.evaluate(() => {
+                const lines = node => new Set([...node.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top))).size;
+                // Every date or time token in a card, measured on its text, whatever elements wrap it.
+                const parts = [...document.querySelectorAll('.wf-actions-menu-cards time')].filter(node => node.getClientRects().length).flatMap(time => {
+                    const walker = document.createTreeWalker(time, NodeFilter.SHOW_TEXT);
+                    const ranges = [];
+                    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+                        for (const token of text.data.matchAll(/\S+/gu)) {
+                            const range = document.createRange();
+                            range.setStart(text, token.index);
+                            range.setEnd(text, token.index + token[0].length);
+                            ranges.push(Object.assign(range, { textContent: token[0] }));
+                        }
+                    }
+                    return ranges;
+                });
+                // The chosen option either fits the select's content box on one line, or the select grows to wrap it.
+                const select = document.querySelector('#wf-actions-menu-sort-by');
+                let select_ = null;
+                if (select.getClientRects().length) {
+                    const style = getComputedStyle(select);
+                    const probe = document.createElement('span');
+                    probe.style.cssText = `position: absolute; white-space: nowrap; font: ${style.font}; letter-spacing: ${style.letterSpacing}; word-spacing: ${style.wordSpacing}`;
+                    probe.textContent = select.selectedOptions[0].textContent;
+                    document.body.append(probe);
+                    const need = probe.getBoundingClientRect().width;
+                    probe.remove();
+                    const room = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                    const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+                    const contentHeight = select.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+                    select_ = { need, room, lines: Math.round(contentHeight / lineHeight), wrapped: need <= room + 0.5 || contentHeight >= lineHeight * Math.ceil(need / room) - 1 };
+                }
+                return { split: [...new Set(parts.filter(node => lines(node) > 1).map(node => node.textContent))], select: select_ };
+            });
+            check(label('dates whole'), () => assert.deepEqual(sessions.split, []));
+            check(label('sort select fits'), () => assert.ok(!sessions.select || sessions.select.wrapped, JSON.stringify(sessions.select)));
+            await shot('sessions');
 
             // Sessions: the row menu flips or drops inside the viewport; a time tooltip follows scroll and is hoverable.
             await radio('place', 'sessions').check();

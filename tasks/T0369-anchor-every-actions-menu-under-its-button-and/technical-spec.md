@@ -1,7 +1,7 @@
 ## Technical Specifications
 Phase 1 adds a wireframe for design approval.
 Phase 2 changes the library only after the human approves the [review page](review.html) entries W1 to W12.
-Round 5 answers the round 4 findings in [review-findings-wireframe-r4.md](review-findings-wireframe-r4.md) and [review-findings-4.md](review-findings-4.md).
+Round 6 answers the round 5 findings in [review-findings-wireframe-r5.md](review-findings-wireframe-r5.md) and [review-findings-5.md](review-findings-5.md).
 
 ### Source
 - modernize.server commit `4bf44532` attaches its Actions menu with `attachMenu(..., { align: 'end' })`.
@@ -17,20 +17,27 @@ Round 5 answers the round 4 findings in [review-findings-wireframe-r4.md](review
 - The visual style guide defines actions and view options and requires a stated reason for each visible control (W1).
 - It names sortable headers and the phone Sort by select as standing visible view options (W1, W2).
 - The wireframe shows plan's Sessions page, log page, and task Execution Log tab (W2).
-- `attachScreenActionBar(root, { app, menu })` puts screen actions in the top bar's Actions menu (W3).
+- `attachScreenActionBar(root, { app, menu })` puts every screen action in the top bar's Actions menu (W1).
   - `menu` defaults to `[data-screen-actions-menu]` under `root`.
-  - Only an action with `visible: true` and a non-empty `visible-reason` renders as a button in `.app__action-bar`.
-  - `visible: true` without a reason stays in the menu, and the bar warns in the console.
-  - The bar keeps its authored footer and adds reasoned buttons after it; with none, only the footer shows.
+  - An action with `visible: true` and a non-empty `visible-reason` also renders as a button in `.app__action-bar`.
+  - `visible: true` without a reason shows only in the menu, and the bar warns in the console.
+  - The bar keeps its authored footer and adds reasoned buttons in one group at its end edge (W4).
+  - The group wraps as a whole under the footer; with no reasoned action, only the footer shows.
   - Without an Actions menu, only reasoned visible actions render, and the bar warns about the rest.
   - The empty Actions menu waits for the human's answer to R4-10.
-- Toast buttons never shrink; messages wrap beside or above them (W4).
+- Toasts follow T0386's `toast.css`: the button never shrinks, and the message wraps beside or above it.
   - A file name moves to the next line whole while it fits; when wider, it wraps only between its parts.
+  - Punctuation right after a file name stays on the line of its last part (W8).
 - Times show in the viewer's zone in `<time>`, with the UTC instant in an `attachTooltip` tooltip (W5).
   - The tooltip follows scroll and resize, and stays while the pointer is over it.
-  - On phones each time is at least a 44 px target and wraps between its date and its time.
-- `.menu` is never wider than the viewport less 4 px on each side: `min(var(--width-menu), 100vw - 8px)` (R4-01).
-- `.menu__hint` uses `--color-text-muted` and wraps at `min(14rem, 100%)` (W6).
+  - On phones each time is at least a 44 px target and wraps between its date and its time, each kept whole (W3).
+  - A phone card's meta line spans the card under its title and ⋯ row, so the date and time share one line.
+- T0386's `menu.css` keeps menus inside the viewport and makes items a grid with a check mark column.
+- A destructive action, such as Delete task, sits last in a Danger section after a separator (W2).
+- The log page's Actions menu lists Live as a checkbox item, a twin of the visible switch (W6).
+- The phone Sort by select wraps its chosen option where the browser supports `appearance: base-select` (W5).
+  - T0367 owns the select; the proposal is recorded in its Execution Log.
+- `.menu__hint` uses `--color-text-muted`, wraps at `min(14rem, 100%)`, and sits past the check mark column.
 - Identifiers and hyphenated words, such as `s-0042` and read-only, stay on one line (R4-12).
 - Disabled items stay focusable and inert; a label names the item and its hint describes it (W6, W11).
 - `attachMenu` keeps `align: 'start'` as its default; `data-menu-align="end"` on a trigger opts in (W11).
@@ -79,7 +86,7 @@ The human asked for the screen action bar in this task, since `downloadAction` d
 - Unit: `data-menu-align` and the option pick the edge; `attachMenus` and `attachMenu` own a trigger once in either order.
 - Unit: disabled items take focus, are described by their hint, and never select.
 - Unit: `downloadAction` saves strings, Blobs, JSON, and async sources, names files at run time, and reports failures.
-- Unit: the bar puts actions in the menu and shows only reasoned `visible` actions as buttons, after its footer.
+- Unit: the bar puts every action in the menu and also shows reasoned `visible` actions as end-aligned buttons.
 - Unit: the bar warns on `visible: true` without a reason, and without a menu renders only reasoned actions.
 - Integration: a Playwright test measures each menu next to its button at 1280, 390 and 320 px, top and bottom of the page.
 - Integration: the same test repeats at 320 px with 200% text, asserting menus inside the viewport and no mid-word breaks.
