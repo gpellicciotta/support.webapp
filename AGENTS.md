@@ -1,6 +1,8 @@
-This project tracks its work with plan in `PLAN.md` and `.plan/tasks/`.
+<!-- BEGIN plan (managed by plan init) -->
+This project tracks its work with plan: run `plan tasks list --layout plan`; the plan lives in `.plan/PLAN.md` and `.plan/tasks/`.
 Load the `plan-task-usage-guidelines` skill before creating, starting, or changing tasks.
-Change `PLAN.md` and task frontmatter only through `plan` commands.
+Change `.plan/PLAN.md` and task frontmatter only through `plan` commands.
+<!-- END plan -->
 
 # support.webapp
 A shared visual design system and app starter for the sibling web apps.
