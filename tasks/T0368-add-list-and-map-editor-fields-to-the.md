@@ -5,7 +5,7 @@ session: claude-20261222-20831a
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: active
+status: suspended
 started_at: "2026-12-23T00:23:22Z"
 ended_at: —
 review: agent
@@ -98,4 +98,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-22] **[Decide]**
   Human: chips and type-ahead go into T0378, a separate combo box; this task's list field builds on it.
+
+- [2026-12-23] **[Suspended]**
+  Continuation checkpoint suspended the task: scope decision needed: split proposal for 1 independent deliverables. Next action: Decide the split proposal recorded in the continuation record, then resume the task.
 
