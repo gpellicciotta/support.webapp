@@ -42,3 +42,7 @@ Size estimate: 6 files, 40 lines
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Implement]**
+  Added role=list to chip-combo chosen-chip lists across code, gallery, wireframes, spec, and tests.
+
