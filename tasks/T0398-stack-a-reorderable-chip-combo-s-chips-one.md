@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 2275.3, input: 74, output: 13081, cache_read: 5970800, cache_write: 42993}
 work_duration: 3571.3
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T23:47:37Z"
 ---
 # T0398: Stack a reorderable chip combo's chips one per row, with up and down move buttons
 
@@ -49,4 +52,7 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
   - Files touched: 15.
   - Lines touched: 270.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
