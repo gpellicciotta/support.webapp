@@ -1,6 +1,6 @@
 ---
 id: T0367
-owner: "@gemini"
+owner: "@claude"
 session: antigravity-20261223-f9ccbe
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
@@ -17,6 +17,7 @@ review_status: rejected
 review_round: 4
 reviewed_by: "@gpellicciotta"
 work_duration: 19226.1
+contributors: "@gemini"
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
