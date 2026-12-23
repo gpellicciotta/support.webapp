@@ -386,3 +386,6 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - [2026-12-23] **[Doc]**
   Size note: the counted diff is 2 files, 2427 lines, past the large line; the whole screen lives in the shared wireframe page.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 14 awaits human approval in review.html, entries AK1 and AK2, beside round 13's wireframe-r13.html.
+
