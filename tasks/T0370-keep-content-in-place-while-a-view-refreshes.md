@@ -138,3 +138,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Finished round 5 at e6b2b07: kept error banners' unavailable whole at 320 px with 200% text and spacing, aligned W1-W20, updated review.html with 176 screenshots, and passed lint, wireframe tests, and 105 strict probe runs.
 
+- [2026-12-23] **[Decide]**
+  Approve review.html round 5 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
+
