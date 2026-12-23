@@ -1,0 +1,21 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Failing-first unit tests for anchoring, menu alignment, owner registry, focusable disabled items, downloadAction, and the Actions-menu bar", "evidence": "29 red before code: menu.test.js 11, file-download.test.js 7, screen-action-bar.test.js 11"},
+  {"item": "anchorPanel roomier-side scroll fallback; data-menu-align; attachMenus with one owner per trigger; focusable aria-disabled items with .menu__hint", "evidence": "c61e046; menu.test.js and popover.test.js 47 passed"},
+  {"item": "downloadAction helper with run-time file names, busy state, progress, Try again, and Save after activation expiry; toast file names kept whole", "evidence": "c61e046; file-download.test.js and toast.test.js 42 passed"},
+  {"item": "Screen action bar puts every action in the Actions menu, reasoned visible ones as end-group bar buttons, keeps the footer, hides an empty menu button (W10)", "evidence": "c61e046; screen-action-bar.test.js 21 passed; full unit suite 2872 passed"},
+  {"item": "Portal demo with the Actions menu, Download summary, and Publish as the one reasoned bar button", "evidence": "c61e046, ab0e33d"},
+  {"item": "Playwright placement test at 1280, 390, 320 px, top and bottom, 200% text, first frame; portal menu and bar spec", "evidence": "c61e046; menu, screen-action-bar, action-registry, view-router specs 60 passed; 7 failed against pre-change code"},
+  {"item": "Docs: components.md, naming.md, ADR-0003, ADR-0004, style guide, CHANGELOG; wireframe Mode twins (W6) and library menu order", "evidence": "192e8b4; preview.cjs exit 0"},
+  {"item": "Side-by-side app versus wireframe at 1280, 390, 320 px, light and dark, with placement and item checks", "evidence": "side-by-side.cjs exit 0; phase-2-portal-*.png"}
+ ],
+ "remaining": [
+  "Fix button-alignment.spec.js:261 failure, likely the new gallery ⋯ button in the file-download section touching a border",
+  "Rerun python scripts/devops.py check to exit 0; the last run was interrupted after about 335 browser tests",
+  "Run preview-large-text.cjs on the updated wireframe",
+  "Record the size overrun (measured 29 files, 2740 lines versus approved 21 files, 2000 lines) in a size note",
+  "Update validation-proof.md, log progress, and check steps 1 to 3"
+ ],
+ "next_action": "Reproduce button-alignment.spec.js:261 alone and fix the gallery file-download row spacing, then rerun the full check under plan tasks supervise.",
+ "blocker": null,
+ "scope": null}
