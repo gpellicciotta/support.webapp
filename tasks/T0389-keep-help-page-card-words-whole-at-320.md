@@ -11,6 +11,8 @@ ended_at: —
 review: different-agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 858.8, input: 261962, output: 80968, cache_read: 7977616}
 ---
 # T0389: Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding
 
