@@ -46,7 +46,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that measures the menu position next to its button at 1280, 390 and 320 px, top and bottom of the page.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0369.
+- [x] **[Implement]** Implement required changes for T0369.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
