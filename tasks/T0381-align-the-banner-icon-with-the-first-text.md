@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 3.4, input: 0, output: 0, cache_read: 0}
+  worker: {turns: 3, duration_s: 5.0, input: 0, output: 0, cache_read: 0}
 work_duration: 11.2
 ---
 # T0381: Align the banner icon with the first text line instead of centering it beside multi-line text
