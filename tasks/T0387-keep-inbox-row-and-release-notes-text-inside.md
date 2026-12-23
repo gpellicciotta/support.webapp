@@ -1,6 +1,7 @@
 ---
 id: T0387
 owner: "@gemini"
+session: antigravity-20261223-743f11
 needs: []
 branch: task/T0387-keep-inbox-row-and-release-notes-text-inside
 worktree: .plan/work/T0387-keep-inbox-row-and-release-notes-text-inside
