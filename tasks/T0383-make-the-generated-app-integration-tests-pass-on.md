@@ -44,3 +44,6 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - [2026-12-23] **[Decide]**
   [Decided] Resolve Python from SUPPORT_WEBAPP_PYTHON, then this checkout's .venv, then the main checkout's .venv, and fail with setup guidance otherwise. [Why] Global interpreters lack support.python and break hermeticity.
 
+- [2026-12-23] **[Decide]**
+  [Decided] Borrow the first node_modules, this checkout then the main checkout, holding every generated-app devDependency. [Why] Worktrees resolve tools through the parent main checkout, but the generated app lives in tmp.
+
