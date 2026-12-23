@@ -10,4 +10,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0372 [needs: T0367, T0368, T0370, T0379, T0392] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 
 ## Backlog
-*(Currently no tasks)*
+- [ ] T0393 Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js.
