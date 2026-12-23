@@ -1,6 +1,7 @@
 ---
 id: T0391
 owner: "@gemini"
+session: antigravity-20261223-ebe4e3
 needs: []
 branch: task/T0391-draw-the-actions-menu-wireframe-s-more-icon
 worktree: .plan/work/T0391-draw-the-actions-menu-wireframe-s-more-icon
