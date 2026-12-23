@@ -54,3 +54,8 @@ Size estimate: 3 files, 60 lines
   - Lines touched: 59.
   - Reopenings: 0.
 
+- [2026-12-23] **[Visual]**
+  Verified before and after UI captures at 320 px 200% text with text spacing.
+  - Before: [before-field-help-toggle-320-200-spacing.png](T0390-keep-field-labels-beside-a-help-toggle-whole/before-field-help-toggle-320-200-spacing.png).
+  - After: [after-field-help-toggle-320-200-spacing.png](T0390-keep-field-labels-beside-a-help-toggle-whole/after-field-help-toggle-320-200-spacing.png).
+
