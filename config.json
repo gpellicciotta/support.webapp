@@ -1,6 +1,5 @@
 {
-  "plan-version": "3.1.38-pre",
-  "work-max-usage": "week=35%",
+  "plan-version": "7.0.0-pre",
   "work-agents": [
     "agy",
     "claude",
