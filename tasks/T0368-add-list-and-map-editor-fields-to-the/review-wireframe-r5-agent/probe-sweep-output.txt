@@ -1,0 +1,11 @@
+plain 560:cards f526 s0 "Context" | 580:cards f546 s0 "Context" | 600:cards f566 s0 "Context" | 620:cards f586 s0 "Context" | 640:cards f606 s0 "Context" | 660:cards f626 s0 "Context" | 680:table f646 s0 | 700:table f666 s0 | 720:table f686 s0 | 740:table f706 s0 | 760:table f726 s0 | 780:table f746 s0 | 800:table f766 s0 | 820:table f786 s0 | 840:table f806 s0 | 860:table f826 s0 | 880:table f846 s0 | 900:table f866 s0 | 920:table f886 s0 | 940:table f906 s0 | 960:table f926 s0 | 980:table f946 s0 | 1000:table f966 s0 | 1020:table f986 s0 | 1040:table f1006 s0 | 1060:table f1026 s0 | 1080:table f1046 s0 | 1100:table f1066 s0
+spacing 560:cards f526 s0 "Context" | 580:cards f546 s0 "Context" | 600:cards f566 s0 "Context" | 620:cards f586 s0 "Context" | 640:cards f606 s0 "Context" | 660:cards f626 s0 "Context" | 680:cards f646 s0 "Context" | 700:cards f666 s0 "Context" | 720:cards f686 s0 "Context" | 740:table f706 s0 | 760:table f726 s0 | 780:table f746 s0 | 800:table f766 s0 | 820:table f786 s0 | 840:table f806 s0 | 860:table f826 s0 | 880:table f846 s0 | 900:table f866 s0 | 920:table f886 s0 | 940:table f906 s0 | 960:table f926 s0 | 980:table f946 s0 | 1000:table f966 s0 | 1020:table f986 s0 | 1040:table f1006 s0 | 1060:table f1026 s0 | 1080:table f1046 s0 | 1100:table f1066 s0
+long help frame scroll 0 white-space normal
+banner focus: wf-list-map-form-banner text: Invalid work_agent_max_usage entry for 'copilot': empty quota limit
+row error focus: Usage limit for codex
+review: R2 after reload Change entries 11
+export: # T0368 review decisions, round 5 /  / - R1 Plan’s Needs, Agents, and Agent models pickers drawn: **Pending** / - R2 Agent models emit one map: **Change**
+review width 390 24-416 432-824 page scroll 0
+review width 320 24-346 362-684 page scroll 0
+review width 1280 24-712 728-1416 page scroll 0
+review errors []

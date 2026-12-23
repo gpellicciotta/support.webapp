@@ -1,0 +1,2152 @@
+{
+ "1280 light filled": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "1280 light empty": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "1280 light readonly": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "1280 light loading": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "1280 light error": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "1280 light filled spacing": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": []
+ },
+ "1280 dark filled": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "1280 dark empty": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "1280 dark readonly": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "1280 dark loading": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "1280 dark error": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "1280 dark filled spacing": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "table",
+  "errors": []
+ },
+ "390 light filled": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "390 light empty": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "390 light readonly": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "390 light loading": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "390 light error": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "390 light filled spacing": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ },
+ "390 dark filled": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "390 dark empty": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "390 dark readonly": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "390 dark loading": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "390 dark error": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "390 dark filled spacing": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ },
+ "320 light filled": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "320 light empty": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "320 light readonly": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "320 light loading": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "320 light error": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.34,
+    "need": 4.5,
+    "fg": "rgb(148, 163, 184)",
+    "bg": "rgb(241,245,249)"
+   }
+  ]
+ },
+ "320 light filled spacing": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proj|ect roots",
+   "field__label: Project root|s",
+   "list-field__text: modernizatio|n-",
+   "field__label: Emb|ed origins",
+   "field__label: Embed origi|ns",
+   "field__label: Age|nt usage lim",
+   "field__label: Agent usag|e limits",
+   "field__label:  usage limit|s",
+   "field__label: Age|nt default m",
+   "field__label: Agent defa|ult models",
+   "field__label:  default mod|els"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ },
+ "320 dark filled": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "320 dark empty": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "320 dark readonly": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "SELECT.field__control \"projectuserdefault\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "320 dark loading": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "320 dark error": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proje|ct roots",
+   "field__label: Embe|d origins",
+   "field__label: Embed origin|s",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": [],
+  "lowContrast": [
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   },
+   {
+    "what": "BUTTON.button button--secondary \"Add\"",
+    "ratio": 2.15,
+    "need": 4.5,
+    "fg": "rgb(71, 85, 105)",
+    "bg": "rgb(23,32,51)"
+   }
+  ]
+ },
+ "320 dark filled spacing": {
+  "pageScroll": 0,
+  "frameScroll": 0,
+  "outside": [],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Proj|ect roots",
+   "field__label: Project root|s",
+   "list-field__text: modernizatio|n-",
+   "field__label: Emb|ed origins",
+   "field__label: Embed origi|ns",
+   "field__label: Age|nt usage lim",
+   "field__label: Agent usag|e limits",
+   "field__label:  usage limit|s",
+   "field__label: Age|nt default m",
+   "field__label: Agent defa|ult models",
+   "field__label:  default mod|els"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ },
+ "390 light filled zoom200": {
+  "pageScroll": 144,
+  "frameScroll": 0,
+  "outside": [
+   "Remove /srv/example-team/repositories/mo",
+   "Remove /srv/example-team/tools",
+   "New project root",
+   "Add project root",
+   "Remove https://intranet.example.com:8443",
+   "New origin",
+   "Add origin",
+   "Help for Copybook libraries"
+  ],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Projec|t roots",
+   "list-field__text: exa|mple-",
+   "list-field__text: exampl|e-",
+   "list-field__text: tea|m/",
+   "list-field__text: rep|ositories/",
+   "list-field__text: reposit|ories/",
+   "list-field__text: repositorie|s/",
+   "list-field__text: mo|dernization-",
+   "list-field__text: moder|nization-",
+   "list-field__text: moderniza|tion-",
+   "list-field__text: refe|rence-",
+   "list-field__text: referen|ce-",
+   "list-field__text: soft|ware-",
+   "list-field__text: softwar|e-",
+   "list-field__text: opti|ons/",
+   "list-field__text: che|ckouts",
+   "list-field__text: checko|uts",
+   "list-field__text: tool|s",
+   "field__label: Embe|d origins",
+   "list-field__text: http|s:",
+   "list-field__text: intr|anet.",
+   "list-field__text: intrane|t.",
+   "list-field__text: exa|mple.",
+   "list-field__text: exampl|e.",
+   "list-field__text: co|m:",
+   "list-field__text: 844|3",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s",
+   "chip-combo__chip-label: c|laude-code",
+   "chip-combo__chip-label: cl|aude-code",
+   "chip-combo__chip-label: cla|ude-code",
+   "chip-combo__chip-label: clau|de-code",
+   "chip-combo__chip-label: claud|e-code",
+   "chip-combo__chip-label: claude-c|ode",
+   "chip-combo__chip-label: claude-co|de",
+   "chip-combo__chip-label: claude-cod|e",
+   "chip-combo__chip-label: c|odex",
+   "chip-combo__chip-label: co|dex",
+   "chip-combo__chip-label: cod|ex",
+   "chip-combo__chip-label: code|x",
+   "list-field__text: repositori|es/",
+   "list-field__text: moderniz|ation-",
+   "list-field__text: checkout|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ },
+ "390 dark filled zoom200": {
+  "pageScroll": 144,
+  "frameScroll": 0,
+  "outside": [
+   "Remove /srv/example-team/repositories/mo",
+   "Remove /srv/example-team/tools",
+   "New project root",
+   "Add project root",
+   "Remove https://intranet.example.com:8443",
+   "New origin",
+   "Add origin",
+   "Help for Copybook libraries"
+  ],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Projec|t roots",
+   "list-field__text: exa|mple-",
+   "list-field__text: exampl|e-",
+   "list-field__text: tea|m/",
+   "list-field__text: rep|ositories/",
+   "list-field__text: reposit|ories/",
+   "list-field__text: repositorie|s/",
+   "list-field__text: mo|dernization-",
+   "list-field__text: moder|nization-",
+   "list-field__text: moderniza|tion-",
+   "list-field__text: refe|rence-",
+   "list-field__text: referen|ce-",
+   "list-field__text: soft|ware-",
+   "list-field__text: softwar|e-",
+   "list-field__text: opti|ons/",
+   "list-field__text: che|ckouts",
+   "list-field__text: checko|uts",
+   "list-field__text: tool|s",
+   "field__label: Embe|d origins",
+   "list-field__text: http|s:",
+   "list-field__text: intr|anet.",
+   "list-field__text: intrane|t.",
+   "list-field__text: exa|mple.",
+   "list-field__text: exampl|e.",
+   "list-field__text: co|m:",
+   "list-field__text: 844|3",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s",
+   "chip-combo__chip-label: c|laude-code",
+   "chip-combo__chip-label: cl|aude-code",
+   "chip-combo__chip-label: cla|ude-code",
+   "chip-combo__chip-label: clau|de-code",
+   "chip-combo__chip-label: claud|e-code",
+   "chip-combo__chip-label: claude-c|ode",
+   "chip-combo__chip-label: claude-co|de",
+   "chip-combo__chip-label: claude-cod|e",
+   "chip-combo__chip-label: c|odex",
+   "chip-combo__chip-label: co|dex",
+   "chip-combo__chip-label: cod|ex",
+   "chip-combo__chip-label: code|x",
+   "list-field__text: repositori|es/",
+   "list-field__text: moderniz|ation-",
+   "list-field__text: checkout|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ },
+ "320 light filled zoom200": {
+  "pageScroll": 214,
+  "frameScroll": 0,
+  "outside": [
+   "Remove /srv/example-team/repositories/mo",
+   "Remove /srv/example-team/tools",
+   "New project root",
+   "Add project root",
+   "Remove https://intranet.example.com:8443",
+   "New origin",
+   "Add origin",
+   "Agent 1",
+   "Usage limit for antigravity",
+   "Remove antigravity",
+   "Agent 2",
+   "Usage limit for codex",
+   "Remove codex",
+   "Agent 3",
+   "Usage limit for old-agent",
+   "Remove old-agent",
+   "Add agent",
+   "Agent 1",
+   "Model for claude-code",
+   "Remove claude-code",
+   "Agent 2",
+   "Model for antigravity",
+   "Remove antigravity",
+   "Agent 3",
+   "Model for codex",
+   "Remove codex",
+   "Add agent",
+   "Remove claude-code",
+   "Remove codex",
+   "Help for Copybook libraries",
+   "Help for Program names"
+  ],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Projec|t roots",
+   "list-field__text: exa|mple-",
+   "list-field__text: exampl|e-",
+   "list-field__text: tea|m/",
+   "list-field__text: rep|ositories/",
+   "list-field__text: reposit|ories/",
+   "list-field__text: repositorie|s/",
+   "list-field__text: mo|dernization-",
+   "list-field__text: moder|nization-",
+   "list-field__text: moderniza|tion-",
+   "list-field__text: refe|rence-",
+   "list-field__text: referen|ce-",
+   "list-field__text: soft|ware-",
+   "list-field__text: softwar|e-",
+   "list-field__text: opti|ons/",
+   "list-field__text: che|ckouts",
+   "list-field__text: checko|uts",
+   "list-field__text: tool|s",
+   "field__label: Embe|d origins",
+   "list-field__text: http|s:",
+   "list-field__text: intr|anet.",
+   "list-field__text: intrane|t.",
+   "list-field__text: exa|mple.",
+   "list-field__text: exampl|e.",
+   "list-field__text: co|m:",
+   "list-field__text: 844|3",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s",
+   "chip-combo__chip-label: support.we|bapp#T0367 A",
+   "chip-combo__chip-label: t.webapp#T03|67 Add a sor",
+   "chip-combo__chip-label: c|laude-code",
+   "chip-combo__chip-label: cl|aude-code",
+   "chip-combo__chip-label: cla|ude-code",
+   "chip-combo__chip-label: clau|de-code",
+   "chip-combo__chip-label: claud|e-code",
+   "chip-combo__chip-label: claude-c|ode",
+   "chip-combo__chip-label: claude-co|de",
+   "chip-combo__chip-label: claude-cod|e",
+   "chip-combo__chip-label: c|odex",
+   "chip-combo__chip-label: co|dex",
+   "chip-combo__chip-label: cod|ex",
+   "chip-combo__chip-label: code|x",
+   "list-field__text: repo|sitories/",
+   "list-field__text: repositori|es/",
+   "list-field__text: mod|ernization-",
+   "list-field__text: moderniz|ation-",
+   "list-field__text: refer|ence-",
+   "list-field__text: optio|ns/",
+   "list-field__text: chec|kouts",
+   "list-field__text: checkout|s",
+   "list-field__text: intra|net.",
+   ":  as 5h=90%,w|eek=80%, or ",
+   "list-field__text: copybook|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ },
+ "320 dark filled zoom200": {
+  "pageScroll": 214,
+  "frameScroll": 0,
+  "outside": [
+   "Remove /srv/example-team/repositories/mo",
+   "Remove /srv/example-team/tools",
+   "New project root",
+   "Add project root",
+   "Remove https://intranet.example.com:8443",
+   "New origin",
+   "Add origin",
+   "Agent 1",
+   "Usage limit for antigravity",
+   "Remove antigravity",
+   "Agent 2",
+   "Usage limit for codex",
+   "Remove codex",
+   "Agent 3",
+   "Usage limit for old-agent",
+   "Remove old-agent",
+   "Add agent",
+   "Agent 1",
+   "Model for claude-code",
+   "Remove claude-code",
+   "Agent 2",
+   "Model for antigravity",
+   "Remove antigravity",
+   "Agent 3",
+   "Model for codex",
+   "Remove codex",
+   "Add agent",
+   "Remove claude-code",
+   "Remove codex",
+   "Help for Copybook libraries",
+   "Help for Program names"
+  ],
+  "small": [],
+  "clipped": [],
+  "midWord": [
+   "field__label: Projec|t roots",
+   "list-field__text: exa|mple-",
+   "list-field__text: exampl|e-",
+   "list-field__text: tea|m/",
+   "list-field__text: rep|ositories/",
+   "list-field__text: reposit|ories/",
+   "list-field__text: repositorie|s/",
+   "list-field__text: mo|dernization-",
+   "list-field__text: moder|nization-",
+   "list-field__text: moderniza|tion-",
+   "list-field__text: refe|rence-",
+   "list-field__text: referen|ce-",
+   "list-field__text: soft|ware-",
+   "list-field__text: softwar|e-",
+   "list-field__text: opti|ons/",
+   "list-field__text: che|ckouts",
+   "list-field__text: checko|uts",
+   "list-field__text: tool|s",
+   "field__label: Embe|d origins",
+   "list-field__text: http|s:",
+   "list-field__text: intr|anet.",
+   "list-field__text: intrane|t.",
+   "list-field__text: exa|mple.",
+   "list-field__text: exampl|e.",
+   "list-field__text: co|m:",
+   "list-field__text: 844|3",
+   "field__label: Agent defaul|t models",
+   "field__label: efault model|s",
+   "chip-combo__chip-label: support.we|bapp#T0367 A",
+   "chip-combo__chip-label: t.webapp#T03|67 Add a sor",
+   "chip-combo__chip-label: c|laude-code",
+   "chip-combo__chip-label: cl|aude-code",
+   "chip-combo__chip-label: cla|ude-code",
+   "chip-combo__chip-label: clau|de-code",
+   "chip-combo__chip-label: claud|e-code",
+   "chip-combo__chip-label: claude-c|ode",
+   "chip-combo__chip-label: claude-co|de",
+   "chip-combo__chip-label: claude-cod|e",
+   "chip-combo__chip-label: c|odex",
+   "chip-combo__chip-label: co|dex",
+   "chip-combo__chip-label: cod|ex",
+   "chip-combo__chip-label: code|x",
+   "list-field__text: repo|sitories/",
+   "list-field__text: repositori|es/",
+   "list-field__text: mod|ernization-",
+   "list-field__text: moderniz|ation-",
+   "list-field__text: refer|ence-",
+   "list-field__text: optio|ns/",
+   "list-field__text: chec|kouts",
+   "list-field__text: checkout|s",
+   "list-field__text: intra|net.",
+   ":  as 5h=90%,w|eek=80%, or ",
+   "list-field__text: copybook|s"
+  ],
+  "overlap": [
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle",
+   "field__label / field__help-toggle"
+  ],
+  "cardOverlap": [],
+  "removeOutsideRow": [],
+  "tableMode": "cards",
+  "errors": []
+ }
+}

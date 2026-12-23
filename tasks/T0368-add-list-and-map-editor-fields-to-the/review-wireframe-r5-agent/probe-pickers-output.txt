@@ -1,0 +1,80 @@
+== 1280-light
+loading line: "Loading tasks…"
+needs popup: {"inputBottom":422,"popupTop":426,"popupLeft":56,"inputLeft":56,"popupRight":1224,"vw":1280,"vh":800,"popupBottom":648,"opts":["T0101 Add a task type / T0101","T0102 Draw the review queue / T0102","T0103 Record each turn’s model / T0103","T0105 Refuse nan quota limits / T0105"],"message":"","expanded":"true"}
+active after ArrowDown: wf-list-map-pickers-needs-option-1 -> pickers needs: {"value":["support.webapp#T0367","T0102"]}
+typing chosen T0367: "No matching tasks."
+typing self T0104: "No matching tasks."
+after Escape expanded: false value: "T0104"
+agents after move: pickers agents: {"value":["codex","claude-code"]} focus: Move codex later live: []
+model options: []
+after ArrowDown: pickers models: {"value":{"claude-code":"claude-opus-4-1"}}
+after Enter: pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"}}
+errors after removing claude-code: ["claude-code is not in Agents: add it there or remove its model."] 
+   pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"},"error":"claude-code is not in Agents: add it there or remove its model."}
+focus after remove: Remove codex
+tab order: Remove support.webapp#T0367 Add a sortable and filterable table | Remove T0102 Draw the review queue | wf-list-map-pickers-agents | Remove codex | wf-list-map-pickers-models | Remove claude-code claude-opus-4-1 | Remove codex gpt-5 | DIV | Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts | Remove /srv/example-team/tools | New project root | server-project-roots context
+errors: []
+== 1280-dark
+loading line: "Loading tasks…"
+needs popup: {"inputBottom":422,"popupTop":426,"popupLeft":56,"inputLeft":56,"popupRight":1224,"vw":1280,"vh":800,"popupBottom":648,"opts":["T0101 Add a task type / T0101","T0102 Draw the review queue / T0102","T0103 Record each turn’s model / T0103","T0105 Refuse nan quota limits / T0105"],"message":"","expanded":"true"}
+active after ArrowDown: wf-list-map-pickers-needs-option-1 -> pickers needs: {"value":["support.webapp#T0367","T0102"]}
+typing chosen T0367: "No matching tasks."
+typing self T0104: "No matching tasks."
+after Escape expanded: false value: "T0104"
+agents after move: pickers agents: {"value":["codex","claude-code"]} focus: Move codex later live: []
+model options: []
+after ArrowDown: pickers models: {"value":{"claude-code":"claude-opus-4-1"}}
+after Enter: pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"}}
+errors after removing claude-code: ["claude-code is not in Agents: add it there or remove its model."] 
+   pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"},"error":"claude-code is not in Agents: add it there or remove its model."}
+focus after remove: Remove codex
+tab order: Remove support.webapp#T0367 Add a sortable and filterable table | Remove T0102 Draw the review queue | wf-list-map-pickers-agents | Remove codex | wf-list-map-pickers-models | Remove claude-code claude-opus-4-1 | Remove codex gpt-5 | DIV | Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts | Remove /srv/example-team/tools | New project root | server-project-roots context
+errors: []
+== 390-dark
+loading line: "Loading tasks…"
+needs popup: {"inputBottom":422,"popupTop":426,"popupLeft":16,"inputLeft":16,"popupRight":374,"vw":390,"vh":800,"popupBottom":648,"opts":["T0101 Add a task type / T0101","T0102 Draw the review queue / T0102","T0103 Record each turn’s model / T0103","T0105 Refuse nan quota limits / T0105"],"message":"","expanded":"true"}
+active after ArrowDown: wf-list-map-pickers-needs-option-1 -> pickers needs: {"value":["support.webapp#T0367","T0102"]}
+typing chosen T0367: "No matching tasks."
+typing self T0104: "No matching tasks."
+after Escape expanded: false value: "T0104"
+agents after move: pickers agents: {"value":["codex","claude-code"]} focus: Move codex later live: []
+model options: []
+after ArrowDown: pickers models: {"value":{"claude-code":"claude-opus-4-1"}}
+after Enter: pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"}}
+errors after removing claude-code: ["claude-code is not in Agents: add it there or remove its model."] 
+   pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"},"error":"claude-code is not in Agents: add it there or remove its model."}
+focus after remove: Remove codex
+tab order: Remove support.webapp#T0367 Add a sortable and filterable table | Remove T0102 Draw the review queue | wf-list-map-pickers-agents | Remove codex | wf-list-map-pickers-models | Remove claude-code claude-opus-4-1 | Remove codex gpt-5 | DIV | Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts | Remove /srv/example-team/tools | New project root | server-project-roots context
+errors: []
+== 390-light
+loading line: "Loading tasks…"
+needs popup: {"inputBottom":422,"popupTop":426,"popupLeft":16,"inputLeft":16,"popupRight":374,"vw":390,"vh":800,"popupBottom":648,"opts":["T0101 Add a task type / T0101","T0102 Draw the review queue / T0102","T0103 Record each turn’s model / T0103","T0105 Refuse nan quota limits / T0105"],"message":"","expanded":"true"}
+active after ArrowDown: wf-list-map-pickers-needs-option-1 -> pickers needs: {"value":["support.webapp#T0367","T0102"]}
+typing chosen T0367: "No matching tasks."
+typing self T0104: "No matching tasks."
+after Escape expanded: false value: "T0104"
+agents after move: pickers agents: {"value":["codex","claude-code"]} focus: Move codex later live: []
+model options: []
+after ArrowDown: pickers models: {"value":{"claude-code":"claude-opus-4-1"}}
+after Enter: pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"}}
+errors after removing claude-code: ["claude-code is not in Agents: add it there or remove its model."] 
+   pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"},"error":"claude-code is not in Agents: add it there or remove its model."}
+focus after remove: Remove codex
+tab order: Remove support.webapp#T0367 Add a sortable and filterable table | Remove T0102 Draw the review queue | wf-list-map-pickers-agents | Remove codex | wf-list-map-pickers-models | Remove claude-code claude-opus-4-1 | Remove codex gpt-5 | DIV | Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts | Remove /srv/example-team/tools | New project root | server-project-roots context
+errors: []
+== 320-light
+loading line: "Loading tasks…"
+needs popup: {"inputBottom":422,"popupTop":426,"popupLeft":16,"inputLeft":16,"popupRight":304,"vw":320,"vh":800,"popupBottom":648,"opts":["T0101 Add a task type / T0101","T0102 Draw the review queue / T0102","T0103 Record each turn’s model / T0103","T0105 Refuse nan quota limits / T0105"],"message":"","expanded":"true"}
+active after ArrowDown: wf-list-map-pickers-needs-option-1 -> pickers needs: {"value":["support.webapp#T0367","T0102"]}
+typing chosen T0367: "No matching tasks."
+typing self T0104: "No matching tasks."
+after Escape expanded: false value: "T0104"
+agents after move: pickers agents: {"value":["codex","claude-code"]} focus: Move codex later live: []
+model options: []
+after ArrowDown: pickers models: {"value":{"claude-code":"claude-opus-4-1"}}
+after Enter: pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"}}
+errors after removing claude-code: ["claude-code is not in Agents: add it there or remove its model."] 
+   pickers models: {"value":{"claude-code":"claude-opus-4-1","codex":"gpt-5"},"error":"claude-code is not in Agents: add it there or remove its model."}
+focus after remove: Remove codex
+tab order: Remove support.webapp#T0367 Add a sortable and filterable table | Remove T0102 Draw the review queue | wf-list-map-pickers-agents | Remove codex | wf-list-map-pickers-models | Remove claude-code claude-opus-4-1 | Remove codex gpt-5 | DIV | Remove /srv/example-team/repositories/modernization-reference-software-options/checkouts | Remove /srv/example-team/tools | New project root | server-project-roots context
+errors: []

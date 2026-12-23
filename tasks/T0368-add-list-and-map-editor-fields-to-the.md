@@ -5,7 +5,7 @@ session: claude-20261223-7c16f6
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-23T07:06:27Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 8, duration_s: 3745.9, input: 634, output: 254253, cache_read: 48773098, cache_write: 1298024}
 review_status: rejected
-review_round: 4
+review_round: 5
 reviewed_by: "@gpellicciotta"
 work_duration: 24213.4
 ---
@@ -116,4 +116,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Wireframe round 5 awaits approval in review.html: entries R1 to R8, and questions S1 to S3 on narrow remove, refusal reasons, and repeated option IDs.
+
+- [2026-12-23] **[Review]**
+  Round 5 rejected by @gpellicciotta: Apply T0375's stacked labels: labels break mid-word at 320 px, and 200% text overflows the form. Queue a chip-combo fix for letter-by-letter Agents chips at 200%.
 
