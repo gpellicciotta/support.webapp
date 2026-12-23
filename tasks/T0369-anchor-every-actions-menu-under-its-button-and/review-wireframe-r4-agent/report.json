@@ -1,0 +1,7984 @@
+{
+ "tz": "America/New_York",
+ "runs": [
+  {
+   "width": 1280,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 134,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 134,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 133,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 133,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 130,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 130,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 133,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 133,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1115,
+      "r": 1159,
+      "t": 324,
+      "b": 368,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 959,
+      "r": 1159,
+      "t": 372,
+      "b": 435,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1115,
+      "r": 1159,
+      "t": 324,
+      "b": 368,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 967,
+      "r": 1159,
+      "t": 372,
+      "b": 629,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1115,
+      "r": 1159,
+      "t": 324,
+      "b": 368,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 967,
+      "r": 1159,
+      "t": 372,
+      "b": 617,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1115,
+     "r": 1159,
+     "t": 324,
+     "b": 368,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 939,
+     "r": 1159,
+     "t": 372,
+     "b": 638,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1115,
+     "r": 1159,
+     "t": 324,
+     "b": 368,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 967,
+     "r": 1159,
+     "t": 372,
+     "b": 635,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1146,
+     "r": 1190,
+     "t": 794,
+     "b": 838,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 998,
+     "r": 1190,
+     "t": 595,
+     "b": 790,
+     "w": 192,
+     "h": 195
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1146,
+     "r": 1190,
+     "t": 944,
+     "b": 988,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 998,
+     "r": 1190,
+     "t": 745,
+     "b": 940,
+     "w": 192,
+     "h": 195
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 69,
+     "r": 141,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 69,
+     "r": 261,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1167,
+     "r": 1211,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 1019,
+     "r": 1211,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 90,
+     "r": 222,
+     "t": 591,
+     "b": 611,
+     "w": 132,
+     "h": 20
+    },
+    "r": {
+     "l": 90,
+     "r": 263,
+     "t": 615,
+     "b": 654,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 20.17
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 90,
+     "r": 222,
+     "t": 471,
+     "b": 491,
+     "w": 132,
+     "h": 20
+    },
+    "r": {
+     "l": 90,
+     "r": 263,
+     "t": 615,
+     "b": 654,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortSeq": [
+    "Session:ascending",
+    "Session:descending",
+    "Session:ascending"
+   ],
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 509,
+     "r": 701,
+     "t": 491,
+     "b": 551,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 509,
+     "r": 599,
+     "t": 443,
+     "b": 487,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 1280,
+   "theme": "dark",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 134,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 134,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 133,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 133,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 132,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 130,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 130,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 133,
+      "h": 20
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 133,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1115,
+      "r": 1159,
+      "t": 324,
+      "b": 368,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 959,
+      "r": 1159,
+      "t": 372,
+      "b": 435,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1115,
+      "r": 1159,
+      "t": 324,
+      "b": 368,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 967,
+      "r": 1159,
+      "t": 372,
+      "b": 629,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1115,
+      "r": 1159,
+      "t": 324,
+      "b": 368,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 967,
+      "r": 1159,
+      "t": 372,
+      "b": 617,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 7.89
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1115,
+     "r": 1159,
+     "t": 324,
+     "b": 368,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 939,
+     "r": 1159,
+     "t": 372,
+     "b": 638,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1115,
+     "r": 1159,
+     "t": 324,
+     "b": 368,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 967,
+     "r": 1159,
+     "t": 372,
+     "b": 635,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1146,
+     "r": 1190,
+     "t": 794,
+     "b": 838,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 998,
+     "r": 1190,
+     "t": 595,
+     "b": 790,
+     "w": 192,
+     "h": 195
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1146,
+     "r": 1190,
+     "t": 944,
+     "b": 988,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 998,
+     "r": 1190,
+     "t": 745,
+     "b": 940,
+     "w": 192,
+     "h": 195
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 69,
+     "r": 141,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 69,
+     "r": 261,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1167,
+     "r": 1211,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 1019,
+     "r": 1211,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 90,
+     "r": 222,
+     "t": 591,
+     "b": 611,
+     "w": 132,
+     "h": 20
+    },
+    "r": {
+     "l": 90,
+     "r": 263,
+     "t": 615,
+     "b": 654,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 17.06
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 90,
+     "r": 222,
+     "t": 471,
+     "b": 491,
+     "w": 132,
+     "h": 20
+    },
+    "r": {
+     "l": 90,
+     "r": 263,
+     "t": 615,
+     "b": 654,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortSeq": [
+    "Session:ascending",
+    "Session:descending",
+    "Session:ascending"
+   ],
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 509,
+     "r": 701,
+     "t": 491,
+     "b": 551,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 509,
+     "r": 599,
+     "t": 443,
+     "b": 487,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 390,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 118,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 113,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 114,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 118,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 633,
+      "b": 677,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 109,
+      "r": 309,
+      "t": 681,
+      "b": 744,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 633,
+      "b": 677,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 117,
+      "r": 309,
+      "t": 372,
+      "b": 629,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [
+     "button.tabs__tab \"Agent Logs\" 336-444",
+     "button.tabs__tab \"Diff\" 448-498",
+     "button.tabs__tab \"Reviews\" 502-588"
+    ],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 633,
+      "b": 677,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 117,
+      "r": 309,
+      "t": 384,
+      "b": 629,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 265,
+     "r": 309,
+     "t": 633,
+     "b": 677,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 89,
+     "r": 309,
+     "t": 363,
+     "b": 629,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 265,
+     "r": 309,
+     "t": 633,
+     "b": 677,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 117,
+     "r": 309,
+     "t": 366,
+     "b": 629,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 169,
+     "r": 357,
+     "t": 448,
+     "b": 643,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 550,
+     "b": 594,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 169,
+     "r": 357,
+     "t": 598,
+     "b": 793,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 101,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 221,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 317,
+     "r": 361,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 169,
+     "r": 361,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 693,
+     "b": 710,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 20.17
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 573,
+     "b": 590,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortOptions": [
+    "Started, newest first",
+    "Started, oldest first",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Task, A to Z",
+    "Task, Z to A",
+    "Status, A to Z",
+    "Status, Z to A"
+   ],
+   "sortVisible": true,
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 653,
+     "b": 713,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 33,
+     "r": 123,
+     "t": 605,
+     "b": 649,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 390,
+   "theme": "dark",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 118,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 113,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 114,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 118,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 633,
+      "b": 677,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 109,
+      "r": 309,
+      "t": 681,
+      "b": 744,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 633,
+      "b": 677,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 117,
+      "r": 309,
+      "t": 372,
+      "b": 629,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [
+     "button.tabs__tab \"Agent Logs\" 336-444",
+     "button.tabs__tab \"Diff\" 448-498",
+     "button.tabs__tab \"Reviews\" 502-588"
+    ],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 633,
+      "b": 677,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 117,
+      "r": 309,
+      "t": 384,
+      "b": 629,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 7.89
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 265,
+     "r": 309,
+     "t": 633,
+     "b": 677,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 89,
+     "r": 309,
+     "t": 363,
+     "b": 629,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 265,
+     "r": 309,
+     "t": 633,
+     "b": 677,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 117,
+     "r": 309,
+     "t": 366,
+     "b": 629,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 169,
+     "r": 357,
+     "t": 448,
+     "b": 643,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 550,
+     "b": 594,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 169,
+     "r": 357,
+     "t": 598,
+     "b": 793,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 101,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 221,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 317,
+     "r": 361,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 169,
+     "r": 361,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 693,
+     "b": 710,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 17.06
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 573,
+     "b": 590,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortOptions": [
+    "Started, newest first",
+    "Started, oldest first",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Task, A to Z",
+    "Task, Z to A",
+    "Status, A to Z",
+    "Status, Z to A"
+   ],
+   "sortVisible": true,
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 653,
+     "b": 713,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 33,
+     "r": 123,
+     "t": 605,
+     "b": 649,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 360,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 118,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 113,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 114,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 118,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 235,
+      "r": 279,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 79,
+      "r": 279,
+      "t": 705,
+      "b": 768,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 360,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 235,
+      "r": 279,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 87,
+      "r": 279,
+      "t": 396,
+      "b": 653,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 360,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [
+     "button.tabs__tab \"Agent Logs\" 336-444",
+     "button.tabs__tab \"Diff\" 448-498",
+     "button.tabs__tab \"Reviews\" 502-588"
+    ],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 235,
+      "r": 279,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 87,
+      "r": 279,
+      "t": 408,
+      "b": 653,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 360,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 235,
+     "r": 279,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 59,
+     "r": 279,
+     "t": 387,
+     "b": 653,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 235,
+     "r": 279,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 87,
+     "r": 279,
+     "t": 390,
+     "b": 653,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 327,
+     "t": 448,
+     "b": 643,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 550,
+     "b": 594,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 327,
+     "t": 598,
+     "b": 793,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 101,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 221,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 287,
+     "r": 331,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 331,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 693,
+     "b": 710,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 20.17
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 573,
+     "b": 590,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortOptions": [
+    "Started, newest first",
+    "Started, oldest first",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Task, A to Z",
+    "Task, Z to A",
+    "Status, A to Z",
+    "Status, Z to A"
+   ],
+   "sortVisible": true,
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 653,
+     "b": 713,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 33,
+     "r": 123,
+     "t": 605,
+     "b": 649,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 360,
+   "theme": "dark",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 118,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 113,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 114,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 118,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 235,
+      "r": 279,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 79,
+      "r": 279,
+      "t": 705,
+      "b": 768,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 360,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 235,
+      "r": 279,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 87,
+      "r": 279,
+      "t": 396,
+      "b": 653,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 360,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [
+     "button.tabs__tab \"Agent Logs\" 336-444",
+     "button.tabs__tab \"Diff\" 448-498",
+     "button.tabs__tab \"Reviews\" 502-588"
+    ],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 235,
+      "r": 279,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 87,
+      "r": 279,
+      "t": 408,
+      "b": 653,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 360,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 7.89
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 235,
+     "r": 279,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 59,
+     "r": 279,
+     "t": 387,
+     "b": 653,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 235,
+     "r": 279,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 87,
+     "r": 279,
+     "t": 390,
+     "b": 653,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 327,
+     "t": 448,
+     "b": 643,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 283,
+     "r": 327,
+     "t": 550,
+     "b": 594,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 327,
+     "t": 598,
+     "b": 793,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 101,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 221,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 287,
+     "r": 331,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 139,
+     "r": 331,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 360,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 693,
+     "b": 710,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 17.06
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 134,
+     "r": 250,
+     "t": 573,
+     "b": 590,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 134,
+     "r": 307,
+     "t": 714,
+     "b": 753,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortOptions": [
+    "Started, newest first",
+    "Started, oldest first",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Task, A to Z",
+    "Task, Z to A",
+    "Status, A to Z",
+    "Status, Z to A"
+   ],
+   "sortVisible": true,
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 653,
+     "b": 713,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 33,
+     "r": 123,
+     "t": 605,
+     "b": 649,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 320,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 118,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 113,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 114,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 118,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 39,
+      "r": 239,
+      "t": 705,
+      "b": 768,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 320,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 47,
+      "r": 239,
+      "t": 396,
+      "b": 653,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 320,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 194-332",
+     "button.tabs__tab \"Agent Logs\" 336-444",
+     "button.tabs__tab \"Diff\" 448-498",
+     "button.tabs__tab \"Reviews\" 502-588"
+    ],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 47,
+      "r": 239,
+      "t": 408,
+      "b": 653,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 320,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 195,
+     "r": 239,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 19,
+     "r": 239,
+     "t": 387,
+     "b": 653,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 195,
+     "r": 239,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 47,
+     "r": 239,
+     "t": 390,
+     "b": 653,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 7.58,
+      "labelC": 2.56
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 287,
+     "t": 448,
+     "b": 643,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 550,
+     "b": 594,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 287,
+     "t": 598,
+     "b": 793,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 101,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 221,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 247,
+     "r": 291,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 291,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 33,
+     "r": 149,
+     "t": 738,
+     "b": 755,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 33,
+     "r": 206,
+     "t": 759,
+     "b": 798,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 20.17
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 33,
+     "r": 149,
+     "t": 618,
+     "b": 635,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 33,
+     "r": 206,
+     "t": 759,
+     "b": 798,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortOptions": [
+    "Started, newest first",
+    "Started, oldest first",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Task, A to Z",
+    "Task, Z to A",
+    "Status, A to Z",
+    "Status, Z to A"
+   ],
+   "sortVisible": true,
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 705,
+     "b": 765,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 33,
+     "r": 123,
+     "t": 657,
+     "b": 701,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 320,
+   "theme": "dark",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 118,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 116,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 113,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 114,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 117,
+      "h": 17
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 118,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 39,
+      "r": 239,
+      "t": 705,
+      "b": 768,
+      "w": 200,
+      "h": 63
+     },
+     "vw": 320,
+     "vh": 844,
+     "sw": 198,
+     "cw": 198,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      }
+     ]
+    },
+    "keys": [
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "No actions in this viewUs",
+     "esc->Actions exp=false"
+    ]
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 43,
+      "h": 20
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 35,
+      "h": 17
+     }
+    ],
+    "outside": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 47,
+      "r": 239,
+      "t": 396,
+      "b": 653,
+      "w": 192,
+      "h": 257
+     },
+     "vw": 320,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 6.96,
+       "labelC": 2.36
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Load earlier",
+     "Download raw",
+     "Open task T0123",
+     "Download raw",
+     "esc->Actions exp=false"
+    ]
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 42,
+      "h": 20
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 44,
+      "h": 20
+     }
+    ],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 194-332",
+     "button.tabs__tab \"Agent Logs\" 336-444",
+     "button.tabs__tab \"Diff\" 448-498",
+     "button.tabs__tab \"Reviews\" 502-588"
+    ],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 657,
+      "b": 701,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 47,
+      "r": 239,
+      "t": 408,
+      "b": 653,
+      "w": 192,
+      "h": 245
+     },
+     "vw": 320,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 7.89
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    },
+    "keys": [
+     "Delete task",
+     "Download formatted",
+     "Add to queue",
+     "Download formatted",
+     "esc->Actions exp=false"
+    ]
+   },
+   "reader-log": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 195,
+     "r": 239,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 19,
+     "r": 239,
+     "t": 387,
+     "b": 653,
+     "w": 220,
+     "h": 266
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 218,
+    "cw": 218,
+    "focus": "Open task T0123",
+    "items": [
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Load moreThis is the last page",
+      "dis": "true",
+      "desc": "This is the last page",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download rawOperators and humans only",
+      "dis": "true",
+      "desc": "Operators and humans only",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": true,
+     "log": "",
+     "before": ""
+    }
+   },
+   "reader-task": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 195,
+     "r": 239,
+     "t": 657,
+     "b": 701,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 47,
+     "r": 239,
+     "t": 390,
+     "b": 653,
+     "w": 192,
+     "h": 263
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Add to queueRead-only access",
+    "items": [
+     {
+      "t": "Add to queueRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Delete taskRead-only access",
+      "dis": "true",
+      "desc": "Read-only access",
+      "h": 53,
+      "hintC": 6.96,
+      "labelC": 2.36
+     },
+     {
+      "t": "Load earlier",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ],
+    "afterEnterOnLast": {
+     "open": false,
+     "log": "",
+     "before": ""
+    }
+   },
+   "bottomRow": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 287,
+     "t": 448,
+     "b": 643,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "bottomRowScrolled": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 550,
+     "b": 594,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 287,
+     "t": 598,
+     "b": 793,
+     "w": 188,
+     "h": 195
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 186,
+    "cw": 186,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0120",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 101,
+     "t": 400,
+     "b": 444,
+     "w": 72,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 221,
+     "t": 448,
+     "b": 590,
+     "w": 192,
+     "h": 142
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "plan",
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 247,
+     "r": 291,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 291,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 320,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "focus": "Settings",
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "toggleClickClosed": true,
+   "tip": {
+    "text": "2026-12-22 05:30",
+    "tip": "2026-12-22 10:30 UTC",
+    "open": true,
+    "t": {
+     "l": 33,
+     "r": 149,
+     "t": 738,
+     "b": 755,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 33,
+     "r": 206,
+     "t": 759,
+     "b": 798,
+     "w": 173,
+     "h": 39
+    },
+    "sw": 171,
+    "cw": 171,
+    "c": 17.06
+   },
+   "tipHoverable": false,
+   "tipScrolled": {
+    "open": true,
+    "t": {
+     "l": 33,
+     "r": 149,
+     "t": 618,
+     "b": 635,
+     "w": 116,
+     "h": 17
+    },
+    "r": {
+     "l": 33,
+     "r": 206,
+     "t": 759,
+     "b": 798,
+     "w": 173,
+     "h": 39
+    }
+   },
+   "timeTabStops": 12,
+   "sortOptions": [
+    "Started, newest first",
+    "Started, oldest first",
+    "Session, A to Z",
+    "Session, Z to A",
+    "Task, A to Z",
+    "Task, Z to A",
+    "Status, A to Z",
+    "Status, Z to A"
+   ],
+   "sortVisible": true,
+   "liveTip": {
+    "open": true,
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 705,
+     "b": 765,
+     "w": 192,
+     "h": 60
+    },
+    "lbl": {
+     "l": 33,
+     "r": 123,
+     "t": 657,
+     "b": 701,
+     "w": 90,
+     "h": 44
+    },
+    "text": "Stream new lines and stay at the end"
+   },
+   "failToast": "no button: Downloaded task-T0123-execution-log.txt."
+  },
+  {
+   "width": 390,
+   "mode": "text200",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 388,
+      "t": 470,
+      "b": 594,
+      "w": 384,
+      "h": 124
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 106,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "s-/0042",
+      "atHyphen": true,
+      "in": "h3"
+     }
+    ],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 388,
+      "t": 470,
+      "b": 840,
+      "w": 384,
+      "h": 370
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 106,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "Impl/ement",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Verif/y",
+      "atHyphen": false,
+      "in": "strong"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "input#wf-actions-menu-log-text.field__control \"\"",
+      "b": "button.button.button--secondary \"Add log\"",
+      "ix": 12,
+      "iy": 88
+     }
+    ],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 372-632",
+     "button.tabs__tab \"Agent Logs\" 640-848",
+     "button.tabs__tab \"Diff\" 856-952",
+     "button.tabs__tab \"Reviews\" 960-1121"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 388,
+      "t": 470,
+      "b": 840,
+      "w": 384,
+      "h": 370
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 237,
+     "r": 325,
+     "t": 378,
+     "b": 466,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 362,
+     "t": 470,
+     "b": 840,
+     "w": 358,
+     "h": 370
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 356,
+    "cw": 356,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "tip": {
+    "r": {
+     "l": 48,
+     "r": 386,
+     "t": 600,
+     "b": 676,
+     "w": 338,
+     "h": 76
+    },
+    "sw": 336,
+    "cw": 336,
+    "vw": 390,
+    "lines": 76
+   }
+  },
+  {
+   "width": 390,
+   "mode": "spacing",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 706,
+      "b": 750,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 55,
+      "r": 309,
+      "t": 754,
+      "b": 817,
+      "w": 254,
+      "h": 63
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 252,
+     "cw": 252,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 706,
+      "b": 750,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 84,
+      "r": 309,
+      "t": 445,
+      "b": 702,
+      "w": 225,
+      "h": 257
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 223,
+     "cw": 223,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 230-395",
+     "button.tabs__tab \"Agent Logs\" 399-529",
+     "button.tabs__tab \"Diff\" 533-591",
+     "button.tabs__tab \"Reviews\" 595-694"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 706,
+      "b": 750,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 84,
+      "r": 309,
+      "t": 401,
+      "b": 702,
+      "w": 225,
+      "h": 301
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 223,
+     "cw": 223,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 313,
+     "r": 357,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 132,
+     "r": 357,
+     "t": 448,
+     "b": 643,
+     "w": 225,
+     "h": 195
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 223,
+    "cw": 223,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "tip": {
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 500,
+     "b": 560,
+     "w": 192,
+     "h": 60
+    },
+    "sw": 190,
+    "cw": 190,
+    "vw": 390,
+    "lines": 60
+   }
+  },
+  {
+   "width": 320,
+   "mode": "text200",
+   "sessions": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "read-/only",
+      "atHyphen": true,
+      "in": "label.segmented__option"
+     },
+     {
+      "word": "s-/0042",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0041",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0040",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0039",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0038",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0037",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0036",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0035",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0034",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0033",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0032",
+      "atHyphen": true,
+      "in": "p"
+     },
+     {
+      "word": "s-/0031",
+      "atHyphen": true,
+      "in": "p"
+     }
+    ],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 105,
+      "r": 193,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 388,
+      "t": 368,
+      "b": 492,
+      "w": 384,
+      "h": 124
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 382,
+     "cw": 382,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 106,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "read-/only",
+      "atHyphen": true,
+      "in": "label.segmented__option"
+     },
+     {
+      "word": "s-/0042",
+      "atHyphen": true,
+      "in": "h3"
+     }
+    ],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 105,
+      "r": 193,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 388,
+      "t": 368,
+      "b": 636,
+      "w": 384,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 382,
+     "cw": 382,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 106,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "read-/only",
+      "atHyphen": true,
+      "in": "label.segmented__option"
+     },
+     {
+      "word": "Imple/ment",
+      "atHyphen": false,
+      "in": "strong"
+     },
+     {
+      "word": "Anchor/ed",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "Action/s",
+      "atHyphen": false,
+      "in": "li"
+     },
+     {
+      "word": "Place/ment",
+      "atHyphen": false,
+      "in": "li"
+     }
+    ],
+    "overlaps": [
+     {
+      "a": "input#wf-actions-menu-log-text.field__control \"\"",
+      "b": "button.button.button--secondary \"Add log\"",
+      "ix": 34,
+      "iy": 88
+     }
+    ],
+    "outside": [
+     "button.tabs__tab \"Overview & Steps\" 73-364",
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 372-632",
+     "button.tabs__tab \"Agent Logs\" 640-848",
+     "button.tabs__tab \"Diff\" 856-952",
+     "button.tabs__tab \"Reviews\" 960-1121"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 105,
+      "r": 193,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 388,
+      "t": 368,
+      "b": 636,
+      "w": 384,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 382,
+     "cw": 382,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 167,
+     "r": 255,
+     "t": 276,
+     "b": 364,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 320,
+     "t": 368,
+     "b": 636,
+     "w": 316,
+     "h": 268
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 314,
+    "cw": 314,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 98,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "tip": {
+    "r": {
+     "l": 28,
+     "r": 316,
+     "t": 476,
+     "b": 594,
+     "w": 288,
+     "h": 118
+    },
+    "sw": 286,
+    "cw": 286,
+    "vw": 320,
+    "lines": 118
+   }
+  },
+  {
+   "width": 320,
+   "mode": "spacing",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 298,
+      "b": 342,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 4,
+      "r": 258,
+      "t": 346,
+      "b": 409,
+      "w": 254,
+      "h": 63
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 252,
+     "cw": 252,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 298,
+      "b": 342,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 14,
+      "r": 239,
+      "t": 346,
+      "b": 603,
+      "w": 225,
+      "h": 257
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 223,
+     "cw": 223,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 53,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 230-395",
+     "button.tabs__tab \"Agent Logs\" 399-529",
+     "button.tabs__tab \"Diff\" 533-591",
+     "button.tabs__tab \"Reviews\" 595-694"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 298,
+      "b": 342,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 14,
+      "r": 239,
+      "t": 346,
+      "b": 636,
+      "w": 225,
+      "h": 290
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 223,
+     "cw": 223,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 44,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 243,
+     "r": 287,
+     "t": 298,
+     "b": 342,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 62,
+     "r": 287,
+     "t": 346,
+     "b": 541,
+     "w": 225,
+     "h": 195
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 223,
+    "cw": 223,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 44,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "tip": {
+    "r": {
+     "l": 33,
+     "r": 225,
+     "t": 398,
+     "b": 458,
+     "w": 192,
+     "h": 60
+    },
+    "sw": 190,
+    "cw": 190,
+    "vw": 320,
+    "lines": 60
+   }
+  },
+  {
+   "width": 1280,
+   "mode": "text200",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [
+     "span.visually-hidden \"Actions\""
+    ],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 743,
+      "b": 831,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 615,
+      "b": 739,
+      "w": 384,
+      "h": 124
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "focus": "No actions in this viewUse each row's ⋯ ",
+     "items": [
+      {
+       "t": "No actions in this viewUse each row's ⋯ menu",
+       "dis": "true",
+       "desc": "Use each row's ⋯ menu",
+       "h": 106,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 743,
+      "b": 831,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 229,
+      "b": 739,
+      "w": 384,
+      "h": 510
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "focus": "Open task T0123",
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "h": 106,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 743,
+      "b": 831,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 252,
+      "b": 739,
+      "w": 384,
+      "h": 487
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "focus": "Add to queue",
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "h": 88,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1094,
+     "r": 1182,
+     "t": 378,
+     "b": 466,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 798,
+     "r": 1182,
+     "t": 470,
+     "b": 840,
+     "w": 384,
+     "h": 370
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 382,
+    "cw": 382,
+    "focus": "Open log",
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "h": 88,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "tip": {
+    "r": {
+     "l": 98,
+     "r": 436,
+     "t": 445,
+     "b": 521,
+     "w": 338,
+     "h": 76
+    },
+    "sw": 336,
+    "cw": 336,
+    "vw": 1280,
+    "lines": 76
+   }
+  }
+ ],
+ "errors": []
+}
