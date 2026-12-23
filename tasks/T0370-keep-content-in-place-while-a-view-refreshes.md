@@ -81,3 +81,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Approve review.html round 3 entries W1 to W12 before implementation. W5 specifies the plan adoption task; approving it authorizes queuing that task in plan's Backlog.
 
+- [2026-12-23] **[Doc]**
+  Queued T0381 in Backlog for N12, the banner icon centered across multi-line text. Size estimate rose to 10 files and 560 lines; see the size note in technical-spec.md.
+
