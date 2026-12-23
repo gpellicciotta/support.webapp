@@ -4,8 +4,8 @@ owner: "@claude"
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-23T13:45:45Z"
 ended_at: —
 review: agent
 preview: none
