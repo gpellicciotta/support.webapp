@@ -1,0 +1,20 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Rebased on main with T0382 escape probes", "evidence": "28faf4d on 6f3b062"},
+  {"item": "Round 3 S1: local times in time elements with UTC tooltip", "evidence": "commit ed9d61a; round-4/probe.mjs"},
+  {"item": "Round 3 S2/S10: no mid-word breaks or escapes at 390 and 320 px with 200% text", "evidence": "ed9d61a; probe 36 runs, 0 problems"},
+  {"item": "Round 3 S3/S4/S6/S7: menus inside viewport, Home/End/type-ahead, T0369 names, 44 px tabs", "evidence": "ed9d61a; probe menu boxes inside at 320 and 390 px"},
+  {"item": "T0382 wireframe escape checks pass for this screen", "evidence": "tests/e2e/ui-wireframes.spec.js 56 passed; was 5 failing"},
+  {"item": "Wireframe unit checks", "evidence": "tests/unit/ui-wireframes.test.js 14 passed"}
+ ],
+ "remaining": [
+  "Rebase again: main gained cde3ce8 (0.7.0-pre)",
+  "Full check run (slow suite timed out at 590 s; one admin-logs flake passed 48/48 alone)",
+  "Round 4 review.html, technical-spec (W6 age format, size estimate), validation-proof, CHANGELOG",
+  "Size approval request: about 13 files, 1700 lines, above the large line",
+  "Human approval of round 4 wireframe (step 1)",
+  "Phase 2: failing tests, library changes, docs"
+ ],
+ "next_action": "Rebase on main, rerun wireframe tests and probe, then write round 4 review.html and spec updates and request human approval.",
+ "blocker": null,
+ "scope": null}
