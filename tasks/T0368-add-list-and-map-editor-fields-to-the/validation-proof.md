@@ -246,3 +246,46 @@ After: [form at 320 px, 200% text and spacing](r9-hidden-errors-form-320-light-2
 Before: [hidden-error-gap-form-320-light-200-spacing.png](review-wireframe-r8-agent/hidden-error-gap-form-320-light-200-spacing.png) and [hidden-error-gap-cards-320-light-200-spacing.png](review-wireframe-r8-agent/hidden-error-gap-cards-320-light-200-spacing.png).
 Hidden errors shown: 0 at every probed size, down from 8 to 18. The codex value sits 8 px above remove at normal text and 16 px at 200%, as before round 8.
 review.html loaded entries AC1 to AC4 and both panes with no console errors or HTTP errors.
+
+## Round 9: scoped CSS selector fix
+
+### Red phase
+Command: `python scripts/devops.py check` (supervised run `20261223T161415-975767-6d80f9` at `4c543c1`).
+Exit code: 1. Output filtered to failure details.
+
+```text
+ ❯ tests/unit/ui-wireframes.test.js (14 tests | 1 failed) 710ms
+   ❯ ui-wireframes.html (14)
+     × gives each screen one style block, whose selectors stay within the screen 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/ui-wireframes.test.js > ui-wireframes.html > gives each screen one style block, whose selectors stay within the screen
+AssertionError: td): expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ tests/unit/ui-wireframes.test.js:128:61
+ Test Files  1 failed | 69 passed (70)
+      Tests  1 failed | 2844 passed (2845)
+**[ERROR]** Finished devops check in 15.2s with status: failed
+```
+
+### Green phase
+Command: `npx vitest run tests/unit/ui-wireframes.test.js`. Exit code: 0.
+
+```text
+ RUN  v5.1.0 /mnt/dev-volume/Dev-Projects/support.webapp/.plan/work/T0368-add-list-and-map-editor-fields-to-the
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  16:16:21
+   Duration  1.12s (import 51%, tests 47%, transform 2%)
+```
+
+Command: `python scripts/devops.py tests`. Exit code: 0.
+
+```text
+============================== 68 passed in 0.81s ==============================
+ Test Files  70 passed (70)
+      Tests  2845 passed (2845)
+```
