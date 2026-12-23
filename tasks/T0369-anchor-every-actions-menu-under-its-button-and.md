@@ -114,6 +114,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Size]**
   Size approval requested for 21 files, 2000 lines.
 
+- [2026-12-23] **[Review]**
+  Suspended for human review of round 4 entries W1 to W12, the Why line, the action bar design, and size.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
