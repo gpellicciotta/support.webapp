@@ -586,3 +586,106 @@ errors: []
 After: [file:// drawn pickers at 320 px, 200% text](r12-pickers-file-320-light-200.png), [Agent usage limits hint at 320 px, 200% text and spacing](r12-form-usage-320-light-200s.png), [Program names form help opened from bottom edge at 1280 px, 200% text](r12-form-help-bottom-1280-light-200.png), [round 12 review page](r12-review-page.png).
 Before: [file:// drawn pickers at 320 px, 200% text](review-wireframe-r11-agent/pickers-file-320-light-200.png), [Agent usage limits hint at 320 px, 200% text and spacing](review-wireframe-r11-agent/form-usage-320-light-200s.png).
 review.html loaded entries AI1 to AI5 and both panes (round 11 `wireframe-r11.html` vs round 12 `605f169`) with HTTP 200 and zero console, page, or network errors.
+
+## Round 13 (Round 12 Decisions)
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js -g "{{round 12 test names}}" --reporter=line --workers=6`, before the wireframe change.
+Exit code: 1 (red phase).
+
+```text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:852:9 › puts every list field's add row above its items at 1280 px over file 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:852:9 › puts every list field's add row above its items at 390 px over file 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:852:9 › puts every list field's add row above its items at 1280 px over http 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:852:9 › puts every list field's add row above its items at 390 px over http 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:867:1 › keeps each list add input on its label line in the label-column form at 1280 px 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:904:1 › draws the file:// Needs picker open with every option and no typed text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:915:5 › shows opened list and map help without a background, in the hint color, over file 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:915:5 › shows opened list and map help without a background, in the hint color, over http 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:934:5 › shows label-column form labels as headings above their editors at 390 px 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:934:5 › shows label-column form labels as headings above their editors at 320 px 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:957:5 › stacks Agents chips one per row with Move up and Move down buttons over file 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:957:5 › stacks Agents chips one per row with Move up and Move down buttons over http 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:984:5 › puts each settings table help button right after its setting name, with no Help column, at 1280 px 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:984:5 › puts each settings table help button right after its setting name, with no Help column, at 390 px 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:1005:5 › previews help in a tooltip on hover and focus before opening it inline over file 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:1005:5 › previews help in a tooltip on hover and focus before opening it inline over http 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:1034:5 › moves Project roots items up and down, and keeps other lists unordered, over file 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:1034:5 › moves Project roots items up and down, and keeps other lists unordered, over http 
+[... 54 lines omitted: the same 18 tests in desktop-dark, mobile-light, mobile-dark ...]
+  72 failed
+  44 passed (3.4m)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js -g "inline right under the setting name" --project=desktop-light`, before moving table help into the name cell.
+Exit code: 1 (red phase).
+
+```text
+      2     Error: setting 0: help far below the name line
+      3     Error: setting 0: help outside the name cell
+      2     Error: setting 1: help far below the name line
+      3     Error: setting 1: help outside the name cell
+      2     Error: setting 2: help far below the name line
+      3     Error: setting 2: help outside the name cell
+      2     Error: setting 3: help far below the name line
+      3     Error: setting 3: help outside the name cell
+  3 failed
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js -g "tooltip on hover" --project=desktop-light`, before unwrapping tooltips in nowrap cells.
+Exit code: 1 (red phase).
+
+```text
+      2     Error: toggle 4: tooltip clips its text
+      2     Error: toggle 5: tooltip clips its text
+      2     Error: toggle 6: tooltip clips its text
+      2     Error: toggle 7: tooltip clips its text
+  2 failed
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line --workers=6`, at `11bc3f0`.
+Exit code: 0.
+
+```text
+  440 passed (1.8m)
+```
+
+Command: `python scripts/devops.py lint` and `python scripts/devops.py tests`.
+Exit code: 0 and 0.
+
+```text
+10 files already formatted
+lint-exit=0
+ Test Files  70 passed (70)
+      Tests  2896 passed (2896)
+fast-exit=0
+```
+
+Command: `node {{companion-dir}}/preview.cjs`, updated for up and down moves, in-cell help, and the add row first.
+Exit code: 0.
+
+```text
+file 390 light passed
+table sweep passed
+390 light 200% text passed
+390 dark 200% text passed
+320 light 200% text passed
+320 dark 200% text passed
+1280 light passed
+1280 dark passed
+390 light passed
+390 dark passed
+320 light passed
+320 dark passed
+```
+
+Command: round 13 capture script over http, then `review.html` opened as a file.
+Exit code: 0.
+
+```text
+no console errors, HTTP 200
+review.html: 7 entries, errors []
+```
+
+### Screenshots
+After: [form at 1280 px](r13-form-1280-light.png), [form tooltip](r13-form-tooltip-1280-light.png), [form help open](r13-form-help-open-1280-light.png), [table tooltip](r13-table-tooltip-1280-light.png), [table help open](r13-table-help-open-1280-light.png), [phone headings, dark](r13-form-390-dark.png), [phone at 320 px, 200% text](r13-form-320-light-200.png), [pickers](r13-pickers-390-light.png), [file:// pickers](r13-pickers-file-390-light.png), [cards help open, dark](r13-cards-help-open-390-dark.png), [review page](r13-review-page.png).
+Before: the round 12 wireframe, [wireframe-r12.html](wireframe-r12.html), and [round 12 file:// pickers](r12-pickers-file-320-light-200.png).

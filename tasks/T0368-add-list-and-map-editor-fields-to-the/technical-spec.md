@@ -2,8 +2,8 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
-Rounds 1 to 11 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), [round 7](review-findings-wireframe-r7-agent.md), [round 8](review-findings-wireframe-r8-agent.md), [round 9](review-findings-wireframe-r9-agent.md), [round 10](review-findings-wireframe-r10-agent.md), and [round 11](review-findings-wireframe-r11-agent.md).
-The round 12 decisions awaiting approval are in [review.html](review.html), entries AI1 to AI5 (commit `605f169`, based on `main` at `22462dd`).
+Rounds 1 to 11 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), [round 7](review-findings-wireframe-r7-agent.md), [round 8](review-findings-wireframe-r8-agent.md), [round 9](review-findings-wireframe-r9-agent.md), [round 10](review-findings-wireframe-r10-agent.md), and [round 11](review-findings-wireframe-r11-agent.md); round 12's seven decisions are in the task file.
+The round 13 wireframe awaiting approval is in [review.html](review.html), entries AJ1 to AJ7 (commit `11bc3f0`, based on `main` at `fe9bd9f`).
 The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize.server `views/profile.js`.
 
 ### Pickers for Plan's Task Pages
@@ -12,7 +12,8 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Needs: `choices` is an async lookup of `{ value, label }` tasks; the label is the task ID and title.
 - Needs: other projects' tasks read `{{project}}#{{task-id}}`; the edited task never offers itself.
 - Needs: lookups show `Loading tasks…`, `No matching tasks.`, or `Could not load tasks. Type again to retry.`.
-- Agents: `reorderable` chips move with Move earlier and Move later, and a mouse drag.
+- Agents: `reorderable` chips stack one per row and move with Move up and Move down, and a mouse drag (T0398).
+- The wireframe draws T0398 with screen styles and `earlier` and `later` messages reading up and down.
 - Agents: each move is announced as `codex moved to 1 of 2`, through the `moved` message.
 - Agent models: one combo box of `{{agent}}={{model}}` values, labeled `{{agent}} {{model}}`, from `/api/agents`.
 - Agent models: `exclude` hides pairs of an agent with a model, and of agents outside a set Agents list.
@@ -20,6 +21,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Agent models: `validate` refuses a model whose agent left Agents: `codex is not in Agents: add it there or remove its model.`.
 - Agent models: a change of Agents calls `validate()` on Agent models, so the error shows at once.
 - The wireframe loads the module with `import()` over http (where clicking or tapping an input opens the full list and typing narrows it); opened as a file, it draws the same data statically with `chip-combo__chip-actions` button groups and `chip-combo.js` break chances.
+- Opened as a file, the Needs picker is drawn open before any typing, listing all 7 offered tasks.
 - Known gap: the chip combo cannot explain refusals such as "T0105 is already chosen"; see question S2.
 
 ### Proposed Behavior
@@ -27,12 +29,16 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Each editor is a `role="group"` node named by `aria-labelledby` and described by its hint and help ids.
 - Both editors set `white-space: normal`, so they wrap inside nowrap table cells such as plan's.
 - Markerless editor lists (`ul.list-field__items`, `ul.map-field__rows`, and `ul.chip-combo__chips` both drawn and live via `22462dd` / T0393) set `role="list"` so WebKit and VoiceOver keep list semantics.
-- List field: one sunken row per item, in insertion order; a remove icon button ends each row.
+- List field: the add row and its error come first, then one sunken row per item, in insertion order.
+- List field: a remove icon button ends each row; `reorderable` adds Move up and Move down before it.
+- List field: a move keeps focus on the pressed button, or its sibling once disabled, and is announced.
+- List field: below 20em, a reorderable row's buttons take their own line; they narrow toward 44 px.
+- Project roots is reorderable; Embed origins and Copybook libraries are not.
 - List field: below 14em of field width, as at 200% text on phones, remove takes its own line at the row end.
 - List field: item text has a `<wbr>` break chance after `/`, `:`, `=`, `-`, and after `.` or `,` not followed by a digit, keeping version numbers and decimals whole.
 - List field: item text uses `overflow-wrap: break-word`, breaking inside a part only when it is wider than its line.
 - List field: remove hover raises the button to the surface, as the removable chip does.
-- List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
+- List field: a text input and a secondary `Add` button with the plus icon on the first row; Enter adds.
 - List field: `Add` is disabled while blank; a duplicate, or an item `validate(item)` refuses, shows an error line.
 - List field: removing an item rechecks the pending input and clears a stale duplicate error from both `shown` and `shownOnFocus`.
 - List field: `choices` swaps the input for a select of unused choices, still added with `Add`.
@@ -70,20 +76,24 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - A `name` option adds a hidden input holding the JSON value, so `FormData` carries it.
 - The editors do not join `attachForm` in this task; apps read `get()`, as plan and modernize do.
 - The `.form--columns` placement rule lives in the editor stylesheets; `form.css` stays unchanged.
-- In `.form--columns`, an open `.field__help` sits in row 1 beside its toggle and above the list or map editor (leaving the label level with the open help text; see AG5 for confirmation).
+- In `.form--columns`, an open `.field__help` sits in row 1 beside its toggle and above the list or map editor.
+- Opened help has no background and uses `var(--color-text-help, var(--color-text-muted))` (T0397).
+- Each help button previews its closed help in a tooltip on hover or focus, 4 px below it; a click opens the help.
+- Below 40rem of form width, the form drops `form--columns`, and each label shows in semibold above its editor.
 - Opening form help scrolls it into view with `block: 'nearest'`, matching table and card help, so toggles near the bottom edge never open help off-screen.
 - Form and table hints and help text pass through `breakable()`, and the Needs hint uses `project#T0101` with a break chance before `#`, keeping IDs and window specs whole at 320 px with 200% text and spacing.
 - That rule applies only at 16em of form width and up, and skips `.field--stacked`, as `form.css` does.
 - Label-column forms run `fitColumnLabels`, so a label whose word does not fit stacks above its editor.
 - In a table cell, the consumer gives the editor `min-inline-size: var(--width-text-min)`.
 - A settings table shows cards below 40rem of frame width, or when the table would overflow its frame, as T0367 does.
-- Each card puts the name and Help on the first line, then Value and Context, each captioned by its `data-label`.
-- Below 10em of card width, Help takes its own line below the name; card padding stops at 5vw.
+- The table has Name, Value, and Context columns; each help button follows its setting name in the name cell.
+- Open table help sits in the name cell right under the name; `contain: inline-size` keeps the column width.
+- Each card puts the name and its help button on the first line, then open help, Value, and Context.
+- A name too wide for its card line puts the help button on the next line; card padding stops at 5vw.
 - The Value caption takes its own line, and the editor below it spans the card width.
 - The cards reset the `.table` cell `block-size`, which a block cell would otherwise keep as a fixed height.
-- Help rows set `white-space: normal`, as plan's `.app__row-help td` does, so long help wraps in table and cards.
-- Each setting row and its help row share a `tbody` so cards place opened help directly below the name and Help button, above Value, starting where the name starts; opening help scrolls its cell into view with `block: 'nearest'`.
-- Table exception to "next to the control" (awaiting human confirmation in AI4): at 1280 px table width, help opens in plan's full-row `.app__row-help` below the whole setting row (70 to 235 px below the Help button) rather than directly beside the Help button, while scrolling into view inside the viewport.
+- Open table help sets `white-space: normal`, as plan's `.app__row-help td` does, so long help wraps.
+- Each setting has its own `tbody`; opening help scrolls it into view with `block: 'nearest'`.
 - The view's danger banner has `tabindex="-1"`, so focus can move to it.
 - The editors take their help toggle, with its desktop hover tooltip, from `field.js` in the app phase.
 - Plan's adapter sends `get().value`, refuses Save while `error` is set, and compares JSON text.
