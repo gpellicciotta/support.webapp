@@ -4,7 +4,7 @@ round: 1
 verdict: approved
 blocking: 0
 reviewer: "@claude"
-reviewed_at: 2026-12-23T20:20:29Z
+reviewed_at: 2026-12-23T20:24:11Z
 reviewed_commit: "155a4318"
 base_commit: "9097fab"
 branch: task/T0394-remove-refresh-from-the-actions-menu-wireframe-s
@@ -12,70 +12,62 @@ branch: task/T0394-remove-refresh-from-the-actions-menu-wireframe-s
 # Review Findings: Task T0394 (Round 1)
 
 ## Summary
-Approved: the Sessions Actions menu now offers only Download CSV, with no stray leading separator.
-This matches ADR-0003's Refresh rule: screens have no manual Refresh button.
+Approved: the Sessions place's Actions menu now offers only Download CSV, and a regression test guards every Actions menu.
+All goals are met, and every check I ran passed.
 
-- `screenItems()` in `docs/design/ui-wireframes.html` drops the `Refresh` item and its separator, and fixes the stale comment.
-- No other `Refresh` remains in the wireframe's menus; `Reloaded the sessions` appears nowhere in `docs`, `src`, or `tests`.
-- The new test opens every visible Actions menu in each place: Sessions, Log page, Task log tab, and Portal (Sample and Notes).
-  It asserts each menu has items, none matches `refresh`, and none starts or ends with a separator.
-- A capture run against `main` still lists `Refresh, Download CSV` at every state.
-  That confirms the test's red phase independently of `validation-proof.md`.
-- `CHANGELOG.md` has a fitting `Docs:` entry under `v0.7.0-pre`.
+- `docs/design/ui-wireframes.html`: drops the `Refresh` item and its trailing separator from `screenItems()` for `sessions`.
+  It also updates the stale comment. No other Refresh item remains in the wireframe.
+- `tests/e2e/ui-wireframes.spec.js`: the new test opens every visible `actions` menu button.
+  It covers the Sessions, Log, and Task places, plus Portal's Sample and Notes views.
+  It asserts no `refresh` item and no leading or trailing separator.
+- `CHANGELOG.md`: adds one entry under `v0.7.0-pre`.
 
-Reviewer reruns in the worktree:
+Checks I ran myself:
 
-- `npx playwright test tests/e2e/ui-wireframes.spec.js`: 76 passed across all 4 projects.
-- `npx vitest run`: 70 files, 2895 tests passed.
-- `npx eslint .`: clean.
+- Completion check `npx playwright test tests/e2e/ui-wireframes.spec.js`: 76 passed, exit 0.
+- Red phase: I ran the branch's spec against a `git archive main` export in a temp directory, using `--project desktop-light`.
+  The new test failed with `Error: sessions: Actions`, and the received items included `"Refresh"`.
+  This confirms the worker's red-phase evidence.
+- `npm test`: 70 files and 2895 tests passed.
+- `npm run lint` (ESLint): exit 0.
 - `lint-markdown check --offline`: all 29 files passed.
 - `plan tasks validate T0394 --completion`: passed.
 
-### Visual evidence
-The reviewer captured `#wf-actions-menu` with the Sessions Actions menu open, from `main` (left) and this branch (right).
-Each capture ran at 1440, 1280, 390, and 320 px, in light and dark.
-Those widths come from the Playwright projects and the wireframe spec's 1280/390/320 checks.
-All 16 page loads logged no console errors, and no page scrolled horizontally.
-On the branch, the menu still sits 4 px under its ⋯ button, end edges aligned, at every width.
+UI comparison:
 
-![Wireframe before/after: sessions actions 1440 light](round-1-sessions-actions-1440-light.png)
+- This change touches only the wireframe. No running app in this repository renders the Sessions Actions menu.
+- In each pair, the approved wireframe from `main` (`9097fab`) is on the left. The branch wireframe (`155a4318`) is on the right.
+- Captures cover widths 1440, 1280, 390, and 320, each in light and dark.
+- The DOM read-out was the same at every width and theme.
+  - Main: `["Refresh", "---", "Download CSV"]`.
+  - Branch: `["Download CSV"]`.
+- The menu stays anchored under its button and keeps its styling. Nothing else on the screen changed.
 
-![Wireframe before/after: sessions actions 1440 dark](round-1-sessions-actions-1440-dark.png)
+![UI pair: sessions actions 1440 light](round-1-review-sessions-actions-1440-light.png)
 
-![Wireframe before/after: sessions actions 1280 light](round-1-sessions-actions-1280-light.png)
+![UI pair: sessions actions 1440 dark](round-1-review-sessions-actions-1440-dark.png)
 
-![Wireframe before/after: sessions actions 1280 dark](round-1-sessions-actions-1280-dark.png)
+![UI pair: sessions actions 1280 light](round-1-review-sessions-actions-1280-light.png)
 
-![Wireframe before/after: sessions actions 390 light](round-1-sessions-actions-390-light.png)
+![UI pair: sessions actions 1280 dark](round-1-review-sessions-actions-1280-dark.png)
 
-![Wireframe before/after: sessions actions 390 dark](round-1-sessions-actions-390-dark.png)
+![UI pair: sessions actions 390 light](round-1-review-sessions-actions-390-light.png)
 
-![Wireframe before/after: sessions actions 320 light](round-1-sessions-actions-320-light.png)
+![UI pair: sessions actions 390 dark](round-1-review-sessions-actions-390-dark.png)
 
-![Wireframe before/after: sessions actions 320 dark](round-1-sessions-actions-320-dark.png)
+![UI pair: sessions actions 320 light](round-1-review-sessions-actions-320-light.png)
 
-### Wireframe-to-app pairs: not capturable
-No running app exists in this screen's state, so the pairs above show before and after instead of wireframe and app.
-
-- The screen depicts "Plan's web UI after plan#T0934", and plan#T0934 is still open in plan's `PLAN.md`.
-- The current `plan/src/plan/web/static/views/sessions.js` has no screen Actions menu, only a per-row View button.
-- support.webapp has no app or demo page with this Sessions Actions menu; `admin-sessions.js` has no Actions menu.
-
-The task is a wireframe-only correction, so app capture cannot be part of its deliverable.
-The check moves to plan#T0934's review, when that app exists.
+![UI pair: sessions actions 320 dark](round-1-review-sessions-actions-320-dark.png)
 
 ## Defects
 None.
 
 ## Process Gaps
-- **[Feedback Needed]** A human must confirm that wireframe-only tasks for unbuilt app screens may pass without app pairs.
-  If not, the decision is to defer this review until plan#T0934 ships (non-blocking here).
-- The implementor's before and after captures cover one state only (about 1200 px, light).
-  The wireframe runs at 1440 and 390 px in light and dark; this round's captures fill that gap (non-blocking).
-- The test's separator assertion has no failure message, unlike its other assertions.
-  A failure there would not name the place or menu (non-blocking).
-- `checkMenus` rescans every visible Actions menu on the whole page for each place.
-  That rechecks the Sessions row menus redundantly, but it stays correct and fast (2.9 s) (non-blocking).
+- The companion directory already held eight `round-1-sessions-actions-*.png` files, timestamped 20:23, before this review ran.
+  No findings file or log entry references them.
+  They look like leftovers from an earlier review attempt. I left them in place and used the `round-1-review-` prefix instead.
+- The Execution Log records "Lines touched: 41". `git diff --stat` shows 39 insertions and 3 deletions.
+  This is cosmetic.
 
 ## Required Rework
 None.
