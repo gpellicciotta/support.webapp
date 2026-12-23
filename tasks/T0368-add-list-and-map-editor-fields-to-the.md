@@ -151,3 +151,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   New X1 to X5 page tests failed first (40 of 48), then passed; preview.cjs passed all runs. See validation-proof.md.
 
+- [2026-12-23] **[Decide]**
+  X6 still reproduces on main cde3ce8, from field.css; queued T0390 and exempted only the Copybook label in the new tests.
+
