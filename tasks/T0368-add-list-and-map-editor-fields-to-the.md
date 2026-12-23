@@ -5,7 +5,7 @@ session: antigravity-20261223-554011
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-23T20:56:44Z"
 ended_at: —
 review: agent
@@ -66,6 +66,8 @@ The human reviewed round 12 in the session and asked for these changes.
   **[Why]** Order reads top to bottom, so up and down match it.
 - **[Decided]** The settings table drops its Help column; each help button sits beside the setting's name, tooltip first, and opens inline beside or under the name (T0397).
   **[Why]** Help belongs next to the label or name it describes, the same everywhere.
+- **[Decided]** List fields take an opt-in `reorderable` option: each filled row gets Move up and Move down buttons, as T0398 gives chips; the Project roots example uses it.
+  **[Why]** Some lists, such as Project roots, carry a meaningful order.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -332,4 +334,7 @@ The human reviewed round 12 in the session and asked for these changes.
 
 - [2026-12-23] **[Review]**
   Round 12 wireframe reviewed by @gpellicciotta in the session: apply the six round 12 decisions; draw help and reordering as T0397 and T0398 specify.
+
+- [2026-12-23] **[Decide]**
+  Human added: list fields get an opt-in reorderable option with Move up and Move down per row; use it for Project roots.
 
