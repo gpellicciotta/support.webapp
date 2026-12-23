@@ -5,9 +5,9 @@ session: antigravity-20261223-5beb3c
 needs: []
 branch: task/T0380-stop-the-chip-combo-wireframe-s-remove-buttons
 worktree: .plan/work/T0380-stop-the-chip-combo-wireframe-s-remove-buttons
-status: active
+status: completed
 started_at: "2026-12-23T16:56:55Z"
-ended_at: —
+ended_at: "2026-12-23T17:49:30Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T17:43:38Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-0ad6a2
+completion-commit: e50b2f2fa908ffbf33fdfd809956ecb4be5e3c30
 ---
 # T0380: Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text
 
@@ -71,4 +72,7 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved (0 blocking defects).** Commit `ce7a738` meets every requirement of T0380.
   - Findings: [review-findings-1.md](T0380-stop-the-chip-combo-wireframe-s-remove-buttons/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
