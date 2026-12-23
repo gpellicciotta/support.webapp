@@ -5,9 +5,9 @@ session: antigravity-20261223-fb29cb
 needs: []
 branch: task/T0389-keep-help-page-card-words-whole-at-320
 worktree: .plan/work/T0389-keep-help-page-card-words-whole-at-320
-status: active
+status: completed
 started_at: "2026-12-23T13:42:27Z"
-ended_at: —
+ended_at: "2026-12-23T14:06:34Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_requested_at: "2026-12-23T14:04:16Z"
 review_session: claude-20261223-6f3a2d
 work_duration: 1447.1
 reviewed_by: "@claude"
+completion-commit: 6f3b0622cb43950ef8261298e71e479c4b1cf603
 ---
 # T0389: Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding
 
@@ -83,4 +84,7 @@ Size estimate: 3 files, 60 lines
 - [2026-12-23] **[Review]**
   Round 2 approved by @claude: The round 1 rework is done: drawer glyphs line up with the nav toggle at 200% text on phones.
   - Findings: [review-findings-2.md](T0389-keep-help-page-card-words-whole-at-320/review-findings-2.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
