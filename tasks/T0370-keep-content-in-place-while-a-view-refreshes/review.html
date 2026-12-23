@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0370 · Keep content in place while a view refreshes · Design approval, round 3</title>
+<title>T0370 · Keep content in place while a view refreshes · Design approval, round 4</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,30 +24,31 @@
 </style>
 </head>
 <body>
-<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 3</h1>
-<p>Round 2 was rejected with findings N1 to N13 in <a href="review-findings-wireframe-r2.md">review-findings-wireframe-r2.md</a>; the full plan is in <a href="technical-spec.md">technical-spec.md</a>.
-Left: the round 2 wireframe, live. Right: the round 3 screen <code>#wf-steady-refresh</code> of the shared wireframe page on <code>main</code>, live.
-Type a draft in the Execution Log, open the ⋯ View actions menu, then pick an outcome and press Refresh now: the menu stays open.
-On Agent Logs, Turn advances adds a row at the top; each View log still opens its own turn.
+<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 4</h1>
+<p>Round 3 was rejected with findings S1 to S10 in <a href="review-findings-wireframe-r3.md">review-findings-wireframe-r3.md</a>; the full plan is in <a href="technical-spec.md">technical-spec.md</a>.
+Left: the round 3 screen, live. Right: the round 4 screen <code>#wf-steady-refresh</code> of the shared wireframe page on this task's branch, live.
+Hover, focus or tap a time for its UTC instant; Escape closes the tooltip.
+Pick 320 px and zoom the text to 200%: words stay whole, and the ⋯ Actions menu stays inside the viewport.
+Type a draft in the Execution Log, open the ⋯ Actions menu, then pick an outcome and press Refresh now: the menu stays open.
 After Session expires, tick Poll every 2 s: the request count stops; Add log keeps the draft and says why.
-On the sign-in page, the token <code>wrong</code> shows Invalid token.</p>
+On the sign&#8209;in page, the token <code>wrong</code> shows Invalid token.</p>
 <header>
     <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 2 wireframe, live</h3><iframe id="before" title="Round 2 wireframe"></iframe></div>
-    <div><h3>Round 3 screen, live</h3><iframe id="after" title="Round 3 screen"></iframe></div>
+    <div><h3>Round 3 screen, live</h3><iframe id="before" title="Round 3 screen"></iframe></div>
+    <div><h3>Round 4 screen, live</h3><iframe id="after" title="Round 4 screen"></iframe></div>
 </section>
 
 <h2>Screenshots</h2>
-<p>Taken by <code>preview.cjs</code> into <code>round-3/</code> at 1280, 390 and 320 px.</p>
+<p>Taken by <code>round-4/probe.mjs --shots</code> at 1280 px with 100% text, and at 390 and 320 px with 100% and 200% text.</p>
 <div class="shots" id="shots"></div>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0370-review-r3.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0370-review-r4.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0370-keep-content-in-place-while-a-view-refreshes/';
@@ -69,16 +70,16 @@ const ENTRIES = [
       proposed: 'Queued in plan\'s Backlog after approval: openStream returns close, pause and resume; app.js pauses all streams in onSignedOut and resumes them in onSignedIn; task-detail.js mounts once and patches; log-viewer.js returns refresh and close; Agent Logs rows get data-key and listen().' },
     { id: 'W6', severity: 'minor', title: 'Shell menus stay open through a refresh (N6)',
       observed: 'Round 2 had no menus.',
-      proposed: 'The drawing adds plan\'s project switcher, View actions and Account menus. A refresh patches the View actions items in place, so an open menu and its focused item survive.' },
+      proposed: 'The drawing adds plan\'s project switcher, Actions and Account menus. A refresh patches the Actions items in place, so an open menu and its focused item survive.' },
     { id: 'W7', severity: 'minor', title: 'plan shape: link tabs, Dismiss, Invalid token (N7)',
       observed: 'Round 2 used a scrolling tablist, dropped Dismiss, and lacked Invalid token.',
       proposed: 'Tabs are wrapping links with aria-current. The notice keeps plan\'s Dismiss button. The sign-in page shows Invalid token as a form error, never the shell notice.' },
     { id: 'W8', severity: 'minor', title: 'Follow the end of a list (N9)',
       observed: 'A new entry landed below the fold of a list scrolled to its end.',
       proposed: 'A scroll container at its end before a patch stays at its end after it.' },
-    { id: 'W9', severity: 'minor', title: 'Age and wording of the warning (N10)',
-      observed: 'The age read "05:22 PM" and lacked a date; a different error kept the first text.',
-      proposed: 'The age uses hour numeric, adding the date for an earlier day. A different failure updates the banner in place; each new failure episode is announced again.' },
+    { id: 'W9', severity: 'minor', title: 'Age and wording of the warning (N10, S1)',
+      observed: 'Round 3 showed the age as zone-less text, "2:18 AM", with no UTC.',
+      proposed: 'The age is a time element, as W13: local HH:mm, the date for an earlier day, UTC in its tooltip. A different failure updates the banner in place; each new failure episode is announced again.' },
     { id: 'W10', severity: 'minor', title: 'Spec and drawing agree (N11)',
       observed: 'The spec skipped pending polls while the drawing timed them from settling.',
       proposed: 'attachAutoRefresh replaces setInterval with a timer started when the previous onPoll promise settles; the tests say the same. Nested loaders run after the outer one succeeds, so warnings never stack.' },
@@ -88,9 +89,24 @@ const ENTRIES = [
     { id: 'W12', severity: 'minor', title: 'Kept from rounds 1 and 2',
       observed: 'Earlier reviews passed these.',
       proposed: 'Content stays during every reload; the loading line waits 300 ms on the first load; unchanged data touches nothing; a failed first load keeps the danger banner; Retry is disabled while it runs and focuses the heading on success.' },
+    { id: 'W13', severity: 'major', title: 'Local times with a UTC tooltip (S1, human Q6)',
+      observed: 'Round 3 showed Execution Log and Agent Logs times as zone-less text in time elements without datetime.',
+      proposed: 'Every time is <time datetime> in the reader\'s zone: HH:mm, or YYYY-MM-DD HH:mm for an earlier day, wrapping only between date and time. One tab stop each; hover, focus or tap shows "YYYY-MM-DD HH:mm UTC" in the library tooltip; Escape closes it; one shows at a time. On phones a time is a 44 px target. Same pattern as T0367 and T0369.' },
+    { id: 'W14', severity: 'major', title: 'Whole words at 390 and 320 px with 200% text (S2, S10)',
+      observed: 'Round 3 broke the heading, entries, times and the nested Retry inside words; the nested banner text column was 64 px wide.',
+      proposed: 'On phones the sample app fills the screen width, as plan fills a phone; the view and list rows use min(space-3, 3.75vw) inline padding; a banner inside a panel card spans the card width; the phase and turn are two badges; the end buttons wrap together. The token path breaks only after its slashes; prose uses non-breaking hyphens in sign-in. T0382\'s probes and a probe of 9 states and 3 menus find no breaks and no escaping text.' },
+    { id: 'W15', severity: 'minor', title: 'Menus as T0369 draws them (S3, S4, S7)',
+      observed: 'At 320 px with 200% text the menu spanned 4 to 388 px; End and Home did nothing; names differed from T0369.',
+      proposed: 'Main\'s library menu width cap keeps every menu 4 px inside the viewport; data-menu-align puts the project switcher on its start edge and Actions and Account on their end edge. Keys: arrows, Home, End, type-ahead, Escape, Tab. The menu is "Actions", with "Download formatted"; the project switcher uses checked radio items.' },
+    { id: 'W16', severity: 'nit', title: 'Read-only reasons and tab targets (S5, S6)',
+      observed: 'Read-only disabled steps without a reason and hid Add log; the Diff tab was 26 px wide.',
+      proposed: 'Read-only keeps controls in place, disabled, with one reason per panel: "Read-only access: you cannot add log entries." as T0369, and "Read-only access: you cannot check steps." Actions shows Add a note disabled with "Read-only access". Tab links are at least 44 px wide.' },
+    { id: 'W17', severity: 'nit', title: 'Size and review page wording (S8, S9)',
+      observed: 'The estimate left out the wireframe lines; this page called the branch main.',
+      proposed: 'The estimate is 13 files and about 1700 lines, above the large line, so the task asks for size approval. This page says "this task\'s branch".' },
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0370-review-r3') || '{}');
+const store = JSON.parse(localStorage.getItem('T0370-review-r4') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -125,8 +141,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0370-review-r3', JSON.stringify(store));
-    const lines = ['# T0370 review decisions, round 3', ''];
+    localStorage.setItem('T0370-review-r4', JSON.stringify(store));
+    const lines = ['# T0370 review decisions, round 4', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
@@ -151,15 +167,25 @@ document.addEventListener('keydown', event => {
 });
 
 const shots = document.querySelector('#shots');
-for (const state of ['first-load-slow', 'log-patched', 'actions-menu-open', 'agent-logs', 'overview', 'refresh-failed', 'signed-out', 'sign-in-invalid']) {
-    for (const width of [1280, 390, 320]) {
+const SIZES = [[1280, '100'], [390, '100'], [390, '200'], [320, '100'], [320, '200']];
+for (const state of ['log', 'refresh-failed', 'agent-logs', 'agent-logs-first-load-failed', 'task-first-load-failed', 'overview', 'readonly', 'signed-out', 'sign-in-invalid']) {
+    for (const [width, text] of SIZES) {
         for (const theme of ['light', 'dark']) {
             const img = document.createElement('img');
-            img.src = `round-3/${state}-${width}-${theme}.png`;
-            img.alt = `Round 3 screen, ${state}, ${width} px, ${theme}`;
+            img.src = `round-4/${state}-${width}-${text}-${theme}.png`;
+            img.alt = `Round 4 screen, ${state}, ${width} px, ${text}% text, ${theme}`;
             img.loading = 'lazy';
             shots.append(img);
         }
+    }
+}
+for (const [width, text] of SIZES) {
+    for (const kind of ['utc-tooltip', 'actions-menu-open']) {
+        const img = document.createElement('img');
+        img.src = `round-4/${kind}-${width}-${text}-light.png`;
+        img.alt = `Round 4 screen, ${kind}, ${width} px, ${text}% text, light`;
+        img.loading = 'lazy';
+        shots.append(img);
     }
 }
 
@@ -168,7 +194,7 @@ const before = document.querySelector('#before');
 const after = document.querySelector('#after');
 function show() {
     before.width = after.width = width.value;
-    before.src = 'old-wireframe-r2.html?theme=' + theme.value + '#refresh-execution-log';
+    before.src = 'old-wireframe-r3.html?theme=' + theme.value + '#wf-steady-refresh';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#wf-steady-refresh';
 }
 width.onchange = theme.onchange = show;

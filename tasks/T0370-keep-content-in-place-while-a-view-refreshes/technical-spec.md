@@ -2,6 +2,7 @@
 Phase 1 adds a wireframe for design approval.
 Phase 2 changes the library only after the human approves the [review page](review.html) entries.
 Round 3 answers [round 1](review-findings-wireframe-r1.md) and [round 2](review-findings-wireframe-r2.md) findings.
+Round 4 answers [round 3](review-findings-wireframe-r3.md) findings S1 to S10.
 The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html` page on `main`.
 
 ### Source
@@ -48,7 +49,7 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - Agent Logs rows get `data-key` and add their View log handler with `listen()`.
   - A failed reload keeps the content under the refresh warning.
 - W6: the warning text is `{{what}} could not be refreshed: {{detail}}.`, then `Showing data from {{age}}.`
-  - The age is the time, with `hour: 'numeric'`; data from an earlier day adds the date.
+  - The age is a time element, as W12 describes; data from an earlier day adds the date.
   - A different failure updates the kept banner in place.
   - Each new failure episode is announced through the live region.
 - W7: Retry is disabled while it runs or while refreshes are paused.
@@ -57,6 +58,18 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
 - W9: a scroll container at its end before a patch stays at its end after it.
 - W10: `attachAutoRefresh` replaces `setInterval` with a timer started when the previous `onPoll` promise settles.
 - W11: open menus stay open through a refresh; items patched in place keep focus.
+- W12: every time is a `<time datetime>` element in the reader's zone, with its UTC instant in a tooltip.
+  - Local times read `HH:mm`; an earlier day reads `YYYY-MM-DD HH:mm`, wrapping only between date and time.
+  - Each time is one tab stop; hover, focus or tap opens the tooltip, and Escape closes it.
+  - One tooltip shows at a time; it is delegated from a node a refresh never replaces.
+  - On phones a time is a 44 px target. T0367 and T0369 draw the same pattern.
+- W13: on phones, nested insets shrink so 200% text keeps words whole at 320 px.
+  - The view and list rows use `min(var(--space-3), 3.75vw)` inline padding.
+  - A banner inside a panel card spans the card's full width.
+- W14: menus follow T0369: `data-menu-align` picks the aligned edge, 4 px inside every viewport edge.
+  - Keys: arrows, Home, End, type-ahead, Escape and Tab.
+  - The view menu is "Actions"; its download item reads "Download formatted".
+  - Read-only access keeps controls in place, disabled, with one reason per panel.
 - Kept: unchanged refresh data touches nothing; a failed first load keeps the danger banner.
 
 ### Declared Files
@@ -74,10 +87,12 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
 - docs/adrs/ADR-0003-components-and-patterns.md
 - docs/specs/naming.md
 
-Size estimate: 10 files, 560 lines
+Size estimate: 13 files, 1700 lines
 
 Size note: patching, listeners, pausing and the loader states land together.
 Without all of them, a loader still loses focus, keeps stale handlers, or polls after a 401.
+The wireframe counts: `ui-wireframes.html` is a modified file of about 1130 changed lines.
+The library part stays about 12 files and 560 lines, so the task crosses the large line.
 
 ### Tests
 - Unit: `patchChildren` reuses keyed and positional nodes and keeps focus, drafts, checks and scroll.
@@ -88,6 +103,7 @@ Without all of them, a loader still loses focus, keeps stale handlers, or polls 
 - Unit: a `401` calls `onUnauthorized`, removes warnings, and disables Retry.
 - Unit: a successful Retry focuses the heading.
 - Unit: `auto-refresh` times the next poll from the settled `onPoll` promise, and sends nothing while paused.
+- Unit: the refresh warning's age is a `<time datetime>` element in the reader's zone.
 - Integration: a Playwright test samples the admin console status view every 100 ms through refreshes.
   It never sees the loading line after the first load; content, focus and checks survive changed data.
 

@@ -3,6 +3,62 @@ Phase 1 adds the refreshing-view wireframe for design approval; the library is u
 Rounds 1 and 2 were rejected; round 3 draws screen `#wf-steady-refresh` in the shared wireframe page on `main`.
 Review it in [review.html](review.html), which shows the round 2 wireframe and the round 3 screen side by side, both live.
 
+### Round 4 screen checks
+Round 4 rebased on `main` at `cde3ce8` and reworked the screen at the branch tip for round 3 findings S1 to S10.
+Before the rework, T0382's wireframe probes failed 5 tests on this screen at `815e009`.
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line`
+
+```text
+  56 passed (47.0s)
+exit code: 0
+```
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js`
+
+```text
+      Tests  14 passed (14)
+exit code: 0
+```
+
+Command: `npx playwright test tests/e2e/word-wrap.spec.js --reporter=line`
+
+```text
+  156 passed (3.3m)
+exit code: 0
+```
+
+Command: `node round-4/probe.mjs {{worktree}}` checks 9 states and 3 open menus at 390 and 320 px.
+It runs with 200% text, and with 200% text plus WCAG text spacing.
+It applies T0382's `midWordBreaks` and `escapingText`, page scroll, and menu boxes inside 4 px of the viewport.
+
+```text
+[]
+36 runs, 0 with problems
+exit code: 0
+```
+
+Command: `node round-4/probe.mjs {{worktree}} --shots` took the 100 screenshots in [round-4/](round-4/).
+Measured menus and tooltip, light theme, `America/New_York`:
+
+```text
+1280 100 projects 69-261 (button 69-201)  actions 965-1159 (button 1115-1159)  tip "2026-12-23 13:37 UTC" inside
+390 200  projects 15-373  actions 17-375  account 4-362  time 88x88 px, tip inside, Escape closes
+320 200  projects 12-300  actions 4-292   account 4-292  time 88x88 px, tip inside, Escape closes
+90 runs, 0 with problems
+exit code: 0
+```
+
+The full `python scripts/devops.py check` ran out of the 590 s foreground limit at 1511 of 1580 browser tests.
+Markdown lint, Ruff, ESLint, pytest (68) and Vitest (2837) passed in it.
+One browser test failed there under load, and passed 48 of 48 alone:
+
+```text
+  ✘   810 [mobile-light] › tests/e2e/admin-logs.spec.js:24:1 › admin console demo filters log entry cards by level, survives reload, pages cards, and handles empty and failure states (3.1s)
+npx playwright test tests/e2e/admin-logs.spec.js --repeat-each=3
+  48 passed (54.2s)
+```
+
 ### Round 3 screen preview
 Command: `node {{companion-dir}}/preview.cjs`, run from the task worktree.
 At 1280, 390 and 320 px in light and dark, it samples the screen every 100 ms through each outcome.
