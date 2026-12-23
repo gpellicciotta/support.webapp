@@ -12,7 +12,7 @@ review: human
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 1825.3, input: 12, output: 2236, cache_read: 929859, cache_write: 8461}
+  worker: {turns: 3, duration_s: 1948.7, input: 38, output: 9777, cache_read: 3539041, cache_write: 24397}
 work_duration: 1864.9
 ---
 # T0382: Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text
