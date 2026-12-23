@@ -39,3 +39,9 @@ Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
   - Before: [before-log-desktop.png](T0396-put-load-earlier-and-load-more-below-the/before-log-desktop.png) and [before-task-desktop.png](T0396-put-load-earlier-and-load-more-below-the/before-task-desktop.png).
   - After: [after-log-desktop.png](T0396-put-load-earlier-and-load-more-below-the/after-log-desktop.png) and [after-task-closed-desktop.png](T0396-put-load-earlier-and-load-more-below-the/after-task-closed-desktop.png).
 
+- [2026-12-23] **[Doc]**
+  Updated visual-style-guide.md, ui-wireframes.html, and CHANGELOG.md, and recorded task outcomes.
+  - Files touched: 3.
+  - Lines touched: 210.
+  - Reopenings: 0.
+
