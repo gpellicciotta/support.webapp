@@ -189,6 +189,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decided]**
   Work loop handed the task from @claude, removed from the loop agents, to @gemini in a new session.
 
+- [2026-12-23] **[Implement]**
+  Implemented Phase 2 in commits c61e046 to cc2c536: menu anchoring, downloadAction, Actions menu action bar, docs, demos, and tests.
+
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
 - **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
