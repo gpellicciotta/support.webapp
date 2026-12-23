@@ -95,3 +95,6 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   Round 2 rejected by @gpellicciotta: Agent-first review by Antigravity (session review-T0384-2): list overflows in short viewports, buttons below 44 px in narrow fields, read-only chips too tall.
   - Findings: [review-findings-2.md](T0384-keep-chip-combo-chips-readable-at-200-text/review-findings-2.md).
 
+- [2026-12-23] **[Verify]**
+  Round 3 full check passed: 2851 unit and 1546 browser tests; after rebasing onto T0385 to T0387, 418 related browser tests passed.
+
