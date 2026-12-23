@@ -5,7 +5,7 @@ session: claude-20261223-a51716
 needs: []
 branch: task/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
-status: suspended
+status: active
 started_at: "2026-12-23T07:31:32Z"
 ended_at: —
 review: human
@@ -14,9 +14,10 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1948.7, input: 38, output: 9777, cache_read: 3539041, cache_write: 24397}
 work_duration: 1864.9
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-23T08:04:59Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0382: Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text
 
@@ -72,4 +73,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: human).
+
+- [2026-12-23] **[Review]**
+  Round 1 rejected by @gpellicciotta: Selection rows now overflow their row and fieldset at 320 px with 200% text. Entry-list chips still clip long tokens without ellipsis or tooltip. Tighten the probe to catch overflow.
 
