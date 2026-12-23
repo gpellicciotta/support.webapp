@@ -6,7 +6,7 @@
     "codex"
   ],
   "work-agent-max-usage": {
-    "claude-code": "85%, week=85%",
+    "claude-code": "91%, week=91%",
     "antigravity": "85%, week=75%",
     "codex": "week=100%"
   },
