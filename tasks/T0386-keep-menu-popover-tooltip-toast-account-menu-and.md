@@ -1,7 +1,7 @@
 ---
 id: T0386
-owner: ~
-needs: []
+owner: "@claude"
+needs: ['T0382']
 branch: —
 worktree: —
 status: ready
@@ -14,14 +14,28 @@ protocol: standard
 # T0386: Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text
 
 ## Goals
-Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text.
+Keep every word of these sections inside its own box on phones with large text, so nothing overlaps or clips.
+Sections: menu, popover, tooltip, toast, account-menu, detail-panel.
+
+## Source
+The escaping-text probe from support.webapp#T0382 (2026-12-23) flagged these sections at 320 and 390 px with 200% text, with and without WCAG 1.4.12 text spacing.
+Menu items run past the overlay specimens; quiet toast buttons are narrower than their labels; the detail panel clips its title; the account menu avatar and text leave the top bar frame.
+Most of this predates T0382; T0382 excluded these sections from its page-wide checks, naming this task.
+
+## Requirements
+- Remove this task's sections from the known-escape exclusions in `tests/e2e/word-wrap.spec.js` or `tests/e2e/ui-wireframes.spec.js` first, and record the failing run.
+- Wrap text between words; break only long paths, IDs, and emails; never break a plain word to fit.
+- Truncate only where the design specifies it, with a visible ellipsis and the full text as tooltip and accessible name.
+- Check each flagged spot on a screenshot first; a probe false positive gets a probe fix and a unit fixture instead.
+- Capture before and after screenshots at 320 px with 200% text in light and dark themes.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0386.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Implement]** Remove the exclusions and record the failing escaping-text checks.
+- [ ] **[Implement]** Fix the flagged components in their stylesheets, with gallery and guide updates.
+- [ ] **[Verify]**    Run the word-wrap and wireframe specs, then the full devops check.
+- [ ] **[Doc]**       Update the visual style guide and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
-  Companion task file scaffolded at task creation.
+  Companion task file scaffolded at task creation, from the T0382 escaping-text probe findings.
