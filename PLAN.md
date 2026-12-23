@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [ ] T0394 Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh.
+- [~] T0394 [owner: @gemini] Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh.
 - [x] T0392 Let the chip combo open its full option list on click or tap, so touch users see every choice without typing.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [!] T0367 [reason: Wireframe round 5 awaits human approval in review.html before app implementation.] [owner: @gemini] Add a sortable and filterable table to the design system, promoted from modernize.server.

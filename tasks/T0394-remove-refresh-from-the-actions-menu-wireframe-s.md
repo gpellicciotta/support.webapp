@@ -1,11 +1,11 @@
 ---
 id: T0394
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0394-remove-refresh-from-the-actions-menu-wireframe-s
+worktree: .plan/work/T0394-remove-refresh-from-the-actions-menu-wireframe-s
+status: active
+started_at: "2026-12-23T20:15:41Z"
 ended_at: —
 review: agent
 preview: none
