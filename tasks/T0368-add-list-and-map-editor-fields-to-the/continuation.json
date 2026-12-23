@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "completed": [
+    {
+      "item": "Rebase on main and pass T0382 escape probes for wf-list-map",
+      "evidence": "commits b665399 and f17fa2a; step 5 checked; ui-wireframes.spec.js 200/200 at 4c543c1"
+    },
+    {
+      "item": "Build and refine #wf-list-map wireframe through round 9 (from modernize.server ba7a8ae9)",
+      "evidence": "commits b8c79ca..4c543c1; preview.cjs passed; ui-wireframes.spec.js 200/200; review.html AC1-AC4 updated"
+    },
+    {
+      "item": "Diagnose failed devops check at 4c543c1",
+      "evidence": "tests/unit/ui-wireframes.test.js:128 failed only on td) from :is(th, td) at docs/design/ui-wireframes.html:131 (commit 1ae7b5e); lint, ruff, eslint, pytest 68/68, and 2844/2845 vitest tests passed"
+    }
+  ],
+  "remaining": [
+    "Replace :is(th, td) at docs/design/ui-wireframes.html:131 with two #wf-list-map selectors and pass devops check",
+    "Get human approval of wireframe round 9 (AC1-AC4 in review.html) before changing app code",
+    "Implement list-field and map-field JS/CSS components and wire them into visual-style-gallery",
+    "Add unit and Playwright gallery tests, compare app vs wireframe at 1280 and 390 px light/dark, and pass devops check",
+    "Update docs (visual-style-guide.md, components.md, contract.json, docs/index.md) and CHANGELOG.md",
+    "Obtain final agent review approval"
+  ],
+  "next_action": "Replace :is(th, td) at docs/design/ui-wireframes.html:131 with two #wf-list-map selectors, commit, and rerun python scripts/devops.py check.",
+  "blocker": null,
+  "scope": null
+}
