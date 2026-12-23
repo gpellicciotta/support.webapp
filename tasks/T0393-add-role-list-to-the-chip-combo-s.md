@@ -54,3 +54,7 @@ Size estimate: 6 files, 40 lines
   - Lines touched: 36.
   - Reopenings: 0.
 
+- [2026-12-23] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF020.
+
