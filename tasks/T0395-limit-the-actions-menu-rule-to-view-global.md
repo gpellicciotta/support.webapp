@@ -1,11 +1,11 @@
 ---
 id: T0395
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0395-limit-the-actions-menu-rule-to-view-global
+worktree: .plan/work/T0395-limit-the-actions-menu-rule-to-view-global
+status: active
+started_at: "2026-12-23T21:30:55Z"
 ended_at: —
 review: agent
 preview: none
