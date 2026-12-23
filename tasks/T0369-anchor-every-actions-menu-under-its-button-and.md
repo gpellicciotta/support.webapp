@@ -135,6 +135,12 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   Both previews passed at 1280, 390 and 320 px, including 200% text and text spacing; devops check exited 0 with 1342 browser tests passed.
 
+- [2026-12-23] **[Review]**
+  Suspended for human review of round 5 entries W1 to W14 in review.html.
+  - W10: hide or keep an empty Actions menu?.
+  - W12: confirm or replace the Why line.
+  - W13: T0367's Sort by select clips at 320 px, 200% text.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
