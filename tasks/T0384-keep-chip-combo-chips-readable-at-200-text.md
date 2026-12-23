@@ -7,14 +7,27 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: human
 preview: none
 protocol: standard
 ---
 # T0384: Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options
 
 ## Goals
-Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
+Make the chip combo box usable at large text sizes and clear about refused choices.
+
+## Source
+Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Agents chips breaking one letter per line at 390 and 320 px with 200% text, caused by chip-combo CSS from T0378. Worker questions S2 (refusal reasons such as "T0105 is already chosen") and S3 (task ID shown twice in an option) were accepted as this follow-up. plan#T0926 requires no mid-word breaks at 320 px with 200% text.
+
+## Requirements
+- Wireframe the change in the `#wf-chip-combo` section first and compare app and wireframe side by side.
+- At 200% text and 320 px, chip labels never break inside a word; move and remove buttons wrap below the label instead of squeezing it.
+- Announce and show a refusal reason when a choice is rejected, for example an already chosen item.
+- Hide an option's second line when its label already starts with that ID.
+- Keep the reorderable mode and keyboard behavior from T0378.
+
+## Verification
+- Playwright tests at 1280, 390 and 320 px, light and dark, with 200% text, assert no mid-word breaks and visible refusal reasons.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0384.
@@ -25,3 +38,7 @@ Keep chip combo chips readable at 200% text, show why a choice is refused, and d
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Review]**
+  Review raised from agent to human.
+
