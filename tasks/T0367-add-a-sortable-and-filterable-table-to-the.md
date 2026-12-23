@@ -16,6 +16,7 @@ usage:
 review_status: rejected
 review_round: 4
 reviewed_by: "@gpellicciotta"
+work_duration: 638.4
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
