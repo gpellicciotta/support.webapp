@@ -203,3 +203,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   Six new AB1 to AB3 page tests failed first, then passed; the wireframe spec passed 200 of 200, and preview.cjs passed all runs. See validation-proof.md.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 9 awaits approval in review.html, entries AC1 to AC4, beside round 8's wireframe-r8.html.
+
