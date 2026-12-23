@@ -268,10 +268,11 @@ async function checkPickers(page, label) {
                 await assertNoOverlap(page, label + ' empty');
                 await page.screenshot({ path: path.join(shots, `wireframe-empty-${width}-${theme}.png`), fullPage: true });
 
-                // Read-only start: no edit controls, text clear of row ends, map values ending with list rows.
+                // Read-only start: no edit controls, text clear of row ends, map values wrapping and ending with list rows.
                 await page.goto(url(theme, 'readonly'));
                 assert.equal(await page.locator('.list-field__add, .map-field > .button, .list-field .icon-button, .map-field .icon-button').count(), 0);
-                assert.equal(await page.locator('.map-field__value:not([readonly])').count(), 0);
+                assert.equal(await page.locator('.map-field__value:not(.map-field__value-text)').count(), 0);
+                assert.equal(await page.locator('.map-field__value-text').evaluateAll(nodes => nodes.filter(node => node.scrollWidth > node.clientWidth + 1).length), 0);
                 assert.ok(await page.getByRole('button', { name: 'Save' }).isDisabled());
                 await page.locator('#wf-list-map-pickers .chip-combo').first().waitFor();
                 assert.equal(await page.locator('#wf-list-map-pickers').getByRole('combobox').count(), 0, label + ': read-only pickers keep inputs');

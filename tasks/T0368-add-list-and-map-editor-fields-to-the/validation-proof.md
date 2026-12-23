@@ -289,3 +289,105 @@ Command: `python scripts/devops.py tests`. Exit code: 0.
  Test Files  70 passed (70)
       Tests  2845 passed (2845)
 ```
+
+
+## Round 10: rebase onto main (AD1) and fixes for AD2 to AD4
+
+### Red phase
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "wraps every read-only map value|opens label-column form help|clears a list duplicate error|keeps the (readonly|empty) list and map screen" --reporter=line` (at rebased `abb7e9a` before edits).
+Exit code: 1.
+
+```text
+Running 13 tests using 2 workers
+[... 140 lines omitted ...]
+  1) [desktop-light] › tests/e2e/ui-wireframes.spec.js:228:9 › wraps every read-only map value without clipping at 320 px with 200% text and text spacing
+    - Array []
+    + Array [
+    +   "input#wf-list-map-form:claude-sonnet-4-5 (335/206)",
+    +   "input#wf-list-map-table-body:week=80% (188/172)",
+    +   "input#wf-list-map-table-body:claude-sonnet-4-5 (335/172)",
+    +   "input#wf-list-map-table-body:gemini-2.5-pro (261/172)",
+    + ]
+  2) [desktop-light] › tests/e2e/ui-wireframes.spec.js:255:5 › opens label-column form help beside its toggle and above its editor at 1280 px with normal text
+    Error: field 0: help below editor
+    Expected: <= 602
+    Received:    790.5
+  8) [desktop-light] › tests/e2e/ui-wireframes.spec.js:470:1 › clears a list duplicate error once the matching item is removed, and keeps Escape from restoring it
+    Locator:  locator('#wf-list-map-form-server-embed-origins-add-error')
+    Expected: hidden
+    Received: visible
+  8 failed
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:228:9 › wraps every read-only map value without clipping at 390 px with 200% text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:228:9 › wraps every read-only map value without clipping at 390 px with 200% text and text spacing
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:228:9 › wraps every read-only map value without clipping at 320 px with 200% text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:228:9 › wraps every read-only map value without clipping at 320 px with 200% text and text spacing
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:255:5 › opens label-column form help beside its toggle and above its editor at 1280 px with normal text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:255:5 › opens label-column form help beside its toggle and above its editor at 1280 px with 200% text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:255:5 › opens label-column form help beside its toggle and above its editor at 390 px with normal text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:470:1 › clears a list duplicate error once the matching item is removed, and keeps Escape from restoring it
+  5 passed (22.1s)
+```
+
+### Green phase
+Command: `python scripts/devops.py lint && python scripts/devops.py tests && npx playwright test tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "wraps every read-only map value|opens label-column form help|clears a list duplicate error|keeps the (readonly|empty) list and map screen" --reporter=line` (at `139012d`).
+Exit code: 0.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 3.40s ==============================
+ Test Files  70 passed (70)
+      Tests  2892 passed (2892)
+Running 13 tests using 2 workers
+[... 13 progress lines omitted ...]
+  13 passed (8.9s)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` (all four projects).
+Exit code: 0.
+
+```text
+[... 252 progress lines omitted ...]
+  252 passed (2.1m)
+```
+
+Command: `node {{companion-dir}}/preview.cjs`.
+Exit code: 0.
+
+```text
+file 390 light passed
+table sweep passed
+390 light 200% text passed
+390 dark 200% text passed
+320 light 200% text passed
+320 dark 200% text passed
+1280 light passed
+1280 dark passed
+390 light passed
+390 dark passed
+320 light passed
+320 dark passed
+```
+
+Command: round 10 capture script (`capture-r10.cjs`).
+Exit code: 0.
+
+```text
+AE1 models 390: {"http":200,"above":false,"gap":-164,"inViewport":true}
+AE1 needs 320 200+spacing: {"inViewport":true,"bottom":632}
+AE2 r10-readonly-card-320-dark-200-spacing.png: {"count":13,"clipped":0}
+AE2 r10-readonly-card-390-dark-200.png: {"count":13,"clipped":0}
+AE3 r10-form-help-open-1280-light.png: {"topDiff":0,"helpToEditorGap":11,"inViewport":true}
+AE3 r10-form-help-open-390-light.png: {"topDiff":0,"helpToEditorGap":4,"inViewport":true}
+AE4 duplicate cleared: {"value":"https://intranet.example.com:8443","invalid":null,"errorHidden":true}
+review.html: {"http":200,"entries":5}
+errors: []
+```
+
+### Screenshots
+After: [Agent models picker at 390 px](r10-pickers-models-390-light.png), [Needs picker at 320 px, 200% text and spacing](r10-pickers-needs-320-light-200-spacing.png), [read-only dark card at 320 px, 200% text and spacing](r10-readonly-card-320-dark-200-spacing.png), [read-only dark card at 390 px, 200% text](r10-readonly-card-390-dark-200.png), [column form help open at 1280 px](r10-form-help-open-1280-light.png), [column form help open at 390 px](r10-form-help-open-390-light.png), [list duplicate error cleared on remove and Escape](r10-list-duplicate-cleared-1280-light.png), [round 10 review page](r10-review-page.png).
+Before: [readonly-card-value-clipped-320-dark-200-spacing.png](review-wireframe-r9-agent/readonly-card-value-clipped-320-dark-200-spacing.png), [readonly-card-value-clipped-390-dark-200.png](review-wireframe-r9-agent/readonly-card-value-clipped-390-dark-200.png), [help-far-from-toggle-1280-light.png](review-wireframe-r9-agent/help-far-from-toggle-1280-light.png), [help-far-from-toggle-390-light.png](review-wireframe-r9-agent/help-far-from-toggle-390-light.png), [stale-duplicate-error-1280-light.png](review-wireframe-r9-agent/stale-duplicate-error-1280-light.png).
+review.html loaded entries AE1 to AE5 and both panes (round 9 vs round 10) with HTTP 200 and zero console, page, or network errors.

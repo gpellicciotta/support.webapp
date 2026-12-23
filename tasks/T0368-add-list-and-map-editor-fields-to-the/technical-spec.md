@@ -2,8 +2,8 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
-Rounds 1 to 7 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), and [round 7](review-findings-wireframe-r7-agent.md).
-The round 8 decisions awaiting approval are in [review.html](review.html), entries AA1 to AA6.
+Rounds 1 to 9 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), [round 7](review-findings-wireframe-r7-agent.md), [round 8](review-findings-wireframe-r8-agent.md), and [round 9](review-findings-wireframe-r9-agent.md).
+The round 10 decisions awaiting approval are in [review.html](review.html), entries AE1 to AE5.
 The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize.server `views/profile.js`.
 
 ### Pickers for Plan's Task Pages
@@ -28,11 +28,12 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Both editors set `white-space: normal`, so they wrap inside nowrap table cells such as plan's.
 - List field: one sunken row per item, in insertion order; a remove icon button ends each row.
 - List field: below 14em of field width, as at 200% text on phones, remove takes its own line at the row end.
-- List field: item text has a `<wbr>` break chance after each `/`, `.`, `:`, and `-`.
+- List field: item text has a `<wbr>` break chance after each `/`, `.`, `:`, `=`, `,`, and `-`.
 - List field: item text uses `overflow-wrap: break-word`, breaking inside a part only when it is wider than its line.
 - List field: remove hover raises the button to the surface, as the removable chip does.
 - List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
 - List field: `Add` is disabled while blank; a duplicate, or an item `validate(item)` refuses, shows an error line.
+- List field: removing an item rechecks the pending input and clears a stale duplicate error from both `shown` and `shownOnFocus`.
 - List field: `choices` swaps the input for a select of unused choices, still added with `Add`.
 - List field: stored items outside `choices` join them, so a removed stored item can be added back.
 - `keyOf(item)` decides duplicates and replaces `ignoreCase`; the default compares exactly.
@@ -54,7 +55,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Map field: below 30rem of field width, key and remove share a line and the value takes the next.
 - Map field: below 16rem, key, value, notes, errors, and remove each take a line, remove at the end.
 - Map field: below 16rem, a divider and one spacing step separate rows, so remove ends inside its own row.
-- `readOnly` hides Add, remove, and the add input; read-only maps drop the remove column and keep row end insets.
+- `readOnly` hides Add, remove, and the add input; read-only maps drop the remove column, keep row end insets, and render values as wrapping `span.map-field__value-text` boxes.
 - Both fields show an app-worded muted empty line, aligned with control text, while empty.
 - Escape restores a value input or add input to its value on focus; an add resets that value.
 - Escape dispatches `change` only when the restored value differs from the last committed value.
@@ -68,6 +69,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - A `name` option adds a hidden input holding the JSON value, so `FormData` carries it.
 - The editors do not join `attachForm` in this task; apps read `get()`, as plan and modernize do.
 - The `.form--columns` placement rule lives in the editor stylesheets; `form.css` stays unchanged.
+- In `.form--columns`, an open `.field__help` sits in row 1 beside its toggle and above the list or map editor.
 - That rule applies only at 16em of form width and up, and skips `.field--stacked`, as `form.css` does.
 - Label-column forms run `fitColumnLabels`, so a label whose word does not fit stacks above its editor.
 - In a table cell, the consumer gives the editor `min-inline-size: var(--width-text-min)`.
