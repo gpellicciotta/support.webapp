@@ -62,6 +62,10 @@ The human reviewed round 12 in the session and asked for these changes.
   **[Why]** Help reads like a hint, and a dedicated class lets help take its own color later.
 - **[Decided]** On phones, a setting's label becomes a heading above its editor instead of a label column.
   **[Why]** The label column wastes the narrow screen's width.
+- **[Decided]** Reorderable pickers, such as Agents, stack their chips one per row with up and down move buttons (T0398).
+  **[Why]** Order reads top to bottom, so up and down match it.
+- **[Decided]** The settings table drops its Help column; each help button sits beside the setting's name, tooltip first, and opens inline beside or under the name (T0397).
+  **[Why]** Help belongs next to the label or name it describes, the same everywhere.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -325,4 +329,7 @@ The human reviewed round 12 in the session and asked for these changes.
 
 - [2026-12-23] **[Decide]**
   Size approval resumed T0368 at 605f169 while supervised devops check (PID 837644) is still running. Suspending for human approval of wireframe round 12 (AI1 to AI5) in review.html.
+
+- [2026-12-23] **[Review]**
+  Round 12 wireframe reviewed by @gpellicciotta in the session: apply the six round 12 decisions; draw help and reordering as T0397 and T0398 specify.
 
