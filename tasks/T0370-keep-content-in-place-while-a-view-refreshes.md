@@ -164,3 +164,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Decide]**
   Approve review.html round 7 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
 
+- [2026-12-23] **[Review]**
+  Round 7 wireframe rejected by @gpellicciotta after a Claude Code review: put Add log and Sign in on the end edge as R7-01 proposes, and fix R7-02.
+
