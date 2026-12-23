@@ -121,3 +121,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Size approval arrived, but review.html round 4 entries W1 to W17 have no human verdict yet. Suspended until approved; the library stays unchanged.
 
+- [2026-12-23] **[Review]**
+  Round 4 rejected by @gpellicciotta after Antigravity's review: fix R4-01 to R4-12 in review-findings-wireframe-r4-agent.md; check R4-05 against the gallery's icon-more first.
+
