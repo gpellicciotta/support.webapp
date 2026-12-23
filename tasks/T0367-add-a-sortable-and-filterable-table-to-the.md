@@ -5,7 +5,7 @@ session: antigravity-20261223-57b23e
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: active
+status: suspended
 started_at: "2026-12-23T16:56:56Z"
 ended_at: —
 review: agent
