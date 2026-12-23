@@ -2,6 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
+- [ ] T0389 Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding.
 - [ ] T0380 [needs: T0384] [owner: @claude] Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.
 - [x] T0388 Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text.
 - [~] T0387 [owner: @gemini] Keep inbox row and release notes text inside its boxes on phones with 200% text.
@@ -16,4 +17,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370, T0379, T0380, T0384, T0385, T0386, T0387] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 
 ## Backlog
-- [ ] T0389 Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding.
+*(Currently no tasks)*
