@@ -173,6 +173,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   Round 6 rejected by @gemini: Rejected as finished task work (3 blocking defects).** The branch at `43ca2eb` contains only Phase 1 (the `#wf-actions-menu` wireframe, visual.
   - Findings: [review-findings-6.md](T0369-anchor-every-actions-menu-under-its-button-and/review-findings-6.md).
 
+- [2026-12-23] **[Review]**
+  Round 6 rejected by @gemini: the round 6 wireframe passes, but Phase 2 is missing and waits for human wireframe approval. Unchecked steps 1 to 3, which covered only Phase 1.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - The action stays in the menu too, as recorded in full in modernize.server#T0093 on 2026-12-22.
