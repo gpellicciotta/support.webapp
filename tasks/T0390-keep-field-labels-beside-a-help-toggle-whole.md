@@ -1,11 +1,11 @@
 ---
 id: T0390
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0390-keep-field-labels-beside-a-help-toggle-whole
+worktree: .plan/work/T0390-keep-field-labels-beside-a-help-toggle-whole
+status: active
+started_at: "2026-12-23T16:13:28Z"
 ended_at: —
 review: agent
 preview: none
