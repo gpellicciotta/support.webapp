@@ -23,7 +23,7 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0379.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
