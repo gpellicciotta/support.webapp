@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [ ] T0384 Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
+- [~] T0384 [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
 - [x] T0383 Make the generated-app integration tests pass on main and in task worktrees.
 - [ ] T0382 [owner: @claude] Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.

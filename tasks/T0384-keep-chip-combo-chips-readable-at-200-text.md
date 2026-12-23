@@ -1,11 +1,11 @@
 ---
 id: T0384
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0384-keep-chip-combo-chips-readable-at-200-text
+worktree: .plan/work/T0384-keep-chip-combo-chips-readable-at-200-text
+status: active
+started_at: "2026-12-23T09:08:50Z"
 ended_at: —
 review: human
 preview: none
