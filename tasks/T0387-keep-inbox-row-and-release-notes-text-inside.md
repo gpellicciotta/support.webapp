@@ -67,3 +67,6 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - Lines touched: 182.
   - Reopenings: 0.
 
+- [2026-12-23] **[Doc]**
+  Updated visual-style-guide.md, CHANGELOG.md, and companion validation-proof.md.
+
