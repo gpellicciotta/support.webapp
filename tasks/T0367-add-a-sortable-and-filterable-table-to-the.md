@@ -152,6 +152,12 @@ Claude decided these in the user's name, under the user's delegation of final re
 - [2026-12-23] **[Review]**
   Round 5 wireframe rejected by @gpellicciotta after a Claude Code review: fix Z1 to Z6 and the Lows in review-findings-wireframe-r5-agent.md; Z4 and Y8 decided above; rebase on main.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main (9097fab) and resolved round 5 findings Z1–Z15 plus decisions Z4 and Y8 at commit a4a16196.
+  - Wrapping pager pairs, overflow-triggered cards, and bounded scaffolding controls and logs.
+  - Top-bar Download CSV with T0369 toasts, label tooltips, and no manual Refresh.
+  - Size note: review rework pushed ui-wireframes.html to 1,323 changed lines.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
