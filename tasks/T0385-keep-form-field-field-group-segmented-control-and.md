@@ -2,10 +2,10 @@
 id: T0385
 owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0385-keep-form-field-field-group-segmented-control-and
+worktree: .plan/work/T0385-keep-form-field-field-group-segmented-control-and
+status: active
+started_at: "2026-12-23T12:07:09Z"
 ended_at: —
 review: different-agent
 preview: none
