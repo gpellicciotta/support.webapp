@@ -106,7 +106,7 @@ describe('core icon ids', () => {
         expect(new Set(icons).size).toBe(icons.length);
         expect(icons.filter((id) => !/^icon-[a-z0-9]+(-[a-z0-9]+)*$/.test(id))).toEqual([]);
         expect(icons).toEqual(expect.arrayContaining([
-            'icon-alert', 'icon-check', 'icon-help', 'icon-close', 'icon-more', 'icon-chevron-down', 'icon-app-settings',
+            'icon-alert', 'icon-check', 'icon-help', 'icon-close', 'icon-more', 'icon-chevron-down', 'icon-chevron-up', 'icon-app-settings',
             'icon-nav-menu', 'icon-nav-collapse', 'icon-nav-hide', 'icon-nav-close', 'icon-refresh',
             'icon-overview', 'icon-people', 'icon-sessions', 'icon-events', 'icon-logs', 'icon-broadcast', 'icon-note'
         ]));
@@ -128,6 +128,12 @@ describe('core icon ids', () => {
                 for (const [x, y] of [[15, 6], [9, 12], [17, 18]]) {
                     expect(glyph.body).toContain(`<circle cx="${x}" cy="${y}" r="2"`);
                 }
+            });
+
+            it('draws chevron up as chevron down turned upside down', () => {
+                const body = (name) => glyphs.find(({ id }) => id === name)?.body;
+                expect(body('icon-chevron-down')).toContain('m6 9 6 6 6-6');
+                expect(body('icon-chevron-up')).toContain('m6 15 6-6 6 6');
             });
 
             it('draws help as a question mark inside a circle', () => {

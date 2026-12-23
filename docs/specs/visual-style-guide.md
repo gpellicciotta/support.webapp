@@ -254,6 +254,9 @@ Components reference only core ids; apps may add local glyphs in their own sprit
 
 **[Decided]** The core list adds `icon-chevron-down` for disclosure toggles, such as the collapsible and select menus.
 
+**[Decided]** The core list adds `icon-chevron-up`, the down chevron turned upside down, for the chip combo's Move up button.
+**[Why]** A stacked chip list moves chips up and down, and each look draws its own glyphs.
+
 **[Decided]** The core list adds `icon-nav-menu`, three horizontal lines, for the shell's nav toggle.
 - `icon-menu`: rejected, because the warm look already draws a utensils glyph under that id.
 
@@ -497,9 +500,15 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 - Chip labels never break inside a word that fits; at 200% text, chip buttons wrap below the label instead.
 - A refusal reason reads in body color on the message line, since it answers what the user typed.
 - Use `reorderable` only when order carries meaning, such as agent preference; its move buttons keep 44 px targets.
+- A reorderable field stacks its chips one per row at full width, with Move up, Move down, and Remove at the end edge.
+- The first chip's Move up and the last chip's Move down are disabled, with the reason in `title` and `aria-description`.
 
-**[Decided]** Chip combo move buttons turn the sprite's chevron instead of adding arrow icons.
-**[Why]** Every look sprite already draws the chevron, so no look needs a new icon.
+**[Decided]** with the user on 2026-12-23: a reorderable chip combo stacks its chips one per row.
+**[Why]** The order then runs top to bottom, so Move up and Move down replace back and forward.
+
+**[Decided]** Chip combo move buttons use the sprite's `icon-chevron-up` and `icon-chevron-down`, not arrow icons.
+**[Why]** Chevrons match the field's other disclosure glyphs and every look already draws the down chevron.
+- Turning one chevron with CSS: rejected, because a look may draw an asymmetric chevron.
 
 **[Decided]** Chip buttons wrap below the label as one group, instead of shrinking the label.
 **[Why]** At 200% text, three 44 px targets left a label one letter wide.

@@ -113,6 +113,19 @@ for (const width of [1280, 390, 320]) {
                 : [];
         }));
         expect(escapedButtons).toEqual([]);
+        // The reorderable Agents use stacks its chips one per row at full width, with Move up and Move down buttons.
+        const agents = screen.locator('.chip-combo__chips--stacked');
+        await expect(agents).toHaveCount(1);
+        await expect(agents.getByRole('button', { name: 'Move claude-code up' })).toBeDisabled();
+        await expect(agents.getByRole('button', { name: 'Move gemini down' })).toBeDisabled();
+        await expect(agents.getByRole('button', { name: 'Move codex up' })).toBeEnabled();
+        const rows = await agents.evaluate((list) => {
+            const box = list.getBoundingClientRect();
+            return [...list.children].map((chip) => chip.getBoundingClientRect())
+                .map((own, at, all) => Math.abs(own.left - box.left) < 0.5 && Math.abs(own.right - box.right) < 0.5 && (at === 0 || own.top >= all[at - 1].bottom - 0.5));
+        });
+        expect(rows).toEqual([true, true, true]);
+        await expect(screen.locator('.chip-combo__chips:not(.chip-combo__chips--stacked)')).not.toHaveCount(0);
         // Nothing in the screen reaches past the viewport, so the screen never scrolls the page sideways.
         const outside = await screen.evaluate((root) => [...root.querySelectorAll('*')]
             .filter((node) => node.checkVisibility() && node.getBoundingClientRect().right > window.innerWidth + 0.5)

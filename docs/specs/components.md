@@ -269,8 +269,11 @@ While the page scrolls, the list only follows its input.
   Lookups wait `delay` ms for typing to pause, and a newer query aborts the older one.
 - `labelOf(value)` labels stored values without a candidate; a removed stored value is offered again.
 - `allowNew` lets Enter add typed text; without it, only candidates can be added.
-- `reorderable` adds "Move earlier" and "Move later" buttons and mouse dragging; moves are announced.
-- A chip's buttons sit in `chip-combo__chip-actions`, beside the label; the group wraps below only when the label's longest word would not fit.
+- `reorderable` stacks the chips one per row at full width, through `chip-combo__chips--stacked`.
+  Each chip gets "Move up" and "Move down" buttons with the up and down chevrons, and mouse dragging; moves are announced.
+- The first chip's Move up and the last chip's Move down are disabled; `title` and `aria-description` say why.
+  The texts come from `messages.up`, `messages.down`, `messages.first`, and `messages.last`.
+- A chip's buttons sit in `chip-combo__chip-actions`, at the chip's end edge; the group wraps below only when the label's longest word would not fit.
   The buttons stay on one row, level with the label's first line, and narrow toward `--target-floor` when the chip cannot fit their full targets.
 - `get()` returns `{value}`, or `{value, error}` while text is left unadded, a `required` field is empty, or `validate` fails.
 - Each chosen value submits as a hidden input named `name`, in chip order.
@@ -288,13 +291,14 @@ While the page scrolls, the list only follows its input.
     </ul>
     <div class="chip-combo__message">And 3 more. Type more to narrow the list.</div>
   </div>
-  <ul class="chip-combo__chips" role="list" aria-label="Agents chosen">
+  <ul class="chip-combo__chips chip-combo__chips--stacked" role="list" aria-label="Agents chosen">
     <li class="chip chip--removable chip-combo__chip" data-value="claude" draggable="true">
       <span class="chip-combo__chip-label">claude</span>
       <span class="chip-combo__chip-actions">
-        <button class="chip-combo__move" type="button" data-chip-combo-move="earlier" aria-label="Move claude earlier" disabled>
-          <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
-        <button class="chip-combo__move" type="button" data-chip-combo-move="later" aria-label="Move claude later">
+        <button class="chip-combo__move" type="button" data-chip-combo-move="up" aria-label="Move claude up" disabled
+          title="claude is already first." aria-description="claude is already first.">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-up"/></svg></button>
+        <button class="chip-combo__move" type="button" data-chip-combo-move="down" aria-label="Move claude down">
           <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
         <button class="chip__remove" type="button" data-chip-combo-remove aria-label="Remove claude">
           <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-close"/></svg></button>

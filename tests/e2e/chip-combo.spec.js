@@ -84,8 +84,9 @@ for (const width of WIDTHS) {
             expect(count).toBeGreaterThanOrEqual(8);
             expect(small).toEqual([]);
             await expect(agents.getByRole('button', { name: 'Remove claude' })).toBeVisible();
-            await expect(agents.getByRole('button', { name: 'Move claude later' })).toBeEnabled();
-            await expect(agents.getByRole('button', { name: 'Move claude earlier' })).toBeDisabled();
+            await expect(agents.getByRole('button', { name: 'Move claude down' })).toBeEnabled();
+            await expect(agents.getByRole('button', { name: 'Move claude up' })).toBeDisabled();
+            await expect(agents.getByRole('button', { name: 'Move claude up' })).toHaveAccessibleDescription('claude is already first.');
             await expect(agents.getByRole('list', { name: 'Agents chosen' })).toBeVisible();
         });
 
@@ -305,14 +306,64 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('move buttons reorder chips and keep focus, announcing the new position', async ({ page }) => {
+        test('a reorderable field stacks its chips one per row at full width, with the buttons at the end edge', async ({ page }, testInfo) => {
+            const { agents, problems } = await open(page, width);
+            const input = agents.getByRole('combobox', { name: 'Agents' });
+            await input.click();
+            await input.pressSequentially('ge');
+            await input.press('Enter');
+            await input.press('Escape');
+            expect(await chipLabels(agents)).toEqual(['claude', 'codex', 'gemini']);
+            for (const big of [false, true]) {
+                if (big) {
+                    await enlargeText(page);
+                }
+                const rows = await agents.locator('.chip-combo__chips').evaluate((list) => {
+                    const box = list.getBoundingClientRect();
+                    return [...list.children].map((chip) => {
+                        const own = chip.getBoundingClientRect();
+                        const actions = chip.querySelector('.chip-combo__chip-actions').getBoundingClientRect();
+                        const end = Number.parseFloat(getComputedStyle(chip).paddingInlineEnd) + Number.parseFloat(getComputedStyle(chip).borderInlineEndWidth);
+                        return {
+                            label: chip.querySelector('.chip-combo__chip-label').textContent,
+                            fullWidth: Math.abs(own.left - box.left) < 0.5 && Math.abs(own.right - box.right) < 0.5,
+                            atEnd: Math.abs(actions.right - (own.right - end)) < 0.5,
+                            top: own.top,
+                            bottom: own.bottom
+                        };
+                    });
+                });
+                const text = big ? ' at 200% text' : '';
+                expect(rows.filter((row) => !row.fullWidth).map((row) => row.label), `chips narrower than the field${text}`).toEqual([]);
+                expect(rows.filter((row) => !row.atEnd).map((row) => row.label), `buttons away from the end edge${text}`).toEqual([]);
+                const overlapping = rows.slice(1).filter((row, at) => row.top < rows[at].bottom - 0.5).map((row) => row.label);
+                expect(overlapping, `chips sharing a row${text}`).toEqual([]);
+                expect(await brokenWords(agents.locator('.chip-combo__chip-label')), `broken words${text}`).toEqual([]);
+                expect(await squeezedChipButtons(agents.locator('.chip-combo__chip')), `squeezed buttons${text}`).toEqual([]);
+            }
+            // A field without reorderable keeps its chips side by side.
+            const folders = page.locator('#chip-combo [data-gallery-chip-combo="folders"] .chip-combo__chips');
+            await expect(folders).not.toHaveClass(/chip-combo__chips--stacked/);
+            expect(await folders.evaluate((list) => getComputedStyle(list).flexDirection)).toBe('row');
+            await agents.screenshot({ path: testInfo.outputPath(`chip-combo-stacked-${width}.png`) });
+            expect(problems).toEqual([]);
+        });
+
+        test('Move up and Move down reorder chips from the keyboard and keep focus, announcing the new position', async ({ page }) => {
             const { agents } = await open(page, width);
-            const later = agents.getByRole('button', { name: 'Move claude later' });
-            await later.focus();
+            const down = agents.getByRole('button', { name: 'Move claude down' });
+            await down.focus();
             await page.keyboard.press('Enter');
             expect(await chipLabels(agents)).toEqual(['codex', 'claude']);
             await expect(live(page)).toHaveText('Moved claude to position 2 of 2.');
-            await expect(agents.getByRole('button', { name: 'Move claude earlier' })).toBeFocused();
+            // Move down is disabled on the last chip, so focus moves to Move up.
+            const up = agents.getByRole('button', { name: 'Move claude up' });
+            await expect(up).toBeFocused();
+            await expect(agents.getByRole('button', { name: 'Move claude down' })).toHaveAccessibleDescription('claude is already last.');
+            await page.keyboard.press('Space');
+            expect(await chipLabels(agents)).toEqual(['claude', 'codex']);
+            await expect(live(page)).toHaveText('Moved claude to position 1 of 2.');
+            await expect(agents.getByRole('button', { name: 'Move claude down' })).toBeFocused();
         });
     });
 }

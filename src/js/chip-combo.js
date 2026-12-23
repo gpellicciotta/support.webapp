@@ -8,7 +8,7 @@
  * function, debounced and aborted when overtaken. Chosen values leave the list, `exclude` hides more, and each value
  * submits as a hidden input.
  * Typed text that names a chosen or excluded value shows and announces why it cannot be chosen, also on Enter.
- * The opt-in `reorderable` mode adds move buttons to each chip and lets a mouse drag chips.
+ * The opt-in `reorderable` mode stacks the chips one per row, adds Move up and Move down buttons, and lets a mouse drag chips.
  * The field parts, help toggle, and validation states come from `attachField` in `field.js`.
  */
 
@@ -27,8 +27,10 @@ const DEFAULT_MESSAGES = {
     removed: (label) => `Removed ${label}.`,
     moved: (label, position, total) => `Moved ${label} to position ${position} of ${total}.`,
     remove: (label) => `Remove ${label}`,
-    earlier: (label) => `Move ${label} earlier`,
-    later: (label) => `Move ${label} later`,
+    up: (label) => `Move ${label} up`,
+    down: (label) => `Move ${label} down`,
+    first: (label) => `${label} is already first.`,
+    last: (label) => `${label} is already last.`,
     chips: (label) => `${label} chosen`,
     chosen: (label) => `${label} is already chosen.`,
     refused: (label) => `${label} cannot be chosen.`,
@@ -82,7 +84,7 @@ function labelShowsValue(candidate) {
  * @param {(value: string) => (boolean|string)} [options.exclude] hides candidates beyond the chosen ones; a string
  *   return is the reason shown when the typed text names that candidate
  * @param {boolean} [options.allowNew] let Enter add typed text that matches no candidate
- * @param {boolean} [options.reorderable] give chips move buttons and let a mouse drag them
+ * @param {boolean} [options.reorderable] stack chips one per row, give them Move up and Move down buttons, and let a mouse drag them
  * @param {boolean} [options.required] report an error while no value is chosen
  * @param {(values: string[]) => (string|null)} [options.validate] an extra synchronous check of the values
  * @param {boolean} [options.readOnly] show the chips only
@@ -180,7 +182,7 @@ export function createChipCombo(doc, options) {
     listbox.setAttribute('aria-labelledby', caption.id);
     const note = make('div', 'chip-combo__message');
     popup.append(listbox, note);
-    const chips = make('ul', 'chip-combo__chips');
+    const chips = make('ul', reorderable ? 'chip-combo__chips chip-combo__chips--stacked' : 'chip-combo__chips');
     chips.setAttribute('role', 'list');
     chips.setAttribute('aria-label', messages.chips(label));
     const none = make('p', 'chip-combo__none', messages.none);
@@ -515,6 +517,25 @@ export function createChipCombo(doc, options) {
         return button;
     }
 
+    /**
+     * Create a Move up or Move down button; at its end of the list it is disabled, and its title and description say why.
+     * @param {'up'|'down'} direction the move direction
+     * @param {string} text the chip label
+     * @param {boolean} atEnd whether the chip is already first, for up, or last, for down
+     * @returns {HTMLButtonElement} the button
+     */
+    function moveButton(direction, text, atEnd) {
+        const button = chipButton('chip-combo__move', messages[direction](text), `chevron-${direction}`);
+        button.dataset.chipComboMove = direction;
+        button.disabled = disabled || atEnd;
+        if (atEnd && !disabled) {
+            const reason = messages[direction === 'up' ? 'first' : 'last'](text);
+            button.title = reason;
+            button.setAttribute('aria-description', reason);
+        }
+        return button;
+    }
+
     /** Draw the chips and the hidden form inputs in value order. */
     function renderChips() {
         chips.replaceChildren(...values.map((value, index) => {
@@ -525,13 +546,7 @@ export function createChipCombo(doc, options) {
             if (!readOnly) {
                 const actions = make('span', 'chip-combo__chip-actions');
                 if (reorderable) {
-                    const earlier = chipButton('chip-combo__move', messages.earlier(text), 'chevron-down');
-                    earlier.dataset.chipComboMove = 'earlier';
-                    earlier.disabled = disabled || index === 0;
-                    const later = chipButton('chip-combo__move', messages.later(text), 'chevron-down');
-                    later.dataset.chipComboMove = 'later';
-                    later.disabled = disabled || index === values.length - 1;
-                    actions.append(earlier, later);
+                    actions.append(moveButton('up', text, index === 0), moveButton('down', text, index === values.length - 1));
                     if (!disabled) {
                         chip.draggable = true;
                         chip.setAttribute('draggable', 'true');
@@ -599,7 +614,7 @@ export function createChipCombo(doc, options) {
      * Move a chip to another position and announce it.
      * @param {number} from the chip index
      * @param {number} to the new index
-     * @param {'earlier'|'later'} [direction] the pressed move button, which keeps focus when it is still enabled
+     * @param {'up'|'down'} [direction] the pressed move button, which keeps focus when it is still enabled
      */
     function move(from, to, direction) {
         if (to < 0 || to >= values.length || to === from) {
@@ -613,7 +628,7 @@ export function createChipCombo(doc, options) {
         if (direction) {
             const chip = chips.children[to];
             const same = chip.querySelector(`[data-chip-combo-move="${direction}"]`);
-            (same.disabled ? chip.querySelector(`[data-chip-combo-move="${direction === 'later' ? 'earlier' : 'later'}"]`) : same).focus();
+            (same.disabled ? chip.querySelector(`[data-chip-combo-move="${direction === 'down' ? 'up' : 'down'}"]`) : same).focus();
         }
         say(messages.moved(labelFor(value), to + 1, values.length));
         changed();
@@ -732,7 +747,7 @@ export function createChipCombo(doc, options) {
         }
         else if (button.dataset.chipComboMove) {
             const direction = button.dataset.chipComboMove;
-            move(index, index + (direction === 'later' ? 1 : -1), direction);
+            move(index, index + (direction === 'down' ? 1 : -1), direction);
         }
     };
     const chipIndex = (event) => [...chips.children].indexOf(event.target.closest?.('.chip-combo__chip'));

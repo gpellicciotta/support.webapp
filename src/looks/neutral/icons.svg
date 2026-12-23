@@ -97,6 +97,9 @@
   <symbol id="icon-chevron-down" viewBox="0 0 24 24">
     <path d="m6 9 6 6 6-6"/>
   </symbol>
+  <symbol id="icon-chevron-up" viewBox="0 0 24 24">
+    <path d="m6 15 6-6 6 6"/>
+  </symbol>
 
   <!-- Navigation: tasks, lists, recycle bin, and settings. -->
   <symbol id="icon-tasks" viewBox="0 0 24 24">

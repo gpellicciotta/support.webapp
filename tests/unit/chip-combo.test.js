@@ -656,24 +656,37 @@ describe('get and validation', () => {
 });
 
 describe('reorderable', () => {
-    it('gives each chip move buttons, disabled at the ends', () => {
+    it('gives each chip Move up and Move down buttons with up and down chevrons, disabled at the ends with a reason', () => {
         const combo = make({ reorderable: true, value: ['claude', 'codex', 'gemini'] });
         const moves = chips(combo).map((chip) => [...chip.querySelectorAll('.chip-combo__move')]);
-        expect(moves[0].map((button) => button.getAttribute('aria-label'))).toEqual(['Move claude earlier', 'Move claude later']);
-        expect(moves[0].map((button) => button.dataset.chipComboMove)).toEqual(['earlier', 'later']);
+        expect(moves[0].map((button) => button.getAttribute('aria-label'))).toEqual(['Move claude up', 'Move claude down']);
+        expect(moves[0].map((button) => button.dataset.chipComboMove)).toEqual(['up', 'down']);
+        expect(moves[0].map((button) => button.querySelector('use').getAttribute('href')))
+            .toEqual(['icons.svg#icon-chevron-up', 'icons.svg#icon-chevron-down']);
         expect(moves[0][0].disabled).toBe(true);
+        expect(moves[0][0].title).toBe('claude is already first.');
+        expect(moves[0][0].getAttribute('aria-description')).toBe('claude is already first.');
         expect(moves[1].map((button) => button.disabled)).toEqual([false, false]);
+        expect(moves[1].filter((button) => button.hasAttribute('title') || button.hasAttribute('aria-description'))).toEqual([]);
         expect(moves[2][1].disabled).toBe(true);
+        expect(moves[2][1].title).toBe('gemini is already last.');
+        expect(moves[2][1].getAttribute('aria-description')).toBe('gemini is already last.');
         expect(chips(combo)[0].getAttribute('draggable')).toBe('true');
         expect(make().element.querySelector('.chip-combo__move')).toBeNull();
     });
 
-    it('groups the move and remove buttons after the label, so they wrap below it together', () => {
+    it('stacks the chips of a reorderable field one per row through a list modifier', () => {
+        const list = (combo) => combo.element.querySelector('.chip-combo__chips');
+        expect(list(make({ reorderable: true, value: ['claude'] })).classList.contains('chip-combo__chips--stacked')).toBe(true);
+        expect(list(make({ value: ['claude'] })).classList.contains('chip-combo__chips--stacked')).toBe(false);
+    });
+
+    it('groups the move and remove buttons after the label, so they sit at the end edge together', () => {
         const combo = make({ reorderable: true, value: ['claude'] });
         const chip = chips(combo)[0];
         expect([...chip.children].map((child) => child.className)).toEqual(['chip-combo__chip-label', 'chip-combo__chip-actions']);
         expect([...chip.querySelector('.chip-combo__chip-actions').children].map((button) => button.getAttribute('aria-label')))
-            .toEqual(['Move claude earlier', 'Move claude later', 'Remove claude']);
+            .toEqual(['Move claude up', 'Move claude down', 'Remove claude']);
         expect([...chips(make({ value: ['codex'] }))[0].children].map((child) => child.className))
             .toEqual(['chip-combo__chip-label', 'chip-combo__chip-actions']);
     });
@@ -682,16 +695,30 @@ describe('reorderable', () => {
         const combo = make({ reorderable: true, value: ['claude', 'codex', 'gemini'] });
         const changes = vi.fn();
         combo.element.addEventListener('change', changes);
-        chips(combo)[0].querySelector('[data-chip-combo-move="later"]').click();
+        chips(combo)[0].querySelector('[data-chip-combo-move="down"]').click();
         expect(combo.get().value).toEqual(['codex', 'claude', 'gemini']);
-        expect(document.activeElement).toBe(chips(combo)[1].querySelector('[data-chip-combo-move="later"]'));
+        expect(document.activeElement).toBe(chips(combo)[1].querySelector('[data-chip-combo-move="down"]'));
         expect(said.at(-1)).toBe('Moved claude to position 2 of 3.');
-        chips(combo)[1].querySelector('[data-chip-combo-move="later"]').click();
+        chips(combo)[1].querySelector('[data-chip-combo-move="down"]').click();
         expect(combo.get().value).toEqual(['codex', 'gemini', 'claude']);
-        // The later button is disabled at the end, so focus moves to the earlier one.
-        expect(document.activeElement).toBe(chips(combo)[2].querySelector('[data-chip-combo-move="earlier"]'));
-        expect(changes).toHaveBeenCalledTimes(2);
-        expect([...combo.element.querySelectorAll('input[type="hidden"]')].map((input) => input.value)).toEqual(['codex', 'gemini', 'claude']);
+        // Move down is disabled on the last chip, so focus moves to its Move up button.
+        expect(document.activeElement).toBe(chips(combo)[2].querySelector('[data-chip-combo-move="up"]'));
+        chips(combo)[2].querySelector('[data-chip-combo-move="up"]').click();
+        expect(combo.get().value).toEqual(['codex', 'claude', 'gemini']);
+        expect(document.activeElement).toBe(chips(combo)[1].querySelector('[data-chip-combo-move="up"]'));
+        expect(said.at(-1)).toBe('Moved claude to position 2 of 3.');
+        expect(changes).toHaveBeenCalledTimes(3);
+        expect([...combo.element.querySelectorAll('input[type="hidden"]')].map((input) => input.value)).toEqual(['codex', 'claude', 'gemini']);
+    });
+
+    it('takes custom move texts and reasons from messages', () => {
+        const combo = make({
+            reorderable: true, value: ['claude', 'codex'],
+            messages: { up: (label) => `${label} hoch`, down: (label) => `${label} runter`, first: (label) => `${label} ist oben.`, last: (label) => `${label} ist unten.` }
+        });
+        const moves = chips(combo).flatMap((chip) => [...chip.querySelectorAll('.chip-combo__move')]);
+        expect(moves.map((button) => button.getAttribute('aria-label'))).toEqual(['claude hoch', 'claude runter', 'codex hoch', 'codex runter']);
+        expect([moves[0].title, moves[3].title]).toEqual(['claude ist oben.', 'codex ist unten.']);
     });
 });
 
@@ -716,6 +743,8 @@ describe('read-only and disabled', () => {
         const combo = make({ disabled: true, reorderable: true, value: ['claude', 'codex'] });
         expect(combo.control.disabled).toBe(true);
         expect([...combo.element.querySelectorAll('.chip-combo__chip button')].every((button) => button.disabled)).toBe(true);
+        // The whole field is off, so the end buttons carry no first or last reason.
+        expect(combo.element.querySelectorAll('.chip-combo__move[title], .chip-combo__move[aria-description]')).toHaveLength(0);
         expect([...combo.element.querySelectorAll('input[type="hidden"]')].every((input) => input.disabled)).toBe(true);
         expect(press(combo.control, 'Backspace').defaultPrevented).toBe(false);
         expect(combo.get().value).toEqual(['claude', 'codex']);

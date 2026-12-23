@@ -2976,12 +2976,14 @@
                 Chosen values show as chips under the input; typing narrows the candidates, and Enter or a click adds one.
                 Down and Up move through the list, Escape closes it, and Backspace in an empty input removes the last chip.
                 Typing a chosen or refused value shows why it cannot be chosen, and Enter announces the reason.
+                A reorderable field stacks its chips one per row, with Move up and Move down buttons at each chip's end edge.
                 At large text sizes, chip buttons wrap below a label they would squeeze, so words never break.
             </p>
             <!-- Inline copies of the neutral sprite's glyphs, so the page also works when opened as a file. -->
             <svg hidden>
                 <symbol id="wf-chip-combo-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
                 <symbol id="wf-chip-combo-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+                <symbol id="wf-chip-combo-icon-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
             </svg>
             <ol class="wf-chip-combo-uses"></ol>
             <p class="wireframe-log" role="status"></p>
@@ -3019,7 +3021,7 @@
                         },
                         {
                             id: 'agents', title: 'Agents', source: 'plan New Task and Edit Task', reorderable: true,
-                            note: 'Order is preference, so chips move with the back and forward buttons or a mouse drag.',
+                            note: 'Order is preference, so chips stack one per row and move with the Move up and Move down buttons or a mouse drag.',
                             placeholder: 'Add an agent…',
                             chips: [['claude-code', 'claude-code'], ['codex', 'codex'], ['gemini', 'gemini']]
                         },
@@ -3055,11 +3057,11 @@
                     function chip(use, [value, label], index, count) {
                         const buttons = [];
                         if (!readOnly && use.reorderable) {
-                            buttons.push(
-                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === 0,
-                                    attributes: { 'aria-label': 'Move ' + label + ' earlier', 'data-chip-combo-move': 'earlier' } }, glyph('chevron-down')),
-                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === count - 1,
-                                    attributes: { 'aria-label': 'Move ' + label + ' later', 'data-chip-combo-move': 'later' } }, glyph('chevron-down')));
+                            // The end buttons are disabled, and their title and description say why, as in the component.
+                            const move = (direction, atEnd, reason) => el('button', { className: 'chip-combo__move', type: 'button', disabled: atEnd,
+                                attributes: { 'aria-label': 'Move ' + label + ' ' + direction, 'data-chip-combo-move': direction,
+                                    ...(atEnd ? { title: label + reason, 'aria-description': label + reason } : {}) } }, glyph('chevron-' + direction));
+                            buttons.push(move('up', index === 0, ' is already first.'), move('down', index === count - 1, ' is already last.'));
                         }
                         if (!readOnly) {
                             buttons.push(el('button', { className: 'chip__remove', type: 'button', attributes: { 'aria-label': 'Remove ' + label } }, glyph('close')));
@@ -3111,7 +3113,7 @@
                         if (open && !use.refusal && !['loading', 'error', 'empty'].includes(start)) {
                             input.setAttribute('aria-activedescendant', id + '-option-0');
                         }
-                        const list = el('ul', { className: 'chip-combo__chips', attributes: { role: 'list', 'aria-label': use.title + ' chosen' } },
+                        const list = el('ul', { className: 'chip-combo__chips' + (use.reorderable ? ' chip-combo__chips--stacked' : ''), attributes: { role: 'list', 'aria-label': use.title + ' chosen' } },
                             ...chips.map((pair, index) => chip(use, pair, index, chips.length)));
                         return el('div', { className: 'field chip-combo', dataset: { chipCombo: '' } },
                             el('label', { className: 'field__label', id: id + '-label', htmlFor: id }, use.title),
