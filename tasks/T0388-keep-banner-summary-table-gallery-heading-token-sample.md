@@ -5,9 +5,9 @@ session: antigravity-20261223-b9349b
 needs: []
 branch: task/T0388-keep-banner-summary-table-gallery-heading-token-sample
 worktree: .plan/work/T0388-keep-banner-summary-table-gallery-heading-token-sample
-status: active
+status: completed
 started_at: "2026-12-23T11:48:16Z"
-ended_at: —
+ended_at: "2026-12-23T13:01:22Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T12:50:28Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-beba59
+completion-commit: 713b50b7c55094dcdc299b2122af6c1cddf88686
 ---
 # T0388: Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text
 
@@ -75,4 +76,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved: the work meets every goal, and all checks pass with every T0388 exclusion removed.
   - Findings: [review-findings-1.md](T0388-keep-banner-summary-table-gallery-heading-token-sample/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
