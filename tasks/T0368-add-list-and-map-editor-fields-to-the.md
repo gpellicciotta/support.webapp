@@ -148,3 +148,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Read-only rows keep one inset; no overflow-wrap anywhere.
   - setError returns its row's input, or null without a row.
 
+- [2026-12-23] **[Verify]**
+  New X1 to X5 page tests failed first (40 of 48), then passed; preview.cjs passed all runs. See validation-proof.md.
+
