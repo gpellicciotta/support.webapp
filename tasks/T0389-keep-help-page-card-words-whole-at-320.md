@@ -41,3 +41,7 @@ Size estimate: 3 files, 60 lines
   - Light: [before](T0389-keep-help-page-card-words-whole-at-320/before-help-page-320-light.png), [after](T0389-keep-help-page-card-words-whole-at-320/after-help-page-320-light.png).
   - Dark: [before](T0389-keep-help-page-card-words-whole-at-320/before-help-page-320-dark.png), [after](T0389-keep-help-page-card-words-whole-at-320/after-help-page-320-dark.png).
 
+- [2026-12-23] **[Implement]**
+  Capped --gutter at 5vw, eased nested card and narrow help-page padding, and tightened help-page grid tracks.
+  - Undeclared files: src/css/base.css, tests/e2e/gallery-helpers.js, docs/specs/visual-style-guide.md.
+
