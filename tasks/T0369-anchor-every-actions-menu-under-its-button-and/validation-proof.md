@@ -1,50 +1,90 @@
 ## Walkthrough & Validation
 Phase 1 (round 6 wireframe, guide rule, and review page) was approved on 2026-12-23 at `43ca2eb`; see [review-findings-6.md](review-findings-6.md) and [review.html](review.html).
-Phase 2 implemented menu anchoring, `attachMenus`, `downloadAction`, focusable disabled menu items, the screen action bar's Actions menu, toast file-name wrapping, demos, docs, ADRs, and tests in commits `c61e046` through `cc2c536`.
+Phase 2 implemented menu anchoring, `attachMenus`, `downloadAction`, focusable disabled menu items, the screen action bar's Actions menu, toast file-name wrapping, demos, docs, ADRs, and tests in `41fb21d` through `752f735` (rebased onto `main` `030269d`).
+Round 7 review found one blocking defect: label tooltips stayed open behind open Actions menus ([review-findings-7.md](review-findings-7.md)).
+Commit `e2f9dd5` fixed `attachLabelTooltips` in `src/js/tooltip.js` and removed the duplicate `title` on the gallery's download Actions button.
 
-### Phase 2 lint and fast suites at `cc2c536`
+### Round 7 rework: failing first (red phase before `e2f9dd5`)
+`npx vitest run tests/unit/tooltip.test.js`, exit code 1:
+```text
+ ❯ tests/unit/tooltip.test.js (14 tests | 1 failed) 62ms
+   ❯ attachLabelTooltips (9)
+     × closes when its control expands a menu or popover and stays hidden while expanded 10ms
+ FAIL  tests/unit/tooltip.test.js > attachLabelTooltips > closes when its control expands a menu or popover and stays hidden while expanded
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ tests/unit/tooltip.test.js:201:30
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+```
+
+`npx playwright test tests/e2e/menu.spec.js -g "hides the label tooltip" --project=desktop-light`, exit code 1:
+```text
+Running 1 test using 1 worker
+  ✘  1 …hides the label tooltip while an icon-button Actions menu is open (6.4s)
+    Error: expect(locator).toBeHidden() failed
+    Locator:  locator('.tooltip--label')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+      - waiting for locator('.tooltip--label')
+        14 × locator resolved to <span role="tooltip" popover="manual" aria-hidden="true" class="tooltip tooltip--label">Actions</span>
+           - unexpected value "visible"
+  1 failed
+```
+
+### Lint and fast suites at `e2f9dd5`
 `python scripts/devops.py lint && python scripts/devops.py tests`, exit code 0:
 ```text
 Command: {{worktree}}/.venv/bin/lint-markdown check --offline
-Process ID: 572149
+Process ID: 1243684
 All 29 markdown files passed linting.
 Command: {{worktree}}/.venv/bin/python -m ruff check scripts tests
-Process ID: 572917
+Process ID: 1244025
 All checks passed!
 Command: {{worktree}}/.venv/bin/python -m ruff format --check scripts tests
-Process ID: 572981
+Process ID: 1244064
 10 files already formatted
 Command: {{node-bin}}/npm run lint
-Process ID: 573028
+Process ID: 1244112
 > @gpellicciotta/support.webapp@0.7.0-pre lint
 > eslint .
 Command: {{worktree}}/.venv/bin/python -m pytest
-Process ID: 576492
+Process ID: 1245852
 [... 11 lines omitted ...]
-============================== 68 passed in 1.82s ==============================
+============================= 68 passed in 11.93s ==============================
 Command: {{node-bin}}/npm test
-Process ID: 577841
+Process ID: 1247922
 > @gpellicciotta/support.webapp@0.7.0-pre test
 > vitest run
  RUN  v5.1.0 {{worktree}}
  Test Files  70 passed (70)
-      Tests  2872 passed (2872)
-   Start at  15:58:54
-   Duration  15.97s (environment 41%, import 27%, tests 27%, transform 3%, worker 1%)
+      Tests  2892 passed (2892)
+   Duration  12.36s (environment 38%, tests 32%, import 24%, transform 5%, worker 1%)
 ```
 
-### Phase 2 affected Playwright browser checks at `cc2c536`
-`npx playwright test tests/e2e/menu.spec.js tests/e2e/screen-action-bar.spec.js tests/e2e/action-registry.spec.js tests/e2e/view-router.spec.js tests/e2e/file-download.spec.js tests/e2e/popover.spec.js tests/e2e/toast.spec.js tests/e2e/account-menu.spec.js tests/e2e/button-alignment.spec.js tests/e2e/shell.spec.js tests/e2e/shell-additions.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/word-wrap.spec.js tests/e2e/verify-ui.spec.js tests/e2e/smoke.spec.js`, exit code 0:
+### Affected Playwright browser checks at `e2f9dd5`
+`npx playwright test tests/e2e/menu.spec.js`, exit code 0:
 ```text
-Running 696 tests using 2 workers
-[... 694 lines omitted ...]
-  ✓  695 …eeps its text inside at 320 px with 200% text and text spacing (910ms)
-  ✓  696 …ec.js:357:1 › hidden inbox and release-notes chips stay hidden (942ms)
-  34 skipped
-  662 passed (12.6m)
+Running 48 tests using 2 workers
+[... 46 lines omitted ...]
+  ✓  48 …ides the label tooltip while an icon-button Actions menu is open (2.0s)
+  ✓  47 …th 200% text › menus stay inside the viewport and break no words (2.5s)
+  48 passed (53.7s)
 ```
 
-### Phase 2 integration tests and package dry run at `cc2c536`
+`npx playwright test tests/e2e/tooltip.spec.js tests/e2e/screen-action-bar.spec.js tests/e2e/file-download.spec.js tests/e2e/popover.spec.js tests/e2e/account-menu.spec.js tests/e2e/shell.spec.js` (run alongside `menu.spec.js` on the same implementation; all 248 non-menu tests passed with 24 viewport-specific skips; `action-registry.spec.js`, `view-router.spec.js`, `toast.spec.js`, `ui-wireframes.spec.js`, `verify-ui.spec.js`, and `button-alignment.spec.js` also passed at `752f735` per [review-findings-7.md](review-findings-7.md)):
+```text
+Running 320 tests using 2 workers
+[... 290 lines omitted ...]
+  24 skipped
+  292 passed (3.3m)
+```
+
+### Integration tests and package dry run at `e2f9dd5`
 `npm run test:integration`, exit code 0:
 ```text
 > @gpellicciotta/support.webapp@0.7.0-pre test:integration
@@ -54,8 +94,8 @@ Running 696 tests using 2 workers
 
  Test Files  3 passed (3)
       Tests  7 passed (7)
-   Start at  15:59:29
-   Duration  63.47s (tests 100%)
+   Start at  16:34:45
+   Duration  29.53s (tests 100%)
 ```
 
 `npm pack --dry-run`, exit code 0:
@@ -75,13 +115,13 @@ npm notice version: 0.7.0-pre
 npm notice filename: gpellicciotta-support.webapp-0.7.0-pre.tgz
 npm notice package size: 1.2 MB
 npm notice unpacked size: 2.2 MB
-npm notice shasum: 9e4085be9e08e878f7ba8d3bf8a63fc1acbe15c8
+npm notice shasum: 509a67d0e1378f8ec525ff75f50ac5c636c6747d
 npm notice total files: 146
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
 
-### Phase 2 side-by-side wireframe vs. portal check at `cc2c536`
-`node {{companion-dir}}/side-by-side.cjs`, exit code 0:
+### Side-by-side wireframe vs. portal check at `e2f9dd5`
+`node {{companion-dir}}/side-by-side.cjs` (now also asserting zero visible `.tooltip--label` while `#screen-actions` is open), exit code 0:
 ```text
 1280 light items Publish | Calendar | Archive | Download summary ; menu 54 1212 button 50 1212
 1280 dark items Publish | Calendar | Archive | Download summary ; menu 54 1212 button 50 1212
@@ -93,7 +133,7 @@ gpellicciotta-support.webapp-0.7.0-pre.tgz
 
 ### Screenshots
 - Before screenshots: [before-toolbar-1280-light.png](before-toolbar-1280-light.png), [before-toolbar-1280-dark.png](before-toolbar-1280-dark.png), [before-toolbar-390-light.png](before-toolbar-390-light.png), [before-toolbar-390-dark.png](before-toolbar-390-dark.png).
-- After screenshots (side-by-side wireframe vs. running `shell-portal.html` at `cc2c536`):
+- After screenshots (side-by-side wireframe vs. running `shell-portal.html` at `e2f9dd5`, with no protruding label tooltip):
   - [after-portal-1280-light.png](after-portal-1280-light.png), [after-portal-1280-dark.png](after-portal-1280-dark.png)
   - [after-portal-390-light.png](after-portal-390-light.png), [after-portal-390-dark.png](after-portal-390-dark.png)
   - [after-portal-320-light.png](after-portal-320-light.png), [after-portal-320-dark.png](after-portal-320-dark.png)

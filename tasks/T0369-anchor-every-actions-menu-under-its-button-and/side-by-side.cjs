@@ -68,6 +68,8 @@ function assertEndPlaced(m, label) {
                 const app = await openMenu(page, '[popovertarget="screen-actions"]', '#screen-actions');
                 assertEndPlaced(app, `app ${width} ${theme}`);
                 assert.deepEqual(app.items, wire.items, `${width} ${theme}: the same menu items`);
+                const tipOpen = await page.evaluate(() => [...document.querySelectorAll('.tooltip--label')].some(node => !node.hidden));
+                assert.equal(tipOpen, false, `${width} ${theme}: no label tooltip behind open menu`);
                 const bar = await page.evaluate(() => [...document.querySelectorAll('.app__action-bar > *')].map(node => node.textContent.trim()));
                 assert.deepEqual(bar, ['Placeholder footer of a sample portal.', 'Publish'], `${width} ${theme}: footer and Publish`);
                 const appShot = await page.screenshot();

@@ -57,9 +57,11 @@ Round 6 answers the round 5 findings in [review-findings-wireframe-r5.md](review
 ### Undeclared Files
 - `src/js/toast.js`: the `file` setting and `update` for download toasts.
 - `src/js/popover.js`: clears the scroll cap on destroy.
+- `src/js/tooltip.js`: hides label tooltips while a trigger has `aria-expanded="true"`.
 - `src/css/shell.css`: the `.app__action-group` at the bar's end.
 - `src/demo/gallery.js`: wires the gallery's download action.
 - `tests/unit/action-registry.test.js`, `tests/unit/view-router.test.js`: render through an Actions menu.
+- `tests/unit/tooltip.test.js`: checks label tooltips stay hidden while their control is expanded.
 - `tests/e2e/action-registry.spec.js`, `tests/e2e/view-router.spec.js`: find portal actions in the Actions menu.
 
 ### Declared Files
