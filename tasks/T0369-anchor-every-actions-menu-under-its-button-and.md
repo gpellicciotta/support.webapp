@@ -213,6 +213,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   Round 7 rejected by @gemini: Rejected (1 blocking defect).** Phase 2 cleanly delivers menu anchoring (`anchor.js`, `menu.js`, `attachMenus`, `data-menu-align`), `downloadAction` (`file-download.js`, `toast.js`), the Actions-menu `screen-action-bar.js`,.
   - Findings: [review-findings-7.md](T0369-anchor-every-actions-menu-under-its-button-and/review-findings-7.md).
 
+- [2026-12-23] **[Implement]**
+  Fixed Round 7 defect in e2f9dd5: hid label tooltips while a trigger's menu or popover is open, removed duplicate gallery title, and added TDD tests.
+
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
 - **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
