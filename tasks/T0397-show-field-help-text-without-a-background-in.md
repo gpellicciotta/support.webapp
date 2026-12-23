@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1242.9, input: 391503, output: 88290, cache_read: 14991154}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T22:21:18Z"
 ---
 # T0397: Show field help text without a background, in the hint color, through its own help-text token
 
@@ -51,4 +54,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   - Files touched: 17.
   - Lines touched: 205.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
