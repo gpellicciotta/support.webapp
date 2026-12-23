@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1222.0, input: 369373, output: 88911, cache_read: 13529436}
-work_duration: 1228.1
+work_duration: 2544.3
 ---
 # T0386: Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text
 
