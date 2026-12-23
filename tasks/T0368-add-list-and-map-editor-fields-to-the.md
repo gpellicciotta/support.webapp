@@ -5,7 +5,7 @@ session: claude-20261223-fd4d6b
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: active
+status: suspended
 started_at: "2026-12-23T13:45:06Z"
 ended_at: —
 review: agent
@@ -187,4 +187,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   Started the full check under plan tasks supervise, PID 279020.
   - Command: python scripts/devops.py check.
   - Run 20261223T155117-278068-128f44.
+
+- [2026-12-23] **[Suspended]**
+  Continuation checkpoint suspended the task: needs human action: Human decides AA1 to AA6 in review.html. Next action: Human decides AA1 to AA6 in review.html.
 
