@@ -15,12 +15,28 @@ protocol: standard
 # T0393: Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js
 
 ## Goals
-Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js.
+Give the chip combo's chosen-chip list `role="list"`, so screen readers still announce it as a list.
+Safari drops list semantics from a `ul` with `list-style: none`, and `.chip-combo__chips` has no markers.
+T0368's round 10 review found the same gap in the list and map editors (AF1).
+Set the role in `src/js/chip-combo.js` and in the static chip lists of the gallery, the wireframes and the component spec.
+Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js`.
+
+### Declared Files
+- src/js/chip-combo.js
+- src/demo/visual-style-gallery.html
+- docs/design/ui-wireframes.html
+- docs/specs/components.md
+- tests/unit/chip-combo.test.js
+- tests/e2e/chip-combo.spec.js
+
+Size estimate: 6 files, 40 lines
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0393.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Implement]** Add a unit test that the chosen-chip list has role list.
+- [ ] **[Verify]**    Run the unit test and confirm it fails.
+- [ ] **[Implement]** Set role list in chip-combo.js and in the static chip lists.
+- [ ] **[Verify]**    Run the chip combo and wireframe tests and record the evidence.
+- [ ] **[Doc]**       Update the component spec and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
