@@ -167,3 +167,9 @@ All checks passed!
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 exit=0
 ```
+
+### Token Rename to `--color-text-help`
+- The full check above ran before the rename, on commit `26719b08` plus the CHANGELOG line.
+- After the rename, `npx vitest run` passed 70 files and 2946 tests, and `npx eslint .` passed.
+- An unsupervised rerun of the full check was cut off when the session ended, at 2055 log lines with no failures.
+- The post-rename full check runs on commit `7404e380` through `plan tasks supervise`, and the work loop consumes its result.
