@@ -1,6 +1,7 @@
 ---
 id: T0396
 owner: "@gemini"
+session: antigravity-20261223-53770e
 needs: []
 branch: task/T0396-put-load-earlier-and-load-more-below-the
 worktree: .plan/work/T0396-put-load-earlier-and-load-more-below-the
