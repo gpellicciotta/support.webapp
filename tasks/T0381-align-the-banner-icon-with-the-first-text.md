@@ -1,11 +1,11 @@
 ---
 id: T0381
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0381-align-the-banner-icon-with-the-first-text
+worktree: .plan/work/T0381-align-the-banner-icon-with-the-first-text
+status: active
+started_at: "2026-12-23T11:33:30Z"
 ended_at: —
 review: agent
 preview: none
