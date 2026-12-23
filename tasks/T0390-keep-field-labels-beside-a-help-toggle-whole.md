@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 701.6, input: 240268, output: 52860, cache_read: 6719224}
+  worker: {turns: 2, duration_s: 724.8, input: 252675, output: 54178, cache_read: 7556830}
 work_duration: 711.8
 ---
 # T0390: Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing
