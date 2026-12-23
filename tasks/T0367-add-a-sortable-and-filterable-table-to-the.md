@@ -121,6 +121,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Main gained T0382's escape probes; this branch's screens must pass them after rebase, not be skipped, before review.
 
+- [2026-12-23] **[Doc]**
+  From T0369 R5-05: the phone Sort by select clips its option at 320 px with 200% text. T0369's wireframe proposes appearance: base-select so the chosen option wraps; other browsers still clip.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
