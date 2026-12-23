@@ -244,3 +244,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Size note: the counted diff is 2 files, 1648 lines, past the large line; the whole screen lives in the shared wireframe page.
 
+- [2026-12-23] **[Verify]**
+  Started the full check under plan tasks supervise, PID 1930241.
+  - Command: python scripts/devops.py check.
+  - Run 20261223T171653-1930144-429a14.
+
