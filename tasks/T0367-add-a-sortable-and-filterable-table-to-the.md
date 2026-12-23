@@ -211,6 +211,9 @@ Claude decided this in the user's name, under the user's delegation of final rev
   - 29 wireframe views and 8 fresh gallery captures in review-wireframe-r8/.
   - Updated review.html with live round 7 (ec1bdaea) beside live round 8 (e5b2bb14).
 
+- [2026-12-23] **[Review]**
+  Wireframe round 8 at commit e5b2bb14 awaits approval in review.html before app implementation.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
