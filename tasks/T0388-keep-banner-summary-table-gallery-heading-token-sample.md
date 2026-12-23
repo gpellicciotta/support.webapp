@@ -1,13 +1,13 @@
 ---
 id: T0388
-owner: "@claude"
-needs: ['T0382']
+owner: "@gemini"
+needs: []
 branch: —
 worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: different-agent
 preview: none
 protocol: standard
 ---
@@ -41,3 +41,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation, from the T0382 escaping-text probe findings.
+
+- [2026-12-23] **[Review]**
+  Review raised from agent to different-agent.
+
