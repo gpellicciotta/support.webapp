@@ -5,9 +5,9 @@ session: antigravity-20261223-53770e
 needs: []
 branch: task/T0396-put-load-earlier-and-load-more-below-the
 worktree: .plan/work/T0396-put-load-earlier-and-load-more-below-the
-status: active
+status: completed
 started_at: "2026-12-23T21:37:01Z"
-ended_at: —
+ended_at: "2026-12-23T21:49:11Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-23T21:45:58Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-92d26d
+completion-commit: fe9bd9f605f5c866ee0fd63428dee3e9d6488c8b
 ---
 # T0396: Put Load earlier and Load more below the list they page, out of the Actions menu, in the guide and wireframe
 
@@ -59,4 +60,7 @@ Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved: the change follows technical-spec.md's exact change, and all checks pass.
   - Findings: [review-findings-1.md](T0396-put-load-earlier-and-load-more-below-the/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
