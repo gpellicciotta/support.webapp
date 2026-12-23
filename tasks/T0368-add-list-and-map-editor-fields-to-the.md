@@ -235,3 +235,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Rendered read-only map values as wrapping spans and dropped narrow key end insets.
   - Placed open column-form help above editors and cleared stale list duplicate errors.
 
+- [2026-12-23] **[Verify]**
+  New AD2 to AD4 tests failed first (8 of 13), then passed; wireframe spec 252/252, preview.cjs 12/12, fast suite 2892/2892. See validation-proof.md.
+
