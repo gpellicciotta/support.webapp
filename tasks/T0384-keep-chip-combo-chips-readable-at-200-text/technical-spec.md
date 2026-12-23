@@ -21,11 +21,15 @@
 - tests/e2e/gallery-helpers.js
 - tests/e2e/ui-wireframes.spec.js
 - tests/e2e/button-alignment.spec.js
+- src/css/base.css
+- src/contract.json
+- src/demo/gallery.css
 
 Size estimate: 11 files, 520 lines
 
 Measured: 12 files and 580 lines, after fixing the load-sensitive banner test that blocked the full check.
 Round 2 measured 12 files and 729 lines, below the large line, after the list placement and button row fixes.
+Round 3 measured 15 files and 845 lines, adding the `--target-floor` token to base.css, contract.json, and gallery.css.
 
 Size note: one component change needs its wireframe, gallery, docs, and three test files; splitting would leave the wireframe and app apart.
 
