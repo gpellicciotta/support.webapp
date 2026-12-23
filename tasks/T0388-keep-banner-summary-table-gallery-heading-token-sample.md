@@ -54,3 +54,9 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   Captured 320 px 200% text light and dark before/after screenshots.
   - Linked all 40 screenshots in T0388 validation-proof.md.
 
+- [2026-12-23] **[Verify]**
+  Full devops check passed with all T0388 exclusions removed.
+  - Files touched: 10.
+  - Lines touched: 102.
+  - Reopenings: 0.
+
