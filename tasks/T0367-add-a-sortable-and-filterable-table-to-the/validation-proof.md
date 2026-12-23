@@ -1,5 +1,102 @@
 ## Walkthrough & Validation
 
+### App Implementation and Gallery Verification (2026-12-23)
+Rebased onto `main` (`fe9bd9f6`) and implemented the sortable and filterable table component promoted from `modernize.server` (`e1f28122`) at commit `720a972c`:
+- Extended `src/js/table-state.js` with data-type sorting (`text`, `number`, `bytes`, `date`, missing values last, stable ties), multi-word filtering, sort URL hash persistence (`sort`), and `data-table-state-sort*` / `data-table-state-clear` hooks.
+- Added `src/js/table.js` (`createTable`, `attachTable`, `createTimeCell`, `attachTimeTooltips`, `populateSortSelect`, `formatTableCsv`) and responsive card/sortable styles in `src/css/components/table.css`, wrapping pager pairs in `src/css/components/pager.css`, wrapping tooltips and single-open coordination in `src/css/components/tooltip.css` and `src/js/tooltip.js`, and sticky `thead th` positioning in `src/css/shell.css`.
+- Added the live sortable and filterable table specimen to `src/demo/visual-style-gallery.html` (`#table`) and `src/demo/gallery.js`, and documented the component and `modernize.server` commit `e1f28122` in `docs/specs/visual-style-guide.md`, `docs/specs/components.md`, and `CHANGELOG.md`.
+- Before screenshots (gallery `#table`): [review-wireframe-r8/gallery-table-1280-light.png](review-wireframe-r8/gallery-table-1280-light.png), [review-wireframe-r8/gallery-table-1280-dark.png](review-wireframe-r8/gallery-table-1280-dark.png), [review-wireframe-r8/gallery-table-390-light.png](review-wireframe-r8/gallery-table-390-light.png), [review-wireframe-r8/gallery-table-390-dark.png](review-wireframe-r8/gallery-table-390-dark.png).
+- After screenshots (gallery `#table` vs approved wireframe round 8): [app-proof/gallery-table-after-desktop-light.png](app-proof/gallery-table-after-desktop-light.png), [app-proof/gallery-table-after-desktop-dark.png](app-proof/gallery-table-after-desktop-dark.png), [app-proof/gallery-table-after-mobile-light.png](app-proof/gallery-table-after-mobile-light.png), [app-proof/gallery-table-after-mobile-dark.png](app-proof/gallery-table-after-mobile-dark.png).
+
+#### Failing Checks First (Red Phase)
+Command: `npx vitest run tests/unit/table-state.test.js tests/unit/table.test.js tests/unit/tooltip.test.js`
+Exit code: 1.
+
+```text
+ ❯ tests/unit/table.test.js (0 test)
+ ❯ tests/unit/tooltip.test.js (15 tests | 1 failed) 53ms
+   × keeps only one tooltip open at a time in the same document 9ms
+ ❯ tests/unit/table-state.test.js (27 tests | 7 failed) 65ms
+   ❯ table-state (27)
+     ❯ sorting, filtering, and sort URL state (7)
+       × chooses descending first for numbers, bytes, and dates, and ascending first for text 10ms
+       × parses, formats, normalizes, and cycles sort state across default and non-default columns 1ms
+       × describes sort orders in words per data type 0ms
+       × sorts text, numbers, bytes, and dates while keeping missing values last and ties stable 0ms
+       × filters rows by multi-word text across filterable columns only and by exact filters 0ms
+       × persists non-default sort in the URL hash, drops default sort, resets page, and keeps sort on resetFilters 5ms
+       × binds sort headers, Sort by select, and Clear button through data-table-state-* hooks 3ms
+[... 82 lines omitted ...]
+ Test Files  3 failed (3)
+      Tests  8 failed | 34 passed (42)
+```
+
+Command: `npx playwright test tests/e2e/table.spec.js --project desktop-light -g "sortable and filterable" --reporter=line --timeout=10000`
+Exit code: 1.
+
+```text
+  1) [desktop-light] › tests/e2e/table.spec.js:95:1 › sortable and filterable gallery table supports keyboard sorting, filtering, URL reload, cards, menus, and UTC tooltips 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('#table [data-gallery-sortable-table]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  1 failed
+```
+
+#### Passing Integration, Lint, Fast Tests, and Browser Verification (Green Phase)
+Command: `npm run test:integration && python3 scripts/devops.py versions && python3 scripts/devops.py lint && python3 scripts/devops.py tests`
+Exit code: 0.
+
+```text
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+Version file: 0.7.0-pre
+CHANGELOG.md: 0.7.0-pre
+Versions agree.
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 0.70s ==============================
+ Test Files  70 passed (70)
+      Tests  2910 passed (2910)
+```
+
+Command: `npx playwright test tests/e2e/tooltip.spec.js tests/e2e/table-state.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/ui-wireframes-table.spec.js tests/e2e/shell.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+[478/480] …n's text only between words at 320 px with 200% text and text spacing
+[479/480] …› keeps every screen's text inside its boxes at 390 px with 200% text
+[480/480] …and Load more out of every Actions menu and below the lists they page
+  108 skipped
+  372 passed (2.8m)
+```
+
+Command: `npx playwright test tests/e2e/verify-ui.spec.js -g "gallery passes every verifier check" --reporter=line`
+Exit code: 0.
+
+```text
+[neutral system 1440px] 56 stylesheets, 1372 texts, 371 targets, 371 focus records, 225 sprite references, overflow 0px, errors 0
+[... 36 lines omitted ...]
+[bright light 390px] 56 stylesheets, 1368 texts, 368 targets, 368 focus records, 225 sprite references, overflow 0px, errors 0
+  20 passed (1.7m)
+```
+
+Command: `T0367_PROOF=... npx playwright test tests/e2e/table.spec.js tests/e2e/word-wrap.spec.js tests/e2e/button-alignment.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+[226/228] …otes keep their text inside at 320 px with 200% text and text spacing
+[227/228] …inbox keeps its text inside at 320 px with 200% text and text spacing
+[228/228] …wrap.spec.js:393:1 › hidden inbox and release-notes chips stay hidden
+  228 passed (2.3m)
+```
+
 ### Wireframe Round 8 (2026-12-23)
 The branch was rebased onto `main` (`1da3ec4e`, T0395) and committed at `e5b2bb14`. The `#wf-table` screen applies round 7 decision R7-01, resolves findings R7-02–R7-05, leaves R7-06 untouched as a library `field.css` follow-up, and updates read-only rows to show a single `Open log` button per T0395 (`1da3ec4e`).
 Screenshots: [review-wireframe-r8/](review-wireframe-r8/). Review page: [review.html](review.html) (live round 7 at `ec1bdaea` beside live round 8 at `e5b2bb14`, plus fresh gallery captures at `1da3ec4e`).
