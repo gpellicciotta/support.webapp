@@ -72,3 +72,6 @@ Found as N12 in the T0370 round 2 wireframe review.
 - [2026-12-23] **[Complete]**
   Task completed successfully.
 
+- [2026-12-23] **[Review]**
+  Independent Claude check after the same-family approval: icon centers match first-line centers within 1 px at 1280, 390, 320 px and 200% text.
+
