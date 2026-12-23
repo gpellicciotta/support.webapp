@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1260.1, input: 382415, output: 90291, cache_read: 14807859}
 work_duration: 43.0
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-23T13:12:48Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-43105e
 ---
 # T0386: Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text
 
@@ -41,7 +43,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [x] **[Implement]** Fix the flagged components in their stylesheets, with gallery and guide updates.
 - [x] **[Verify]**    Run the word-wrap and wireframe specs, then the full devops check.
 - [x] **[Doc]**       Update the visual style guide and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
@@ -73,4 +75,8 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: different-agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 approved by @claude: Approved.
+  - Findings: [review-findings-1.md](T0386-keep-menu-popover-tooltip-toast-account-menu-and/review-findings-1.md).
 
