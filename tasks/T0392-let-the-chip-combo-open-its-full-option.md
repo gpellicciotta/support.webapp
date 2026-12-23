@@ -42,3 +42,6 @@ Make the shared chip combo usable on phones, where there are no arrow keys.
   Opened the chip combo full option list on input click or tap, keeping keyboard, ARIA, and validation unchanged.
   - Added unit tests and 390 px touch tap browser tests.
 
+- [2026-12-23] **[Doc]**
+  Updated gallery specimen prose, component spec, visual style guide, and CHANGELOG.md.
+
