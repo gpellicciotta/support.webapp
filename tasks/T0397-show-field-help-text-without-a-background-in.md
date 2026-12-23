@@ -1,6 +1,7 @@
 ---
 id: T0397
 owner: "@gemini"
+session: antigravity-20261223-0bf1d1
 needs: []
 branch: task/T0397-show-field-help-text-without-a-background-in
 worktree: .plan/work/T0397-show-field-help-text-without-a-background-in
