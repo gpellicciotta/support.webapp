@@ -191,3 +191,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Suspended]**
   Continuation checkpoint suspended the task: needs human action: Human decides AA1 to AA6 in review.html. Next action: Human decides AA1 to AA6 in review.html.
 
+- [2026-12-23] **[Review]**
+  Round 8 wireframe rejected by @gpellicciotta after Antigravity's review: fix AB1 and AB2, and AB3, in review-findings-wireframe-r8-agent.md.
+
