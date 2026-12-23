@@ -114,3 +114,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   Round 5 preview checks failed first, then passed at 1280, 390 and 320 px with a 560 to 1100 px card sweep. Full devops check passed; see validation-proof.md.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 5 awaits approval in review.html: entries R1 to R8, and questions S1 to S3 on narrow remove, refusal reasons, and repeated option IDs.
+
