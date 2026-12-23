@@ -39,7 +39,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test of keyboard sorting and filtering in the gallery.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0367.
+- [x] **[Implement]** Implement required changes for T0367.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
