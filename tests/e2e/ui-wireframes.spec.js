@@ -272,3 +272,40 @@ test('draws the Actions menu more icon as vertical dots matching icon-more', asy
     expect(dots).toEqual(spriteDots);
     expect(errors).toEqual([]);
 });
+
+test('offers no Refresh item in any Actions menu on the page', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(origins.http());
+    await page.waitForLoadState('networkidle');
+    const checkMenus = async (context) => {
+        let checked = 0;
+        for (const trigger of await page.locator('button[aria-haspopup="menu"]').all()) {
+            const label = await trigger.getAttribute('aria-label') ?? '';
+            if (!/\bactions\b/i.test(label) || !(await trigger.isVisible())) {
+                continue;
+            }
+            const menu = page.locator(`#${await trigger.getAttribute('popovertarget')}`);
+            await trigger.click();
+            await expect(menu, `${context}: ${label}`).toBeVisible();
+            const items = await menu.locator('[role^="menuitem"]').allTextContents();
+            expect(items.length, `${context}: ${label}`).toBeGreaterThan(0);
+            expect(items.filter(text => /\brefresh\b/i.test(text)), `${context}: ${label}`).toEqual([]);
+            expect(await menu.evaluate(node => [node.firstElementChild, node.lastElementChild].some(el => el?.getAttribute('role') === 'separator'))).toBe(false);
+            await page.keyboard.press('Escape');
+            checked++;
+        }
+        return checked;
+    };
+    expect(await checkMenus('sessions')).toBeGreaterThan(1);
+    for (const place of ['log', 'task', 'portal']) {
+        await page.locator(`#wf-actions-menu input[name="wf-actions-menu-place"][value="${place}"]`).check();
+        const views = place === 'portal' ? ['sample', 'notes'] : [null];
+        for (const view of views) {
+            if (view) {
+                await page.locator(`#wf-actions-menu .wf-actions-menu-views button[data-view="${view}"]`).click();
+            }
+            expect(await checkMenus(view ? `portal:${view}` : place)).toBeGreaterThan(0);
+        }
+    }
+    expect(errors).toEqual([]);
+});

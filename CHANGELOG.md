@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Docs: Removed the manual Refresh item from the Actions menu wireframe's Sessions place, matching the Refresh pattern.
 - Components: Opened the chip combo's full option list on click or tap, so touch users see choices without typing.
 - Docs: Wrapped long chip labels in the chip combo wireframe status line, preventing 320 px overflow at 200% text.
 - Docs: Drew the Actions menu wireframe's more icon as vertical dots, matching `icon-more` and the visual style guide.

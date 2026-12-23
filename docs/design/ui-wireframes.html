@@ -992,10 +992,8 @@
                     function screenItems() {
                         const place = choice('place');
                         if (place === 'sessions') {
-                            // As in the table screen: Refresh, and Download CSV of the rows in the shown order.
+                            // Download CSV of the rows in the shown order.
                             return [
-                                item('Refresh', { run: () => say('Reloaded the sessions in place.') }),
-                                separator(),
                                 downloadItem('Download CSV', {
                                     source: 'sessions', kind: 'csv', filename: () => 'sessions.csv',
                                     text: () => ['started,session,task,status', ...shownSessions().map(row => [row.started, row.id, row.task, row.status].join(','))].join('\r\n') + '\r\n'
