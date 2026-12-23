@@ -40,3 +40,9 @@ Size estimate: 1 file, 20 lines
 - [2026-12-23] **[Doc]**
   Updated the Actions menu rule in the visual style guide for view-global actions and single row buttons, and updated CHANGELOG.md.
 
+- [2026-12-23] **[Verify]**
+  Verified fast tests (68 pytest, 2896 Vitest) and all linters (lint-markdown, ruff, eslint) pass.
+  - Files touched: 1.
+  - Lines touched: 14.
+  - Reopenings: 0.
+
