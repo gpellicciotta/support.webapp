@@ -161,3 +161,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Doc]**
   Rebased on main (9097fab) and finished round 7 at c18c11e, fixing R6-01 to R6-09. Updated review.html with 204 screenshots; lint, 2963 fast tests, 72 wireframe tests, and 126 strict probes passed.
 
+- [2026-12-23] **[Decide]**
+  Approve review.html round 7 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
+
