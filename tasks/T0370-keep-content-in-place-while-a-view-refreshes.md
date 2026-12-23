@@ -104,3 +104,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Approve review.html round 4 entries W1 to W17 before implementation. W13 adopts the shared time pattern; W5 approval authorizes queuing plan's adoption task.
 
+- [2026-12-23] **[Doc]**
+  Size note: the wireframe counts as about 1130 changed lines, so the estimate is 13 files and 1700 lines, above the large line.
+
