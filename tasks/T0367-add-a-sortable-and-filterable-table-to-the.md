@@ -226,6 +226,14 @@ Claude decided this in the user's name, under the user's delegation of final rev
   - Added table.js, card layout CSS, shell sticky headers, and single-open tooltips.
   - Size note: wireframe plus full component pushed diff to 15 files, 3396 lines.
 
+- [2026-12-23] **[Verify]**
+  Verified red-first TDD, fast suites, integration, escape probes, and gallery visual comparison across themes.
+  - 2910 Vitest, 68 pytest, 7 integration, 620 Playwright checks passed.
+  - Screenshots compared in app-proof/ beside review-wireframe-r8/ at 1280 and 390 px.
+  - Files touched: 15.
+  - Lines touched: 3396.
+  - Reopenings: 0.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
