@@ -90,3 +90,9 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - [2026-12-23] **[Verify]**
   Full devops check passed after the last change: 2828 unit tests and 1418 browser tests; proof and round 2 screenshots in validation-proof.md.
 
+- [2026-12-23] **[Verify]**
+  Size note: round 2 crosses the typical line at 11 counted files; the probe and both fixes answer one rejection.
+  - Files touched: 11.
+  - Lines touched: 365.
+  - Reopenings: 0.
+
