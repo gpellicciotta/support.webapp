@@ -12,7 +12,7 @@ review: different-agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 1405.3, input: 365907, output: 92984, cache_read: 14099646}
+  worker: {turns: 2, duration_s: 1445.3, input: 379419, output: 95097, cache_read: 15558149}
 work_duration: 1411.9
 ---
 # T0385: Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text
