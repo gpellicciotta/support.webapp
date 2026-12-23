@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "completed": [
+    {"item": "Rebased onto main cde3ce8", "evidence": "branch head f17fa2a on cde3ce8"},
+    {"item": "X1 to X5 fixed in the wireframe", "evidence": "commit f17fa2a"},
+    {"item": "Failing tests for X1 to X5 written and seen red", "evidence": "ui-wireframes.spec.js: 40 failed, 8 passed before the fix"},
+    {"item": "X1 to X5 tests green", "evidence": "ui-wireframes.spec.js new tests: 48 passed; preview.cjs all 12 runs passed"},
+    {"item": "X6 rechecked on main: still reproduces; queued upstream", "evidence": "T0390 created in Backlog; test exempts only the Copybook label"},
+    {"item": "Round 7 review page and spec updated", "evidence": "review.html entries Y1 to Y7, loads with 0 errors; technical-spec.md"},
+    {"item": "CHANGELOG entry", "evidence": "commit f17fa2a"}
+  ],
+  "remaining": [
+    "Finish the full devops check on f17fa2a; the last run stopped at Playwright test 817 with no failures",
+    "Write round 7 red, green, and full-check output into validation-proof.md",
+    "Log round 7 work and the size note in the task file",
+    "Human approval of wireframe round 7 (Decide step)",
+    "After approval: build the list and map fields under src/ with unit and gallery tests, then docs and review"
+  ],
+  "next_action": "Run plan tasks supervise T0368 -- python scripts/devops.py check, then record the proof and log.",
+  "blocker": null,
+  "scope": null
+}
