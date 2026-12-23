@@ -5,14 +5,15 @@ session: antigravity-20261223-965e9a
 needs: []
 branch: task/T0395-limit-the-actions-menu-rule-to-view-global
 worktree: .plan/work/T0395-limit-the-actions-menu-rule-to-view-global
-status: active
+status: completed
 started_at: "2026-12-23T21:30:55Z"
-ended_at: —
+ended_at: "2026-12-23T21:34:39Z"
 review: none
 preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 217.3, input: 125210, output: 12700, cache_read: 1882217}
+completion-commit: 1da3ec4ec7f50ce943fb8158384d33e188ea545e
 ---
 # T0395: Limit the Actions menu rule to view-global actions, and show a row's single action as a button
 
@@ -47,4 +48,7 @@ Size estimate: 1 file, 20 lines
   - Files touched: 1.
   - Lines touched: 14.
   - Reopenings: 0.
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
