@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1445.3, input: 379419, output: 95097, cache_read: 15558149}
 work_duration: 42.6
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T13:30:48Z"
 ---
 # T0385: Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text
 
@@ -61,4 +64,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - Files touched: 12.
   - Lines touched: 429.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: different-agent).
 
