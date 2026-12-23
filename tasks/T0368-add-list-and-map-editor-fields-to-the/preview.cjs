@@ -90,7 +90,7 @@ async function assertTableLayout(page, label) {
         narrow: [...node.querySelectorAll('.wf-list-map-value-cell > :is(.list-field, .map-field)')]
             .filter(editor => editor.getBoundingClientRect().width < editor.parentElement.getBoundingClientRect().width - 40)
             .map(editor => editor.parentElement.parentElement.querySelector('code').textContent),
-        labels: [...node.querySelectorAll('tbody > tr:not(.wf-list-map-help-row) > td[data-label]')]
+        labels: [...node.querySelectorAll('tbody > tr > td[data-label]')]
             .filter(cell => cell.getClientRects().length).map(cell => getComputedStyle(cell, '::before').content)
     }));
     assert.ok(state.scroll <= state.width, label + ': table frame scrolls sideways ' + state.scroll + ' > ' + state.width);
@@ -133,8 +133,8 @@ async function checkPickers(page, label) {
     await pickers.getByRole('option', { name: /modernize\.server#T0201/ }).click();
     assert.equal((await lineOf(page, 'pickers needs')).value.length, 3);
 
-    // Agents: chips move with Move earlier and Move later, and the move is announced.
-    await pickers.getByRole('button', { name: 'Move codex earlier' }).click();
+    // Agents: stacked chips move with Move up and Move down, and the move is announced.
+    await pickers.getByRole('button', { name: 'Move codex up' }).click();
     assert.deepEqual((await lineOf(page, 'pickers agents')).value, ['codex', 'claude-code']);
     // The shared live region sets its text 100 ms after clearing it, so the check waits for the message.
     await page.getByText('codex moved to 1 of 2').waitFor({ state: 'attached', timeout: 2000 });
@@ -171,7 +171,7 @@ async function checkPickers(page, label) {
             const pickers = page.locator('#wf-list-map-pickers');
             assert.ok(await pickers.getByText('Opened as a file, the pickers are drawn: serve the page over http to type in them.').isVisible());
             assert.equal(await pickers.locator('.chip-combo__chip').count(), 4);
-            assert.ok(await pickers.getByRole('button', { name: 'Move codex earlier' }).isVisible());
+            assert.ok(await pickers.getByRole('button', { name: 'Move codex up' }).isVisible());
             await page.screenshot({ path: path.join(shots, 'wireframe-pickers-file-390-light.png'), fullPage: true });
             assert.deepEqual(errors, []);
             await page.close();
@@ -324,7 +324,7 @@ async function checkPickers(page, label) {
                 if (width === 1280) {
                     const offsets = await page.evaluate(() => [...document.querySelectorAll('#wf-list-map-form .field')].map(field => {
                         const labelBox = field.querySelector('.field__label');
-                        const first = field.querySelector('.list-field__text, .map-field__key, .list-field__empty, .map-field__empty:not([hidden])');
+                        const first = field.querySelector('.list-field__add > .field__control, .list-field__text, .map-field__key, .list-field__empty, .map-field__empty:not([hidden])');
                         const style = getComputedStyle(first);
                         const top = first.getBoundingClientRect().top + parseFloat(style.paddingBlockStart) + parseFloat(style.borderBlockStartWidth);
                         return Math.abs(top - labelBox.getBoundingClientRect().top - parseFloat(getComputedStyle(labelBox).paddingBlockStart));
@@ -335,14 +335,14 @@ async function checkPickers(page, label) {
                 // Help toggle opens and closes its help.
                 const helpToggle = form.getByRole('button', { name: 'Help for Agent usage limits' });
                 await helpToggle.click();
-                assert.ok(await form.getByText('Quota usage limits per agent that override work-max-usage.').isVisible());
+                assert.ok(await form.locator('.field__help').getByText('Quota usage limits per agent that override work-max-usage.').isVisible());
                 await assertNoOverflow(page, width, label + ' help open');
                 await helpToggle.click();
 
                 // List: remove hover differs from its row; typing in the add input raises no form change.
                 const removeTools = form.getByRole('button', { name: 'Remove /srv/example-team/tools', exact: true });
                 await removeTools.hover();
-                const grounds = await removeTools.evaluate(node => [getComputedStyle(node).backgroundColor, getComputedStyle(node.parentElement).backgroundColor]);
+                const grounds = await removeTools.evaluate(node => [getComputedStyle(node).backgroundColor, getComputedStyle(node.closest('.list-field__item')).backgroundColor]);
                 assert.notEqual(grounds[0], grounds[1], label + ': remove hover matches its row');
                 const roots = form.getByRole('textbox', { name: 'New project root' });
                 let before = await changes(page);
