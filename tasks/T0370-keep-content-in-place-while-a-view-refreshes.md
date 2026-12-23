@@ -185,3 +185,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Doc]**
   Finished round 9 at d60b079 on main (22462dd), fixing R8-02 by drawing the turn badge without a maximum. Updated review.html with 205 screenshots; lint, 2964 fast tests, 76 wireframe tests, and 126 strict probes passed.
 
+- [2026-12-23] **[Decide]**
+  Approve review.html round 9 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
+
