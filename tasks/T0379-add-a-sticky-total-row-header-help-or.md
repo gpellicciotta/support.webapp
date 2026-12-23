@@ -33,3 +33,8 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 - [2026-12-23] **[Review]**
   Review raised from agent to human.
 
+- [2026-12-23] **[Implement]**
+  Added the total row, header help or label links, Load more paging, and urlState false to table.js at c4d8a0c7.
+  - Gallery Example work logs table shows all three features.
+  - Size note: 9 files, 961 lines; one component and one specimen.
+
