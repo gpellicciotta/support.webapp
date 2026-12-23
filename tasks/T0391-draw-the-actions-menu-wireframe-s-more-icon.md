@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 289.3, input: 139896, output: 19835, cache_read: 2356882}
 ---
 # T0391: Draw the Actions menu wireframe's more icon as vertical dots, matching icon-more and the style guide
 
