@@ -80,3 +80,6 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   - Declined F5 specimen data: the wireframe shows modernize.server data by design.
   - F4 belongs to T0388, which fixes wireframe headings.
 
+- [2026-12-23] **[Verify]**
+  Round 2 full check passed: 2841 unit and 1514 browser tests; after rebasing onto T0388, 318 related browser tests passed.
+
