@@ -293,3 +293,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Wireframe round 12 awaits human approval in review.html, entries AI1 to AI5, beside round 11's wireframe-r11.html.
 
+- [2026-12-23] **[Doc]**
+  Size note: the counted diff is 2 files, 1911 lines, past the large line; the whole screen lives in the shared wireframe page.
+
