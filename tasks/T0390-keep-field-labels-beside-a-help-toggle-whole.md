@@ -61,3 +61,7 @@ Size estimate: 3 files, 60 lines
   - Before: [before-field-help-toggle-320-200-spacing.png](T0390-keep-field-labels-beside-a-help-toggle-whole/before-field-help-toggle-320-200-spacing.png).
   - After: [after-field-help-toggle-320-200-spacing.png](T0390-keep-field-labels-beside-a-help-toggle-whole/after-field-help-toggle-320-200-spacing.png).
 
+- [2026-12-23] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF018.
+
