@@ -442,10 +442,16 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 - Its list opens in the top layer under the input, so dialogs and scrolling panels never clip it.
 - The active option carries the focus glow, since focus stays in the input during type-ahead.
 - Chips wrap long values, such as folder paths, instead of widening the field.
+- Chip labels never break inside a word that fits; at 200% text, chip buttons wrap below the label instead.
+- A refusal reason reads in body color on the message line, since it answers what the user typed.
 - Use `reorderable` only when order carries meaning, such as agent preference; its move buttons keep 44 px targets.
 
 **[Decided]** Chip combo move buttons turn the sprite's chevron instead of adding arrow icons.
 **[Why]** Every look sprite already draws the chevron, so no look needs a new icon.
+
+**[Decided]** Chip buttons wrap below the label as one group, instead of shrinking the label.
+**[Why]** At 200% text, three 44 px targets left a label one letter wide.
+- Overlaying the buttons or hiding them in a menu: rejected, because both hide the 44 px targets.
 
 **[Decided]** The valid state needs no attribute: a visible status line on a field without `aria-busy` styles it.
 - A `data-field-state` attribute: rejected, because ADR-0003 keeps state in native and ARIA attributes.
@@ -788,6 +794,7 @@ The verifier runs the gallery and each shell demo page in each look at 390 and 1
 - Every `<use>` reference resolves to a symbol in a loaded sprite file.
 - Rendered text contrast of 4.5:1, or 3:1 for large text.
 - Targets of at least `--target-min`, except links inside sentences.
+  A row of targets in a container too narrow for `--target-min` may narrow each one to `--target-floor`, 44 CSS px at any text size.
 - A `:focus-visible` outline of at least 2 px at 3:1, or a glow, on every interactive element.
 - A glow contour of at least 2 px at 3:1 against its ground and against its halo over that ground.
 - A screenshot per look, theme, and width in the Playwright output folder.

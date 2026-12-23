@@ -116,7 +116,7 @@
     </style>
 
     <style data-screen="wf-chip-combo">
-        /* Screen styles of #wf-chip-combo: the four example uses side by side, and a drawn popup in the flow. */
+        /* Screen styles of #wf-chip-combo: the example uses side by side, and drawn popups in the flow. */
         #wf-chip-combo .wf-chip-combo-uses {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -133,6 +133,8 @@
         }
         /* The drawing keeps the open popup in the flow under its input; the component opens it in the top layer. */
         #wf-chip-combo .chip-combo__popup { position: static; }
+        /* The open list sits in the page flow here, so it shows every example option instead of scrolling them away. */
+        #wf-chip-combo .chip-combo__listbox { max-block-size: none; }
     </style>
 </head>
 <body>
@@ -303,6 +305,8 @@
             <p>
                 Chosen values show as chips under the input; typing narrows the candidates, and Enter or a click adds one.
                 Down and Up move through the list, Escape closes it, and Backspace in an empty input removes the last chip.
+                Typing a chosen or refused value shows why it cannot be chosen, and Enter announces the reason.
+                At large text sizes, chip buttons wrap below a label they would squeeze, so words never break.
             </p>
             <!-- Inline copies of the neutral sprite's glyphs, so the page also works when opened as a file. -->
             <svg hidden>
@@ -332,13 +336,14 @@
                     const uses = [
                         {
                             id: 'needs', title: 'Needs', source: 'plan New Task and Edit Task',
-                            note: 'Async candidates from every project; the label adds the task title to the project#Txxxx value.',
+                            note: 'Async candidates from every project; the label adds the task title to the project#Txxxx value. '
+                                + 'A same-project label already starts with its ID, so the option shows the ID once.',
                             placeholder: 'Add a task by ID or title…', query: 'T03', popup: true,
                             chips: [['support.webapp#T0367', 'support.webapp#T0367 Sortable table']],
                             options: [
                                 ['support.webapp#T0368', 'T0368 Add list and map editor fields'],
                                 ['support.webapp#T0369', 'T0369 Anchor every Actions menu'],
-                                ['plan#T0312', 'T0312 Show the review queue']
+                                ['T0106', 'T0106 Show refusal reasons']
                             ],
                             more: 'And 9 more. Type more to narrow the list.'
                         },
@@ -346,7 +351,15 @@
                             id: 'agents', title: 'Agents', source: 'plan New Task and Edit Task', reorderable: true,
                             note: 'Order is preference, so chips move with the back and forward buttons or a mouse drag.',
                             placeholder: 'Add an agent…',
-                            chips: [['claude', 'claude'], ['codex', 'codex'], ['gemini', 'gemini']]
+                            chips: [['claude-code', 'claude-code'], ['codex', 'codex'], ['gemini', 'gemini']]
+                        },
+                        {
+                            id: 'refused', title: 'Needs', source: 'plan New Task and Edit Task, refused choice',
+                            note: 'The typed T0105 is already a chip, so the message line says so; Enter announces it and adds nothing.',
+                            placeholder: 'Add a task by ID or title…', query: 'T0105', popup: true,
+                            refusal: 'T0105 Draw the review queue is already chosen.',
+                            chips: [['T0105', 'T0105 Draw the review queue']],
+                            options: []
                         },
                         {
                             id: 'models', title: 'Agent models', source: 'plan New Task and Edit Task',
@@ -362,17 +375,28 @@
                         }
                     ];
 
+                    // A label starting with its value as a whole word, such as "T0106 Show…" for T0106, needs no value line.
+                    const labelShowsValue = (value, label) => label === value
+                        || (label.startsWith(value) && !/^[\p{L}\p{N}]/u.test(label.slice(value.length)));
+
+                    // Word breaks after each slash, after a dot before a letter, and before each # let a value wrap between parts, as the component does.
+                    const breakable = (text) => text.split(/(?<=[/\\])|(?<=\.)(?=\p{L})|(?=#)/u).flatMap((part, at) => (at > 0 ? [el('wbr', {}), part] : [part]));
+
                     function chip(use, [value, label], index, count) {
-                        const parts = [el('span', { className: 'chip-combo__chip-label' }, label)];
+                        const buttons = [];
                         if (!readOnly && use.reorderable) {
-                            parts.push(
+                            buttons.push(
                                 el('button', { className: 'chip-combo__move', type: 'button', disabled: index === 0,
                                     attributes: { 'aria-label': 'Move ' + label + ' earlier', 'data-chip-combo-move': 'earlier' } }, glyph('chevron-down')),
                                 el('button', { className: 'chip-combo__move', type: 'button', disabled: index === count - 1,
                                     attributes: { 'aria-label': 'Move ' + label + ' later', 'data-chip-combo-move': 'later' } }, glyph('chevron-down')));
                         }
                         if (!readOnly) {
-                            parts.push(el('button', { className: 'chip__remove', type: 'button', attributes: { 'aria-label': 'Remove ' + label } }, glyph('close')));
+                            buttons.push(el('button', { className: 'chip__remove', type: 'button', attributes: { 'aria-label': 'Remove ' + label } }, glyph('close')));
+                        }
+                        const parts = [el('span', { className: 'chip-combo__chip-label' }, ...breakable(label))];
+                        if (buttons.length) {
+                            parts.push(el('span', { className: 'chip-combo__chip-actions' }, ...buttons));
                         }
                         return el('li', { className: readOnly ? 'chip chip-combo__chip' : 'chip chip--removable chip-combo__chip', dataset: { value } }, ...parts);
                     }
@@ -380,7 +404,7 @@
                     function popup(use) {
                         const id = 'wf-chip-combo-' + use.id;
                         const listbox = el('ul', { className: 'chip-combo__listbox', id: id + '-listbox', attributes: { role: 'listbox', 'aria-labelledby': id + '-label' } });
-                        const message = el('p', { className: 'chip-combo__message' });
+                        const message = el('div', { className: 'chip-combo__message' });
                         if (start === 'loading') {
                             message.textContent = 'Loading tasks…';
                         }
@@ -390,11 +414,16 @@
                         else if (start === 'empty') {
                             message.textContent = 'No matching tasks.';
                         }
+                        else if (use.refusal) {
+                            message.className += ' chip-combo__message--refusal';
+                            message.textContent = use.refusal;
+                        }
                         else {
                             listbox.append(...use.options.map(([value, label], index) => el('li', {
                                 className: 'chip-combo__option', id: id + '-option-' + index,
                                 attributes: { role: 'option', 'aria-selected': String(index === 0) }
-                            }, el('span', { className: 'chip-combo__option-label' }, label), el('span', { className: 'chip-combo__option-value' }, value))));
+                            }, el('span', { className: 'chip-combo__option-label' }, ...breakable(label)),
+                            ...(labelShowsValue(value, label) ? [] : [el('span', { className: 'chip-combo__option-value' }, ...breakable(value))]))));
                             message.textContent = use.more;
                         }
                         return el('div', { className: 'chip-combo__popup', id: id + '-popup' }, listbox, message);
@@ -405,14 +434,14 @@
                         const chips = start === 'empty' ? [] : use.chips;
                         const open = use.popup && !readOnly;
                         const input = el('input', {
-                            className: 'field__control chip-combo__input', id, placeholder: use.placeholder, autocomplete: 'off', spellcheck: false,
+                            className: 'field__control chip-combo__input' + (open ? ' is-focus' : ''), id, placeholder: use.placeholder, autocomplete: 'off', spellcheck: false,
                             value: open && start !== 'empty' ? use.query : open ? 'T9' : '',
                             attributes: { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': String(open), 'aria-controls': id + '-listbox' }
                         });
-                        if (open && !['loading', 'error', 'empty'].includes(start)) {
+                        if (open && !use.refusal && !['loading', 'error', 'empty'].includes(start)) {
                             input.setAttribute('aria-activedescendant', id + '-option-0');
                         }
-                        const list = el('ul', { className: 'chip-combo__chips', attributes: { 'aria-label': 'Chosen ' + use.title.toLowerCase() } },
+                        const list = el('ul', { className: 'chip-combo__chips', attributes: { 'aria-label': use.title + ' chosen' } },
                             ...chips.map((pair, index) => chip(use, pair, index, chips.length)));
                         return el('div', { className: 'field chip-combo', dataset: { chipCombo: '' } },
                             el('label', { className: 'field__label', id: id + '-label', htmlFor: id }, use.title),

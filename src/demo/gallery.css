@@ -402,6 +402,7 @@
 .token--offset-press { --specimen: var(--offset-press); }
 .token--offset-lift { --specimen: var(--offset-lift); }
 .token--target-min { --specimen: var(--target-min); }
+.token--target-floor { --specimen: var(--target-floor); }
 .token--target-glyph-inset { --specimen: var(--target-glyph-inset); }
 .token--field-text-inset { --specimen: var(--field-text-inset); }
 .token--icon-md { --specimen: var(--icon-md); }

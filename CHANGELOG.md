@@ -14,7 +14,13 @@ All notable changes to this project are documented here.
 - Components: Kept menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes at 200% text.
 - Components: Kept form, field, field-group, segmented, and switch text inside its boxes at 320 px with 200% text.
 - Components: Kept inbox rows, release notes, and page headings inside their boxes on phones with 200% text.
+- Components: Grouped chip combo buttons so they wrap below the label together, keeping labels whole at 200% text.
+- Components: Made the chip combo show and announce why typed text cannot be chosen, with reasons from `exclude`.
+- Components: Hid a chip combo option's value line when its label already starts with that value.
 - Components: Kept banners, top bars, help steps, headings, inline code, and summary tables inside their boxes at 200% text.
+- Components: Kept the chip combo list inside the viewport and next to its input, placing it again after its options render.
+- Components: Kept chip combo buttons on one row, level with a wrapped label's first line.
+- Tokens: Added `--target-floor`, the 44 CSS px touch target floor a narrowed target never goes below.
 - Components: Aligned banner icons with the first text line instead of centering them beside wrapped text.
 - Components: Made library text and button labels wrap only between words at 200% text, replacing `overflow-wrap: anywhere` with `break-word`.
 - Components: Kept selection rows and entry-list chips inside their boxes at 320 px with 200% text and text spacing.

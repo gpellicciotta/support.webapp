@@ -103,7 +103,11 @@ const GALLERY_TASKS = [
     ['support.webapp#T0370', 'T0370 Keep content in place while a view refreshes'],
     ['plan#T0312', 'T0312 Show the review queue'],
     ['plan#T0926', 'T0926 Pick needs, agents, and models on the task pages'],
-    ['modernize.server#T0201', 'T0201 Promote the profile view pickers']
+    ['modernize.server#T0201', 'T0201 Promote the profile view pickers'],
+    // Same-project tasks of the edited task T0104 have bare IDs, and their labels start with the ID.
+    ['T0104', 'T0104 Pick the needs of a task'],
+    ['T0105', 'T0105 Draw the review queue'],
+    ['T0106', 'T0106 Show refusal reasons']
 ].map(([value, label]) => ({ value, label }));
 
 /**
@@ -120,8 +124,10 @@ export function initChipCombos(doc, view) {
         agents: { label: 'Agents', name: 'agents', choices: GALLERY_AGENTS, value: ['claude', 'codex'], reorderable: true,
             placeholder: 'Add an agent…', hint: 'In order of preference.' },
         needs: {
-            label: 'Needs', name: 'needs', placeholder: 'Add a task by ID or title…', value: ['support.webapp#T0367'],
+            label: 'Needs', name: 'needs', placeholder: 'Add a task by ID or title…', value: ['support.webapp#T0367', 'T0105'],
+            hint: 'Editing T0104, which cannot need itself.',
             labelOf: (value) => GALLERY_TASKS.find((task) => task.value === value)?.label,
+            exclude: (value) => (value === 'T0104' ? 'T0104 cannot need itself.' : false),
             // A fake lookup that answers after 400 ms, so the loading line shows.
             choices: (query, { signal }) => new Promise((resolve, reject) => {
                 const timer = view.setTimeout(() => resolve(GALLERY_TASKS.filter((task) =>

@@ -249,8 +249,18 @@ Chip combo box: a field for several values from a known set, promoted from moder
 `createChipCombo(doc, options)` builds it on `attachField`, so the help toggle and validation states match other fields.
 The input is a WAI-ARIA combobox; focus stays in it while `aria-activedescendant` names the active option.
 The list opens in the top layer as a manual popover, under the input and as wide as it.
+It flips above the input when it lacks room below, and its height stays within the larger room.
+It is placed again whenever its content changes, so it never overlaps the input or leaves the viewport.
+A list and message taller than that room scroll inside the popup.
+When neither side has room for the input's height as the list opens or changes, the input scrolls to the viewport top first.
+While the page scrolls, the list only follows its input.
 
 - Typing narrows the candidates by label and value; chosen and `exclude`d candidates never show.
+- Typed text naming a chosen value, or an excluded candidate, shows and announces why it cannot be chosen.
+  Enter repeats the reason and adds nothing; `chip-combo__message--refusal` marks the reason line.
+- `exclude(value)` may return a reason string, such as "T0104 cannot need itself."; `true` uses `messages.refused`.
+- An option hides its value line when its label already starts with the value as a whole word.
+- Labels and values may wrap after a slash, after a dot before a letter, and before a `#`.
 - Down and Up move the active option, Enter or a click adds it, and Escape closes the list or clears the text.
 - Backspace in an empty input removes the last chip; each chip's remove button names its label.
 - `choices` is an array of `{value, label}` or strings, or `async (query, {signal}) => candidates`.
@@ -258,7 +268,8 @@ The list opens in the top layer as a manual popover, under the input and as wide
 - `labelOf(value)` labels stored values without a candidate; a removed stored value is offered again.
 - `allowNew` lets Enter add typed text; without it, only candidates can be added.
 - `reorderable` adds "Move earlier" and "Move later" buttons and mouse dragging; moves are announced.
-- A chip wraps its buttons below its label when they do not fit beside it, so the label keeps whole words.
+- A chip's buttons sit in `chip-combo__chip-actions`, beside the label; the group wraps below only when the label's longest word would not fit.
+  The buttons stay on one row, level with the label's first line, and narrow toward `--target-floor` when the chip cannot fit their full targets.
 - `get()` returns `{value}`, or `{value, error}` while text is left unadded, a `required` field is empty, or `validate` fails.
 - Each chosen value submits as a hidden input named `name`, in chip order.
 
@@ -273,17 +284,19 @@ The list opens in the top layer as a manual popover, under the input and as wide
         <span class="chip-combo__option-label">Gemini agent</span><span class="chip-combo__option-value">gemini</span>
       </li>
     </ul>
-    <p class="chip-combo__message">And 3 more. Type more to narrow the list.</p>
+    <div class="chip-combo__message">And 3 more. Type more to narrow the list.</div>
   </div>
   <ul class="chip-combo__chips" aria-label="Agents chosen">
     <li class="chip chip--removable chip-combo__chip" data-value="claude" draggable="true">
       <span class="chip-combo__chip-label">claude</span>
-      <button class="chip-combo__move" type="button" data-chip-combo-move="earlier" aria-label="Move claude earlier" disabled>
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
-      <button class="chip-combo__move" type="button" data-chip-combo-move="later" aria-label="Move claude later">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
-      <button class="chip__remove" type="button" data-chip-combo-remove aria-label="Remove claude">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-close"/></svg></button>
+      <span class="chip-combo__chip-actions">
+        <button class="chip-combo__move" type="button" data-chip-combo-move="earlier" aria-label="Move claude earlier" disabled>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
+        <button class="chip-combo__move" type="button" data-chip-combo-move="later" aria-label="Move claude later">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
+        <button class="chip__remove" type="button" data-chip-combo-remove aria-label="Remove claude">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-close"/></svg></button>
+      </span>
     </li>
   </ul>
   <p class="chip-combo__none" hidden>None</p>

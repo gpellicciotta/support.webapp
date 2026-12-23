@@ -1,8 +1,10 @@
 /*
  * Chip combo: a field whose combobox input adds values from a candidate list as removable chips under the input.
  * Parts: `__input` (a `.field__control` with role="combobox"), `__popup` (a manual popover holding the listbox and a
- * message line), `__listbox`, `__option` with `__option-label` and `__option-value`, `__message`, `__chips`, `__chip`
- * (a `.chip.chip--removable`) with `__chip-label` and `__move` buttons, and `__none` for an empty read-only field.
+ * message line), `__listbox`, `__option` with `__option-label` and `__option-value`, `__message` (with `--refusal`
+ * when it says why the typed text cannot be chosen), `__chips`, `__chip`
+ * (a `.chip.chip--removable`) with `__chip-label` and `__chip-actions` holding the `__move` and remove buttons,
+ * and `__none` for an empty read-only field.
  * The active option sets aria-selected="true"; focus stays in the input, so the option shows the focus glow itself.
  * Reorderable chips carry two `__move` buttons, 44 px targets like the remove button, and drag with a mouse.
  * The script places the popup with fixed positioning under the input and matches the input's width.
@@ -11,6 +13,11 @@
 .chip-combo {
   /* The list shows about six options before it scrolls. */
   --_chip-combo-list-max: 20rem;
+}
+
+/* Scrolling the input into view to make room for its list leaves room for its focus glow too. */
+.chip-combo__input {
+  scroll-margin-block: var(--space-2);
 }
 
 .chip-combo__popup {
@@ -23,7 +30,9 @@
   background-color: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--elevation-1);
-  overflow: visible;
+  /* The script caps the popup's height at the room beside the input; a list and message taller than that scroll inside. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .chip-combo__popup:is([hidden], [popover]:not(:popover-open)) {
@@ -77,6 +86,11 @@
   font-size: var(--text-sm);
 }
 
+/* A refusal reason answers the typed text, so it reads in body color instead of the muted status color. */
+.chip-combo__message--refusal {
+  color: var(--color-text);
+}
+
 .chip-combo__message:empty {
   display: none;
 }
@@ -101,7 +115,8 @@
 
 /*
  * Long values, such as folder paths, wrap inside the chip instead of widening the field.
- * When the label and its buttons do not fit on one line, the buttons wrap below the label instead of squeezing it.
+ * The chip wraps its buttons below the label when they would squeeze the label below its longest word,
+ * as at 200% text in a narrow field.
  */
 .chip-combo__chip {
   flex-wrap: wrap;
@@ -110,16 +125,47 @@
   white-space: normal;
 }
 
+/* A chip with buttons aligns them to the top, since a wrapped label is taller; a read-only chip centers its label. */
+.chip-combo__chip:has(> .chip-combo__chip-actions) {
+  align-items: flex-start;
+}
+
 /*
- * The label takes the free width first, so the buttons stay beside it and wrap below only when a word cannot fit.
- * Its width cap also caps its automatic minimum, so a long path takes a full line and breaks inside it.
+ * The label takes the free width first, so the button group stays beside it and wraps below only when a word cannot fit.
+ * Its automatic minimum is its longest word, capped at the chip width, so only a word wider than the chip breaks.
  */
 .chip-combo__chip-label {
   flex: 1 1 0;
   min-inline-size: auto;
   max-inline-size: 100%;
-  padding-block: var(--space-1);
   overflow-wrap: break-word;
+}
+
+/*
+ * A read-only chip keeps a plain chip's height. Beside buttons, the top padding centers the first line on the 44 px targets, keeping the buttons level with it.
+ * The bottom padding stays small, so buttons wrapped below a label sit close to its last line.
+ */
+.chip-combo__chip-label:has(+ .chip-combo__chip-actions) {
+  padding-block: max(var(--space-1), calc((var(--target-min) - 1lh) / 2)) var(--space-1);
+}
+
+/*
+ * The buttons move as one group, kept at the end.
+ * A field too narrow for their full targets, such as 320 px at 200% text, narrows each button toward the 44 px floor,
+ * so they stay on one row; only a field narrower than three floors wraps them.
+ */
+.chip-combo__chip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+}
+
+.chip-combo__chip-actions > button {
+  flex: 1 1 var(--target-floor);
+  min-inline-size: var(--target-floor);
+  max-inline-size: var(--target-min);
 }
 
 .chip-combo__chip[draggable='true'] {

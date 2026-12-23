@@ -311,6 +311,7 @@
             <p>Touch targets, control heights, and icon sizes.</p>
             <ul class="token-grid">
                 <li class="token token--target-min" data-token="--target-min"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--target-min</code><span class="token__value"></span></li>
+                <li class="token token--target-floor" data-token="--target-floor"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--target-floor</code><span class="token__value"></span></li>
                 <li class="token token--target-glyph-inset" data-token="--target-glyph-inset"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--target-glyph-inset</code><span class="token__value"></span></li>
                 <li class="token token--field-text-inset" data-token="--field-text-inset"><span class="token__sample token__sample--bar" aria-hidden="true"></span><code class="token__name">--field-text-inset</code><span class="token__value"></span></li>
                 <li class="token token--icon-md" data-token="--icon-md"><span class="token__sample token__sample--square" aria-hidden="true"></span><code class="token__name">--icon-md</code><span class="token__value"></span></li>
@@ -764,6 +765,8 @@
                 Down and Up move through the list, Enter or a click adds the active candidate, and Backspace in an empty input removes the last chip.</p>
             <p>Agents reorders its chips with the move buttons or a mouse drag. Needs looks up example tasks after a short delay.
                 Agent models hides the other models of an agent that has one. Copybook libraries also adds typed folders.</p>
+            <p>Typing a chosen or refused value, such as T0105 or T0104 in Needs, shows and announces why it cannot be chosen.
+                At large text sizes, chip buttons wrap below a label they would squeeze.</p>
             <div class="field-specimens">
                 <div data-gallery-chip-combo="agents"></div>
                 <div data-gallery-chip-combo="needs"></div>
@@ -781,7 +784,7 @@
                             <li class="chip-combo__option is-hover" id="chip-combo-open-option-1" role="option" aria-selected="false"><span class="chip-combo__option-label">Copilot agent</span><span class="chip-combo__option-value">copilot</span></li>
                             <li class="chip-combo__option" id="chip-combo-open-option-2" role="option" aria-selected="false"><span class="chip-combo__option-label">Cobol helper</span><span class="chip-combo__option-value">cobol-helper</span></li>
                         </ul>
-                        <p class="chip-combo__message">And 3 more. Type more to narrow the list.</p>
+                        <div class="chip-combo__message">And 3 more. Type more to narrow the list.</div>
                     </div>
                 </div>
                 <div class="field chip-combo chip-combo-specimen">
@@ -789,12 +792,23 @@
                     <input class="field__control chip-combo__input" id="chip-combo-loading" value="T9" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="chip-combo-loading-listbox" autocomplete="off" spellcheck="false">
                     <div class="chip-combo__popup">
                         <ul class="chip-combo__listbox" id="chip-combo-loading-listbox" role="listbox" aria-labelledby="chip-combo-loading-label" aria-busy="true"></ul>
-                        <p class="chip-combo__message">Loading…</p>
+                        <div class="chip-combo__message">Loading…</div>
                     </div>
                     <div class="chip-combo__popup">
                         <ul class="chip-combo__listbox" role="listbox" aria-label="Loading and empty lines, no matches"></ul>
-                        <p class="chip-combo__message">No matches.</p>
+                        <div class="chip-combo__message">No matches.</div>
                     </div>
+                </div>
+                <div class="field chip-combo chip-combo-specimen">
+                    <label class="field__label" id="chip-combo-refused-label" for="chip-combo-refused">Refused choice</label>
+                    <input class="field__control chip-combo__input is-focus" id="chip-combo-refused" value="T0105" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="chip-combo-refused-listbox" autocomplete="off" spellcheck="false">
+                    <div class="chip-combo__popup">
+                        <ul class="chip-combo__listbox" id="chip-combo-refused-listbox" role="listbox" aria-labelledby="chip-combo-refused-label"></ul>
+                        <div class="chip-combo__message chip-combo__message--refusal">T0105 Draw the review queue is already chosen.</div>
+                    </div>
+                    <ul class="chip-combo__chips" aria-label="Refused choice, chosen">
+                        <li class="chip chip--removable chip-combo__chip"><span class="chip-combo__chip-label">T0105 Draw the review queue</span><span class="chip-combo__chip-actions"><button class="chip__remove" type="button" aria-label="Remove T0105 Draw the review queue"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-close"></use></svg></button></span></li>
+                    </ul>
                 </div>
             </div>
         </section>

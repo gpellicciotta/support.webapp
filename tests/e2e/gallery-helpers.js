@@ -515,3 +515,95 @@ export function escapingText(root) {
         return escaped;
     });
 }
+
+/**
+ * Double the root font size, as a 200% browser text size does, since every size token is in rem.
+ * @param {import('@playwright/test').Page} page page whose text grows
+ */
+export async function enlargeText(page) {
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+/**
+ * List the words of visible elements that break inside the word, one entry per broken word with its element text.
+ * A word is a run of letters and digits, so a path may still wrap at its slashes and dashes.
+ * @param {import('@playwright/test').Locator} locator elements whose text to measure
+ * @returns {Promise<string[]>} each broken word, as `word in "element text"`
+ */
+export function brokenWords(locator) {
+    return locator.evaluateAll((elements) => {
+        const broken = [];
+        for (const element of elements) {
+            if (!element.checkVisibility()) {
+                continue;
+            }
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+                for (const match of text.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+                    const range = document.createRange();
+                    range.setStart(text, match.index);
+                    range.setEnd(text, match.index + match[0].length);
+                    const lines = new Set([...range.getClientRects()].filter((rect) => rect.width > 0).map((rect) => Math.round(rect.top)));
+                    if (lines.size > 1) {
+                        broken.push(`${match[0]} in "${element.textContent.trim()}"`);
+                    }
+                }
+            }
+        }
+        return broken;
+    });
+}
+
+/**
+ * List the chips whose buttons squeeze their label: the buttons must all share the label's line or all sit below it.
+ * Every button must also stay inside its chip, on one row, and level with the label's first line when beside it.
+ * @param {import('@playwright/test').Locator} chips the chip elements
+ * @returns {Promise<string[]>} each misplaced button, as `chip label: button name`
+ */
+export function squeezedChipButtons(chips) {
+    return chips.evaluateAll((elements) => {
+        const problems = [];
+        for (const chip of elements) {
+            const label = chip.querySelector('.chip-combo__chip-label');
+            if (!label?.checkVisibility()) {
+                continue;
+            }
+            const text = label.getBoundingClientRect();
+            const box = chip.getBoundingClientRect();
+            const places = new Set();
+            for (const button of chip.querySelectorAll('button')) {
+                const own = button.getBoundingClientRect();
+                const beside = own.top < text.bottom - 0.5 && own.bottom > text.top + 0.5 && (own.left >= text.right - 0.5 || own.right <= text.left + 0.5);
+                const below = own.top >= text.bottom - 0.5;
+                const inside = own.left >= box.left - 0.5 && own.right <= box.right + 0.5 && own.bottom <= box.bottom + 0.5;
+                if (!(beside || below) || !inside) {
+                    problems.push(`${label.textContent}: ${button.getAttribute('aria-label')}`);
+                }
+                places.add(beside ? 'beside' : 'below');
+            }
+            if (places.size > 1) {
+                problems.push(`${label.textContent}: buttons split between beside and below the label`);
+            }
+            const tops = new Set([...chip.querySelectorAll('button')].map((button) => Math.round(button.getBoundingClientRect().top)));
+            if (tops.size > 1) {
+                problems.push(`${label.textContent}: buttons split over ${tops.size} rows`);
+            }
+            // Buttons beside a wrapped label line up with its first line, not the middle of the chip.
+            if (places.has('beside') && places.size === 1) {
+                const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+                const first = walker.nextNode();
+                const range = document.createRange();
+                range.setStart(first, 0);
+                range.setEnd(first, 1);
+                const line = range.getBoundingClientRect();
+                const button = chip.querySelector('button').getBoundingClientRect();
+                const offset = Math.abs((button.top + button.bottom) / 2 - (line.top + line.bottom) / 2);
+                if (offset > 2) {
+                    problems.push(`${label.textContent}: buttons ${Math.round(offset)} px off the first text line`);
+                }
+            }
+        }
+        return problems;
+    });
+}

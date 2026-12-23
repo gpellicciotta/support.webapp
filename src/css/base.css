@@ -14,6 +14,8 @@
   --space-11: 4rem;
   --space-12: 4.5rem;
   --target-min: 2.75rem;
+  /* The smallest touch target in CSS pixels, which a target may narrow to but never below, whatever the text size. */
+  --target-floor: 44px;
   /* The gap between a medium icon button's touch target and its glyph. */
   --target-glyph-inset: calc((var(--target-min) - var(--icon-md)) / 2);
   /* The inline inset of text inside a field control, from the control's outer edge. */

@@ -48,31 +48,6 @@ function firstBaseline(locator) {
     });
 }
 
-/**
- * Measure the bounding box of the first rendered line of text in an element through a DOM range.
- * @param {import('@playwright/test').Locator} locator element holding the text
- * @returns {Promise<{x: number, y: number, width: number, height: number, lines: number}>} first text line box and wrapped line count
- */
-function firstLineBox(locator) {
-    return locator.evaluate((element) => {
-        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
-            acceptNode: (node) => (node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)
-        });
-        const text = walker.nextNode();
-        const start = text.textContent.search(/\S/);
-        const range = document.createRange();
-        range.setStart(text, start);
-        range.setEnd(text, start + 1);
-        const first = range.getBoundingClientRect();
-        const style = getComputedStyle(element);
-        const contentHeight = element.getBoundingClientRect().height
-            - Number.parseFloat(style.paddingTop)
-            - Number.parseFloat(style.paddingBottom);
-        const lines = Math.round(contentHeight / Number.parseFloat(style.lineHeight));
-        return { x: first.left, y: first.top, width: first.width, height: first.height, lines };
-    });
-}
-
 test('banner icons align with the first text line across widths, looks, text zoom, and spacing', async ({ page }) => {
     const problems = await openGallery(page);
     const banners = page.locator('#banner .banner').filter({ has: page.locator('> .icon') });
@@ -84,16 +59,39 @@ test('banner icons align with the first text line across widths, looks, text zoo
         for (const banner of await banners.all()) {
             const textLocator = banner.locator('.banner__text');
             const label = `${context}: ${await textLocator.textContent()}`;
-            const iconBox = await banner.locator('> .icon').boundingBox();
-            const line = await firstLineBox(textLocator);
+            // One synchronous read, so a late reflow above the banner cannot shift one box but not the other.
+            const [line, iconBox, buttonBox, textBox] = await banner.evaluate((root) => {
+                const box = (node) => {
+                    if (!node) {
+                        return null;
+                    }
+                    const rect = node.getBoundingClientRect();
+                    return { x: rect.left, y: rect.top, width: rect.width, height: rect.height };
+                };
+                const text = root.querySelector('.banner__text');
+                const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT, {
+                    acceptNode: (node) => (node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)
+                });
+                const first = walker.nextNode();
+                const start = first.textContent.search(/\S/);
+                const range = document.createRange();
+                range.setStart(first, start);
+                range.setEnd(first, start + 1);
+                const style = getComputedStyle(text);
+                const contentHeight = text.getBoundingClientRect().height
+                        - Number.parseFloat(style.paddingTop) - Number.parseFloat(style.paddingBottom);
+                return [
+                    { ...box(range), lines: Math.round(contentHeight / Number.parseFloat(style.lineHeight)) },
+                    box(root.querySelector(':scope > .icon')),
+                    box(root.querySelector('.button')),
+                    box(text)
+                ];
+            });
             if (line.lines >= 3) {
                 threeOrMoreLines += 1;
             }
             assertCenterAligned(iconBox, line, { tolerance: 2, label: `${label} icon vs first text line` });
-            const buttonLocator = banner.locator('.button');
-            if (await buttonLocator.count() > 0) {
-                const buttonBox = await buttonLocator.boundingBox();
-                const textBox = await textLocator.boundingBox();
+            if (buttonBox) {
                 if (buttonBox.y < textBox.y + textBox.height) {
                     inlineButtons += 1;
                     assertCenterAligned(iconBox, buttonBox, { tolerance: 1, label: `${label} icon vs inline button` });

@@ -6,6 +6,7 @@
  * Down and Up move the active option, Enter adds it, Escape closes the list, and Backspace in an empty input
  * removes the last chip. Candidates come from an array or from an async function, debounced and aborted when
  * overtaken. Chosen values leave the list, `exclude` hides more, and each value submits as a hidden input.
+ * Typed text that names a chosen or excluded value shows and announces why it cannot be chosen, also on Enter.
  * The opt-in `reorderable` mode adds move buttons to each chip and lets a mouse drag chips.
  * The field parts, help toggle, and validation states come from `attachField` in `field.js`.
  */
@@ -28,12 +29,14 @@ const DEFAULT_MESSAGES = {
     earlier: (label) => `Move ${label} earlier`,
     later: (label) => `Move ${label} later`,
     chips: (label) => `${label} chosen`,
+    chosen: (label) => `${label} is already chosen.`,
+    refused: (label) => `${label} cannot be chosen.`,
     required: 'Choose at least one.',
     pending: 'Choose a match or clear the typed text.',
     pendingNew: 'Press Enter to add the typed text, or clear it.',
     none: 'None'
 };
-// The 4 px gap between the input and the list, the --space-1 token, matches the other anchored panels.
+// The fallback gap between the input and the list, the --space-1 token at 100% text, matching the other anchored panels.
 const GAP = 4;
 let instances = 0;
 
@@ -51,6 +54,16 @@ function normalize(choice) {
 }
 
 /**
+ * Tell whether a label already starts with its value as a whole word, as in "T0102 Draw the queue" for "T0102".
+ * @param {{value: string, label: string}} candidate the candidate
+ * @returns {boolean} whether a value line would repeat the start of the label
+ */
+function labelShowsValue(candidate) {
+    const { value, label } = candidate;
+    return label === value || (label.startsWith(value) && !/^[\p{L}\p{N}]/u.test(label.slice(value.length)));
+}
+
+/**
  * Create a chip combo field.
  * @param {Document} doc the document
  * @param {object} options chip combo options
@@ -65,7 +78,8 @@ function normalize(choice) {
  *   Promise<Array<string|{value: string, label?: string}>>)} [options.choices] the candidates, or a lookup of them
  * @param {string[]} [options.value] the initial values, in chip order
  * @param {(value: string) => (string|undefined)} [options.labelOf] the label of a value without a known candidate
- * @param {(value: string) => boolean} [options.exclude] hides candidates beyond the chosen ones
+ * @param {(value: string) => (boolean|string)} [options.exclude] hides candidates beyond the chosen ones; a string
+ *   return is the reason shown when the typed text names that candidate
  * @param {boolean} [options.allowNew] let Enter add typed text that matches no candidate
  * @param {boolean} [options.reorderable] give chips move buttons and let a mouse drag them
  * @param {boolean} [options.required] report an error while no value is chosen
@@ -99,6 +113,8 @@ export function createChipCombo(doc, options) {
     let extras = [];
     let results = [];
     let more = 0;
+    // The candidates of the last answer, so the typed text can name an excluded one and show why.
+    let answered = [];
     let active = -1;
     let state = 'idle';
     let isOpen = false;
@@ -161,7 +177,7 @@ export function createChipCombo(doc, options) {
     listbox.id = `${id}-listbox`;
     listbox.setAttribute('role', 'listbox');
     listbox.setAttribute('aria-labelledby', caption.id);
-    const note = make('p', 'chip-combo__message');
+    const note = make('div', 'chip-combo__message');
     popup.append(listbox, note);
     const chips = make('ul', 'chip-combo__chips');
     chips.setAttribute('aria-label', messages.chips(label));
@@ -176,6 +192,20 @@ export function createChipCombo(doc, options) {
     const error = make('p', 'field__error');
     error.hidden = true;
     element.append(status, error);
+
+    /**
+     * Fill a node with text that may wrap after each slash, after a dot before a letter, and before each #.
+     * The text content stays the same. A path, host, or project#ID value then wraps between its parts before it must break inside a name.
+     * @param {HTMLElement} node the node to fill
+     * @param {string} text the text
+     * @returns {HTMLElement} the node
+     */
+    const breakable = (node, text) => {
+        text.split(/(?<=[/\\])|(?<=\.)(?=\p{L})|(?=#)/u).forEach((part, at) => {
+            node.append(...(at > 0 ? [make('wbr'), part] : [part]));
+        });
+        return node;
+    };
 
     const labelFor = (value) => known.get(value) ?? labelOf(value) ?? value;
     const editable = () => !readOnly && !disabled && !destroyed;
@@ -217,7 +247,40 @@ export function createChipCombo(doc, options) {
         });
     }
 
-    /** Draw the options and the message line, and point `aria-activedescendant` at the active option. */
+    /**
+     * Return why the typed text cannot be chosen: it names a chosen value, or an excluded candidate, by value or label.
+     * With allowNew, the typed text itself is a candidate that exclude may refuse.
+     * @param {string} query the typed text
+     * @returns {string} the reason, or an empty string
+     */
+    function refusal(query) {
+        const typed = query.trim();
+        const text = typed.toLowerCase();
+        if (!text) {
+            return '';
+        }
+        const names = (candidate) => candidate.value.toLowerCase() === text || candidate.label.toLowerCase() === text;
+        const chosen = values.map((value) => ({ value, label: labelFor(value) })).find(names);
+        if (chosen) {
+            return messages.chosen(chosen.label, chosen.value);
+        }
+        const pool = [...answered, ...extras.map((value) => ({ value, label: labelFor(value) }))];
+        if (allowNew) {
+            pool.push({ value: typed, label: labelFor(typed) });
+        }
+        for (const candidate of pool.filter(names)) {
+            const reason = exclude(candidate.value);
+            if (reason) {
+                return typeof reason === 'string' ? reason : messages.refused(candidate.label, candidate.value);
+            }
+        }
+        return '';
+    }
+
+    /**
+     * Draw the options and the message line, and point `aria-activedescendant` at the active option.
+     * @returns {string} the refusal reason the message line shows, or an empty string
+     */
     function renderList() {
         listbox.replaceChildren(...results.map((candidate, index) => {
             const option = make('li', 'chip-combo__option');
@@ -225,9 +288,9 @@ export function createChipCombo(doc, options) {
             option.setAttribute('role', 'option');
             option.setAttribute('aria-selected', String(index === active));
             option.dataset.index = String(index);
-            option.append(make('span', 'chip-combo__option-label', candidate.label));
-            if (candidate.label !== candidate.value) {
-                option.append(make('span', 'chip-combo__option-value', candidate.value));
+            option.append(breakable(make('span', 'chip-combo__option-label'), candidate.label));
+            if (!labelShowsValue(candidate)) {
+                option.append(breakable(make('span', 'chip-combo__option-value'), candidate.value));
             }
             return option;
         }));
@@ -237,10 +300,12 @@ export function createChipCombo(doc, options) {
         else {
             listbox.removeAttribute('aria-busy');
         }
+        const reason = state === 'idle' ? refusal(input.value) : '';
         note.textContent = state === 'loading' ? messages.loading
             : state === 'error' ? messages.error
-                : results.length === 0 ? messages.empty
-                    : more > 0 ? messages.more(more) : '';
+                : reason || (results.length === 0 ? messages.empty
+                    : more > 0 ? messages.more(more) : '');
+        note.classList.toggle('chip-combo__message--refusal', Boolean(reason));
         if (active >= 0) {
             input.setAttribute('aria-activedescendant', `${id}-option-${active}`);
             listbox.children[active].scrollIntoView?.({ block: 'nearest' });
@@ -248,16 +313,35 @@ export function createChipCombo(doc, options) {
         else {
             input.removeAttribute('aria-activedescendant');
         }
+        return reason;
     }
 
-    /** Place the open list under the input, as wide as the input, flipping above when it lacks room below. */
-    function place() {
+    /**
+     * Place the open list under the input, as wide as the input, flipping above when it lacks room below.
+     * The list's height is capped at the larger room above or below the input, so it never runs past the viewport.
+     * Call it again whenever the list's content changes, since its height decides the side.
+     * @param {boolean} [makeRoom] scroll a cramped input to the viewport top; false while following the page's own scrolling
+     */
+    function place(makeRoom = true) {
         if (!isOpen) {
             return;
         }
-        popup.style.width = `${input.getBoundingClientRect().width}px`;
-        anchorPanel(popup, input, GAP);
+        // The popup's padding is the --space-1 step, so the gap grows with the text size like the field's own gaps.
+        const gap = Number.parseFloat(view.getComputedStyle(popup).paddingTop) || GAP;
+        const roomBeside = (rect) => Math.max(view.innerHeight - rect.bottom, rect.top) - 2 * gap;
+        let box = input.getBoundingClientRect();
+        // A list shorter than the input shows too little, so scroll the input to the top to give the list room below.
+        if (makeRoom && roomBeside(box) < box.height) {
+            input.scrollIntoView?.({ block: 'start' });
+            box = input.getBoundingClientRect();
+        }
+        popup.style.maxBlockSize = `${Math.max(0, roomBeside(box))}px`;
+        popup.style.width = `${box.width}px`;
+        anchorPanel(popup, input, gap);
     }
+
+    /** Keep the open list beside its input while the page scrolls or resizes, without scrolling the page back. */
+    const follow = () => place(false);
 
     /** Open the list in the top layer and keep it placed while the page scrolls or resizes. */
     function show() {
@@ -270,8 +354,8 @@ export function createChipCombo(doc, options) {
             else {
                 popup.hidden = false;
             }
-            view?.addEventListener('scroll', place, true);
-            view?.addEventListener('resize', place);
+            view?.addEventListener('scroll', follow, true);
+            view?.addEventListener('resize', follow);
         }
         place();
     }
@@ -296,8 +380,8 @@ export function createChipCombo(doc, options) {
         else {
             popup.hidden = true;
         }
-        view?.removeEventListener('scroll', place, true);
-        view?.removeEventListener('resize', place);
+        view?.removeEventListener('scroll', follow, true);
+        view?.removeEventListener('resize', follow);
     }
 
     /**
@@ -335,8 +419,8 @@ export function createChipCombo(doc, options) {
         more = Math.max(0, matches.length - limit);
         results = matches.slice(0, limit);
         active = activeFor(query, intent);
-        renderList();
-        say(results.length ? messages.count(matches.length) : messages.empty);
+        const reason = renderList();
+        say([results.length ? messages.count(matches.length) : reason ? '' : messages.empty, reason].filter(Boolean).join(' '));
     }
 
     /**
@@ -347,7 +431,9 @@ export function createChipCombo(doc, options) {
         const query = input.value;
         show();
         if (typeof source !== 'function') {
+            answered = source;
             settle(matching(source, query), query, intent);
+            place();
             return;
         }
         // A new query overtakes the running lookup at once, so a late answer never shows while this one waits.
@@ -357,6 +443,7 @@ export function createChipCombo(doc, options) {
         lookup += 1;
         state = 'loading';
         results = [];
+        answered = [];
         active = -1;
         renderList();
         place();
@@ -374,6 +461,7 @@ export function createChipCombo(doc, options) {
                     for (const candidate of candidates) {
                         known.set(candidate.value, candidate.label);
                     }
+                    answered = candidates;
                     settle(matching(candidates, query), query, intent);
                     place();
                 }, () => {
@@ -384,6 +472,7 @@ export function createChipCombo(doc, options) {
                     results = [];
                     active = -1;
                     renderList();
+                    place();
                     say(messages.error);
                 });
         }, delay);
@@ -430,8 +519,9 @@ export function createChipCombo(doc, options) {
             const text = labelFor(value);
             const chip = make('li', readOnly ? 'chip chip-combo__chip' : 'chip chip--removable chip-combo__chip');
             chip.dataset.value = value;
-            chip.append(make('span', 'chip-combo__chip-label', text));
+            chip.append(breakable(make('span', 'chip-combo__chip-label'), text));
             if (!readOnly) {
+                const actions = make('span', 'chip-combo__chip-actions');
                 if (reorderable) {
                     const earlier = chipButton('chip-combo__move', messages.earlier(text), 'chevron-down');
                     earlier.dataset.chipComboMove = 'earlier';
@@ -439,7 +529,7 @@ export function createChipCombo(doc, options) {
                     const later = chipButton('chip-combo__move', messages.later(text), 'chevron-down');
                     later.dataset.chipComboMove = 'later';
                     later.disabled = disabled || index === values.length - 1;
-                    chip.append(earlier, later);
+                    actions.append(earlier, later);
                     if (!disabled) {
                         chip.draggable = true;
                         chip.setAttribute('draggable', 'true');
@@ -447,7 +537,8 @@ export function createChipCombo(doc, options) {
                 }
                 const remove = chipButton('chip__remove', messages.remove(text), 'close');
                 remove.dataset.chipComboRemove = '';
-                chip.append(remove);
+                actions.append(remove);
+                chip.append(actions);
             }
             return chip;
         }));
@@ -526,6 +617,19 @@ export function createChipCombo(doc, options) {
         changed();
     }
 
+    /** Show and announce why the typed text cannot be chosen, opening the list when it is closed. */
+    function refuse() {
+        if (!isOpen) {
+            update('none');
+            return;
+        }
+        const reason = renderList();
+        place();
+        if (reason) {
+            say(reason);
+        }
+    }
+
     const onInput = () => {
         if (editable()) {
             update('auto');
@@ -566,7 +670,10 @@ export function createChipCombo(doc, options) {
                 }
                 else if (text) {
                     event.preventDefault();
-                    if (allowNew && state !== 'loading') {
+                    if (refusal(text)) {
+                        refuse();
+                    }
+                    else if (allowNew && state !== 'loading') {
                         add({ value: text, label: labelFor(text) });
                     }
                 }

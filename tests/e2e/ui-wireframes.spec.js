@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { contentType, resolveRequest } from '../../scripts/serve.mjs';
-import { TEXT_200, TEXT_SPACING, escapingText, midWordBreaks } from './gallery-helpers.js';
+import { TEXT_200, TEXT_SPACING, brokenWords, enlargeText, escapingText, midWordBreaks, squeezedChipButtons } from './gallery-helpers.js';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const pagePath = fileURLToPath(new URL('../../docs/design/ui-wireframes.html', import.meta.url));
@@ -77,6 +77,35 @@ for (const [origin, url] of Object.entries(origins)) {
             expect(errors).toEqual([]);
         });
     }
+}
+
+for (const width of [1280, 390, 320]) {
+    test(`keeps the chip combo screen in whole words and in the page at 200% text, at ${width} px`, async ({ page }, testInfo) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`${origins.http()}#wf-chip-combo`);
+        await page.waitForLoadState('networkidle');
+        await enlargeText(page);
+        const screen = page.locator('#wf-chip-combo');
+        await expect(screen.locator('.chip-combo__message--refusal')).toHaveText('T0105 Draw the review queue is already chosen.');
+        await expect(screen.locator('.chip-combo__option:has-text("T0106") .chip-combo__option-value')).toHaveCount(0);
+        // The list shows the option whose value line it hides, without scrolling it out of view.
+        const hidden = await screen.locator('.chip-combo__option:has-text("T0106")').evaluate((option) => {
+            const list = option.closest('.chip-combo__listbox').getBoundingClientRect();
+            const own = option.getBoundingClientRect();
+            return own.top < list.top - 0.5 || own.bottom > list.bottom + 0.5;
+        });
+        expect(hidden, 'T0106 sits outside its list').toBe(false);
+        expect(await brokenWords(screen.locator('.chip-combo__chip-label, .chip-combo__option-label, .chip-combo__option-value, .chip-combo__message'))).toEqual([]);
+        expect(await squeezedChipButtons(screen.locator('.chip-combo__chip'))).toEqual([]);
+        // Nothing in the screen reaches past the viewport, so the screen never scrolls the page sideways.
+        const outside = await screen.evaluate((root) => [...root.querySelectorAll('*')]
+            .filter((node) => node.checkVisibility() && node.getBoundingClientRect().right > window.innerWidth + 0.5)
+            .map((node) => `${node.tagName.toLowerCase()}.${node.className.baseVal ?? node.className}`));
+        expect(outside).toEqual([]);
+        await screen.screenshot({ path: testInfo.outputPath(`wf-chip-combo-${width}-text-200.png`) });
+        expect(errors).toEqual([]);
+    });
 }
 
 for (const width of [390, 320]) {

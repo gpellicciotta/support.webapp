@@ -74,6 +74,11 @@ const active = (combo) => {
 };
 
 describe('createChipCombo markup', () => {
+    it('shows its status line as a div, so text spacing for paragraphs never pads the list', () => {
+        const combo = make();
+        expect(combo.element.querySelector('.chip-combo__message').tagName).toBe('DIV');
+    });
+
     it('builds a labeled combobox whose listbox it controls, inside a field', () => {
         const combo = make({ hint: 'In order of preference.' });
         const { element, control } = combo;
@@ -111,6 +116,14 @@ describe('createChipCombo markup', () => {
         expect(hidden.map((input) => [input.name, input.value])).toEqual([['needs', 'plan#T0312'], ['needs', 'support.webapp#T0368']]);
     });
 
+    it('lets a chip label wrap after each slash, after a dot before a letter, and before each #, keeping its text', () => {
+        const combo = make({ value: ['src/main/copy-books', 'C:\\copy', 'support.webapp#T0367', 'gpt-4.1'] });
+        const labels = chips(combo).map((chip) => chip.querySelector('.chip-combo__chip-label'));
+        expect(labels.map((label) => label.textContent)).toEqual(['src/main/copy-books', 'C:\\copy', 'support.webapp#T0367', 'gpt-4.1']);
+        expect(labels.map((label) => label.innerHTML))
+            .toEqual(['src/<wbr>main/<wbr>copy-books', 'C:\\<wbr>copy', 'support.<wbr>webapp<wbr>#T0367', 'gpt-4.1']);
+    });
+
     it('labels a stored value without a candidate through labelOf, or by its value', () => {
         const combo = make({ value: ['mistral', 'llama'], labelOf: (value) => (value === 'mistral' ? 'Mistral (retired)' : undefined) });
         expect(chipLabels(combo)).toEqual(['Mistral (retired)', 'llama']);
@@ -134,6 +147,18 @@ describe('filtering', () => {
         type(combo.control, 'cl');
         expect(optionLabels(combo)).toEqual(['claude']);
         expect(options(combo)[0].querySelector('.chip-combo__option-value')).toBeNull();
+    });
+
+    it('shows no value line when the label starts with the value as a whole word', () => {
+        const combo = make({ choices: [
+            { value: 'T0102', label: 'T0102 Draw the review queue' },
+            { value: 'plan#T0312', label: 'T0312 Show the review queue' },
+            { value: 'T03', label: 'T0313 Review the queue labels' }
+        ] });
+        type(combo.control, 'review');
+        expect(options(combo).map((option) => option.querySelector('.chip-combo__option-value')?.textContent ?? null))
+            .toEqual([null, 'plan#T0312', 'T03']);
+        expect(options(combo)[1].querySelector('.chip-combo__option-value').innerHTML).toBe('plan<wbr>#T0312');
     });
 
     it('leaves chosen and excluded candidates out', () => {
@@ -284,6 +309,99 @@ describe('keyboard', () => {
         press(combo.control, 'Backspace');
         expect(combo.get().value).toEqual(['claude']);
         expect(said.at(-1)).toBe('Removed codex.');
+    });
+});
+
+describe('refusal reasons', () => {
+    const refusal = (combo) => combo.element.querySelector('.chip-combo__message--refusal')?.textContent ?? null;
+    // Example data only: the edited task is T0104, so exclude refuses it with a reason.
+    const NEEDS = [
+        { value: 'T0104', label: 'T0104 Pick the needs' },
+        { value: 'T0105', label: 'T0105 Draw the review queue' },
+        { value: 'T0106', label: 'T0106 Show refusal reasons' }
+    ];
+    const excludeSelf = (value) => (value === 'T0104' ? 'T0104 cannot need itself.' : false);
+
+    it('says that typed text naming a chosen value is already chosen, and Enter announces it without adding', () => {
+        const combo = make({ value: ['claude'] });
+        type(combo.control, ' Claude ');
+        expect(options(combo)).toEqual([]);
+        expect(refusal(combo)).toBe('claude is already chosen.');
+        expect(said.at(-1)).toBe('claude is already chosen.');
+        said = [];
+        const enter = press(combo.control, 'Enter');
+        expect(enter.defaultPrevented).toBe(true);
+        expect(combo.get().value).toEqual(['claude']);
+        expect(combo.control.value).toBe(' Claude ');
+        expect(said).toEqual(['claude is already chosen.']);
+    });
+
+    it('names a chosen value by its label, also when the typed text is its label', () => {
+        const combo = make({ choices: NEEDS, value: ['T0105'] });
+        type(combo.control, 't0105 draw the review queue');
+        expect(refusal(combo)).toBe('T0105 Draw the review queue is already chosen.');
+        type(combo.control, 'T0105');
+        expect(refusal(combo)).toBe('T0105 Draw the review queue is already chosen.');
+    });
+
+    it('shows the reason exclude returns for a candidate the typed text names, beside the other matches', () => {
+        const combo = make({ choices: [...NEEDS, { value: 'T01040', label: 'T01040 Later work' }], exclude: excludeSelf });
+        type(combo.control, 'T0104');
+        expect(optionLabels(combo)).toEqual(['T01040 Later work']);
+        expect(refusal(combo)).toBe('T0104 cannot need itself.');
+        expect(said.at(-1)).toBe('1 match. T0104 cannot need itself.');
+        type(combo.control, 'T010');
+        expect(refusal(combo)).toBeNull();
+        expect(optionLabels(combo)).toEqual(['T0105 Draw the review queue', 'T0106 Show refusal reasons', 'T01040 Later work']);
+    });
+
+    it('refuses typed text that exclude hides with allowNew, with a default reason when exclude returns true', () => {
+        const combo = make({ allowNew: true, choices: ['copylib'], value: ['copylib'], exclude: (value) => value === 'tmp' });
+        type(combo.control, 'tmp');
+        press(combo.control, 'Enter');
+        expect(combo.get().value).toEqual(['copylib']);
+        expect(refusal(combo)).toBe('tmp cannot be chosen.');
+        expect(said.at(-1)).toBe('tmp cannot be chosen.');
+        type(combo.control, 'COPYLIB');
+        press(combo.control, 'Enter');
+        expect(combo.get().value).toEqual(['copylib']);
+        expect(said.at(-1)).toBe('copylib is already chosen.');
+    });
+
+    it('opens the list with the reason on Enter after Escape closed it', () => {
+        const combo = make({ value: ['codex'] });
+        type(combo.control, 'codex');
+        press(combo.control, 'Escape');
+        expect(isShowing(popup(combo))).toBe(false);
+        said = [];
+        press(combo.control, 'Enter');
+        expect(isShowing(popup(combo))).toBe(true);
+        expect(refusal(combo)).toBe('codex is already chosen.');
+        expect(said).toEqual(['codex is already chosen.']);
+    });
+
+    it('takes reasons from async results, and from custom messages with the label and value', async () => {
+        vi.useFakeTimers();
+        const combo = make({
+            choices: async () => NEEDS, value: ['T0105'], exclude: excludeSelf,
+            messages: { chosen: (label, value) => `${value} is already chosen.` }
+        });
+        type(combo.control, 'T0104');
+        await vi.advanceTimersByTimeAsync(200);
+        expect(refusal(combo)).toBe('T0104 cannot need itself.');
+        expect(said.at(-1)).toBe('T0104 cannot need itself.');
+        type(combo.control, 'T0105');
+        await vi.advanceTimersByTimeAsync(200);
+        expect(refusal(combo)).toBe('T0105 is already chosen.');
+    });
+
+    it('drops the reason once the text changes or the list closes', () => {
+        const combo = make({ value: ['claude'] });
+        type(combo.control, 'claude');
+        expect(refusal(combo)).not.toBeNull();
+        type(combo.control, 'cla');
+        expect(refusal(combo)).toBeNull();
+        expect(message(combo)).toBe('No matches.');
     });
 });
 
@@ -480,6 +598,16 @@ describe('reorderable', () => {
         expect(moves[2][1].disabled).toBe(true);
         expect(chips(combo)[0].getAttribute('draggable')).toBe('true');
         expect(make().element.querySelector('.chip-combo__move')).toBeNull();
+    });
+
+    it('groups the move and remove buttons after the label, so they wrap below it together', () => {
+        const combo = make({ reorderable: true, value: ['claude'] });
+        const chip = chips(combo)[0];
+        expect([...chip.children].map((child) => child.className)).toEqual(['chip-combo__chip-label', 'chip-combo__chip-actions']);
+        expect([...chip.querySelector('.chip-combo__chip-actions').children].map((button) => button.getAttribute('aria-label')))
+            .toEqual(['Move claude earlier', 'Move claude later', 'Remove claude']);
+        expect([...chips(make({ value: ['codex'] }))[0].children].map((child) => child.className))
+            .toEqual(['chip-combo__chip-label', 'chip-combo__chip-actions']);
     });
 
     it('moves a chip, keeps focus on its button, announces the move, and fires change', () => {
