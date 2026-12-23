@@ -1,6 +1,7 @@
 ---
 id: T0398
 owner: "@claude"
+session: claude-20261223-0e6076
 needs: []
 branch: task/T0398-stack-a-reorderable-chip-combo-s-chips-one
 worktree: .plan/work/T0398-stack-a-reorderable-chip-combo-s-chips-one
