@@ -2,6 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
+- [ ] T0386 Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text.
 - [ ] T0385 Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text.
 - [~] T0384 [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
 - [x] T0383 Make the generated-app integration tests pass on main and in task worktrees.
