@@ -14,18 +14,17 @@ protocol: standard
 usage:
   worker: {turns: 20, duration_s: 15718.3, input: 261205, output: 199688, cache_read: 45313102, cache_write: 690361}
   review: {turns: 2, duration_s: 939.4, input: 376571, output: 52825, cache_read: 6344219}
-review_status: rejected
-review_round: 7
+review_status: pending
+review_round: 8
 work_duration: 9595.4
 size_status: approved
 size_estimate: 21 files, 2000 lines
 size_approved: 21 files, 2000 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T07:26:20Z"
-review_requested_at: "2026-12-23T16:14:45Z"
+review_requested_at: "2026-12-23T16:35:56Z"
 review_session: antigravity-20261223-b864b0
 contributors: "@claude"
-reviewed_by: "@gemini"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -225,6 +224,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Files touched: 31.
   - Lines touched: 2823.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 8 requested (mode: agent).
 
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
