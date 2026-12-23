@@ -44,3 +44,9 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
 - [2026-12-23] **[Verify]**
   Started the full check under the loop supervisor: plan tasks supervise T0398 --timeout 1h -- python scripts/devops.py check.
 
+- [2026-12-23] **[Verify]**
+  Supervised devops.py check exited 0; output added to validation-proof.md.
+  - Files touched: 15.
+  - Lines touched: 270.
+  - Reopenings: 0.
+
