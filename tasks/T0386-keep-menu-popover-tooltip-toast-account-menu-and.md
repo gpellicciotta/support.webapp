@@ -47,3 +47,6 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Implement]**
   Removed T0386 known-escape exclusions in word-wrap.spec.js and captured red-phase failures and before screenshots at 320 px with 200% text.
 
+- [2026-12-23] **[Implement]**
+  Fixed menu, popover, checkbox, tooltip, toast, account-menu, detail-panel, inline-confirm, button, selection, and gallery styles, adding open-overlay browser and unit tests.
+
