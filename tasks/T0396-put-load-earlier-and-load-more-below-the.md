@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 531.4, input: 237592, output: 39118, cache_read: 6727703}
 ---
 # T0396: Put Load earlier and Load more below the list they page, out of the Actions menu, in the guide and wireframe
 
