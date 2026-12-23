@@ -2,10 +2,10 @@
 id: T0386
 owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0386-keep-menu-popover-tooltip-toast-account-menu-and
+worktree: .plan/work/T0386-keep-menu-popover-tooltip-toast-account-menu-and
+status: active
+started_at: "2026-12-23T11:48:19Z"
 ended_at: —
 review: different-agent
 preview: none
