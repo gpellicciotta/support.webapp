@@ -184,6 +184,11 @@ Claude decided this in the user's name, under the user's delegation of final rev
   - Shortened Cards below options, centered label tooltips, aligned times, unbroken pager ranges.
   - Size note: review rework pushed ui-wireframes.html to 1,457 changed lines.
 
+- [2026-12-23] **[Verify]**
+  Red-phase checks failed 7 R6 tests; after rework, 158 wireframe checks, lint, 2,964 fast tests (2,896 Vitest + 68 pytest), and 170 sweep renders passed.
+  - 27 wireframe views and 8 fresh gallery captures in review-wireframe-r7/.
+  - Updated review.html with live round 6 (88486a6) beside live round 7 (ec1bdaea).
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
