@@ -11,6 +11,8 @@ ended_at: —
 review: none
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 217.3, input: 125210, output: 12700, cache_read: 1882217}
 ---
 # T0395: Limit the Actions menu rule to view-global actions, and show a row's single action as a button
 
