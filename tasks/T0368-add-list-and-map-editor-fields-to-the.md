@@ -238,3 +238,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   New AD2 to AD4 tests failed first (8 of 13), then passed; wireframe spec 252/252, preview.cjs 12/12, fast suite 2892/2892. See validation-proof.md.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 10 awaits human approval in review.html, entries AE1 to AE5, beside round 9's wireframe-r9.html.
+
