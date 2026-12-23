@@ -314,6 +314,7 @@ Their corners take the rounder of `--radius-chip` and `--radius-control`.
   Disable one option with `disabled` on its radio, or the whole control with `disabled` on the fieldset.
   Options sit `--space-2` apart and draw outlines and the focus glow inside, so outlines never touch.
 - Banners come in info, success, warning, and danger; only danger banners use `role="alert"`.
+- A banner icon aligns with the first line of text rather than centering beside wrapped lines.
 - A banner action keeps one spacing step to the top, bottom, and end borders, and wraps to the end edge.
   It wraps below the text whenever the text would need a second line beside it.
   Text keeps its full end inset, so text-only banners look unchanged.

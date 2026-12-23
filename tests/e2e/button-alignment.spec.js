@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { expectCenterAligned, expectRightAligned, expectTextStartAligned } from '../../src/testing/geometry.js';
-import { openGallery, selectGalleryLook, tokenColor, tokenLength } from './gallery-helpers.js';
+import { assertCenterAligned, expectCenterAligned, expectRightAligned, expectTextStartAligned } from '../../src/testing/geometry.js';
+import { TEXT_200, TEXT_SPACING, openGallery, selectGalleryLook, tokenColor, tokenLength } from './gallery-helpers.js';
 
 const px = (value) => Number.parseFloat(value);
 
@@ -47,6 +47,84 @@ function firstBaseline(locator) {
         return baseline;
     });
 }
+
+/**
+ * Measure the bounding box of the first rendered line of text in an element through a DOM range.
+ * @param {import('@playwright/test').Locator} locator element holding the text
+ * @returns {Promise<{x: number, y: number, width: number, height: number, lines: number}>} first text line box and wrapped line count
+ */
+function firstLineBox(locator) {
+    return locator.evaluate((element) => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
+            acceptNode: (node) => (node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)
+        });
+        const text = walker.nextNode();
+        const start = text.textContent.search(/\S/);
+        const range = document.createRange();
+        range.setStart(text, start);
+        range.setEnd(text, start + 1);
+        const first = range.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        const contentHeight = element.getBoundingClientRect().height
+            - Number.parseFloat(style.paddingTop)
+            - Number.parseFloat(style.paddingBottom);
+        const lines = Math.round(contentHeight / Number.parseFloat(style.lineHeight));
+        return { x: first.left, y: first.top, width: first.width, height: first.height, lines };
+    });
+}
+
+test('banner icons align with the first text line across widths, looks, text zoom, and spacing', async ({ page }) => {
+    const problems = await openGallery(page);
+    const banners = page.locator('#banner .banner').filter({ has: page.locator('> .icon') });
+    expect(await banners.count()).toBeGreaterThanOrEqual(5);
+
+    const checkBanners = async (context) => {
+        let threeOrMoreLines = 0;
+        let inlineButtons = 0;
+        for (const banner of await banners.all()) {
+            const textLocator = banner.locator('.banner__text');
+            const label = `${context}: ${await textLocator.textContent()}`;
+            const iconBox = await banner.locator('> .icon').boundingBox();
+            const line = await firstLineBox(textLocator);
+            if (line.lines >= 3) {
+                threeOrMoreLines += 1;
+            }
+            assertCenterAligned(iconBox, line, { tolerance: 2, label: `${label} icon vs first text line` });
+            const buttonLocator = banner.locator('.button');
+            if (await buttonLocator.count() > 0) {
+                const buttonBox = await buttonLocator.boundingBox();
+                const textBox = await textLocator.boundingBox();
+                if (buttonBox.y < textBox.y + textBox.height) {
+                    inlineButtons += 1;
+                    assertCenterAligned(iconBox, buttonBox, { tolerance: 1, label: `${label} icon vs inline button` });
+                    assertCenterAligned(line, buttonBox, { tolerance: 2, label: `${label} first text line vs inline button` });
+                }
+            }
+        }
+        return { threeOrMoreLines, inlineButtons };
+    };
+
+    for (const look of ['neutral', 'warm', 'bright']) {
+        await selectGalleryLook(page, look);
+        for (const width of [320, 390, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            const { threeOrMoreLines, inlineButtons } = await checkBanners(`${look} ${width}px`);
+            if (width === 320) {
+                expect(threeOrMoreLines, `${look} 320px three-line banners`).toBeGreaterThan(0);
+            }
+            if (width === 1440) {
+                expect(inlineButtons, `${look} 1440px inline buttons`).toBeGreaterThan(0);
+            }
+        }
+    }
+
+    await selectGalleryLook(page, 'neutral');
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.addStyleTag({ content: `${TEXT_200}\n${TEXT_SPACING}` });
+    const { threeOrMoreLines } = await checkBanners('neutral 320px 200% text + spacing');
+    expect(threeOrMoreLines, '200% text + spacing three-line banners').toBeGreaterThan(0);
+    expect(problems).toEqual([]);
+});
 
 test('banner buttons keep the same space above, below, and after them', async ({ page }, testInfo) => {
     const problems = await openGallery(page);

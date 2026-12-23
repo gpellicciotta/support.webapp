@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.5.2-pre
+- Components: Aligned banner icons with the first text line instead of centering them beside wrapped text.
 - Components: Made library text and button labels wrap only between words at 200% text, replacing `overflow-wrap: anywhere` with `break-word`.
 - Components: Kept selection rows and entry-list chips inside their boxes at 320 px with 200% text and text spacing.
 - Components: Made chips stop at their container's width and wrap their text between words.

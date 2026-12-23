@@ -2,12 +2,14 @@
  * Banner: a full-width notice above the content with an icon, one or two sentences, and an optional action.
  * Variants: default (information), `--success`, `--warning`, and `--danger`; each adds its color to the edge and the icon.
  * Danger banners use role="alert"; every other banner uses role="status".
+ * The icon aligns with the first text line rather than centering beside wrapped text.
  * An action keeps one spacing step to the top, bottom, and end borders, and wraps to the end edge.
  */
 .banner {
+  --_banner-text-pad: var(--space-2);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2) var(--space-3);
   padding-block: var(--space-2);
   padding-inline: var(--space-4) var(--space-2);
@@ -17,12 +19,19 @@
   color: var(--color-text);
 }
 
+/* Match a 44 px inline action's center on the first text line without centering multi-line text. */
+.banner:has(> .banner__text + :not([hidden])) {
+  --_banner-text-pad: max(var(--space-2), (var(--target-min) - 1lh) / 2);
+}
+
 /* The flex display would override the hidden attribute, which hides a banner until its state applies. */
 .banner[hidden] {
   display: none;
 }
 
+/* Align the icon with the first line of `.banner__text` so wrapped text never shifts it down. */
 .banner > .icon {
+  margin-block-start: max(0px, var(--_banner-text-pad) + (1lh - var(--icon-md)) / 2);
   color: var(--color-text-muted);
 }
 
@@ -34,7 +43,7 @@
   flex: 1 1 auto;
   max-inline-size: 100%;
   margin: 0;
-  padding-block: var(--space-2);
+  padding-block: var(--_banner-text-pad);
   /* With the banner's end padding, text keeps the same inset at the end as at the start. */
   padding-inline-end: var(--space-2);
 }
