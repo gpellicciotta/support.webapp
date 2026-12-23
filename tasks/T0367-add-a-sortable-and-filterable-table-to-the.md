@@ -52,6 +52,11 @@ Claude decided these in the user's name, under the user's delegation of final re
 - **[Decided]** Y8: accept that hyphenated identifiers may wrap at a hyphen, never mid-word.
   **[Why]** It matches main's word-break rule and its midWordBreaks check.
 
+## Human Decision (2026-12-23, round 6)
+Claude decided this in the user's name, under the user's delegation of final reviews.
+- **[Decided]** R6-03: keep Filter sessions and Status visible, state the reason in the screen intro, and list Clear filters in the Actions menu while a filter is active.
+  **[Why]** Filters narrow the rows beside them, like sorting; the Actions menu rule allows visible controls with a stated reason.
+
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
@@ -169,6 +174,9 @@ Claude decided these in the user's name, under the user's delegation of final re
 
 - [2026-12-23] **[Suspended]**
   Continuation checkpoint suspended the task: needs human action: Approve wireframe round 6 at commit a4a16196 (review.html) or return rework findings. Next action: Approve wireframe round 6 at commit a4a16196 (review.html) or return rewor...
+
+- [2026-12-23] **[Review]**
+  Round 6 wireframe rejected by @gpellicciotta after a Claude Code review: fix R6-01, R6-02 and Z5, apply the R6-03 decision, and fix the Lows.
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
