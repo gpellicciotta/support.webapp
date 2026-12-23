@@ -28,7 +28,7 @@ Size estimate: 1 file, 20 lines
 
 ## Task Execution Steps
 - [x] **[Doc]**       Rewrite the Actions menu rule for view-global actions and single row actions.
-- [ ] **[Verify]**    Run the fast tests and the Markdown linter.
+- [x] **[Verify]**    Run the fast tests and the Markdown linter.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
