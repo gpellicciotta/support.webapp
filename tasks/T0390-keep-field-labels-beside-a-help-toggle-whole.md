@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 724.8, input: 252675, output: 54178, cache_read: 7556830}
 work_duration: 711.8
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T16:25:46Z"
 ---
 # T0390: Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing
 
@@ -65,4 +68,7 @@ Size estimate: 3 files, 60 lines
 - [2026-12-23] **[Verify]**
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF018.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
