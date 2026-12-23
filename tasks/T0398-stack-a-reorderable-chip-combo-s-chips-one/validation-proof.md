@@ -149,6 +149,30 @@ Process ID: 2055931
              at least ~1.69s faster with isolate: false — reuses workers across files instead of one per file
 ```
 
+Command: `plan tasks supervise T0398 --timeout 1h -- python scripts/devops.py check` (exit code 0, verification 20261223T232456-2108068-2122d3)
+
+```text
+[... 2 lines omitted ...]
+All 29 markdown files passed linting.
+[... 2 lines omitted ...]
+All checks passed!
+[... 2 lines omitted ...]
+10 files already formatted
+[... 24 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2916 passed (2916)
+[... 2185 lines omitted ...]
+  144 skipped
+  1812 passed (20.4m)
+[... 5 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+[... 168 lines omitted ...]
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
+
+The check ran lint, pytest, the fast suite, the slow suite in all four projects, the integration suite, and `npm pack --dry-run`.
+
 ### Screenshots
 Captured at 1280 and 320 px in light and dark, after adding gemini to the gallery's Agents specimen.
 
