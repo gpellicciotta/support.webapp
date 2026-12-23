@@ -1,58 +1,77 @@
 ## Technical Specifications
 Phase 1 adds a wireframe for design approval.
 Phase 2 changes the library only after the human approves the [review page](review.html) entries W1 to W12.
-Round 3 answers the round 2 findings in [review-findings-wireframe-r2.md](review-findings-wireframe-r2.md).
+Round 4 answers the round 3 findings in [review-findings-wireframe-r3.md](review-findings-wireframe-r3.md) and [review-findings-3.md](review-findings-3.md).
 
 ### Source
 - modernize.server commit `4bf44532` attaches its Actions menu with `attachMenu(..., { align: 'end' })`.
 - plan#T0934, approved by the human, opens logs as a full page.
   It keeps one mode switch and a Live toggle visible and moves downloads into the Actions menu.
+- T0367, approved by the human, gives tables sortable headers and phone cards a Sort by select.
 - The plan web UI opens its View actions menu with `popovertarget` only, so the browser centers it.
 
 ### Proposed Behavior
 - The visual style guide defines actions and view options and requires a stated reason for each visible control (W1).
+- It names sortable headers and the phone Sort by select as standing visible view options (W1, W2).
 - The wireframe shows plan's Sessions page, log page, and task Execution Log tab (W2).
-- The screen action bar change is a suggested follow-up task (W3).
-- `attachMenu` keeps `align: 'start'` as its default (W4).
-- `data-menu-align="start|end"` on the trigger sets the alignment when no option is given.
-- `attachMenus(root, { onSelect })` attaches each `[aria-haspopup="menu"][popovertarget]` trigger (W5).
-- One owner registry in `menu.js` lets the later of `attachMenus` and `attachMenu` own a trigger, in either order.
-- Disabled items stay focusable and inert (W6).
-- A disabled item's label names it through `aria-labelledby`, and its `.menu__hint` describes it through `aria-describedby`.
-- Download state, file names, and toasts are kept per source (W7).
-- While toasts show, the page reserves their height at its end, and toast buttons do not wrap.
-- `downloadAction({ id, title, filename, source, type, 'disabled-reason', onProgress })` returns an action registry descriptor (W8).
-- When its work outlasts the click's user activation, its toast offers Save through `toast.js` download support.
-- `anchorPanel` places below, above when only that fits, else scrolling on the roomier side, 4 px inside every edge (W9).
+- `attachScreenActionBar(root, { app, menu })` puts screen actions in the top bar's Actions menu (W3).
+  - `menu` defaults to `[data-screen-actions-menu]` under `root`.
+  - Only an action with `visible: true` and a non-empty `visible-reason` renders as a button in `.app__action-bar`.
+  - With no screen actions, the menu shows one disabled item, "No actions in this view".
+  - A shell without an Actions menu keeps today's bar.
+- Toast buttons never shrink; messages wrap beside or above them; file names stay on one line (W4).
+- Times show in the viewer's zone in `<time>`, with the UTC instant in an `attachTooltip` tooltip (W5).
+- `.menu__hint` uses `--color-text-muted` and wraps at 14rem (W6).
+- Disabled items stay focusable and inert; a label names the item and its hint describes it (W6, W11).
+- `attachMenu` keeps `align: 'start'` as its default; `data-menu-align="end"` on a trigger opts in (W11).
+- One owner registry in `menu.js` lets the later of `attachMenus` and `attachMenu` own a trigger (W11).
+- Download state, file names, and toasts are kept per source (W11).
+- `downloadAction({ id, title, filename, source, type, 'disabled-reason', onProgress })` returns a registry descriptor (W11).
+- When its work outlasts the click's user activation, its toast offers Save through `toast.js` (W11).
+- `anchorPanel` places below, above when only that fits, else scrolling on the roomier side, 4 px inside every edge (W11).
 
 ### Declared Files
 - docs/design/ui-wireframes.html
 - docs/specs/visual-style-guide.md
 - docs/specs/naming.md
+- docs/specs/components.md
 - docs/adrs/ADR-0003-components-and-patterns.md
+- docs/adrs/ADR-0004-app-shell.md
 - CHANGELOG.md
 - src/demo/visual-style-gallery.html
+- src/demo/shell-demo.js
+- src/demo/shell-portal.html
 - src/js/anchor.js
 - src/js/menu.js
 - src/js/file-download.js
+- src/js/screen-action-bar.js
 - src/css/components/menu.css
 - src/css/components/toast.css
+- tests/unit/ui-wireframes.test.js
 - tests/unit/menu.test.js
 - tests/unit/file-download.test.js
+- tests/unit/screen-action-bar.test.js
 - tests/e2e/menu.spec.js
+- tests/e2e/screen-action-bar.spec.js
 
-Size estimate: 13 files, 650 lines
+Size estimate: 21 files, 2000 lines
 
-Size note: The task crosses the typical line because download states render inside the anchored menus.
+**[Estimation]** Phase 1 has 815 measured lines, 798 of them in the wireframe.
+Phase 2 adds about 1185 lines: 460 in library code and CSS, 580 in tests, and 145 in docs and demos.
+
+Size note: The task crosses the large line because the wireframe page and the screen action bar join the menu and download changes.
 
 Combined task: The human created one task for menu anchoring and download actions, which share the menu item states.
+The human asked for the screen action bar in this task, since `downloadAction` descriptors would otherwise render as visible buttons.
 
 ### Tests
 - Unit: `anchorPanel` places below, flips above, scrolls on the roomier side, and clamps at 320 px.
 - Unit: `data-menu-align` and the option pick the edge; `attachMenus` and `attachMenu` own a trigger once in either order.
 - Unit: disabled items take focus, are described by their hint, and never select.
 - Unit: `downloadAction` saves strings, Blobs, JSON, and async sources, names files at run time, and reports failures.
+- Unit: the bar puts actions in the menu, shows only reasoned `visible` actions as buttons, and keeps today's bar without a menu.
 - Integration: a Playwright test measures each menu next to its button at 1280, 390 and 320 px, top and bottom of the page.
 - Integration: the same test asserts the first animation frame already shows the settled position.
+- Integration: the shell portal shows routed view actions in its Actions menu and its footer in the bar.
 
 Completion check: `python scripts/devops.py check`

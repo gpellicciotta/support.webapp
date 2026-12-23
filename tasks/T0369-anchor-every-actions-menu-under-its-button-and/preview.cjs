@@ -61,7 +61,7 @@ async function closeMenu(page, id) {
     try {
         for (const width of [1280, 390, 320]) {
             for (const theme of ['light', 'dark']) {
-                const page = await browser.newPage({ viewport: { width, height: 720 }, acceptDownloads: true });
+                const page = await browser.newPage({ viewport: { width, height: 720 }, acceptDownloads: true, timezoneId: 'Europe/Brussels' });
                 const errors = [];
                 page.on('pageerror', e => errors.push(e.message));
                 page.on('requestfailed', r => errors.push('failed ' + r.url()));
@@ -90,20 +90,44 @@ async function closeMenu(page, id) {
                 assertPlaced(m, { align: 'end' }, 'account');
                 await closeMenu(page, m.id);
 
-                // Sessions: the Actions menu holds the sort order, as a radio group, at every width.
+                // Sessions: the screen has no actions of its own, so its menu shows one disabled entry with the reason.
                 m = await openMenu(page, actions);
                 assertPlaced(m, { align: 'end' }, 'sessions actions');
                 results.push({ width, theme, where: 'sessions actions', ...m });
+                const none = screen.getByRole('menuitem', { name: 'No actions in this view' });
+                assert.equal(await none.getAttribute('aria-disabled'), 'true');
                 await shot('sessions');
-                assert.deepEqual(await screen.getByRole('menuitemradio').allInnerTexts(), ['Newest first', 'Oldest first', 'By task']);
-                await screen.getByRole('menuitemradio', { name: 'Oldest first' }).click();
-                assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Actions');
-                const firstId = width > 640
-                    ? await screen.locator('.wf-actions-menu-rows tr:first-child td:nth-child(2)').innerText()
-                    : (await screen.locator('.wf-actions-menu-card').first().innerText()).split(' ')[0];
-                assert.equal(firstId, 's-0031');
-                assert.equal(await screen.locator('.wf-actions-menu-table').isVisible(), width > 640);
-                assert.equal(await screen.locator('.wf-actions-menu-cards').isVisible(), width <= 640);
+                await closeMenu(page, m.id);
+
+                // Sorting stays visible: header buttons at 1280, a Sort by select on cards below 48rem; newest first by default.
+                const wide = width > 768;
+                assert.equal(await screen.locator('.wf-actions-menu-table').isVisible(), wide);
+                assert.equal(await screen.locator('.wf-actions-menu-cards').isVisible(), !wide);
+                assert.equal(await screen.getByLabel('Sort by').isVisible(), !wide);
+                const firstId = () => wide
+                    ? screen.locator('.wf-actions-menu-rows tr:first-child td:nth-child(2)').innerText()
+                    : screen.locator('.wf-actions-menu-card').first().innerText().then(text => text.split(' ')[0]);
+                assert.equal(await firstId(), 's-0042');
+                if (wide) {
+                    await screen.getByRole('button', { name: 'Started', exact: true }).click();
+                    assert.equal(await screen.locator('th[data-key="started"]').getAttribute('aria-sort'), 'ascending');
+                }
+                else {
+                    await screen.getByLabel('Sort by').selectOption({ label: 'Started, oldest first' });
+                }
+                assert.equal(await firstId(), 's-0031');
+                assert.equal(await screen.locator('.wf-actions-menu-sort-status').innerText(), 'Sorted by Started, oldest first.');
+                await shot('sorted');
+
+                // Times are local (Brussels, UTC+1) with the UTC instant in a tooltip on focus; Escape closes it.
+                const time = screen.locator('time[datetime="2026-12-22T10:30:00.000Z"]').locator('visible=true').first();
+                assert.equal(await time.innerText(), '2026-12-22 11:30');
+                await time.focus();
+                const tipId = await time.getAttribute('aria-describedby');
+                await page.waitForFunction(id => document.getElementById(id).matches(':popover-open'), tipId);
+                assert.equal(await page.evaluate(id => document.getElementById(id).textContent, tipId), '2026-12-22 10:30 UTC');
+                await page.keyboard.press('Escape');
+                await page.waitForFunction(id => !document.getElementById(id).matches(':popover-open'), tipId);
 
                 // The last session's row menu flips above its button when the row sits at the window bottom.
                 const lastButton = screen.getByRole('button', { name: 'Actions for session s-0042' }).locator('visible=true');
@@ -129,6 +153,7 @@ async function closeMenu(page, id) {
                     await page.keyboard.press('ArrowDown');
                 }
                 assert.deepEqual(order, ['Open log', 'Open task T0123', 'Download formatted', 'Download raw', 'Open log']);
+
                 await page.keyboard.press('End');
                 const blocked = await page.evaluate(() => {
                     const node = document.activeElement;
@@ -147,7 +172,39 @@ async function closeMenu(page, id) {
                 // Log page: the mode switch and Live stay visible; paging and downloads are in the Actions menu.
                 await radio('place', 'log').check();
                 await page.evaluate(() => document.querySelector('.wf-actions-menu-frame').scrollIntoView({ block: 'start' }));
+                // Readers reach Raw by keyboard and hear why it is unavailable; it never gets checked.
+                await radio('realm', 'reader').check();
+                await radio('mode', 'formatted').focus();
+                await page.keyboard.press('ArrowRight');
+                await page.keyboard.press('ArrowRight');
+                const raw = await page.evaluate(() => {
+                    const node = document.activeElement;
+                    const checked = document.querySelector('input[name="wf-actions-menu-mode"]:checked').value;
+                    return { value: node.value, disabled: node.getAttribute('aria-disabled'), checked, described: node.getAttribute('aria-describedby') };
+                });
+                assert.equal(raw.value, 'raw');
+                assert.equal(raw.disabled, 'true');
+                assert.notEqual(raw.checked, 'raw');
+                assert.ok(await page.evaluate(ids => ids.split(' ').some(id => document.getElementById(id).textContent === 'Raw: operators and humans only.'),
+                    raw.described + ' ' + await screen.locator('fieldset.segmented:has(input[name="wf-actions-menu-mode"])').getAttribute('aria-describedby')));
+                assert.equal(await screen.locator('.tooltip:popover-open').count(), 1, 'one tooltip at a time');
+                await shot('raw-reader');
+                await radio('realm', 'operator').check();
+                // Mode and Live explain themselves in design system tooltips on hover and focus.
+                await page.waitForFunction(() => !document.querySelector('.wf-actions-menu-toasts .toast'), null, { timeout: 15000 });
+                await screen.locator('label.switch').hover();
+                const liveTip = await screen.getByRole('switch', { name: 'Live' }).getAttribute('aria-describedby');
+                await page.waitForFunction(id => document.getElementById(id).matches(':popover-open'), liveTip);
+                assert.equal(await page.evaluate(id => document.getElementById(id).textContent, liveTip), 'Stream new lines and stay at the end');
+                const tipFit = await page.evaluate(id => {
+                    const node = document.getElementById(id);
+                    const box = node.getBoundingClientRect();
+                    return node.scrollWidth <= node.clientWidth && box.left >= 0 && box.right <= innerWidth;
+                }, liveTip);
+                assert.ok(tipFit, 'the Live tooltip shows its whole text inside the viewport');
+                await shot('tooltip');
                 await screen.getByRole('switch', { name: 'Live' }).check();
+                await page.evaluate(() => document.querySelector('.wf-actions-menu-frame').scrollIntoView({ block: 'start' }));
                 m = await openMenu(page, actions);
                 assertPlaced(m, { align: 'end' }, 'log actions');
                 results.push({ width, theme, where: 'log actions', ...m });
@@ -188,8 +245,19 @@ async function closeMenu(page, id) {
                 const failed = screen.locator('.toast', { hasText: 'Could not download session-s-0042-raw.log: the server stopped responding.' });
                 await failed.waitFor({ timeout: 15000 });
                 const retry = failed.getByRole('button', { name: 'Try again' });
-                const line = await retry.evaluate(node => ({ wrap: getComputedStyle(node).whiteSpace, lines: Math.round(node.getBoundingClientRect().height / parseFloat(getComputedStyle(node).lineHeight)) }));
-                assert.equal(line.wrap, 'nowrap');
+                const fit = await failed.evaluate(node => {
+                    const button = node.querySelector('button');
+                    const file = node.querySelector('.wf-actions-menu-file');
+                    const box = node.getBoundingClientRect();
+                    const buttonBox = button.getBoundingClientRect();
+                    return {
+                        buttonFits: button.scrollWidth <= button.clientWidth,
+                        toastFits: node.scrollWidth <= node.clientWidth,
+                        insideToast: buttonBox.right <= box.right && buttonBox.left >= box.left,
+                        fileLines: file.getClientRects().length
+                    };
+                });
+                assert.deepEqual(fit, { buttonFits: true, toastFits: true, insideToast: true, fileLines: 1 }, 'Try again and the file name fit');
                 await shot('failed');
                 await retry.focus();
                 await page.keyboard.press('Enter');
@@ -206,6 +274,24 @@ async function closeMenu(page, id) {
                 results.push({ width, theme, where: 'task actions', ...m });
                 assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="group"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))), ['Task', 'Execution log']);
                 await shot('task');
+                assert.match(await screen.locator('.wf-actions-menu-entries li').first().innerText(), /^11:32\s*Implement Anchored the Actions menu\.$/);
+                await closeMenu(page, m.id);
+                // Readers see task changes disabled with their reason, including the Add log form.
+                await radio('realm', 'reader').check();
+                await page.evaluate(() => document.querySelector('.wf-actions-menu-frame').scrollIntoView({ block: 'start' }));
+                m = await openMenu(page, actions);
+                for (const name of ['Add to queue', 'Delete task']) {
+                    const node = screen.getByRole('menuitem', { name, exact: true });
+                    assert.equal(await node.getAttribute('aria-disabled'), 'true', name);
+                    assert.match(await node.innerText(), /Read-only access/);
+                }
+                assert.ok(await screen.getByRole('button', { name: 'Add log' }).isDisabled());
+                assert.ok(await screen.getByText('Read-only access: you cannot add log entries.').isVisible());
+                await shot('task-reader');
+                await closeMenu(page, m.id);
+                await radio('realm', 'operator').check();
+                await page.evaluate(() => document.querySelector('.wf-actions-menu-frame').scrollIntoView({ block: 'start' }));
+                m = await openMenu(page, actions);
                 const taskFile = page.waitForEvent('download');
                 await screen.getByRole('menuitem', { name: 'Download formatted' }).click();
                 assert.equal((await taskFile).suggestedFilename(), 'task-T0123-execution-log.txt');
