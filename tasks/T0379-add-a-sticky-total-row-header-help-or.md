@@ -12,7 +12,7 @@ review: human
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 1821.4, input: 10, output: 2103, cache_read: 934465, cache_write: 9454}
+  worker: {turns: 3, duration_s: 1848.9, input: 24, output: 4281, cache_read: 2637122, cache_write: 16719}
 work_duration: 1835.1
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table

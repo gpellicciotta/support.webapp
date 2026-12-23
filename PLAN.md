@@ -7,7 +7,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0396 Put Load earlier and Load more below the list they page, out of the Actions menu, in the guide and wireframe.
 - [x] T0395 Limit the Actions menu rule to view-global actions, and show a row's single action as a button.
 - [x] T0393 Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js.
-- [~] T0379 [owner: @claude] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
+- [~] T0379 [process: pid=2103913, started=2026-12-23T23:24:42] [owner: @claude] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [x] T0367 Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [!] T0368 [reason: Human approves wireframe round 13 (AJ1 to AJ7) in review.html and answers AJ3 and AJ7] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [~] T0370 [owner: @gemini] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
