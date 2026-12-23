@@ -1,11 +1,11 @@
 ---
 id: T0396
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0396-put-load-earlier-and-load-more-below-the
+worktree: .plan/work/T0396-put-load-earlier-and-load-more-below-the
+status: active
+started_at: "2026-12-23T21:37:01Z"
 ended_at: —
 review: agent
 preview: none
