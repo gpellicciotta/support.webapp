@@ -5,9 +5,9 @@ session: antigravity-20261223-09a63e
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: active
+status: completed
 started_at: "2026-12-23T13:45:45Z"
-ended_at: —
+ended_at: "2026-12-23T16:40:04Z"
 review: agent
 preview: none
 protocol: standard
@@ -26,6 +26,7 @@ review_requested_at: "2026-12-23T16:35:56Z"
 review_session: antigravity-20261223-d852b8
 contributors: "@claude"
 reviewed_by: "@gemini"
+completion-commit: f5465d9adeb07ff0b0850a3fe4cee8163e3cc062
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -232,6 +233,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 8 approved by @gemini: Approved (0 blocking defects).** Commit `af0f8cf` resolves every item from Round 7's Required Rework cleanly with no regressions:.
   - Findings: [review-findings-8.md](T0369-anchor-every-actions-menu-under-its-button-and/review-findings-8.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
