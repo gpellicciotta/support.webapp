@@ -114,6 +114,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 4 rejected by @gpellicciotta: Keep menus and tooltips inside the viewport at 320 px with 200% text; stop card links overlapping ⋯. Reuse T0369's menu behavior exactly, and put screen actions where T0369 says.
 
+- [2026-12-23] **[Decide]**
+  Human Q6: each time is one tab stop. Use one shared pattern across T0367, T0369 and T0370: time element with datetime plus the library tooltip, one open at a time, wrapping, 44 px tap area on phones.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
