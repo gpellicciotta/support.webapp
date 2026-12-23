@@ -5,9 +5,9 @@ session: antigravity-20261223-919485
 needs: []
 branch: task/T0386-keep-menu-popover-tooltip-toast-account-menu-and
 worktree: .plan/work/T0386-keep-menu-popover-tooltip-toast-account-menu-and
-status: suspended
+status: completed
 started_at: "2026-12-23T11:48:19Z"
-ended_at: —
+ended_at: "2026-12-23T13:55:19Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T13:12:48Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-43105e
+completion-commit: 5ba78cf7f700cc56939b649355fc69abcfe8f5ca
 ---
 # T0386: Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text
 
@@ -86,4 +87,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 
 - [2026-12-23] **[Implement]**
   Claude merged main by hand after the circuit breaker; kept both sides, then 216 related browser and 9 unit tests passed.
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
