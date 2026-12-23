@@ -89,5 +89,20 @@ errors []
 ```
 
 ### Full check
-Command: `plan tasks supervise T0368 -- python scripts/devops.py check`.
-Started at the end of this turn; the work loop records its result.
+Command: `plan tasks supervise T0368 -- python scripts/devops.py check`, at `f17fa2a` on `cde3ce8`.
+Run `20261223T150258-3138669-5470b7`, PID 3138743, from 15:02:59 to 15:23:39 UTC.
+Exit code: 0.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+============================== 68 passed in 6.69s ==============================
+ Test Files  70 passed (70)
+      Tests  2845 passed (2845)
+[... Playwright run omitted ...]
+  62 skipped
+  1630 passed (19.3m)
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
