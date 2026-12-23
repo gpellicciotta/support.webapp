@@ -124,3 +124,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Main gained T0382's escape probes; this branch's screens must pass them after rebase, not be skipped, before review.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main 843fb01 and reworked the wireframe for round 5 findings V1 to V3 at 6faa4a2.
+  - fitColumnLabels stacks unfitted labels; editors follow form.css at 16em.
+  - Narrow list rows and cards keep words whole at 200% text.
+  - T0384 already queues the chip combo fix.
+
