@@ -47,3 +47,6 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - [2026-12-23] **[Decide]**
   [Decided] Borrow the first node_modules, this checkout then the main checkout, holding every generated-app devDependency. [Why] Worktrees resolve tools through the parent main checkout, but the generated app lives in tmp.
 
+- [2026-12-23] **[Implement]**
+  Added tests/integration/shared-tools.js, export_python in scripts/devops.py, and their unit tests; generate-app.test.js now borrows Python and node_modules explicitly.
+
