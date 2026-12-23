@@ -1,7 +1,7 @@
 ---
 id: T0367
 owner: "@gemini"
-session: antigravity-20261223-ab2e46
+session: antigravity-20261223-f9ccbe
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
