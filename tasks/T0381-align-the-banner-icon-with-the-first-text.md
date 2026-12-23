@@ -15,6 +15,9 @@ protocol: standard
 
 ## Goals
 Align the banner icon with the first text line instead of centering it beside multi-line text.
+`.banner` uses `align-items: center`, so at 320 px the alert icon sits beside a three-line text's second line.
+The layout rules forbid centering across multi-line text.
+Found as N12 in the T0370 round 2 wireframe review.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0381.
