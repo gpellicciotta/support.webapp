@@ -1,6 +1,6 @@
 ---
 id: T0368
-owner: "@claude"
+owner: "@gemini"
 session: claude-20261223-1c317c
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
@@ -17,6 +17,7 @@ review_status: rejected
 review_round: 5
 reviewed_by: "@gpellicciotta"
 work_duration: 8966.9
+contributors: "@claude"
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
