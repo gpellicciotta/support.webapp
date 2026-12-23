@@ -374,3 +374,9 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - [2026-12-23] **[Review]**
   Round 13 reviewed by @gpellicciotta: AJ1-AJ5 and AJ7 approved; AJ6 needs table help buttons at the Name column's end edge and form help under its label.
 
+- [2026-12-23] **[Implement]**
+  Applied the round 13 AJ6 changes to the wireframe at 3afd175 and 5331f01.
+  - Table help buttons end at the Name column's end edge.
+  - Form help opens under its label, inside the label column.
+  - Cards keep the help button right after the name.
+
