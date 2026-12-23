@@ -74,6 +74,7 @@
                     <li><a href="#segmented">Segmented control</a></li>
                     <li><a href="#field">Field</a></li>
                     <li><a href="#select">Select</a></li>
+                    <li><a href="#chip-combo">Chip combo box</a></li>
                     <li><a href="#checkbox">Checkbox</a></li>
                     <li><a href="#switch">Switch</a></li>
                     <li><a href="#radio">Radio</a></li>
@@ -754,6 +755,46 @@
                         <option selected>Every week</option>
                         <option>Every month</option>
                     </select>
+                </div>
+            </div>
+        </section>
+        <section id="chip-combo" class="gallery-section" aria-labelledby="chip-combo-title">
+            <h2 id="chip-combo-title">Chip combo box</h2>
+            <p>A field for several values from a known set: chosen values show as chips under the input, and typing narrows the candidates.
+                Down and Up move through the list, Enter or a click adds the active candidate, and Backspace in an empty input removes the last chip.</p>
+            <p>Agents reorders its chips with the move buttons or a mouse drag. Needs looks up example tasks after a short delay.
+                Agent models hides the other models of an agent that has one. Copybook libraries also adds typed folders.</p>
+            <div class="field-specimens">
+                <div data-gallery-chip-combo="agents"></div>
+                <div data-gallery-chip-combo="needs"></div>
+                <div data-gallery-chip-combo="models"></div>
+                <div data-gallery-chip-combo="folders"></div>
+                <div data-gallery-chip-combo="invalid"></div>
+                <div data-gallery-chip-combo="disabled"></div>
+                <div data-gallery-chip-combo="readonly"></div>
+                <div class="field chip-combo chip-combo-specimen">
+                    <label class="field__label" id="chip-combo-open-label" for="chip-combo-open">Open list</label>
+                    <input class="field__control chip-combo__input is-focus" id="chip-combo-open" value="co" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="chip-combo-open-listbox" aria-activedescendant="chip-combo-open-option-0" autocomplete="off" spellcheck="false">
+                    <div class="chip-combo__popup">
+                        <ul class="chip-combo__listbox" id="chip-combo-open-listbox" role="listbox" aria-labelledby="chip-combo-open-label">
+                            <li class="chip-combo__option" id="chip-combo-open-option-0" role="option" aria-selected="true"><span class="chip-combo__option-label">codex</span></li>
+                            <li class="chip-combo__option is-hover" id="chip-combo-open-option-1" role="option" aria-selected="false"><span class="chip-combo__option-label">Copilot agent</span><span class="chip-combo__option-value">copilot</span></li>
+                            <li class="chip-combo__option" id="chip-combo-open-option-2" role="option" aria-selected="false"><span class="chip-combo__option-label">Cobol helper</span><span class="chip-combo__option-value">cobol-helper</span></li>
+                        </ul>
+                        <p class="chip-combo__message">And 3 more. Type more to narrow the list.</p>
+                    </div>
+                </div>
+                <div class="field chip-combo chip-combo-specimen">
+                    <label class="field__label" id="chip-combo-loading-label" for="chip-combo-loading">Loading and empty lines</label>
+                    <input class="field__control chip-combo__input" id="chip-combo-loading" value="T9" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="chip-combo-loading-listbox" autocomplete="off" spellcheck="false">
+                    <div class="chip-combo__popup">
+                        <ul class="chip-combo__listbox" id="chip-combo-loading-listbox" role="listbox" aria-labelledby="chip-combo-loading-label" aria-busy="true"></ul>
+                        <p class="chip-combo__message">Loading…</p>
+                    </div>
+                    <div class="chip-combo__popup">
+                        <ul class="chip-combo__listbox" role="listbox" aria-label="Loading and empty lines, no matches"></ul>
+                        <p class="chip-combo__message">No matches.</p>
+                    </div>
                 </div>
             </div>
         </section>

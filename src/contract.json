@@ -975,6 +975,7 @@
     "radio",
     "switch",
     "chip",
+    "chip-combo",
     "segmented",
     "badge",
     "form",

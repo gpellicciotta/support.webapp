@@ -1,0 +1,172 @@
+/*
+ * Chip combo: a field whose combobox input adds values from a candidate list as removable chips under the input.
+ * Parts: `__input` (a `.field__control` with role="combobox"), `__popup` (a manual popover holding the listbox and a
+ * message line), `__listbox`, `__option` with `__option-label` and `__option-value`, `__message`, `__chips`, `__chip`
+ * (a `.chip.chip--removable`) with `__chip-label` and `__move` buttons, and `__none` for an empty read-only field.
+ * The active option sets aria-selected="true"; focus stays in the input, so the option shows the focus glow itself.
+ * Reorderable chips carry two `__move` buttons, 44 px targets like the remove button, and drag with a mouse.
+ * The script places the popup with fixed positioning under the input and matches the input's width.
+ * Disabled: the input and chip buttons dim; chip labels keep their color, since they are values, not controls.
+ */
+.chip-combo {
+  /* The list shows about six options before it scrolls. */
+  --_chip-combo-list-max: 20rem;
+}
+
+.chip-combo__popup {
+  z-index: var(--layer-popover);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--elevation-1);
+  overflow: visible;
+}
+
+.chip-combo__popup:is([hidden], [popover]:not(:popover-open)) {
+  display: none;
+}
+
+.chip-combo__listbox {
+  max-block-size: var(--_chip-combo-list-max);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.chip-combo__listbox:empty {
+  display: none;
+}
+
+.chip-combo__option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: var(--target-min);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.chip-combo__option:is(:hover, .is-hover) {
+  background-color: var(--color-surface-hover);
+}
+
+/* The active option is the input's aria-activedescendant, so it carries the focus glow while focus stays in the input. */
+.chip-combo__option[aria-selected='true'] {
+  outline: var(--focus-ring-width) solid transparent;
+  outline-offset: calc(-1 * var(--focus-ring-width));
+  background-color: var(--color-surface-selected);
+  box-shadow: var(--focus-glow-inset);
+}
+
+.chip-combo__option-value {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.chip-combo__message {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.chip-combo__message:empty {
+  display: none;
+}
+
+.chip-combo__listbox:not(:empty) + .chip-combo__message {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.chip-combo__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-combo__chips:empty {
+  display: none;
+}
+
+/* Long values, such as folder paths, wrap inside the chip instead of widening the field. */
+.chip-combo__chip {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  white-space: normal;
+}
+
+.chip-combo__chip-label {
+  min-inline-size: 0;
+  padding-block: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.chip-combo__chip[draggable='true'] {
+  cursor: grab;
+}
+
+.chip-combo__move {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+/* The chevron glyph points down, so a quarter turn points it back or forward along the text direction. */
+.chip-combo__move[data-chip-combo-move='earlier'] > .icon {
+  rotate: 90deg;
+}
+
+.chip-combo__move[data-chip-combo-move='later'] > .icon {
+  rotate: -90deg;
+}
+
+.chip-combo__move:dir(rtl) > .icon {
+  scale: -1 1;
+}
+
+.chip-combo__move:is(:hover, .is-hover) {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.chip-combo__move:is(:active, .is-active) {
+  background-color: var(--color-surface-active);
+  color: var(--color-text);
+}
+
+.chip-combo__chip :is(.chip-combo__move, button):disabled {
+  background-color: transparent;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.chip-combo__none {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Forced colors drop the glow, so the active option shows a solid outline instead. */
+@media (forced-colors: active) {
+  .chip-combo__option[aria-selected='true'] {
+    outline-color: Highlight;
+  }
+}

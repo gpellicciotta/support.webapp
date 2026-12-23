@@ -6,6 +6,12 @@
   gap: var(--space-4);
 }
 
+/* Static chip combo lists stay in the flow under their input, so the gallery shows them without opening one. */
+.chip-combo-specimen > .chip-combo__popup {
+  position: static;
+  z-index: auto;
+}
+
 /* Static menus and popovers stay in the flow at their natural height, below open anchored panels. */
 .overlay-specimens {
   align-items: start;

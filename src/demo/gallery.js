@@ -1,6 +1,7 @@
 /* Look and theme switchers, live token values, and live field and form specimens of the visual style gallery. */
 
 import { attachField } from '../js/field.js';
+import { createChipCombo } from '../js/chip-combo.js';
 import { attachForm, fitColumnLabels } from '../js/form.js';
 import { setSpriteUrl } from '../js/icon.js';
 import { attachAccountMenu } from '../js/account-menu.js';
@@ -92,6 +93,73 @@ export function showTokenValues(doc, view) {
     }
 }
 
+// Example data only: invented agents, tasks, and folders for the chip combo specimens.
+const GALLERY_AGENTS = ['claude', 'codex', 'gemini', 'copilot'];
+const GALLERY_MODELS = ['claude=opus', 'claude=sonnet', 'codex=gpt-5', 'codex=gpt-5-mini', 'gemini=pro'];
+const GALLERY_TASKS = [
+    ['support.webapp#T0367', 'T0367 Add a sortable and filterable table'],
+    ['support.webapp#T0368', 'T0368 Add list and map editor fields'],
+    ['support.webapp#T0369', 'T0369 Anchor every Actions menu under its button'],
+    ['support.webapp#T0370', 'T0370 Keep content in place while a view refreshes'],
+    ['plan#T0312', 'T0312 Show the review queue'],
+    ['plan#T0926', 'T0926 Pick needs, agents, and models on the task pages'],
+    ['modernize.server#T0201', 'T0201 Promote the profile view pickers']
+].map(([value, label]) => ({ value, label }));
+
+/**
+ * Build the live chip combo specimens: reorderable agents, async tasks, agent models, typed folders, and the invalid,
+ * disabled, and read-only states.
+ * @param {Document} doc gallery document
+ * @param {Window} view window whose timers the fake lookup uses
+ */
+export function initChipCombos(doc, view) {
+    const slot = (name) => doc.querySelector(`#chip-combo [data-gallery-chip-combo="${name}"]`);
+    let models = null;
+    const chosenModels = () => models?.get().value ?? ['claude=opus'];
+    const specimens = {
+        agents: { label: 'Agents', name: 'agents', choices: GALLERY_AGENTS, value: ['claude', 'codex'], reorderable: true,
+            placeholder: 'Add an agent…', hint: 'In order of preference.' },
+        needs: {
+            label: 'Needs', name: 'needs', placeholder: 'Add a task by ID or title…', value: ['support.webapp#T0367'],
+            labelOf: (value) => GALLERY_TASKS.find((task) => task.value === value)?.label,
+            // A fake lookup that answers after 400 ms, so the loading line shows.
+            choices: (query, { signal }) => new Promise((resolve, reject) => {
+                const timer = view.setTimeout(() => resolve(GALLERY_TASKS.filter((task) =>
+                    `${task.value} ${task.label}`.toLowerCase().includes(query.trim().toLowerCase()))), 400);
+                signal.addEventListener('abort', () => {
+                    view.clearTimeout(timer);
+                    reject(signal.reason);
+                });
+            })
+        },
+        folders: { label: 'Copybook libraries', name: 'folders', allowNew: true, placeholder: 'Add a folder…',
+            choices: ['copylib', 'src/copy', 'shared/copybooks'], value: ['copylib', 'src/main/cobol/copy-books-from-the-old-mainframe'] },
+        models: {
+            label: 'Agent models', name: 'models', placeholder: 'Add an agent and model…', value: ['claude=opus'],
+            choices: GALLERY_MODELS.map((value) => ({ value, label: value.replace('=', ' · ') })),
+            // An agent with a model leaves the list, so each agent gets at most one model.
+            exclude: (value) => chosenModels().some((chosen) => chosen.split('=')[0] === value.split('=')[0])
+        },
+        invalid: { label: 'Reviewers', choices: GALLERY_AGENTS, required: true, placeholder: 'Add a reviewer…' },
+        disabled: { label: 'Disabled', choices: GALLERY_AGENTS, value: ['claude', 'codex'], reorderable: true, disabled: true },
+        readonly: { label: 'Read-only', choices: GALLERY_AGENTS, value: ['claude', 'gemini'], readOnly: true }
+    };
+    for (const [name, options] of Object.entries(specimens)) {
+        const target = slot(name);
+        if (!target) {
+            continue;
+        }
+        const combo = createChipCombo(doc, { ...options, id: `chip-combo-${name}` });
+        target.append(combo.element);
+        if (name === 'models') {
+            models = combo;
+        }
+        if (name === 'invalid') {
+            combo.validate();
+        }
+    }
+}
+
 /**
  * Attach the live field, form, and column form field specimens, and set the states that markup cannot express.
  * The form fakes a unique-name check and a slow save, so its pending and busy states stay visible.
@@ -102,6 +170,7 @@ export function initSpecimens(doc, view) {
     for (const input of doc.querySelectorAll('[data-gallery-indeterminate]')) {
         input.indeterminate = true;
     }
+    initChipCombos(doc, view);
     for (const element of doc.querySelectorAll('#field [data-field]')) {
         attachField(element, { document: doc, messages: { valueMissing: 'Enter a name.' } });
     }

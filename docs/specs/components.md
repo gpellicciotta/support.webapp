@@ -41,14 +41,15 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | `badge`       | Badge                          | none                                     | neutral, count, success, warning, danger                                          | text, never color alone                                   |
 
 ### Forms and Selection
-| Key             | Component                      | Module and functions                             | Variants and states                                             | Accessibility minimum                                                            |
-| :-------------- | :----------------------------- | :----------------------------------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| `form`          | Form                           | `form.js`: `attachForm`, using `field.js`        | idle, busy, failed submit; actions row                          | native form; Enter submits; busy state announced                                 |
-| `field`         | Field help toggle              | `field.js`: `attachField`                        | collapsed, expanded                                             | button with `aria-expanded` and `aria-controls`; help text in `aria-describedby` |
-| `field`         | Validation states              | `field.js`: `setError`, `setValid`, `setPending` | valid, invalid, pending; icon and text, never color alone       | `aria-invalid`; `aria-busy` while pending; message in the live region            |
-| `error-summary` | Error summary                  | filled by `attachForm`                           | hidden; shown after a failed submit, one link per invalid field | focus moves to it; links jump to the fields                                      |
-| `field-group`   | Field group                    | none                                             | checkbox group, radio group, related fields                     | native fieldset and legend                                                       |
-| `selection`     | Multi-select with bulk actions | `selection.js`: `attachSelection`                | list or `--table`; none, some, or all selected; bulk bar        | native checkboxes; Shift selects a range; count announced                        |
+| Key             | Component                      | Module and functions                             | Variants and states                                                                      | Accessibility minimum                                                                      |
+| :-------------- | :----------------------------- | :----------------------------------------------- | :--------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| `form`          | Form                           | `form.js`: `attachForm`, using `field.js`        | idle, busy, failed submit; actions row                                                   | native form; Enter submits; busy state announced                                           |
+| `field`         | Field help toggle              | `field.js`: `attachField`                        | collapsed, expanded                                                                      | button with `aria-expanded` and `aria-controls`; help text in `aria-describedby`           |
+| `field`         | Validation states              | `field.js`: `setError`, `setValid`, `setPending` | valid, invalid, pending; icon and text, never color alone                                | `aria-invalid`; `aria-busy` while pending; message in the live region                      |
+| `error-summary` | Error summary                  | filled by `attachForm`                           | hidden; shown after a failed submit, one link per invalid field                          | focus moves to it; links jump to the fields                                                |
+| `field-group`   | Field group                    | none                                             | checkbox group, radio group, related fields                                              | native fieldset and legend                                                                 |
+| `chip-combo`    | Chip combo box                 | `chip-combo.js`: `createChipCombo`               | array or async choices; reorderable; loading, empty, error; invalid, disabled, read-only | combobox with listbox and `aria-activedescendant`; labeled chip buttons; changes announced |
+| `selection`     | Multi-select with bulk actions | `selection.js`: `attachSelection`                | list or `--table`; none, some, or all selected; bulk bar                                 | native checkboxes; Shift selects a range; count announced                                  |
 
 ### Containers
 | Key             | Component     | Module and functions                                                                              | Variants and states                                               | Accessibility minimum                                       |
@@ -241,6 +242,54 @@ Status chips pair a distinct icon shape with a word; warning and danger color th
 <button class="chip chip--filter" type="button" aria-pressed="true">Today</button>
 <span class="chip chip--removable">Home<button class="chip__remove" type="button" aria-label="Remove Home">
   <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-close"/></svg></button></span>
+```
+
+### chip-combo
+Chip combo box: a field for several values from a known set, promoted from modernize.server's profile view picker.
+`createChipCombo(doc, options)` builds it on `attachField`, so the help toggle and validation states match other fields.
+The input is a WAI-ARIA combobox; focus stays in it while `aria-activedescendant` names the active option.
+The list opens in the top layer as a manual popover, under the input and as wide as it.
+
+- Typing narrows the candidates by label and value; chosen and `exclude`d candidates never show.
+- Down and Up move the active option, Enter or a click adds it, and Escape closes the list or clears the text.
+- Backspace in an empty input removes the last chip; each chip's remove button names its label.
+- `choices` is an array of `{value, label}` or strings, or `async (query, {signal}) => candidates`.
+  Lookups wait `delay` ms for typing to pause, and a newer query aborts the older one.
+- `labelOf(value)` labels stored values without a candidate; a removed stored value is offered again.
+- `allowNew` lets Enter add typed text; without it, only candidates can be added.
+- `reorderable` adds "Move earlier" and "Move later" buttons and mouse dragging; moves are announced.
+- `get()` returns `{value}`, or `{value, error}` while text is left unadded, a `required` field is empty, or `validate` fails.
+- Each chosen value submits as a hidden input named `name`, in chip order.
+
+```html
+<div class="field chip-combo" data-chip-combo>
+  <label class="field__label" id="agents-label" for="agents">Agents</label>
+  <input class="field__control chip-combo__input" id="agents" type="text" role="combobox" aria-autocomplete="list"
+    aria-expanded="true" aria-controls="agents-listbox" aria-activedescendant="agents-option-0" autocomplete="off">
+  <div class="chip-combo__popup" id="agents-popup" popover="manual">
+    <ul class="chip-combo__listbox" id="agents-listbox" role="listbox" aria-labelledby="agents-label">
+      <li class="chip-combo__option" id="agents-option-0" role="option" aria-selected="true">
+        <span class="chip-combo__option-label">Gemini agent</span><span class="chip-combo__option-value">gemini</span>
+      </li>
+    </ul>
+    <p class="chip-combo__message">And 3 more. Type more to narrow the list.</p>
+  </div>
+  <ul class="chip-combo__chips" aria-label="Agents chosen">
+    <li class="chip chip--removable chip-combo__chip" data-value="claude" draggable="true">
+      <span class="chip-combo__chip-label">claude</span>
+      <button class="chip-combo__move" type="button" data-chip-combo-move="earlier" aria-label="Move claude earlier" disabled>
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
+      <button class="chip-combo__move" type="button" data-chip-combo-move="later" aria-label="Move claude later">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
+      <button class="chip__remove" type="button" data-chip-combo-remove aria-label="Remove claude">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-close"/></svg></button>
+    </li>
+  </ul>
+  <p class="chip-combo__none" hidden>None</p>
+  <p class="field__status" hidden></p>
+  <p class="field__error" hidden></p>
+  <input type="hidden" name="agents" value="claude">
+</div>
 ```
 
 ### segmented

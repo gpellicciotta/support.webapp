@@ -7,7 +7,7 @@ import { contentType, resolveRequest } from '../../scripts/serve.mjs';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const pagePath = fileURLToPath(new URL('../../docs/design/ui-wireframes.html', import.meta.url));
-const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh'];
+const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh', 'wf-chip-combo'];
 
 // Serves the whole repository, as a static host of the docs would, so the page's ../../src links resolve.
 let server;

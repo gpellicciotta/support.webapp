@@ -5,7 +5,7 @@ import { Linter } from 'eslint';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const pageUrl = new URL('../../docs/design/ui-wireframes.html', import.meta.url);
-const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh'];
+const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh', 'wf-chip-combo'];
 
 let document;
 

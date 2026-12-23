@@ -329,6 +329,7 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 | `checkbox`      | An independent yes or no choice, alone or in a group.             | Settings that apply at once, which are switches.  | [Checkbox](../../src/demo/visual-style-gallery.html#checkbox)           |
 | `radio`         | One choice among options that need a full label each.             | Two to five short options, which are segmented.   | [Radio](../../src/demo/visual-style-gallery.html#radio)                 |
 | `field-group`   | Checkbox groups, radio groups, and related fields under a legend. | A single control, which needs no fieldset.        | [Field group](../../src/demo/visual-style-gallery.html#field-group)     |
+| `chip-combo`    | Several values from a known set, added by type-ahead as chips.    | One value, which is a select; free text lists.    | [Chip combo box](../../src/demo/visual-style-gallery.html#chip-combo)   |
 | `form`          | Data the user submits, validated on blur and on submit.           | Filters that apply at once, which need no submit. | [Form](../../src/demo/visual-style-gallery.html#form)                   |
 | `error-summary` | The list of invalid fields after a failed submit.                 | A single field error, which stays on the field.   | [Error summary](../../src/demo/visual-style-gallery.html#error-summary) |
 
@@ -387,6 +388,15 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 
 **[Decided]** [field.css](../../src/css/components/field.css) owns control message alignment for buttons, checkboxes, radios, switches, and fields.
 - Per-component message classes: rejected, to avoid duplicating hint, status, and error styles across controls.
+
+- `createChipCombo(doc, options)` shows chosen values as removable chips under a combobox input, as wide as the field.
+- Its list opens in the top layer under the input, so dialogs and scrolling panels never clip it.
+- The active option carries the focus glow, since focus stays in the input during type-ahead.
+- Chips wrap long values, such as folder paths, instead of widening the field.
+- Use `reorderable` only when order carries meaning, such as agent preference; its move buttons keep 44 px targets.
+
+**[Decided]** Chip combo move buttons turn the sprite's chevron instead of adding arrow icons.
+**[Why]** Every look sprite already draws the chevron, so no look needs a new icon.
 
 **[Decided]** The valid state needs no attribute: a visible status line on a field without `aria-busy` styles it.
 - A `data-field-state` attribute: rejected, because ADR-0003 keeps state in native and ARIA attributes.

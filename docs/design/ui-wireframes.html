@@ -114,6 +114,26 @@
     <style data-screen="wf-steady-refresh">
         /* Screen styles of #wf-steady-refresh. */
     </style>
+
+    <style data-screen="wf-chip-combo">
+        /* Screen styles of #wf-chip-combo: the four example uses side by side, and a drawn popup in the flow. */
+        #wf-chip-combo .wf-chip-combo-uses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+            gap: var(--space-6);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-chip-combo .wf-chip-combo-use > h3 { margin-block: 0 var(--space-1); }
+        #wf-chip-combo .wf-chip-combo-use > p {
+            margin-block: 0 var(--space-3);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        /* The drawing keeps the open popup in the flow under its input; the component opens it in the top layer. */
+        #wf-chip-combo .chip-combo__popup { position: static; }
+    </style>
 </head>
 <body>
     <header class="wireframe-header">
@@ -141,6 +161,7 @@
             <li><a href="#wf-list-map">List and map editor fields</a></li>
             <li><a href="#wf-actions-menu">Anchored Actions menu</a></li>
             <li><a href="#wf-steady-refresh">View that refreshes in place</a></li>
+            <li><a href="#wf-chip-combo">Chip combo box</a></li>
         </ol>
     </nav>
 
@@ -273,6 +294,144 @@
                 // Screen script of #wf-steady-refresh, in its own scope.
                 (() => {
                     wireframe.screen('wf-steady-refresh');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-chip-combo" class="wireframe-screen" aria-labelledby="wf-chip-combo-title">
+            <h2 id="wf-chip-combo-title">Chip combo box</h2>
+            <p>
+                Chosen values show as chips under the input; typing narrows the candidates, and Enter or a click adds one.
+                Down and Up move through the list, Escape closes it, and Backspace in an empty input removes the last chip.
+            </p>
+            <!-- Inline copies of the neutral sprite's glyphs, so the page also works when opened as a file. -->
+            <svg hidden>
+                <symbol id="wf-chip-combo-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+                <symbol id="wf-chip-combo-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            </svg>
+            <ol class="wf-chip-combo-uses"></ol>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-chip-combo, in its own scope: draws each use in the page's start state.
+                (() => {
+                    const screen = wireframe.screen('wf-chip-combo');
+                    const el = wireframe.element;
+                    const start = wireframe.start;
+                    const readOnly = start === 'readonly';
+                    const glyph = (name) => {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'icon');
+                        svg.setAttribute('aria-hidden', 'true');
+                        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                        use.setAttribute('href', '#wf-chip-combo-icon-' + name);
+                        svg.append(use);
+                        return svg;
+                    };
+
+                    // Example data only: invented tasks, agents, models, and folders.
+                    const uses = [
+                        {
+                            id: 'needs', title: 'Needs', source: 'plan New Task and Edit Task',
+                            note: 'Async candidates from every project; the label adds the task title to the project#Txxxx value.',
+                            placeholder: 'Add a task by ID or title…', query: 'T03', popup: true,
+                            chips: [['support.webapp#T0367', 'support.webapp#T0367 Sortable table']],
+                            options: [
+                                ['support.webapp#T0368', 'T0368 Add list and map editor fields'],
+                                ['support.webapp#T0369', 'T0369 Anchor every Actions menu'],
+                                ['plan#T0312', 'T0312 Show the review queue']
+                            ],
+                            more: 'And 9 more. Type more to narrow the list.'
+                        },
+                        {
+                            id: 'agents', title: 'Agents', source: 'plan New Task and Edit Task', reorderable: true,
+                            note: 'Order is preference, so chips move with the back and forward buttons or a mouse drag.',
+                            placeholder: 'Add an agent…',
+                            chips: [['claude', 'claude'], ['codex', 'codex'], ['gemini', 'gemini']]
+                        },
+                        {
+                            id: 'models', title: 'Agent models', source: 'plan New Task and Edit Task',
+                            note: 'Each value pairs an agent with a model; an agent with a model leaves the list through exclude.',
+                            placeholder: 'Add an agent and model…',
+                            chips: [['claude=opus', 'claude · opus'], ['codex=gpt-5', 'codex · gpt-5']]
+                        },
+                        {
+                            id: 'folders', title: 'Copybook libraries', source: 'modernize.server profile view',
+                            note: 'Suggested folders, plus allowNew for any typed folder.',
+                            placeholder: 'Add a folder…',
+                            chips: [['copylib', 'copylib'], ['src/main/cobol/copy-books-from-the-old-mainframe', 'src/main/cobol/copy-books-from-the-old-mainframe']]
+                        }
+                    ];
+
+                    function chip(use, [value, label], index, count) {
+                        const parts = [el('span', { className: 'chip-combo__chip-label' }, label)];
+                        if (!readOnly && use.reorderable) {
+                            parts.push(
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === 0,
+                                    attributes: { 'aria-label': 'Move ' + label + ' earlier', 'data-chip-combo-move': 'earlier' } }, glyph('chevron-down')),
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === count - 1,
+                                    attributes: { 'aria-label': 'Move ' + label + ' later', 'data-chip-combo-move': 'later' } }, glyph('chevron-down')));
+                        }
+                        if (!readOnly) {
+                            parts.push(el('button', { className: 'chip__remove', type: 'button', attributes: { 'aria-label': 'Remove ' + label } }, glyph('close')));
+                        }
+                        return el('li', { className: readOnly ? 'chip chip-combo__chip' : 'chip chip--removable chip-combo__chip', dataset: { value } }, ...parts);
+                    }
+
+                    function popup(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const listbox = el('ul', { className: 'chip-combo__listbox', id: id + '-listbox', attributes: { role: 'listbox', 'aria-labelledby': id + '-label' } });
+                        const message = el('p', { className: 'chip-combo__message' });
+                        if (start === 'loading') {
+                            message.textContent = 'Loading tasks…';
+                        }
+                        else if (start === 'error') {
+                            message.textContent = 'Could not load tasks. Type again to retry.';
+                        }
+                        else if (start === 'empty') {
+                            message.textContent = 'No matching tasks.';
+                        }
+                        else {
+                            listbox.append(...use.options.map(([value, label], index) => el('li', {
+                                className: 'chip-combo__option', id: id + '-option-' + index,
+                                attributes: { role: 'option', 'aria-selected': String(index === 0) }
+                            }, el('span', { className: 'chip-combo__option-label' }, label), el('span', { className: 'chip-combo__option-value' }, value))));
+                            message.textContent = use.more;
+                        }
+                        return el('div', { className: 'chip-combo__popup', id: id + '-popup' }, listbox, message);
+                    }
+
+                    function field(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const chips = start === 'empty' ? [] : use.chips;
+                        const open = use.popup && !readOnly;
+                        const input = el('input', {
+                            className: 'field__control chip-combo__input', id, placeholder: use.placeholder, autocomplete: 'off', spellcheck: false,
+                            value: open && start !== 'empty' ? use.query : open ? 'T9' : '',
+                            attributes: { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': String(open), 'aria-controls': id + '-listbox' }
+                        });
+                        if (open && !['loading', 'error', 'empty'].includes(start)) {
+                            input.setAttribute('aria-activedescendant', id + '-option-0');
+                        }
+                        const list = el('ul', { className: 'chip-combo__chips', attributes: { 'aria-label': 'Chosen ' + use.title.toLowerCase() } },
+                            ...chips.map((pair, index) => chip(use, pair, index, chips.length)));
+                        return el('div', { className: 'field chip-combo', dataset: { chipCombo: '' } },
+                            el('label', { className: 'field__label', id: id + '-label', htmlFor: id }, use.title),
+                            ...(readOnly ? [] : [input]),
+                            ...(open ? [popup(use)] : []),
+                            ...(chips.length ? [list] : []),
+                            ...(readOnly && !chips.length ? [el('p', { className: 'chip-combo__none' }, 'None')] : []));
+                    }
+
+                    screen.$('.wf-chip-combo-uses').append(...uses.map(use => el('li', { className: 'wf-chip-combo-use' },
+                        el('h3', {}, use.source), el('p', {}, use.note), field(use))));
+
+                    // Buttons only report what the component does, so the drawing stays static.
+                    screen.root.addEventListener('click', event => {
+                        const button = event.target.closest('button');
+                        if (button) {
+                            screen.say(button.getAttribute('aria-label') + ': the component updates the chips and announces the change.');
+                        }
+                    });
                 })();
             </script>
         </section>
