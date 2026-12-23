@@ -290,3 +290,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   New AH1, AH3, AH5 tests failed first (10/10), then passed (12/12 with role=list); wireframe spec 332/332, preview.cjs 12/12, fast suite 2896/2896.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 12 awaits human approval in review.html, entries AI1 to AI5, beside round 11's wireframe-r11.html.
+
