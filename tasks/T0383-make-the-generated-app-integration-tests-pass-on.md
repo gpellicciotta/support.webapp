@@ -50,3 +50,6 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - [2026-12-23] **[Implement]**
   Added tests/integration/shared-tools.js, export_python in scripts/devops.py, and their unit tests; generate-app.test.js now borrows Python and node_modules explicitly.
 
+- [2026-12-23] **[Verify]**
+  devops check exited 0 in the worktree; generate-app passed 3 of 3 without worktree node_modules and without any .venv. See validation-proof.md.
+
