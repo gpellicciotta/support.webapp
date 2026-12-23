@@ -172,3 +172,83 @@ $ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.
 exit 0
 418 passed (1.9m)
 ```
+
+### Round 4: agent review findings F16 and F17
+
+New assertions, run before the fixes (desktop-light):
+
+```text
+$ npx playwright test tests/e2e/chip-combo.spec.js -g "44 px targets|stays in the viewport, keeping" --project desktop-light
+exit 1
+1) [desktop-light] › tests/e2e/chip-combo.spec.js:233:9 › at 390 px › chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below 
+Error: neutral read-only label offset
+Expected: <= 1
+Received:    2.25
+2) [desktop-light] › tests/e2e/chip-combo.spec.js:233:9 › at 1280 px › chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below 
+Error: neutral read-only label offset
+Expected: <= 1
+Received:    2.25
+3) [desktop-light] › tests/e2e/chip-combo.spec.js:233:9 › at 320 px › chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below 
+Error: neutral read-only label offset
+Expected: <= 1
+Received:    2.25
+4) [desktop-light] › tests/e2e/chip-combo.spec.js:373:5 › at 1280 by 256 px with 200% text, the open list stays in the viewport, keeping its message inside and an option in view 
+Error: Needs refusal
+-   "inViewport": true,
++   "inViewport": false,
+5) [desktop-light] › tests/e2e/chip-combo.spec.js:373:5 › at 320 by 256 px with 200% text, the open list stays in the viewport, keeping its message inside and an option in view 
+Error: Needs refusal
+-   "inViewport": true,
++   "inViewport": false,
+6) [desktop-light] › tests/e2e/chip-combo.spec.js:373:5 › at 1280 by 220 px with 200% text, the open list stays in the viewport, keeping its message inside and an option in view 
+Error: Needs refusal
+-   "inViewport": true,
++   "inViewport": false,
+[desktop-light] › tests/e2e/chip-combo.spec.js:373:5 › at 1280 by 220 px with 200% text, the open list stays in the viewport, keeping its message inside and an option in view 
+4 passed (7.5s)
+```
+
+After the fixes:
+
+```text
+$ npx vitest run tests/unit
+exit 0
+Tests  2856 passed (2856)
+$ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/word-wrap.spec.js
+exit 0
+382 passed (1.9m)
+```
+
+F18, nested scrolling in viewports shorter than the list, stays as a Low finding: each scroller still reaches every option.
+
+Round 4 full check, under load from the work loop and a main merge:
+
+```text
+$ python scripts/devops.py check
+exit 1
+All 29 markdown files passed linting.
+Tests  2856 passed (2856)
+1) [mobile-dark] › tests/e2e/verify-ui.spec.js:390:9 › gallery passes every verifier check in the bright look blue › light theme at 390 px 
+Test timeout of 120000ms exceeded.
+Error: page.waitForLoadState: Test timeout of 120000ms exceeded.
+1 failed
+```
+
+The failing case timed out waiting for network idle; on a quiet machine it passes on the branch and on main:
+
+```text
+$ npx playwright test tests/e2e/verify-ui.spec.js -g "bright look blue"
+exit 0
+22 passed (46.2s)
+```
+
+After rebasing onto main with origin's v0.6.0 and v0.6.1 releases:
+
+```text
+$ npx vitest run tests/unit
+exit 0
+Tests  2864 passed (2864)
+$ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/word-wrap.spec.js tests/e2e/tooltip.spec.js
+exit 0
+422 passed (6.4m)
+```

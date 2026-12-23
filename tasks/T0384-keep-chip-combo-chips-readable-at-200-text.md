@@ -5,7 +5,7 @@ session: claude-20261223-e3206d
 needs: []
 branch: task/T0384-keep-chip-combo-chips-readable-at-200-text
 worktree: .plan/work/T0384-keep-chip-combo-chips-readable-at-200-text
-status: active
+status: suspended
 started_at: "2026-12-23T09:08:50Z"
 ended_at: —
 review: human
@@ -14,10 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1800.2, input: 4, output: 8}
 work_duration: 1808.6
-review_status: rejected
-review_round: 3
-review_requested_at: "2026-12-23T14:03:54Z"
-reviewed_by: "@gpellicciotta"
+review_status: pending
+review_round: 4
+review_requested_at: "2026-12-23T14:54:43Z"
 ---
 # T0384: Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options
 
@@ -111,4 +110,7 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
 
 - [2026-12-23] **[Verify]**
   Round 4 check failed only on a verify-ui load timeout that passes alone; after rebasing onto the merged main, 2864 unit and 422 related browser tests passed.
+
+- [2026-12-23] **[Review]**
+  Round 4 requested (mode: human).
 
