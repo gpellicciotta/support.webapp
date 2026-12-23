@@ -46,7 +46,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0369.
-- [x] **[Verify]**    Verify implementation with automated test suites.
+- [ ] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
