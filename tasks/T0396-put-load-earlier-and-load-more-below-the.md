@@ -29,3 +29,7 @@ Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Implement]**
+  Moved Load earlier and Load more out of Actions menus to end-aligned buttons below each list with focusable aria-disabled hints.
+
