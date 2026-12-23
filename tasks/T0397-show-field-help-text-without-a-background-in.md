@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1242.9, input: 391503, output: 88290, cache_read: 14991154}
 ---
 # T0397: Show field help text without a background, in the hint color, through its own help-text token
 
