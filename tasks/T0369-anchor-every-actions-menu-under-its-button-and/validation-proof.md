@@ -1,7 +1,8 @@
 ## Walkthrough & Validation
 Round 6 is still phase 1: the wireframe, the guide rule, and the review page for design approval.
 Phase 2 library changes wait for the human's approval of [review.html](review.html) entries W1 to W12.
-Round 6 commits, rebased on `main` at `6f3b062`: `61d8f1a`, `bd659df` and `cabb626`.
+Round 6 commits were verified at `cabb626`; the work loop then rebased them onto `main` at `cde3ce8`, ending at `43ca2eb`.
+The round 6 agent review reran lint, unit, pytest and wireframe browser checks at `43ca2eb`, all passing; see [review-findings-6.md](review-findings-6.md).
 
 ### Round 6 checks: failing first
 The updated `preview-large-text.cjs` on the round 5 wireframe (`541b83d`), exit code 1.

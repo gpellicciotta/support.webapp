@@ -5,7 +5,7 @@ session: claude-20261223-b6cdc2
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: active
+status: suspended
 started_at: "2026-12-23T13:45:45Z"
 ended_at: —
 review: agent
