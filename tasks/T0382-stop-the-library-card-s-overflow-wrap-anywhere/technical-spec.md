@@ -14,6 +14,7 @@
 - src/css/components/card.css
 - src/css/components/chip-combo.css
 - src/css/components/list.css
+- src/css/components/entry-list.css
 - tests/e2e/gallery-helpers.js
 - tests/e2e/ui-wireframes.spec.js
 - docs/specs/components.md
@@ -22,9 +23,11 @@
 Added files: `tests/e2e/word-wrap.spec.js`, `tests/unit/word-wrap.test.js`.
 
 Mechanical command: sed -i 's/overflow-wrap: anywhere;/overflow-wrap: break-word;/' src/css/components/*.css src/demo/gallery.css
-Mechanical files: src/css/components/account-menu.css, src/css/components/badge.css, src/css/components/empty-state.css, src/css/components/entry-list.css, src/css/components/help-page.css, src/css/components/inbox.css, src/css/components/release-notes.css, src/css/components/row.css, src/css/components/selection.css, src/css/components/tabs.css, src/css/components/tooltip.css, src/css/components/view-header.css, src/demo/gallery.css
+Mechanical files: src/css/components/account-menu.css, src/css/components/badge.css, src/css/components/empty-state.css, src/css/components/help-page.css, src/css/components/inbox.css, src/css/components/release-notes.css, src/css/components/row.css, src/css/components/selection.css, src/css/components/tabs.css, src/css/components/tooltip.css, src/css/components/view-header.css, src/demo/gallery.css
 
 Size estimate: 8 files, 170 lines
+
+Size note: the entry-list track fix, found by the full check, adds a ninth file; splitting it would leave main overflowing.
 
 The hand fixes are fix-ups the sweep requires: without them, squeezed chips and facts still fail the browser check.
 
