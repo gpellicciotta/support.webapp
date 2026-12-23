@@ -44,7 +44,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that samples a refreshing view every 100 ms and never sees the loading state after the first load.
 
 ## Task Execution Steps
-- [ ] **[Decide]**    Obtain human approval of the round 4 wireframe review entries before changing the library.
+- [ ] **[Decide]**    Obtain human approval of the round 5 wireframe review entries before changing the library.
 - [ ] **[Implement]** Author unit and browser tests for the approved entries and prove they fail.
 - [ ] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
@@ -134,4 +134,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Decided]**
   Work loop handed the task from @claude, removed from the loop agents, to @gemini in a new session.
+
+- [2026-12-23] **[Doc]**
+  Finished round 5 at e6b2b07: kept error banners' unavailable whole at 320 px with 200% text and spacing, aligned W1-W20, updated review.html with 176 screenshots, and passed lint, wireframe tests, and 105 strict probe runs.
 
