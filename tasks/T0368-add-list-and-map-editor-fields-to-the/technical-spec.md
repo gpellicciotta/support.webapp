@@ -3,7 +3,7 @@ This spec covers the list and map editor fields, promoted from modernize.server 
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
 Rounds 1 to 11 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), [round 7](review-findings-wireframe-r7-agent.md), [round 8](review-findings-wireframe-r8-agent.md), [round 9](review-findings-wireframe-r9-agent.md), [round 10](review-findings-wireframe-r10-agent.md), and [round 11](review-findings-wireframe-r11-agent.md); round 12's seven decisions are in the task file.
-The round 13 wireframe awaiting approval is in [review.html](review.html), entries AJ1 to AJ7 (commit `11bc3f0`, based on `main` at `fe9bd9f`).
+The round 13 wireframe awaiting approval is in [review.html](review.html), entries AJ1 to AJ7 (commit `1e60773`, based on `main` at `25d4c1a`).
 The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize.server `views/profile.js`.
 
 ### Pickers for Plan's Task Pages

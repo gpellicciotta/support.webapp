@@ -689,3 +689,14 @@ review.html: 7 entries, errors []
 ### Screenshots
 After: [form at 1280 px](r13-form-1280-light.png), [form tooltip](r13-form-tooltip-1280-light.png), [form help open](r13-form-help-open-1280-light.png), [table tooltip](r13-table-tooltip-1280-light.png), [table help open](r13-table-help-open-1280-light.png), [phone headings, dark](r13-form-390-dark.png), [phone at 320 px, 200% text](r13-form-320-light-200.png), [pickers](r13-pickers-390-light.png), [file:// pickers](r13-pickers-file-390-light.png), [cards help open, dark](r13-cards-help-open-390-dark.png), [review page](r13-review-page.png).
 Before: the round 12 wireframe, [wireframe-r12.html](wireframe-r12.html), and [round 12 file:// pickers](r12-pickers-file-320-light-200.png).
+
+Command: `git rebase main` onto `25d4c1a` (T0367), then `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line --workers=6`, `python scripts/devops.py tests`, and `node {{companion-dir}}/preview.cjs`.
+Exit code: 0, 0, 0, 0.
+
+```text
+Successfully rebased and updated refs/heads/task/T0368-add-list-and-map-editor-fields-to-the.
+  440 passed (2.0m)
+ Test Files  70 passed (70)
+      Tests  2910 passed (2910)
+320 dark passed
+```
