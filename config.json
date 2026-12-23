@@ -8,5 +8,9 @@
   ],
   "work-agent-max-usage": {
     "codex": "week=100%"
+  },
+  "work-agent-default-models": {
+    "antigravity": "claude-opus-5-5-high",
+    "claude-code": "claude-opus-5-5"
   }
 }

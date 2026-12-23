@@ -90,14 +90,16 @@ async function closeMenu(page, id) {
                 assertPlaced(m, { align: 'end' }, 'account');
                 await closeMenu(page, m.id);
 
-                // Sessions: the screen has no actions of its own, so its menu shows one disabled entry with the reason.
+                // Sessions: as in the table screen, the Actions menu holds Refresh and Download CSV.
                 m = await openMenu(page, actions);
                 assertPlaced(m, { align: 'end' }, 'sessions actions');
                 results.push({ width, theme, where: 'sessions actions', ...m });
-                const none = screen.getByRole('menuitem', { name: 'No actions in this view' });
-                assert.equal(await none.getAttribute('aria-disabled'), 'true');
+                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(), ['Refresh', 'Download CSV']);
                 await shot('sessions');
-                await closeMenu(page, m.id);
+                const csv = page.waitForEvent('download');
+                await screen.getByRole('menuitem', { name: 'Download CSV' }).click();
+                assert.equal((await csv).suggestedFilename(), 'sessions.csv');
+                await page.waitForFunction(() => !document.querySelector('.wf-actions-menu-toasts .toast'), null, { timeout: 15000 });
 
                 // Sorting stays visible: header buttons at 1280, a Sort by select on cards below 48rem; newest first by default.
                 const wide = width > 768;
@@ -118,6 +120,29 @@ async function closeMenu(page, id) {
                 assert.equal(await firstId(), 's-0031');
                 assert.equal(await screen.locator('.wf-actions-menu-sort-status').innerText(), 'Sorted by Started, oldest first.');
                 await shot('sorted');
+                // As in the table screen: a header goes first, other, then default; the select marks the default.
+                if (wide) {
+                    const session = screen.getByRole('button', { name: 'Session', exact: true });
+                    const sorts = [];
+                    for (let click = 0; click < 3; click += 1) {
+                        await session.click();
+                        sorts.push(await screen.locator('.wf-actions-menu-sort-status').innerText());
+                    }
+                    assert.deepEqual(sorts, ['Sorted by Session, A to Z.', 'Sorted by Session, Z to A.', 'Sorted by Started, newest first (default).']);
+                }
+                else {
+                    await screen.getByLabel('Sort by').selectOption({ label: 'Started, newest first (default)' });
+                    assert.equal(await screen.locator('.wf-actions-menu-sort-status').innerText(), 'Sorted by Started, newest first (default).');
+                }
+                assert.equal(await firstId(), 's-0042');
+                // Back to oldest first, so s-0042 is the last row for the flip below.
+                if (wide) {
+                    await screen.getByRole('button', { name: 'Started', exact: true }).click();
+                }
+                else {
+                    await screen.getByLabel('Sort by').selectOption({ label: 'Started, oldest first' });
+                }
+                assert.equal(await firstId(), 's-0031');
 
                 // Times are local (Brussels, UTC+1) with the UTC instant in a tooltip on focus; Escape closes it.
                 const time = screen.locator('time[datetime="2026-12-22T10:30:00.000Z"]').locator('visible=true').first();
@@ -185,8 +210,8 @@ async function closeMenu(page, id) {
                 assert.equal(raw.value, 'raw');
                 assert.equal(raw.disabled, 'true');
                 assert.notEqual(raw.checked, 'raw');
-                assert.ok(await page.evaluate(ids => ids.split(' ').some(id => document.getElementById(id).textContent === 'Raw: operators and humans only.'),
-                    raw.described + ' ' + await screen.locator('fieldset.segmented:has(input[name="wf-actions-menu-mode"])').getAttribute('aria-describedby')));
+                assert.ok(await page.evaluate(ids => ids.split(' ').some(id => document.getElementById(id).textContent === 'Raw: operators and humans only.'), raw.described),
+                    'Raw itself is described by its reason');
                 assert.equal(await screen.locator('.tooltip:popover-open').count(), 1, 'one tooltip at a time');
                 await shot('raw-reader');
                 await radio('realm', 'operator').check();
