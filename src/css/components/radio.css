@@ -4,12 +4,16 @@
  * States: checked and disabled. Focus draws the global ring on the input itself.
  */
 .radio {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1) min(var(--space-3), 3.75vw);
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: var(--target-min);
   padding-inline: var(--space-1);
   border-radius: var(--radius-control);
+  overflow-wrap: break-word;
   cursor: pointer;
 }
 
@@ -30,4 +34,13 @@
   background-color: transparent;
   color: var(--color-text-disabled);
   cursor: not-allowed;
+}
+
+/* Below 9em, as on a phone with 200% text, the radio stacks its circle above its label so words stay whole. */
+@container (inline-size < 9em) {
+  .radio {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    padding-block: var(--space-1);
+  }
 }

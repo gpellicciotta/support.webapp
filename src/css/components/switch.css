@@ -5,12 +5,30 @@
 .switch {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1) min(var(--space-3), 3.75vw);
   min-inline-size: var(--target-min);
+  max-inline-size: 100%;
   min-block-size: var(--target-min);
   padding-inline: var(--space-1);
   border-radius: var(--radius-control);
+  overflow-wrap: break-word;
   cursor: pointer;
+}
+
+.switch__label {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+/* Below 11em, as on a phone with 200% text, the switch stacks its track above its label so the label stays whole. */
+@container (inline-size < 11em) {
+  .switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-1);
+    padding-block: var(--space-1);
+  }
 }
 
 .switch:is(:hover, .is-hover) {

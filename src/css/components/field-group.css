@@ -3,23 +3,29 @@
  * Variants: the default stacks its items; `--row` sets related fields side by side and wraps them on narrow screens.
  * An optional hint and error line follow the items; an invalid group names its error in aria-describedby.
  * Items, hint, and error indent from the legend, so they read as part of the group.
+ * The indent stops at 5% of the viewport, and the fieldset acts as a container for narrow choices.
  */
 .field-group {
+  --_field-group-indent: min(var(--space-4), 5vw);
+  container: field-group / inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0;
   min-inline-size: 0;
   margin: 0;
   padding: 0;
-  padding-inline-start: var(--space-4);
+  padding-inline-start: var(--_field-group-indent);
   border: 0;
 }
 
 /* The rendered legend ignores the fieldset's padding when it pulls itself back, so only the content indents. */
 .field-group__legend {
-  margin-inline-start: calc(-1 * var(--space-4));
+  min-inline-size: 0;
+  margin-inline-start: calc(-1 * var(--_field-group-indent));
   margin-block-end: var(--space-1);
   padding: 0;
   font-weight: var(--weight-medium);
+  overflow-wrap: break-word;
 }
 
 .field-group--row {
@@ -36,8 +42,10 @@
 .field-group__hint,
 .field-group__error {
   grid-column: 1 / -1;
+  min-inline-size: 0;
   margin: 0;
   font-size: var(--text-sm);
+  overflow-wrap: break-word;
 }
 
 .field-group__hint {
@@ -50,6 +58,12 @@
   gap: var(--space-1);
   color: var(--color-danger);
   font-weight: var(--weight-medium);
+}
+
+.field-group__error:has(> .icon) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
 }
 
 .field-group__error[hidden] {

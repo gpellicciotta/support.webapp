@@ -6,6 +6,7 @@
  */
 
 :where(:root:not([data-page-base='off']) body) {
+  container-type: inline-size;
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);

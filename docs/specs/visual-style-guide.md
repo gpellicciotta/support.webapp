@@ -257,6 +257,10 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
   - `.chip-combo__chip` wraps its move and remove buttons below the label when they do not fit beside it.
   - `.selection` and `.entry-list__item` padding and the selection row gap stop at a share of the viewport width.
   - `.selection__row` stacks its checkbox above its words when the fieldset is narrower than 9em.
+  - `.form--columns` stacks every label above its control when the form is narrower than 16em.
+  - `.field` stacks its hint above its counter below 12em and reserves the help button width beside its label.
+  - `.field-group` caps its indent at 5% of the viewport; `.checkbox` and `.radio` stack below 9em.
+  - `.switch` stacks its track above its label below 11em, aligning messages with the stacked label.
   - `.inbox__item` stacks its body below the checkbox below 14em, and shrinks metadata chip text tracks beside icons.
   - `.release-notes` constrains its grid tracks to `minmax(0, 1fr)` and stacks status chip icons above text below 9em.
   - `.help-page__steps` moves its list markers inside below 12em, so step words keep the card width.
@@ -405,6 +409,7 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
   Place segmented controls and radio or checkbox groups inside `.field` with `.field-group` so their labels share the start column.
   Avoid `.form--columns` in narrow dialogs and single-field forms, where stacked labels give controls more room.
   Column form labels wrap only between words; `fitColumnLabels` stacks a label above its control when one word does not fit.
+  Forms narrower than 16em stack every label above its control so controls keep full width.
   `attachForm` runs it for column forms; without the script, a word too long for the column still breaks.
 - The static error summary specimen omits `role="alert"`, so the gallery announces nothing on load.
 

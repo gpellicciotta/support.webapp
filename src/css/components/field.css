@@ -15,12 +15,20 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-content: start;
   align-items: center;
-  gap: var(--space-1) var(--space-3);
+  gap: var(--space-1) min(var(--space-3), 3.75vw);
   min-inline-size: 0;
 }
 
 .field:has(> .field__help-toggle) {
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, auto) minmax(var(--target-min), 1fr);
+}
+
+.field:has(> .field__help-toggle):has(> .field__counter) {
+  grid-template-columns: minmax(0, auto) minmax(var(--target-min), 1fr) auto;
+}
+
+.field:has(> .field__hint):has(> .field__counter) {
+  container: field / inline-size;
 }
 
 .field > * {
@@ -32,8 +40,13 @@
 }
 
 .field > .field__label {
-  grid-column: 1;
+  min-inline-size: 0;
   font-weight: var(--weight-medium);
+  overflow-wrap: break-word;
+}
+
+.field:has(> .field__help-toggle) > .field__label {
+  grid-column: 1;
 }
 
 /* Visually hidden: the label still names the control for assistive technology. */
@@ -47,7 +60,7 @@
 }
 
 .field > .field__help-toggle {
-  grid-column: 2;
+  grid-column: 2 / -1;
   justify-self: start;
   display: inline-flex;
   align-items: center;
@@ -70,12 +83,14 @@
 }
 
 .field__help {
+  min-inline-size: 0;
   margin: 0;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-control);
   background-color: var(--color-surface-sunken);
   color: var(--color-text);
   font-size: var(--text-sm);
+  overflow-wrap: break-word;
 }
 
 .field__control {
@@ -185,8 +200,11 @@ select.field__control:not([multiple], [size]:not([size='1'])):disabled {
 .field__counter,
 .field__status,
 .field__error {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   margin: 0;
   font-size: var(--text-sm);
+  overflow-wrap: break-word;
 }
 
 /* Message lines start and end where the text inside the control does, as the help toggle's icon does. */
@@ -316,6 +334,32 @@ select.field__control:not([multiple], [size]:not([size='1'])):disabled {
 
 .field__error {
   color: var(--color-danger);
+}
+
+/* Below 12em, as on a phone with 200% text, the hint and counter take their own rows so neither squeezes the other. */
+@container field (inline-size < 12em) {
+  .field:has(> .field__hint) > :is(.field__hint, .field__counter) {
+    grid-column: 1 / -1;
+    padding-inline: var(--_field-text-inset);
+  }
+}
+
+/* Below 11em a switch stacks its label under its track, so pertaining messages align with the stacked label start. */
+@container (inline-size < 11em) {
+  .field:has(> .switch),
+  .switch + :is(.field__hint, .field__status, .field__error),
+  .switch + :is(.field__hint, .field__status, .field__error) + :is(.field__hint, .field__status, .field__error) {
+    --_field-text-inset: var(--space-1);
+  }
+}
+
+/* Below 9em checkboxes and radios stack their label under their box, so pertaining messages align with the label start. */
+@container (inline-size < 9em) {
+  .field:has(> :is(.checkbox, .radio)),
+  :is(.checkbox, .radio) + :is(.field__hint, .field__status, .field__error),
+  :is(.checkbox, .radio) + :is(.field__hint, .field__status, .field__error) + :is(.field__hint, .field__status, .field__error) {
+    --_field-text-inset: var(--space-1);
+  }
 }
 
 .field :is(.field__help, .field__status, .field__error)[hidden] {

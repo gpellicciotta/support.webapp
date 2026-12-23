@@ -4,7 +4,6 @@ import { TEXT_200, TEXT_SPACING, escapingText, midWordBreaks, openGallery } from
 
 // Gallery sections whose text still escapes its boxes with 200% text, each with the task that fixes it.
 const KNOWN_ESCAPES = {
-    form: 'T0385', field: 'T0385', 'field-group': 'T0385', switch: 'T0385',
     menu: 'T0386', popover: 'T0386', tooltip: 'T0386', toast: 'T0386', 'account-menu': 'T0386', 'detail-panel': 'T0386'
 };
 
@@ -99,6 +98,51 @@ test('a button keeps its label whole inside a container that breaks anywhere', a
     expect(await midWordBreaks(page.locator('#anywhere-banner .button'))).toEqual([]);
     expect(problems).toEqual([]);
 });
+
+for (const width of [390, 320]) {
+    for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+        test(`form, field, field-group, segmented, and switch keep text and help buttons inside at ${width} px with ${name}`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 });
+            const problems = await openGallery(page);
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            const sections = ['form', 'field', 'field-group', 'segmented', 'switch'];
+            const escaped = [];
+            for (const id of sections) {
+                escaped.push(...(await escapingText(page.locator(`#${id}`))).map((entry) => ({ section: id, ...entry })));
+            }
+            expect(escaped).toEqual([]);
+            for (const id of sections) {
+                expect(await midWordBreaks(page.locator(`#${id}`)), id).toEqual([]);
+            }
+            const outsideToggles = await page.locator('#form .field, #field .field').evaluateAll((fields) => fields.flatMap((field) => {
+                const toggle = field.querySelector(':scope > .field__help-toggle');
+                if (!toggle) {
+                    return [];
+                }
+                const fieldBox = field.getBoundingClientRect();
+                const toggleBox = toggle.getBoundingClientRect();
+                if (toggleBox.left >= fieldBox.left - 0.5 && toggleBox.right <= fieldBox.right + 0.5) {
+                    return [];
+                }
+                return [field.querySelector(':scope > .field__label')?.textContent.trim() ?? ''];
+            }));
+            expect(outsideToggles, 'every help button stays inside its field').toEqual([]);
+            const switchErrorOffset = await page.locator('#switch .state:has(#switch-error)').evaluate((state) => {
+                const label = state.querySelector('.switch__label');
+                const error = state.querySelector('#switch-error');
+                const range = document.createRange();
+                range.selectNodeContents(label.firstChild);
+                const labelStart = range.getBoundingClientRect().left;
+                const errorStart = error.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(error).paddingLeft);
+                return Math.abs(errorStart - labelStart);
+            });
+            expect(switchErrorOffset, 'switch error aligns with its stacked label').toBeLessThanOrEqual(1);
+            expect(problems).toEqual([]);
+        });
+    }
+}
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {

@@ -27,6 +27,18 @@ it('keeps button labels whole inside a container that breaks anywhere', () => {
     expect(button).toMatch(/word-break:\s*normal;/u);
 });
 
+it('stacks narrow column forms, field hint-counter rows, field-group choices, and switches before text escapes', () => {
+    const read = (...parts) => readFileSync(join(root, ...parts), 'utf8').replace(/\/\*[\s\S]*?\*\//gu, '');
+    expect(read('css', 'components', 'form.css')).toMatch(/@container\s+form\s*\(inline-size\s*>=\s*16em\)/u);
+    expect(read('css', 'components', 'field.css')).toMatch(/@container\s+field\s*\(inline-size\s*<\s*12em\)/u);
+    expect(read('css', 'components', 'field.css')).toMatch(/grid-template-columns:\s*minmax\(0,\s*auto\)\s+minmax\(var\(--target-min\),\s*1fr\)/u);
+    expect(read('css', 'components', 'field-group.css')).toMatch(/container:\s*field-group\s*\/\s*inline-size;/u);
+    expect(read('css', 'components', 'checkbox.css')).toMatch(/@container\s*\(inline-size\s*<\s*9em\)/u);
+    expect(read('css', 'components', 'radio.css')).toMatch(/@container\s*\(inline-size\s*<\s*9em\)/u);
+    expect(read('css', 'components', 'switch.css')).toMatch(/@container\s*\(inline-size\s*<\s*11em\)/u);
+    expect(read('css', 'page.css')).toMatch(/overflow-wrap:\s*break-word;/u);
+});
+
 it('constrains inbox grids and stacks the notification body below the checkbox in narrow lists', () => {
     const css = readFileSync(join(root, 'css', 'components', 'inbox.css'), 'utf8');
     const inbox = css.match(/^\.inbox\s*\{([^}]*)\}/mu)[1];
