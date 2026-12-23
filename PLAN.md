@@ -2,6 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
+- [ ] T0385 Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text.
 - [~] T0384 [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
 - [x] T0383 Make the generated-app integration tests pass on main and in task worktrees.
 - [~] T0382 [owner: @claude] Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text.
