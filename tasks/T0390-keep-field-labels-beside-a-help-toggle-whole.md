@@ -5,9 +5,9 @@ session: antigravity-20261223-d7e878
 needs: []
 branch: task/T0390-keep-field-labels-beside-a-help-toggle-whole
 worktree: .plan/work/T0390-keep-field-labels-beside-a-help-toggle-whole
-status: active
+status: completed
 started_at: "2026-12-23T16:13:28Z"
-ended_at: —
+ended_at: "2026-12-23T16:33:13Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T16:25:46Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261223-fdbb56
+completion-commit: 20a62f04f315cf18afd575343119beb29266a9df
 ---
 # T0390: Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing
 
@@ -78,4 +79,7 @@ Size estimate: 3 files, 60 lines
 - [2026-12-23] **[Review]**
   Round 1 approved by @gemini: TL;DR: Approved.
   - Findings: [review-findings-1.md](T0390-keep-field-labels-beside-a-help-toggle-whole/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
