@@ -36,3 +36,7 @@ Size estimate: 2 files, 30 lines
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Implement]**
+  Removed the Refresh item and leading separator from the Sessions Actions menu, and added a wireframe regression test.
+
