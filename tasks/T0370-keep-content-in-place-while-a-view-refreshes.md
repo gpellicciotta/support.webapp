@@ -98,3 +98,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Main gained T0382's escape probes; this branch's screens must pass them after rebase, not be skipped, before review.
 
+- [2026-12-23] **[Doc]**
+  Rebased on main at cde3ce8 and reworked the screen at cdb90a4 for round 3 findings S1 to S10. T0382's wireframe and gallery probes pass; see validation-proof.md and review.html round 4.
+
