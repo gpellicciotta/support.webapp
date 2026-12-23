@@ -37,3 +37,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Decide]**
+  Merged origin's v0.6.0 and v0.6.1 releases into main at cde3ce8; this release is version 0.7.0, per the user.
+
