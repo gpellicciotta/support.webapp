@@ -157,6 +157,12 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   devops check exited 0 at cabb626: 2837 Vitest, 1534 Playwright, 68 pytest. Both previews passed; one wireframe test timed out under load 45 and passed alone.
 
+- [2026-12-23] **[Review]**
+  Round 6 asks the human about review.html entries W5, W6, W9, W10 and W11.
+  - W5: base-select Sort by, or a Sort menu button?.
+  - W6: keep the Live menu twin; add Mode twins?.
+  - W9, W10, W11: toast position, empty menu, Why line.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - The action stays in the menu too, as recorded in full in modernize.server#T0093 on 2026-12-22.
