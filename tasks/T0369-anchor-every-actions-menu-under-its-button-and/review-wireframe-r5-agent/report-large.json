@@ -1,0 +1,4311 @@
+{
+ "tz": "America/New_York",
+ "runs": [
+  {
+   "mode": "text200",
+   "width": 1280,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"2026-12-22 05:30\"",
+      "w": 229,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 05:00\"",
+      "w": 230,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 04:30\"",
+      "w": 230,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 04:00\"",
+      "w": 231,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 03:30\"",
+      "w": 229,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 03:00\"",
+      "w": 230,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 02:30\"",
+      "w": 229,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 02:00\"",
+      "w": 230,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 01:30\"",
+      "w": 224,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 01:00\"",
+      "w": 225,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 00:30\"",
+      "w": 230,
+      "h": 34
+     },
+     {
+      "el": "time \"2026-12-22 00:00\"",
+      "w": 231,
+      "h": 34
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 470,
+      "b": 681,
+      "w": 384,
+      "h": 211
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Refresh",
+       "dis": null,
+       "desc": null,
+       "name": "Refresh",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download CSV",
+       "dis": null,
+       "desc": null,
+       "name": "Download CSV",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:30\"",
+      "w": 82,
+      "h": 39
+     },
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 80,
+      "h": 42
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:30\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:31\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:32\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:33\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:34\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 70,
+      "h": 35
+     },
+     {
+      "el": "time \"05:35\"",
+      "w": 70,
+      "h": 35
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 470,
+      "b": 840,
+      "w": 384,
+      "h": 370
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "name": "Open task T0123",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "name": "Load more",
+       "h": 106,
+       "sw": 350,
+       "cw": 350,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "name": "Download raw",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "time \"05:32\"",
+      "w": 80,
+      "h": 39
+     },
+     {
+      "el": "time \"05:40\"",
+      "w": 84,
+      "h": 39
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 470,
+      "b": 840,
+      "w": 384,
+      "h": 370
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "name": "Add to queue",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "name": "Delete task",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portal": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 470,
+      "b": 770,
+      "w": 384,
+      "h": 300
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Calendar",
+       "dis": null,
+       "desc": null,
+       "name": "Calendar",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download summary",
+       "dis": null,
+       "desc": null,
+       "name": "Download summary",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "ArchivePublish before archiving",
+       "dis": "true",
+       "desc": "Publish before archiving",
+       "name": "Archive",
+       "h": 106,
+       "sw": 350,
+       "cw": 350,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "portal-notes": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 1031,
+      "r": 1119,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 735,
+      "r": 1119,
+      "t": 470,
+      "b": 576,
+      "w": 384,
+      "h": 106
+     },
+     "vw": 1280,
+     "vh": 844,
+     "sw": 382,
+     "cw": 382,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Archive notes",
+       "dis": null,
+       "desc": null,
+       "name": "Archive notes",
+       "h": 88,
+       "sw": 350,
+       "cw": 350,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portalBar": {
+    "buttons": [
+     {
+      "t": "Publish",
+      "r": {
+       "l": 1046,
+       "r": 1215,
+       "t": 1281,
+       "b": 1369,
+       "w": 169,
+       "h": 88
+      },
+      "sw": 167,
+      "cw": 167
+     }
+    ],
+    "bar": {
+     "l": 33,
+     "r": 1247,
+     "t": 1272,
+     "b": 1377,
+     "w": 1214,
+     "h": 105
+    },
+    "footer": {
+     "l": 65,
+     "r": 525,
+     "t": 1304,
+     "b": 1346,
+     "w": 460,
+     "h": 42
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1127,
+     "r": 1215,
+     "t": 378,
+     "b": 466,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 857,
+     "r": 1215,
+     "t": 470,
+     "b": 840,
+     "w": 358,
+     "h": 370
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 356,
+    "cw": 356,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "name": "Open log",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "name": "Open task T0123",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "name": "Download formatted",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "name": "Download raw",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 57,
+     "r": 197,
+     "t": 378,
+     "b": 466,
+     "w": 140,
+     "h": 88
+    },
+    "menu": {
+     "l": 57,
+     "r": 441,
+     "t": 470,
+     "b": 752,
+     "w": 384,
+     "h": 282
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 382,
+    "cw": 382,
+    "breaks": [],
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 350,
+      "cw": 350,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 350,
+      "cw": 350,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 350,
+      "cw": 350,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcherName": {
+    "l": 73,
+    "r": 133,
+    "t": 398,
+    "b": 446,
+    "w": 60,
+    "h": 48
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 1135,
+     "r": 1223,
+     "t": 378,
+     "b": 466,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 839,
+     "r": 1223,
+     "t": 470,
+     "b": 769,
+     "w": 384,
+     "h": 299
+    },
+    "vw": 1280,
+    "vh": 844,
+    "sw": 382,
+    "cw": 382,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 350,
+      "cw": 350,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 350,
+      "cw": 350,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 350,
+      "cw": 350,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "sortBox": {
+    "r": {
+     "l": 65,
+     "r": 705,
+     "t": 736,
+     "b": 824,
+     "w": 640,
+     "h": 88
+    },
+    "sw": 638,
+    "cw": 638,
+    "text": "Started, newest first (default)"
+   },
+   "tip": {
+    "open": true,
+    "t": {
+     "l": 253,
+     "r": 482,
+     "t": 405,
+     "b": 439,
+     "w": 229,
+     "h": 34
+    },
+    "r": {
+     "l": 253,
+     "r": 591,
+     "t": 443,
+     "b": 519,
+     "w": 338,
+     "h": 76
+    },
+    "sw": 336,
+    "cw": 336,
+    "vw": 1280,
+    "breaks": []
+   },
+   "failToast": {
+    "vw": 1280,
+    "vh": 844,
+    "toast": {
+     "l": 240,
+     "r": 1040,
+     "t": 618,
+     "b": 812,
+     "w": 800,
+     "h": 194
+    },
+    "sw": 798,
+    "cw": 798,
+    "btn": {
+     "l": 852,
+     "r": 1031,
+     "t": 671,
+     "b": 759,
+     "w": 179,
+     "h": 88
+    },
+    "btnSw": 177,
+    "btnCw": 177,
+    "fileLines": 1,
+    "text": "Could not download session-s-0042-raw.log: the server stopped responding.Try again",
+    "breaks": [],
+    "actionBtn": {
+     "l": 1031,
+     "r": 1119,
+     "t": 723,
+     "b": 811,
+     "w": 88,
+     "h": 88
+    }
+   }
+  },
+  {
+   "mode": "text200",
+   "width": 390,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 386,
+      "t": 470,
+      "b": 681,
+      "w": 382,
+      "h": 211
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 380,
+     "cw": 380,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Refresh",
+       "dis": null,
+       "desc": null,
+       "name": "Refresh",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download CSV",
+       "dis": null,
+       "desc": null,
+       "name": "Download CSV",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 80,
+      "h": 42
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 386,
+      "t": 470,
+      "b": 840,
+      "w": 382,
+      "h": 370
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 380,
+     "cw": 380,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "name": "Open task T0123",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "name": "Load more",
+       "h": 106,
+       "sw": 348,
+       "cw": 348,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "name": "Download raw",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 352-612",
+     "button.tabs__tab \"Agent Logs\" 620-828",
+     "button.tabs__tab \"Diff\" 836-932",
+     "button.tabs__tab \"Reviews\" 940-1101"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 378,
+      "b": 466,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 386,
+      "t": 470,
+      "b": 840,
+      "w": 382,
+      "h": 370
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 380,
+     "cw": 380,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "name": "Add to queue",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "name": "Delete task",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portal": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 0,
+      "b": 88,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 386,
+      "t": 92,
+      "b": 392,
+      "w": 382,
+      "h": 300
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 380,
+     "cw": 380,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Calendar",
+       "dis": null,
+       "desc": null,
+       "name": "Calendar",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download summary",
+       "dis": null,
+       "desc": null,
+       "name": "Download summary",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "ArchivePublish before archiving",
+       "dis": "true",
+       "desc": "Publish before archiving",
+       "name": "Archive",
+       "h": 106,
+       "sw": 348,
+       "cw": 348,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "portal-notes": {
+    "scroll": 0,
+    "breaks": [
+     {
+      "word": "sample-notes-/view.archive",
+      "atHyphen": true,
+      "in": "code"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 141,
+      "r": 229,
+      "t": 0,
+      "b": 88,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 386,
+      "t": 92,
+      "b": 198,
+      "w": 382,
+      "h": 106
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 380,
+     "cw": 380,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Archive notes",
+       "dis": null,
+       "desc": null,
+       "name": "Archive notes",
+       "h": 88,
+       "sw": 348,
+       "cw": 348,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portalBar": {
+    "buttons": [
+     {
+      "t": "Publish",
+      "r": {
+       "l": 65,
+       "r": 234,
+       "t": 2163,
+       "b": 2251,
+       "w": 169,
+       "h": 88
+      },
+      "sw": 167,
+      "cw": 167
+     }
+    ],
+    "bar": {
+     "l": 33,
+     "r": 357,
+     "t": 2054,
+     "b": 2259,
+     "w": 324,
+     "h": 205
+    },
+    "footer": {
+     "l": 65,
+     "r": 325,
+     "t": 2063,
+     "b": 2147,
+     "w": 260,
+     "h": 84
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 257,
+     "r": 345,
+     "t": 378,
+     "b": 466,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 362,
+     "t": 470,
+     "b": 840,
+     "w": 358,
+     "h": 370
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 356,
+    "cw": 356,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "name": "Open log",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "name": "Open task T0123",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "name": "Download formatted",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "name": "Download raw",
+      "h": 88,
+      "sw": 324,
+      "cw": 324,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 57,
+     "r": 197,
+     "t": 378,
+     "b": 466,
+     "w": 140,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 386,
+     "t": 470,
+     "b": 752,
+     "w": 382,
+     "h": 282
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 380,
+    "cw": 380,
+    "breaks": [],
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 348,
+      "cw": 348,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 348,
+      "cw": 348,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 348,
+      "cw": 348,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcherName": {
+    "l": 73,
+    "r": 133,
+    "t": 398,
+    "b": 446,
+    "w": 60,
+    "h": 48
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 245,
+     "r": 333,
+     "t": 482,
+     "b": 570,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 386,
+     "t": 179,
+     "b": 478,
+     "w": 382,
+     "h": 299
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 380,
+    "cw": 380,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 348,
+      "cw": 348,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 348,
+      "cw": 348,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 348,
+      "cw": 348,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "sortBox": {
+    "r": {
+     "l": 45,
+     "r": 345,
+     "t": 1032,
+     "b": 1120,
+     "w": 301,
+     "h": 88
+    },
+    "sw": 299,
+    "cw": 299,
+    "text": "Started, newest first (default)"
+   },
+   "tip": {
+    "open": true,
+    "t": {
+     "l": 45,
+     "r": 241,
+     "t": 378,
+     "b": 466,
+     "w": 197,
+     "h": 88
+    },
+    "r": {
+     "l": 45,
+     "r": 383,
+     "t": 470,
+     "b": 546,
+     "w": 338,
+     "h": 76
+    },
+    "sw": 336,
+    "cw": 336,
+    "vw": 390,
+    "breaks": []
+   },
+   "failToast": {
+    "vw": 390,
+    "vh": 844,
+    "toast": {
+     "l": 32,
+     "r": 358,
+     "t": 410,
+     "b": 812,
+     "w": 326,
+     "h": 402
+    },
+    "sw": 324,
+    "cw": 324,
+    "btn": {
+     "l": 170,
+     "r": 349,
+     "t": 715,
+     "b": 803,
+     "w": 179,
+     "h": 88
+    },
+    "btnSw": 177,
+    "btnCw": 177,
+    "fileLines": 1,
+    "text": "Could not download session-s-0042-raw.log: the server stopped responding.Try again",
+    "breaks": [],
+    "actionBtn": {
+     "l": 141,
+     "r": 229,
+     "t": 619,
+     "b": 707,
+     "w": 88,
+     "h": 88
+    }
+   }
+  },
+  {
+   "mode": "spacing",
+   "width": 390,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 800,
+      "b": 844,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 117,
+      "r": 309,
+      "t": 689,
+      "b": 796,
+      "w": 192,
+      "h": 107
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Refresh",
+       "dis": null,
+       "desc": null,
+       "name": "Refresh",
+       "h": 44,
+       "sw": 174,
+       "cw": 174,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download CSV",
+       "dis": null,
+       "desc": null,
+       "name": "Download CSV",
+       "h": 44,
+       "sw": 174,
+       "cw": 174,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 800,
+      "b": 844,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 84,
+      "r": 309,
+      "t": 539,
+      "b": 796,
+      "w": 225,
+      "h": 257
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 223,
+     "cw": 223,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "name": "Open task T0123",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "name": "Load more",
+       "h": 53,
+       "sw": 207,
+       "cw": 207,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "name": "Download raw",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 226-391",
+     "button.tabs__tab \"Agent Logs\" 395-525",
+     "button.tabs__tab \"Diff\" 529-587",
+     "button.tabs__tab \"Reviews\" 591-690"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 800,
+      "b": 844,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 84,
+      "r": 309,
+      "t": 495,
+      "b": 796,
+      "w": 225,
+      "h": 301
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 223,
+     "cw": 223,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "name": "Add to queue",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "name": "Delete task",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portal": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 224,
+      "b": 268,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 65,
+      "r": 309,
+      "t": 272,
+      "b": 423,
+      "w": 244,
+      "h": 151
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 242,
+     "cw": 242,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Calendar",
+       "dis": null,
+       "desc": null,
+       "name": "Calendar",
+       "h": 44,
+       "sw": 226,
+       "cw": 226,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download summary",
+       "dis": null,
+       "desc": null,
+       "name": "Download summary",
+       "h": 44,
+       "sw": 226,
+       "cw": 226,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "ArchivePublish before archiving",
+       "dis": "true",
+       "desc": "Publish before archiving",
+       "name": "Archive",
+       "h": 53,
+       "sw": 226,
+       "cw": 226,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "portal-notes": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 265,
+      "r": 309,
+      "t": 224,
+      "b": 268,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 117,
+      "r": 309,
+      "t": 272,
+      "b": 326,
+      "w": 192,
+      "h": 54
+     },
+     "vw": 390,
+     "vh": 844,
+     "sw": 190,
+     "cw": 190,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Archive notes",
+       "dis": null,
+       "desc": null,
+       "name": "Archive notes",
+       "h": 44,
+       "sw": 174,
+       "cw": 174,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portalBar": {
+    "buttons": [
+     {
+      "t": "Publish",
+      "r": {
+       "l": 33,
+       "r": 134,
+       "t": 1031,
+       "b": 1075,
+       "w": 101,
+       "h": 44
+      },
+      "sw": 99,
+      "cw": 99
+     }
+    ],
+    "bar": {
+     "l": 17,
+     "r": 373,
+     "t": 948,
+     "b": 1079,
+     "w": 356,
+     "h": 131
+    },
+    "footer": {
+     "l": 33,
+     "r": 357,
+     "t": 953,
+     "b": 995,
+     "w": 324,
+     "h": 42
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 317,
+     "r": 361,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 136,
+     "r": 361,
+     "t": 448,
+     "b": 643,
+     "w": 225,
+     "h": 195
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 223,
+    "cw": 223,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "name": "Open log",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "name": "Open task T0123",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "name": "Download formatted",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "name": "Download raw",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 109,
+     "t": 400,
+     "b": 444,
+     "w": 80,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 251,
+     "t": 448,
+     "b": 590,
+     "w": 222,
+     "h": 142
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 220,
+    "cw": 220,
+    "breaks": [],
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 204,
+      "cw": 204,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 204,
+      "cw": 204,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 204,
+      "cw": 204,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcherName": {
+    "l": 37,
+    "r": 77,
+    "t": 410,
+    "b": 434,
+    "w": 40,
+    "h": 24
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 317,
+     "r": 361,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 169,
+     "r": 361,
+     "t": 448,
+     "b": 599,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 390,
+    "vh": 844,
+    "sw": 190,
+    "cw": 190,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 174,
+      "cw": 174,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 174,
+      "cw": 174,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 174,
+      "cw": 174,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "sortBox": {
+    "r": {
+     "l": 29,
+     "r": 349,
+     "t": 652,
+     "b": 696,
+     "w": 320,
+     "h": 44
+    },
+    "sw": 318,
+    "cw": 318,
+    "text": "Started, newest first (default)"
+   },
+   "tip": {
+    "open": true,
+    "t": {
+     "l": 29,
+     "r": 174,
+     "t": 793,
+     "b": 837,
+     "w": 145,
+     "h": 44
+    },
+    "r": {
+     "l": 29,
+     "r": 221,
+     "t": 729,
+     "b": 789,
+     "w": 192,
+     "h": 60
+    },
+    "sw": 190,
+    "cw": 190,
+    "vw": 390,
+    "breaks": []
+   },
+   "failToast": {
+    "vw": 390,
+    "vh": 844,
+    "toast": {
+     "l": 16,
+     "r": 374,
+     "t": 650,
+     "b": 828,
+     "w": 358,
+     "h": 178
+    },
+    "sw": 356,
+    "cw": 356,
+    "btn": {
+     "l": 253,
+     "r": 369,
+     "t": 717,
+     "b": 761,
+     "w": 116,
+     "h": 44
+    },
+    "btnSw": 114,
+    "btnCw": 114,
+    "fileLines": 1,
+    "text": "Could not download session-s-0042-raw.log: the server stopped responding.Try again",
+    "breaks": [],
+    "actionBtn": {
+     "l": 265,
+     "r": 309,
+     "t": 400,
+     "b": 444,
+     "w": 44,
+     "h": 44
+    }
+   }
+  },
+  {
+   "mode": "text200",
+   "width": 320,
+   "theme": "light",
+   "sessions": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 579,
+      "w": 312,
+      "h": 211
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Refresh",
+       "dis": null,
+       "desc": null,
+       "name": "Refresh",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download CSV",
+       "dis": null,
+       "desc": null,
+       "name": "Download CSV",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 17,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 80,
+      "h": 42
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 636,
+      "w": 312,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "name": "Open task T0123",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "name": "Load more",
+       "h": 148,
+       "sw": 278,
+       "cw": 278,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 98,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "name": "Download raw",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 17,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [
+     "button.tabs__tab \"Overview & Steps\" 51-342",
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 350-610",
+     "button.tabs__tab \"Agent Logs\" 618-826",
+     "button.tabs__tab \"Diff\" 834-930",
+     "button.tabs__tab \"Reviews\" 938-1099"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 636,
+      "w": 312,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "name": "Add to queue",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "name": "Delete task",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 98,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portal": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sample-/view.publish",
+      "atHyphen": true,
+      "in": "code"
+     },
+     {
+      "word": "sample-/view.calendar",
+      "atHyphen": true,
+      "in": "code"
+     },
+     {
+      "word": "sample-/view.export",
+      "atHyphen": true,
+      "in": "code"
+     },
+     {
+      "word": "sample-/view.archive",
+      "atHyphen": true,
+      "in": "code"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 636,
+      "w": 312,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Calendar",
+       "dis": null,
+       "desc": null,
+       "name": "Calendar",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download summary",
+       "dis": null,
+       "desc": null,
+       "name": "Download summary",
+       "h": 98,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "ArchivePublish before archiving",
+       "dis": "true",
+       "desc": "Publish before archiving",
+       "name": "Archive",
+       "h": 148,
+       "sw": 278,
+       "cw": 278,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "portal-notes": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sample-notes-/view.archive",
+      "atHyphen": true,
+      "in": "code"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 474,
+      "w": 312,
+      "h": 106
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Archive notes",
+       "dis": null,
+       "desc": null,
+       "name": "Archive notes",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portalBar": {
+    "buttons": [
+     {
+      "t": "Publish",
+      "r": {
+       "l": 65,
+       "r": 234,
+       "t": 2567,
+       "b": 2655,
+       "w": 169,
+       "h": 88
+      },
+      "sw": 167,
+      "cw": 167
+     }
+    ],
+    "bar": {
+     "l": 33,
+     "r": 287,
+     "t": 2416,
+     "b": 2663,
+     "w": 254,
+     "h": 247
+    },
+    "footer": {
+     "l": 65,
+     "r": 255,
+     "t": 2425,
+     "b": 2551,
+     "w": 190,
+     "h": 126
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 189,
+     "r": 277,
+     "t": 276,
+     "b": 364,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 316,
+     "t": 368,
+     "b": 636,
+     "w": 312,
+     "h": 268
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 310,
+    "cw": 310,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "name": "Open log",
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "name": "Open task T0123",
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "name": "Download formatted",
+      "h": 98,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "name": "Download raw",
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 57,
+     "r": 197,
+     "t": 276,
+     "b": 364,
+     "w": 140,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 316,
+     "t": 368,
+     "b": 636,
+     "w": 312,
+     "h": 268
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 310,
+    "cw": 310,
+    "breaks": [],
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 98,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 98,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcherName": {
+    "l": 73,
+    "r": 133,
+    "t": 296,
+    "b": 344,
+    "w": 60,
+    "h": 48
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 175,
+     "r": 263,
+     "t": 380,
+     "b": 468,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 316,
+     "t": 77,
+     "b": 376,
+     "w": 312,
+     "h": 299
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 310,
+    "cw": 310,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "sortBox": {
+    "r": {
+     "l": 43,
+     "r": 277,
+     "t": 978,
+     "b": 1066,
+     "w": 235,
+     "h": 88
+    },
+    "sw": 233,
+    "cw": 233,
+    "text": "Started, newest first (default)"
+   },
+   "tip": {
+    "open": true,
+    "t": {
+     "l": 43,
+     "r": 173,
+     "t": 276,
+     "b": 364,
+     "w": 131,
+     "h": 88
+    },
+    "r": {
+     "l": 28,
+     "r": 316,
+     "t": 368,
+     "b": 486,
+     "w": 288,
+     "h": 118
+    },
+    "sw": 286,
+    "cw": 286,
+    "vw": 320,
+    "breaks": []
+   },
+   "failToast": {
+    "vw": 320,
+    "vh": 640,
+    "toast": {
+     "l": 32,
+     "r": 288,
+     "t": 62,
+     "b": 608,
+     "w": 256,
+     "h": 546
+    },
+    "sw": 254,
+    "cw": 254,
+    "btn": {
+     "l": 100,
+     "r": 279,
+     "t": 511,
+     "b": 599,
+     "w": 179,
+     "h": 88
+    },
+    "btnSw": 177,
+    "btnCw": 177,
+    "fileLines": 1,
+    "text": "Could not download session-s-0042-raw.log: the server stopped responding.Try again",
+    "breaks": [],
+    "actionBtn": {
+     "l": 71,
+     "r": 159,
+     "t": 517,
+     "b": 605,
+     "w": 88,
+     "h": 88
+    }
+   }
+  },
+  {
+   "mode": "text200",
+   "width": 320,
+   "theme": "dark",
+   "sessions": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     },
+     {
+      "word": "2026-12-/22",
+      "atHyphen": true,
+      "in": "time"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 579,
+      "w": 312,
+      "h": 211
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Refresh",
+       "dis": null,
+       "desc": null,
+       "name": "Refresh",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download CSV",
+       "dis": null,
+       "desc": null,
+       "name": "Download CSV",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 17,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 80,
+      "h": 42
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 636,
+      "w": 312,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "name": "Open task T0123",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "name": "Load more",
+       "h": 148,
+       "sw": 278,
+       "cw": 278,
+       "hintC": 6.96,
+       "labelC": 2.36
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 98,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "name": "Download raw",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 17,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [
+     "button.tabs__tab \"Overview & Steps\" 51-342",
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 350-610",
+     "button.tabs__tab \"Agent Logs\" 618-826",
+     "button.tabs__tab \"Diff\" 834-930",
+     "button.tabs__tab \"Reviews\" 938-1099"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 636,
+      "w": 312,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "name": "Add to queue",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "name": "Delete task",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 7.89
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 98,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    }
+   },
+   "portal": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sample-/view.publish",
+      "atHyphen": true,
+      "in": "code"
+     },
+     {
+      "word": "sample-/view.calendar",
+      "atHyphen": true,
+      "in": "code"
+     },
+     {
+      "word": "sample-/view.export",
+      "atHyphen": true,
+      "in": "code"
+     },
+     {
+      "word": "sample-/view.archive",
+      "atHyphen": true,
+      "in": "code"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 636,
+      "w": 312,
+      "h": 268
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Calendar",
+       "dis": null,
+       "desc": null,
+       "name": "Calendar",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "Download summary",
+       "dis": null,
+       "desc": null,
+       "name": "Download summary",
+       "h": 98,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      },
+      {
+       "t": "ArchivePublish before archiving",
+       "dis": "true",
+       "desc": "Publish before archiving",
+       "name": "Archive",
+       "h": 148,
+       "sw": 278,
+       "cw": 278,
+       "hintC": 6.96,
+       "labelC": 2.36
+      }
+     ]
+    }
+   },
+   "portal-notes": {
+    "scroll": 17,
+    "breaks": [
+     {
+      "word": "sample-notes-/view.archive",
+      "atHyphen": true,
+      "in": "code"
+     }
+    ],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 71,
+      "r": 159,
+      "t": 276,
+      "b": 364,
+      "w": 88,
+      "h": 88
+     },
+     "menu": {
+      "l": 4,
+      "r": 316,
+      "t": 368,
+      "b": 474,
+      "w": 312,
+      "h": 106
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 310,
+     "cw": 310,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Archive notes",
+       "dis": null,
+       "desc": null,
+       "name": "Archive notes",
+       "h": 88,
+       "sw": 278,
+       "cw": 278,
+       "hintC": null,
+       "labelC": 17.06
+      }
+     ]
+    }
+   },
+   "portalBar": {
+    "buttons": [
+     {
+      "t": "Publish",
+      "r": {
+       "l": 65,
+       "r": 234,
+       "t": 2567,
+       "b": 2655,
+       "w": 169,
+       "h": 88
+      },
+      "sw": 167,
+      "cw": 167
+     }
+    ],
+    "bar": {
+     "l": 33,
+     "r": 287,
+     "t": 2416,
+     "b": 2663,
+     "w": 254,
+     "h": 247
+    },
+    "footer": {
+     "l": 65,
+     "r": 255,
+     "t": 2425,
+     "b": 2551,
+     "w": 190,
+     "h": 126
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 189,
+     "r": 277,
+     "t": 276,
+     "b": 364,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 316,
+     "t": 368,
+     "b": 636,
+     "w": 312,
+     "h": 268
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 310,
+    "cw": 310,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "name": "Open log",
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "name": "Open task T0123",
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "name": "Download formatted",
+      "h": 98,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "name": "Download raw",
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 57,
+     "r": 197,
+     "t": 276,
+     "b": 364,
+     "w": 140,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 316,
+     "t": 368,
+     "b": 636,
+     "w": 312,
+     "h": 268
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 310,
+    "cw": 310,
+    "breaks": [],
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 98,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 98,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "switcherName": {
+    "l": 73,
+    "r": 133,
+    "t": 296,
+    "b": 344,
+    "w": 60,
+    "h": 48
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 175,
+     "r": 263,
+     "t": 380,
+     "b": 468,
+     "w": 88,
+     "h": 88
+    },
+    "menu": {
+     "l": 4,
+     "r": 316,
+     "t": 77,
+     "b": 376,
+     "w": 312,
+     "h": 299
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 310,
+    "cw": 310,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 88,
+      "sw": 278,
+      "cw": 278,
+      "hintC": null,
+      "labelC": 17.06
+     }
+    ]
+   },
+   "sortBox": {
+    "r": {
+     "l": 43,
+     "r": 277,
+     "t": 978,
+     "b": 1066,
+     "w": 235,
+     "h": 88
+    },
+    "sw": 233,
+    "cw": 233,
+    "text": "Started, newest first (default)"
+   },
+   "tip": {
+    "open": true,
+    "t": {
+     "l": 43,
+     "r": 173,
+     "t": 276,
+     "b": 364,
+     "w": 131,
+     "h": 88
+    },
+    "r": {
+     "l": 28,
+     "r": 316,
+     "t": 368,
+     "b": 486,
+     "w": 288,
+     "h": 118
+    },
+    "sw": 286,
+    "cw": 286,
+    "vw": 320,
+    "breaks": []
+   },
+   "failToast": {
+    "vw": 320,
+    "vh": 640,
+    "toast": {
+     "l": 32,
+     "r": 288,
+     "t": 62,
+     "b": 608,
+     "w": 256,
+     "h": 546
+    },
+    "sw": 254,
+    "cw": 254,
+    "btn": {
+     "l": 100,
+     "r": 279,
+     "t": 511,
+     "b": 599,
+     "w": 179,
+     "h": 88
+    },
+    "btnSw": 177,
+    "btnCw": 177,
+    "fileLines": 1,
+    "text": "Could not download session-s-0042-raw.log: the server stopped responding.Try again",
+    "breaks": [],
+    "actionBtn": {
+     "l": 71,
+     "r": 159,
+     "t": 517,
+     "b": 605,
+     "w": 88,
+     "h": 88
+    }
+   }
+  },
+  {
+   "mode": "spacing",
+   "width": 320,
+   "theme": "light",
+   "sessions": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 298,
+      "b": 342,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 47,
+      "r": 239,
+      "t": 346,
+      "b": 453,
+      "w": 192,
+      "h": 107
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 190,
+     "cw": 190,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Refresh",
+       "dis": null,
+       "desc": null,
+       "name": "Refresh",
+       "h": 44,
+       "sw": 174,
+       "cw": 174,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download CSV",
+       "dis": null,
+       "desc": null,
+       "name": "Download CSV",
+       "h": 44,
+       "sw": 174,
+       "cw": 174,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "log": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [
+     {
+      "el": "input.switch__control.wf-actions-menu-live \"on\"",
+      "w": 40,
+      "h": 22
+     }
+    ],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 298,
+      "b": 342,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 14,
+      "r": 239,
+      "t": 346,
+      "b": 603,
+      "w": 225,
+      "h": 257
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 223,
+     "cw": 223,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Open task T0123",
+       "dis": null,
+       "desc": null,
+       "name": "Open task T0123",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Load moreThis is the last page",
+       "dis": "true",
+       "desc": "This is the last page",
+       "name": "Load more",
+       "h": 53,
+       "sw": 207,
+       "cw": 207,
+       "hintC": 7.58,
+       "labelC": 2.56
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download raw",
+       "dis": null,
+       "desc": null,
+       "name": "Download raw",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "task": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [
+     "button#wf-actions-menu-tab-log.tabs__tab \"Execution Log\" 223-389",
+     "button.tabs__tab \"Agent Logs\" 393-523",
+     "button.tabs__tab \"Diff\" 527-584",
+     "button.tabs__tab \"Reviews\" 588-688"
+    ],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 298,
+      "b": 342,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 14,
+      "r": 239,
+      "t": 346,
+      "b": 636,
+      "w": 225,
+      "h": 290
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 223,
+     "cw": 223,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Add to queue",
+       "dis": null,
+       "desc": null,
+       "name": "Add to queue",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Delete task",
+       "dis": null,
+       "desc": null,
+       "name": "Delete task",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 5.96
+      },
+      {
+       "t": "Load earlier",
+       "dis": null,
+       "desc": null,
+       "name": "Load earlier",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download formatted",
+       "dis": null,
+       "desc": null,
+       "name": "Download formatted",
+       "h": 44,
+       "sw": 207,
+       "cw": 207,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portal": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 98,
+      "b": 142,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 4,
+      "r": 248,
+      "t": 146,
+      "b": 297,
+      "w": 244,
+      "h": 151
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 242,
+     "cw": 242,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Calendar",
+       "dis": null,
+       "desc": null,
+       "name": "Calendar",
+       "h": 44,
+       "sw": 226,
+       "cw": 226,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "Download summary",
+       "dis": null,
+       "desc": null,
+       "name": "Download summary",
+       "h": 44,
+       "sw": 226,
+       "cw": 226,
+       "hintC": null,
+       "labelC": 20.17
+      },
+      {
+       "t": "ArchivePublish before archiving",
+       "dis": "true",
+       "desc": "Publish before archiving",
+       "name": "Archive",
+       "h": 53,
+       "sw": 226,
+       "cw": 226,
+       "hintC": 7.58,
+       "labelC": 2.56
+      }
+     ]
+    }
+   },
+   "portal-notes": {
+    "scroll": 0,
+    "breaks": [],
+    "overlaps": [],
+    "small": [],
+    "outside": [],
+    "clipped": [],
+    "actions": {
+     "open": true,
+     "exp": "true",
+     "btn": {
+      "l": 195,
+      "r": 239,
+      "t": 98,
+      "b": 142,
+      "w": 44,
+      "h": 44
+     },
+     "menu": {
+      "l": 47,
+      "r": 239,
+      "t": 146,
+      "b": 200,
+      "w": 192,
+      "h": 54
+     },
+     "vw": 320,
+     "vh": 640,
+     "sw": 190,
+     "cw": 190,
+     "breaks": [],
+     "items": [
+      {
+       "t": "Archive notes",
+       "dis": null,
+       "desc": null,
+       "name": "Archive notes",
+       "h": 44,
+       "sw": 174,
+       "cw": 174,
+       "hintC": null,
+       "labelC": 20.17
+      }
+     ]
+    }
+   },
+   "portalBar": {
+    "buttons": [
+     {
+      "t": "Publish",
+      "r": {
+       "l": 33,
+       "r": 134,
+       "t": 1025,
+       "b": 1069,
+       "w": 101,
+       "h": 44
+      },
+      "sw": 99,
+      "cw": 99
+     }
+    ],
+    "bar": {
+     "l": 17,
+     "r": 303,
+     "t": 942,
+     "b": 1073,
+     "w": 286,
+     "h": 131
+    },
+    "footer": {
+     "l": 33,
+     "r": 287,
+     "t": 947,
+     "b": 989,
+     "w": 254,
+     "h": 42
+    }
+   },
+   "rowMenu": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 249,
+     "r": 293,
+     "t": 298,
+     "b": 342,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 68,
+     "r": 293,
+     "t": 346,
+     "b": 541,
+     "w": 225,
+     "h": 195
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 223,
+    "cw": 223,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Open log",
+      "dis": null,
+      "desc": null,
+      "name": "Open log",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Open task T0123",
+      "dis": null,
+      "desc": null,
+      "name": "Open task T0123",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download formatted",
+      "dis": null,
+      "desc": null,
+      "name": "Download formatted",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Download raw",
+      "dis": null,
+      "desc": null,
+      "name": "Download raw",
+      "h": 44,
+      "sw": 207,
+      "cw": 207,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcher": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 29,
+     "r": 109,
+     "t": 298,
+     "b": 342,
+     "w": 80,
+     "h": 44
+    },
+    "menu": {
+     "l": 29,
+     "r": 251,
+     "t": 346,
+     "b": 488,
+     "w": 222,
+     "h": 142
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 220,
+    "cw": 220,
+    "breaks": [],
+    "items": [
+     {
+      "t": "plan",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 204,
+      "cw": 204,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "support.webapp",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 204,
+      "cw": 204,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "modernize.server",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 204,
+      "cw": 204,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "switcherName": {
+    "l": 37,
+    "r": 77,
+    "t": 308,
+    "b": 332,
+    "w": 40,
+    "h": 24
+   },
+   "account": {
+    "open": true,
+    "exp": "true",
+    "btn": {
+     "l": 247,
+     "r": 291,
+     "t": 298,
+     "b": 342,
+     "w": 44,
+     "h": 44
+    },
+    "menu": {
+     "l": 99,
+     "r": 291,
+     "t": 346,
+     "b": 497,
+     "w": 192,
+     "h": 151
+    },
+    "vw": 320,
+    "vh": 640,
+    "sw": 190,
+    "cw": 190,
+    "breaks": [],
+    "items": [
+     {
+      "t": "Settings",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 174,
+      "cw": 174,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Help",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 174,
+      "cw": 174,
+      "hintC": null,
+      "labelC": 20.17
+     },
+     {
+      "t": "Sign out",
+      "dis": null,
+      "desc": null,
+      "name": null,
+      "h": 44,
+      "sw": 174,
+      "cw": 174,
+      "hintC": null,
+      "labelC": 20.17
+     }
+    ]
+   },
+   "sortBox": {
+    "r": {
+     "l": 27,
+     "r": 293,
+     "t": 550,
+     "b": 594,
+     "w": 267,
+     "h": 44
+    },
+    "sw": 265,
+    "cw": 265,
+    "text": "Started, newest first (default)"
+   },
+   "tip": {
+    "open": true,
+    "t": {
+     "l": 27,
+     "r": 172,
+     "t": 298,
+     "b": 342,
+     "w": 145,
+     "h": 44
+    },
+    "r": {
+     "l": 27,
+     "r": 219,
+     "t": 346,
+     "b": 406,
+     "w": 192,
+     "h": 60
+    },
+    "sw": 190,
+    "cw": 190,
+    "vw": 320,
+    "breaks": []
+   },
+   "failToast": {
+    "vw": 320,
+    "vh": 640,
+    "toast": {
+     "l": 16,
+     "r": 304,
+     "t": 438,
+     "b": 624,
+     "w": 288,
+     "h": 186
+    },
+    "sw": 286,
+    "cw": 286,
+    "btn": {
+     "l": 183,
+     "r": 299,
+     "t": 575,
+     "b": 619,
+     "w": 116,
+     "h": 44
+    },
+    "btnSw": 114,
+    "btnCw": 114,
+    "fileLines": 1,
+    "text": "Could not download session-s-0042-raw.log: the server stopped responding.Try again",
+    "breaks": [],
+    "actionBtn": {
+     "l": 195,
+     "r": 239,
+     "t": 367,
+     "b": 411,
+     "w": 44,
+     "h": 44
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "warnings": [
+  "1280: screen-action-bar: sample-view.calendar sets visible without a visible-reason, so it stays in the Actions menu.",
+  "390: screen-action-bar: sample-view.calendar sets visible without a visible-reason, so it stays in the Actions menu.",
+  "320: screen-action-bar: sample-view.calendar sets visible without a visible-reason, so it stays in the Actions menu."
+ ]
+}

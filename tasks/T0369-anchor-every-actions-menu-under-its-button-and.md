@@ -5,7 +5,7 @@ session: claude-20261223-c22133
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: suspended
+status: active
 started_at: "2026-12-23T08:05:14Z"
 ended_at: —
 review: agent
@@ -14,7 +14,7 @@ protocol: standard
 usage:
   worker: {turns: 9, duration_s: 7399.2, input: 358, output: 143860, cache_read: 29468935, cache_write: 652061}
 review_status: rejected
-review_round: 4
+review_round: 5
 reviewed_by: "@gpellicciotta"
 work_duration: 29516.8
 size_status: approved
@@ -140,6 +140,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - W10: hide or keep an empty Actions menu?.
   - W12: confirm or replace the Why line.
   - W13: T0367's Sort by select clips at 320 px, 200% text.
+
+- [2026-12-23] **[Review]**
+  Round 5 rejected by @gpellicciotta: Keep Publish in the Actions menu too, per the human rule. Put Delete task last, right-align bar buttons on phones, and fix dates and Sort by at 320 px.
 
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
