@@ -136,6 +136,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - 27 screenshots captured with zero overflow or errors in review-wireframe-r5/.
   - Updated review.html with live round 4 beside live round 5.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 5 awaits approval in review.html before app implementation.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
