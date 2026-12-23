@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 795.7, input: 296149, output: 55160, cache_read: 9375960}
 ---
 # T0392: Let the chip combo open its full option list on click or tap, so touch users see every choice without typing
 
