@@ -32,7 +32,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 
 ## Task Execution Steps
 - [x] **[Implement]** Remove the exclusions and record the failing escaping-text checks.
-- [ ] **[Implement]** Fix the flagged components in their stylesheets, with gallery and guide updates.
+- [x] **[Implement]** Fix the flagged components in their stylesheets, with gallery and guide updates.
 - [x] **[Verify]**    Run the word-wrap and wireframe specs, then the full devops check.
 - [x] **[Doc]**       Update the visual style guide and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
