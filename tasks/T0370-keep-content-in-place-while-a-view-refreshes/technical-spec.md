@@ -4,7 +4,8 @@ Phase 2 changes the library only after the human approves the [review page](revi
 Round 3 answers [round 1](review-findings-wireframe-r1.md) and [round 2](review-findings-wireframe-r2.md) findings.
 Round 4 answers [round 3](review-findings-wireframe-r3.md) findings S1 to S10.
 Round 5 answers [round 4](review-findings-wireframe-r4-agent.md) findings R4-01 to R4-12 and keeps error banner text whole at 320 px with 200% text and WCAG text spacing.
-Round 6 rebases on `main` (`aca9e92`) and answers [round 5](review-findings-wireframe-r5-agent.md) findings R5-01 to R5-09, applying the Human Decision on R5-03.
+Round 6 rebased on `main` (`aca9e92`) and answered [round 5](review-findings-wireframe-r5-agent.md) findings R5-01 to R5-09, applying the Human Decision on R5-03.
+Round 7 rebases on `main` (`9097fab`), commits at `c18c11e`, and answers [round 6](review-findings-wireframe-r6-agent.md) findings R6-01 to R6-09.
 The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html` page on `main`.
 
 ### Source
@@ -27,11 +28,12 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - `patchChildren` moves recorded listeners onto the reused node; `dom-builders.js` `h()` uses `listen()`.
   - A listener added with `addEventListener` stays with the old node.
   - Patched views add handlers with `listen()`, or delegate them from a node that is never replaced.
-  - Rows carry `data-key`.
+  - Rows carry unique `data-key` values (runs keep growing turns and unique run ids so keys and UTC tooltip ids never collide).
 - W3: a view mounts its persistent parts once: header, tabs and one node per tab panel.
   - A tab switches at once; its panel shows kept content, or runs its own first load.
   - A nested loader is created once per panel, never inside a render.
   - It refreshes after the outer loader succeeds, and warns only about its own failure.
+  - Unmounting a view calls `destroy()`, cancelling its outer and nested loaders so late results never write into a replaced view.
 - W4: a `401` pauses refreshes until sign-in.
   - `data-loader.js` calls `onUnauthorized(error)` and keeps the content.
   - `attachAutoRefresh` gains `pause()` and `resume()`; a paused poll sends nothing.
@@ -45,10 +47,10 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
     `pause()` closes the `EventSource` and stops polling; `resume()` reopens it.
   - `app.js` pauses the shell stream and every view stream once, in `onSignedOut`.
     `context.onSignedIn` resumes them.
-  - `task-detail.js` mounts the header, tabs and panels once and patches the header and steps.
+  - `task-detail.js` mounts the header, tabs and panels once, patches the header and steps, and cancels loaders on unmount via `destroy()`.
   - It mounts the log viewer once per mount, outside any render.
   - `log-viewer.js` returns `{ refresh, close }`; stream events call `refresh()`.
-  - Agent Logs rows get `data-key` and add their View log handler with `listen()`.
+  - Agent Logs rows get unique `data-key` and add their View log handler with `listen()`.
   - A failed reload keeps the content under the refresh warning.
 - W6: open shell menus stay open through a refresh.
   - Patching the Actions menu items in place keeps the open menu and its focused item.
@@ -63,9 +65,9 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
 - W11: out of this task: T0381 aligned the banner icon; T0369 (`#wf-actions-menu` / `downloadAction`) owns download progress and completion toasts; the screen stays scoped in the shared wireframe page.
 - W12: kept from rounds 1 and 2, with loading live-region and focus fixes:
   - Content stays during every reload; unchanged data touches nothing.
-  - An empty polite `.loading__status` mounts once per loader (and on sign-in) before requests, sets its text after 300 ms, and clears without replacing the live region.
+  - An empty polite `.loading__status` with `aria-atomic="true"` mounts once per loader (and on sign-in) before requests, sets its text after 300 ms, and clears without replacing the live region.
   - A failed first load keeps its danger banner in place while a retry runs.
-  - Retry uses `aria-disabled="true"` while running so focus stays on Retry if it fails again; after a successful Retry, focus moves to the view heading.
+  - Retry uses `aria-disabled="true"` while running so focus stays on Retry if it fails again; after a successful outer Retry, focus moves to the view heading; after a successful nested Retry, focus moves to that panel's list or card.
   - After keyboard sign-in, focus moves to the view and then to the task heading once it loads.
 - W13: every time is a `<time datetime>` element in the reader's zone, with its UTC instant in its own per-time tooltip (matching T0369 and `attachTooltip`).
   - Local times read `HH:mm`; an earlier day reads `YYYY-MM-DD HH:mm`, wrapping only between date and time.
@@ -81,16 +83,17 @@ The screen is `#wf-steady-refresh` of the shared `docs/design/ui-wireframes.html
   - `data-menu-align` picks the aligned edge, 4 px inside every viewport edge; keys support arrows, Home, End, type-ahead, Escape, and Tab.
   - The view menu is "Actions" with vertical-dot `icon-more` matching `src/looks/neutral/icons.svg`, plain actions first, then a separator and "Download formatted" (whose toasts T0369 owns).
   - Disabled menu items use `.menu__label` and `.menu__hint` with `aria-labelledby` and `aria-describedby`.
-  - Actions hides while the view has no actions (loading, first-load error, first-load 401, sign-in), moving focus to the view when it had focus.
+  - Actions hides while the view has no actions (loading, first-load error, first-load 401, sign-in), checking focus before clearing the menu so focus on the button or inside the open menu moves to the view and then to the task heading.
   - On sign-in, the top bar shows `Sign in` without signed-in project or account controls.
 - W16: read-only access keeps controls in place, disabled, with one reason per panel, and all tab links stay at least 44 px wide.
-- W17: task size (13 files, 1700 lines), W1–W20 spec alignment with `review.html`, and branch wording match across all task docs.
+- W17: task size (13 files, 1700 lines), W1–W20 spec alignment with `review.html`, and post-rebase branch hashes (`main` `9097fab`, round 7 `c18c11e`) match across all task docs.
 - W18: the top-bar account trigger uses the gallery's `.account-menu`, round `.account-menu__button`, `.avatar.avatar--sm` (initials when signed in, `icon-user` when signed out), and `.account-menu__panel` with `.account-menu__name`.
   - Icon-only controls keep their native `title` attribute (matching the style guide and T0369), remove it while their delegated `.tooltip.tooltip--label` is open on hover or `:focus-visible`, and restore it on close.
-- W19: field errors — including Overview step save errors — set `aria-invalid="true"` and `aria-describedby` on the control, prepend `icon-alert`, and clear on input or retry.
-  - Empty states use catalog `<div class="empty-state">` with `.icon--lg`, `.empty-state__title`, and `.empty-state__text`; a first-load 401 renders its empty state in the panel area under the tabs without repeating the notice heading.
+- W19: field errors — Add log, Overview step saves, and Sign in Invalid token — announce through the shared polite live region (no late `role="alert"`), set `aria-invalid="true"` and `aria-describedby` on the control, prepend `icon-alert`, and clear on input or retry.
+  - Overview step errors render as `.field__error` directly after their own checkbox inside the step item so `field.css` aligns them with the checkbox label.
+  - Empty states use catalog `<div class="empty-state">` with `.icon--lg`, `.empty-state__title`, and `.empty-state__text`; a first-load 401 renders its empty state in the panel area under the tabs reading "Sign in from the account menu to resume updates." so it stays accurate after Dismiss.
   - Primary buttons use bare `.button`, and inline glyphs match `src/looks/neutral/icons.svg`.
-- W20: per the round 5 Human Decision, `Add log` and `Sign in` stay disabled until their field has non-whitespace text, using `aria-disabled="true"` and a visible stated reason linked by `aria-describedby` so they stay focusable and explained.
+- W20: per the round 5 Human Decision, `Add log` and `Sign in` stay disabled until their field has non-whitespace text, using `aria-disabled="true"` and a visible stated reason rendered as `.field__hint` directly after each button (linked by `aria-describedby`) so `field.css` aligns the reason with the button text at all widths.
   - Dismissing the sign-in notice by keyboard moves focus to the view heading (or account button).
 
 ### Declared Files
@@ -119,10 +122,10 @@ The library part stays about 12 files and 560 lines, so the task crosses the lar
 - Unit: `patchChildren` reuses keyed and positional nodes and keeps focus, drafts, checks and scroll.
 - Unit: `patchChildren` moves `listen()` handlers, and leaves `[data-patch-keep]` subtrees alone.
 - Unit: untouched controls follow new `value` and `checked` attributes.
-- Unit: `data-loader` delays the loading line 300 ms, patches refreshes, skips unchanged data, and follows a list end.
+- Unit: `data-loader` delays the loading line 300 ms, patches refreshes, skips unchanged data, follows a list end, and ignores late results after `destroy()`.
 - Unit: a refresh failure prepends the two-line warning with the age; a new failure episode is announced.
 - Unit: a `401` calls `onUnauthorized`, removes warnings, and disables Retry.
-- Unit: a successful Retry focuses the heading.
+- Unit: a successful outer Retry focuses the heading; a successful nested Retry focuses its panel list or card.
 - Unit: `auto-refresh` times the next poll from the settled `onPoll` promise, and sends nothing while paused.
 - Unit: the refresh warning's age is a `<time datetime>` element in the reader's zone.
 - Integration: a Playwright test samples the admin console status view every 100 ms through refreshes.

@@ -1,7 +1,115 @@
 ## Walkthrough & Validation
 Phase 1 adds the refreshing-view wireframe for design approval; the library is unchanged.
-Rounds 1 to 5 were rejected; round 6 rebases `#wf-steady-refresh` on `main` (`aca9e92`) and fixes round 5 findings R5-01 to R5-09 (applying the Human Decision on R5-03).
-Review it in [review.html](review.html), which shows the round 5 and round 6 screens side by side, both live.
+Rounds 1 to 6 were rejected; round 7 rebases `#wf-steady-refresh` on `main` (`9097fab`), commits at `c18c11e`, and fixes round 6 findings R6-01 to R6-09.
+Review it in [review.html](review.html), which shows the round 6 and round 7 screens side by side, both live.
+
+### Round 7 screen checks
+Round 7 rebased on `main` (`9097fab`) and updated `#wf-steady-refresh` at `c18c11e`:
+- R6-01: announced Add log 401, Overview step 401, and Sign in Invalid token errors through the shared polite live region (`.wf-steady-refresh-live`), removing late `role="alert"`.
+- R6-02: rendered Add log and Sign in submit reasons as `.field__hint` right after each button and step errors as `.field__error` right after their checkbox (`delta: 0` px at 1280 and 320 px).
+- R6-03: read focus inside `actionsButton`/`actionsMenu` before clearing actions on reopen so focus moves to `view` immediately and then to `h3#wf-steady-refresh-task`.
+- R6-04: added `destroy()` on loaders and task mounts to cancel in-flight loads and ignore late results when a view is replaced.
+- R6-05: kept growing turn numbers and unique run ids (`run-${item.id}`) so Agent Logs keys and UTC tooltip ids never duplicate.
+- R6-06: updated the first-load 401 empty state text to "Sign in from the account menu to resume updates." so it stays accurate after Dismiss.
+- R6-07: gave nested loaders panel-scoped `focusTarget` so Execution Log Retry focuses `.wf-steady-refresh-entries` and Agent Logs Retry focuses its card, while outer Retry still focuses `h3#wf-steady-refresh-task`.
+- R6-08: added `aria-atomic="true"` to all four `.loading__status` lines.
+- R6-09: recorded post-rebase `main` (`9097fab`) and round 7 commit (`c18c11e`) hashes across all task docs.
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js` (exit code: 0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  19:43:40
+   Duration  783ms (tests 49%, import 49%, transform 2%)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` (exit code: 0)
+
+```text
+Running 72 tests using 2 workers
+[... 72 lines omitted ...]
+  72 passed (31.8s)
+```
+
+Command: `STRICT=1 node round-7/probe.mjs {{worktree}}` (exit code: 0)
+
+```text
+[]
+{
+ "R6-01": {
+  "addLog": {
+   "liveAnnouncements": [
+    "Not saved: you are not signed in. Sign in, then add the entry again."
+   ],
+   "errorRole": null
+  },
+  "stepError": {
+   "liveAnnouncements": [
+    "Step 3 not saved: you are not signed in."
+   ],
+   "errorRole": null
+  },
+  "signIn": {
+   "roleBefore": null,
+   "roleAfter": null,
+   "liveAnnouncements": [
+    "Invalid token. Check the token file and try again.",
+    "Invalid token. Check the token file and try again."
+   ],
+   "focusId": "wf-steady-refresh-token"
+  }
+ },
+[... 102 lines omitted ...]
+ "R6-07": {
+  "logRetryFocus": "OL.wf-steady-refresh-entries",
+  "agentRetryFocus": "SECTION.card[Agent Logs]",
+  "outerRetryFocus": "H3#wf-steady-refresh-task"
+ },
+ "R6-08": {
+  "taskStatuses": [
+   { "role": "status", "live": "polite", "atomic": "true" },
+   { "role": "status", "live": "polite", "atomic": "true" }
+  ],
+  "signInStatuses": [
+   { "role": "status", "live": "polite", "atomic": "true" }
+  ]
+ }
+}
+126 runs, 0 with problems
+```
+
+Command: `node round-7/probe.mjs {{worktree}} --shots` (exit code: 0)
+
+```text
+[... 1 line of menu/time geometry JSON omitted ...]
+180 runs, 0 with problems
+```
+
+Command: `.venv/bin/python scripts/devops.py lint && .venv/bin/python scripts/devops.py tests` (exit code: 0)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+[... 9 lines omitted ...]
+============================== 68 passed in 0.62s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2895 passed (2895)
+   Start at  19:44:06
+   Duration  3.99s (environment 40%, tests 32%, import 21%, transform 6%, worker 1%)
+```
+
+`review.html` check in Playwright (exit code: 0): `{"errors":[],"entries":20,"imgs":204,"broken":[]}`.
+Screenshots are in [round-7/](round-7/) (204 captures), including:
+- [Add log .field__hint reason aligned with button text, 1280 px light](round-7/special-add-log-aligned-1280.png)
+- [Sign in .field__hint reason aligned with button text, 1280 px light](round-7/special-sign-in-aligned-1280.png)
+- [Overview step save 401 .field__error under its own checkbox, 1280 px light](round-7/special-step-401-aligned-1280.png)
+- [First-load 401 empty state after Dismiss, 1280 px light](round-7/special-first-load-401-dismissed.png)
+- [Overview step save 401, 320 px 200% dark](round-7/step-401-error-320-200-dark.png)
 
 ### Round 6 screen checks
 Round 6 rebased on `main` (`aca9e92`) and updated `#wf-steady-refresh` at `f16e4d4`:

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0370 · Keep content in place while a view refreshes · Design approval, round 6</title>
+<title>T0370 · Keep content in place while a view refreshes · Design approval, round 7</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,30 +24,30 @@
 </style>
 </head>
 <body>
-<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 6</h1>
-<p>Round 5 was rejected with findings R5-01 to R5-09 in <a href="review-findings-wireframe-r5-agent.md">review-findings-wireframe-r5-agent.md</a>, with R5-03 decided under Human Decision (keep Add log and Sign in disabled with <code>aria-disabled</code> and a stated reason); the full plan is in <a href="technical-spec.md">technical-spec.md</a>.
-Left: the round 5 screen, live. Right: the round 6 screen <code>#wf-steady-refresh</code> rebased on <code>main</code> (<code>aca9e92</code>), live.
-Open <code>start=error</code>, <code>start=loading</code>, and first-load 401 to confirm Actions hides while empty and moves focus to the view if focused; in <code>start=readonly</code> confirm Add a note uses <code>.menu__label</code> and <code>.menu__hint</code> and Download formatted sits after a separator.
-Run Retry on a failing refresh or first load by Enter and sign in by keyboard to confirm focus never drops to <code>&lt;body&gt;</code>.
-Tab to empty Add log and Sign in to confirm they stay focusable with <code>aria-disabled="true"</code> and a stated reason.
-Hover or focus any time for its per-time UTC tooltip (matching T0369) and hover Actions or Account to confirm native <code>title</code> steps aside while <code>.tooltip--label</code> is open.</p>
+<h1>T0370 · Keep content in place while a view refreshes · Design approval, round 7</h1>
+<p>Round 6 was rejected with findings R6-01 to R6-09 in <a href="review-findings-wireframe-r6-agent.md">review-findings-wireframe-r6-agent.md</a>; the full plan is in <a href="technical-spec.md">technical-spec.md</a>.
+Left: the round 6 screen, live. Right: the round 7 screen <code>#wf-steady-refresh</code> rebased on <code>main</code> (<code>9097fab</code>) at <code>c18c11e</code>, live.
+Trigger Add log 401, Overview step 401, or Sign in Invalid token to confirm every field error announces through the shared polite live region (no late <code>role="alert"</code>).
+Check Add log and Sign in empty reasons (<code>.field__hint</code> right after each button) and Overview step 401 error (<code>.field__error</code> right after its checkbox) to confirm pixel-exact control-text alignment at 1280 and 320 px.
+Reopen from an open Actions menu item or during a slow first load to confirm focus moves to the view then heading and stale loads are cancelled on unmount.
+Advance turns past 8 on Agent Logs to confirm unique run keys and UTC tooltip ids; retry a nested log panel to confirm focus lands on the panel list/card; confirm all four <code>.loading__status</code> lines carry <code>aria-atomic="true"</code>.</p>
 <header>
     <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
     <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 5 screen, live</h3><iframe id="before" title="Round 5 screen"></iframe></div>
-    <div><h3>Round 6 screen, live</h3><iframe id="after" title="Round 6 screen"></iframe></div>
+    <div><h3>Round 6 screen, live</h3><iframe id="before" title="Round 6 screen"></iframe></div>
+    <div><h3>Round 7 screen, live</h3><iframe id="after" title="Round 7 screen"></iframe></div>
 </section>
 
 <h2>Screenshots</h2>
-<p>Taken by <code>round-6/probe.mjs --shots</code> at 1280 px with 100% text, and at 390 and 320 px with 100% and 200% text, plus special checks for R5-01 to R5-09.</p>
+<p>Taken by <code>round-7/probe.mjs --shots</code> at 1280 px with 100% text, and at 390 and 320 px with 100% and 200% text, plus special alignment and first-load 401 dismiss checks for R6-01 to R6-08.</p>
 <div class="shots" id="shots"></div>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0370-review-r6.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0370-review-r7.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0370-keep-content-in-place-while-a-view-refreshes/';
@@ -55,18 +55,18 @@ const ENTRIES = [
     { id: 'W1', severity: 'major', title: 'patchChildren keeps what the user changed (F1, N4, N5)',
       observed: 'Round 2 forced value and checked properties, so a server change overwrote a focused draft.',
       proposed: 'dom-patch.js patchChildren copies attributes only; the browser keeps a value, check or selection the user changed, and untouched controls follow the server. Apps revert their own failed optimistic edits, since a refresh will not.' },
-    { id: 'W2', severity: 'major', title: 'listen() replaces the h()-only listener swap (N1)',
-      observed: 'plan builds nodes with its own el() and adds 104 listeners by hand, so round 2 left stale handlers: a reused row opened the previous row\'s log.',
-      proposed: 'dom-patch.js exports listen(node, type, handler); patchChildren moves recorded listeners onto reused nodes, and h() uses listen(). Patched views add handlers with listen() or delegate them; rows carry data-key. The drawing builds plan-style with el() and listen().' },
-    { id: 'W3', severity: 'major', title: 'Mount once, switch tabs at once (N2, N8)',
-      observed: 'plan mounts its log viewer inside each render, and round 2 waited for the server before switching tabs.',
-      proposed: 'The view mounts its header, tabs and one node per panel once. A tab switches at once and shows kept content or its own first load. Each nested loader is created once per panel and warns only about its own failure.' },
+    { id: 'W2', severity: 'major', title: 'listen() replaces the h()-only listener swap (N1, R6-05)',
+      observed: 'plan builds nodes with its own el() and adds 104 listeners by hand, so round 2 left stale handlers; round 6 wrapped turn numbers and duplicated run keys and UTC tooltip ids.',
+      proposed: 'dom-patch.js exports listen(node, type, handler); patchChildren moves recorded listeners onto reused nodes, and h() uses listen(). Patched views add handlers with listen() or delegate them; rows carry unique data-key values (runs keep growing turns and unique run ids).' },
+    { id: 'W3', severity: 'major', title: 'Mount once, switch tabs at once, cancel on unmount (N2, N8, R6-04)',
+      observed: 'plan mounts its log viewer inside each render; round 6 let a replaced mount\'s late first load write into the new view.',
+      proposed: 'The view mounts its header, tabs and one node per panel once. A tab switches at once and shows kept content or its own first load. Each nested loader is created once per panel and warns only about its own failure. Unmounting calls destroy() to cancel loaders and ignore late results.' },
     { id: 'W4', severity: 'major', title: 'A 401 stops refreshes, Retry and silent write losses (F4, N3)',
       observed: 'Round 2 kept the earlier warning and its Retry after a 401, and Add log cleared the draft and stored the entry.',
       proposed: 'Pausing removes every refresh warning and Retry. A write still sends; its 401 keeps the draft or reverts the check, with "Not saved: you are not signed in." The app\'s sign-in success calls resume(). Dismiss hides the notice until the next sign-in.' },
-    { id: 'W5', severity: 'major', title: 'The plan adoption task, spelled out (N2)',
-      observed: 'plan\'s openStream has no pause, and its 401 notice returns on every 5 s poll.',
-      proposed: 'Queued in plan\'s Backlog after approval: openStream returns close, pause and resume; app.js pauses all streams in onSignedOut and resumes them in onSignedIn; task-detail.js mounts once and patches; log-viewer.js returns refresh and close; Agent Logs rows get data-key and listen().' },
+    { id: 'W5', severity: 'major', title: 'The plan adoption task, spelled out (N2, R6-04)',
+      observed: 'plan\'s openStream has no pause, its 401 notice returns on every 5 s poll, and a task switch during a slow load can leak stale results.',
+      proposed: 'Queued in plan\'s Backlog after approval: openStream returns close, pause and resume; app.js pauses all streams in onSignedOut and resumes them in onSignedIn; task-detail.js mounts once, patches, and cancels loaders on unmount via destroy(); log-viewer.js returns refresh and close; Agent Logs rows get unique data-key and listen().' },
     { id: 'W6', severity: 'minor', title: 'Shell menus stay open through a refresh (N6)',
       observed: 'Round 2 had no menus.',
       proposed: 'The drawing adds plan\'s project switcher, Actions and Account menus. A refresh patches the Actions items in place, so an open menu and its focused item survive.' },
@@ -85,36 +85,36 @@ const ENTRIES = [
     { id: 'W11', severity: 'nit', title: 'Out of this task (N12, N13, R5-09, merges)',
       observed: 'Banner icon alignment and download toast feedback live in sibling tasks; four tasks added the same page.',
       proposed: 'T0381 aligned the banner icon on main; T0369 (#wf-actions-menu / downloadAction) owns download progress and completion toasts. Both panes here are live at 1280, 390 and 320 px in main\'s shared page.' },
-    { id: 'W12', severity: 'major', title: 'Loading live region and Retry/sign-in focus (R5-02, R5-04)',
-      observed: 'Round 5 mounted loading/verifying status lines with text already inside, dropped focus to <body> on Retry (natively disabling or removing the banner) and after keyboard sign-in.',
-      proposed: 'Mount an empty polite .loading__status once per loader and on sign-in, updating text after 300 ms and clearing without replacing the live region. Retry uses aria-disabled="true" while running and keeps the first-load danger banner in place until it settles; successful Retry and keyboard sign-in focus the task heading.' },
-    { id: 'W13', severity: 'major', title: 'Local times with per-time UTC tooltips matching T0369 (S1, Q6, R5-06)',
-      observed: 'Round 5 shared one tooltip and dropped aria-describedby on inactive times, differing from T0369 on main and hiding UTC in screen reader browse mode.',
-      proposed: 'Every <time datetime> owns its own .tooltip with a permanent unique aria-describedby (matching #wf-actions-menu and attachTooltip). One delegated controller opens one tooltip at a time on hover, focus, or tap, closes on Escape or when scrolled out of view, and re-places after a patch. On phones a time is a 44 px target.' },
+    { id: 'W12', severity: 'major', title: 'Loading live region and Retry/sign-in focus (R5-02, R5-04, R6-07, R6-08)',
+      observed: 'Round 6 omitted aria-atomic="true" on .loading__status and moved focus to the task heading after a nested log Retry.',
+      proposed: 'Mount an empty polite .loading__status with aria-atomic="true" once per loader and on sign-in, updating text after 300 ms and clearing without replacing the live region. Retry uses aria-disabled="true" while running and keeps the first-load danger banner in place until it settles; successful outer Retry and keyboard sign-in focus the task heading, while successful nested Retry focuses that panel\'s list or card.' },
+    { id: 'W13', severity: 'major', title: 'Local times with per-time UTC tooltips matching T0369 (S1, Q6, R5-06, R6-05)',
+      observed: 'Round 5 shared one tooltip and dropped aria-describedby on inactive times; round 6 duplicated run time ids after a turn wrap.',
+      proposed: 'Every <time datetime> owns its own .tooltip with a permanent unique aria-describedby (matching #wf-actions-menu and attachTooltip), with unique run keys so ids never collide. One delegated controller opens one tooltip at a time on hover, focus, or tap, closes on Escape or when scrolled out of view, and re-places after a patch. On phones a time is a 44 px target.' },
     { id: 'W14', severity: 'major', title: 'Whole words and zero scroll at 390 and 320 px with 200% text and spacing (S2, S10, R5-08)',
       observed: 'Round 5 claimed Overview checkboxes stacked below 9em at 320 px, though 288 px is exactly 9em so labels stayed beside boxes.',
       proposed: 'On phones the sample app fills the viewport and uses min(..., 2.5vw) inline padding on bars, views, cards, empty states, and list rows so error banners keep unavailable. whole; banners inside cards span full card width; the sign-in card caps at min(100%, var(--width-narrow)); Overview steps keep container-type: inline-size defensively while 288 px leaves room for whole words beside boxes. Strict midWordBreaks, escapingText, and overlap checks report 0 problems.' },
-    { id: 'W15', severity: 'major', title: 'Actions menu follows main\'s Actions menu rule (R5-01, R5-09)',
-      observed: 'Round 5 disabled ⋯ instead of hiding it when empty, grouped Download formatted with Add a note, and used custom .wf-steady-refresh-hint instead of .menu__label + .menu__hint.',
-      proposed: 'Actions hides while the view has no actions (loading, first-load error, first-load 401, sign-in) and moves focus to the view if it had focus. Plain actions sit above a separator and Download formatted sits below it (with T0369 owning download toasts). Disabled items use .menu__label and .menu__hint with aria-labelledby and aria-describedby.' },
+    { id: 'W15', severity: 'major', title: 'Actions menu follows main\'s Actions menu rule (R5-01, R5-09, R6-03)',
+      observed: 'Round 6 cleared Actions before checking focus, so reopening from inside an open Actions menu dropped focus to <body>.',
+      proposed: 'Actions hides while the view has no actions (loading, first-load error, first-load 401, sign-in), reading focus before clearing the menu so focus on the button or inside the open menu moves to the view and then to the task heading. Plain actions sit above a separator and Download formatted sits below it (with T0369 owning download toasts). Disabled items use .menu__label and .menu__hint with aria-labelledby and aria-describedby.' },
     { id: 'W16', severity: 'nit', title: 'Read-only reasons and tab targets (S5, S6)',
       observed: 'Read-only disabled steps without a reason and hid Add log; the Diff tab was 26 px wide.',
       proposed: 'Read-only keeps controls in place, disabled, with one reason per panel: "Read-only access: you cannot add log entries." as T0369, and "Read-only access: you cannot check steps." Actions shows Add a note disabled with "Read-only access". Tab links are at least 44 px wide.' },
-    { id: 'W17', severity: 'nit', title: 'Size, spec alignment, and review page wording (S8, S9, R4-12)',
-      observed: 'Round 4 had W6-W14 in technical-spec.md disagreeing with review.html W1-W17.',
-      proposed: 'Size approval (13 files, 1700 lines) is recorded; technical-spec.md and review.html use identical W1-W20 numbering; rebased cleanly on main (aca9e92).' },
+    { id: 'W17', severity: 'nit', title: 'Size, spec alignment, and post-rebase hashes (S8, S9, R4-12, R6-09)',
+      observed: 'Round 6 docs cited pre-rebase main (aca9e92) and commit (f16e4d4) after the branch moved.',
+      proposed: 'Size approval (13 files, 1700 lines) is recorded; technical-spec.md and review.html use identical W1-W20 numbering; rebased cleanly on main (9097fab) with round 7 committed at c18c11e and verified post-commit.' },
     { id: 'W18', severity: 'minor', title: 'Gallery account menu, native title, and icon-button label tooltips (R4-06, R4-07, R5-05)',
       observed: 'Round 5 dropped native title from Actions and Account, differing from the Account menu style guide and T0369.',
       proposed: 'Account uses .account-menu, round .account-menu__button, .avatar.avatar--sm (initials "AN" when signed in, icon-user when signed out), and .account-menu__panel with .account-menu__name. Icon-only buttons keep title and temporarily remove it while .tooltip--label shows on hover or :focus-visible, restoring it on close.' },
-    { id: 'W19', severity: 'minor', title: 'Field and checkbox validation errors, panel empty states, and neutral glyphs (R4-08, R4-11, R5-07, R5-09)',
-      observed: 'Round 5 did not mark or describe the failed Overview checkbox, and placed the first-load 401 empty state above the tabs repeating "Not signed in".',
-      proposed: 'Field errors — including Overview step save errors — set aria-invalid="true" and aria-describedby on the control, prepend icon-alert, and clear on input/retry. First-load 401 places its catalog .empty-state in the panel area under the tabs with non-repetitive wording. Primary buttons use bare .button and glyphs match src/looks/neutral/icons.svg.' },
-    { id: 'W20', severity: 'major', title: 'Notice dismiss focus recovery and aria-disabled submits with stated reason (R5-03 Human Decision, R4-10)',
-      observed: 'Round 5 natively disabled Add log and Sign in while empty, dropping them from Tab order without stating why.',
-      proposed: 'Per the round 5 Human Decision, Add log and Sign in stay disabled until their field has non-whitespace text, using aria-disabled="true" and a visible stated reason linked by aria-describedby so they remain focusable and explained. Dismissing the sign-in notice by keyboard moves focus to the view heading (or account button).' },
+    { id: 'W19', severity: 'major', title: 'Live-announced field/checkbox errors, control-text alignment, and empty states (R4-08, R5-07, R6-01, R6-02, R6-06)',
+      observed: 'Round 6 never announced Add log errors, set role="alert" on Invalid token after its text, placed the step error outside the checkbox list misaligned with the label, and kept "Sign in above" in the empty state after Dismiss.',
+      proposed: 'All field errors — Add log, Overview step saves, and Sign in Invalid token — announce through the shared polite live region (no late role="alert"), set aria-invalid="true" and aria-describedby, prepend icon-alert, and clear on input/retry. Step errors render as .field__error directly after their checkbox so field.css aligns them with the checkbox label. First-load 401 empty state reads "Sign in from the account menu to resume updates." so it stays accurate after Dismiss.' },
+    { id: 'W20', severity: 'major', title: 'Aligned aria-disabled submit reasons and notice dismiss focus recovery (R5-03 Human Decision, R6-02)',
+      observed: 'Round 6 used custom .wf-steady-refresh-reason for Add log and Sign in submit reasons, misaligning them from button text and placing Add log\'s reason under the input instead of the button.',
+      proposed: 'Per the round 5 Human Decision, Add log and Sign in stay focusable with aria-disabled="true" until their field has non-whitespace text, rendering their stated reason as .field__hint directly after each button so field.css aligns it with the button text at all widths. Dismissing the sign-in notice by keyboard moves focus to the view heading (or account button).' },
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0370-review-r6') || '{}');
+const store = JSON.parse(localStorage.getItem('T0370-review-r7') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -149,8 +149,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0370-review-r6', JSON.stringify(store));
-    const lines = ['# T0370 review decisions, round 6', ''];
+    localStorage.setItem('T0370-review-r7', JSON.stringify(store));
+    const lines = ['# T0370 review decisions, round 7', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
@@ -186,8 +186,8 @@ for (const state of STATES) {
     for (const [width, text] of SIZES) {
         for (const theme of ['light', 'dark']) {
             const img = document.createElement('img');
-            img.src = `round-6/${state}-${width}-${text}-${theme}.png`;
-            img.alt = `Round 6 screen, ${state}, ${width} px, ${text}% text, ${theme}`;
+            img.src = `round-7/${state}-${width}-${text}-${theme}.png`;
+            img.alt = `Round 7 screen, ${state}, ${width} px, ${text}% text, ${theme}`;
             img.loading = 'lazy';
             shots.append(img);
         }
@@ -196,23 +196,21 @@ for (const state of STATES) {
 for (const [width, text] of SIZES) {
     for (const kind of ['menu-projects', 'menu-actions', 'menu-account', 'utc-tooltip']) {
         const img = document.createElement('img');
-        img.src = `round-6/${kind}-${width}-${text}-light.png`;
-        img.alt = `Round 6 screen, ${kind}, ${width} px, ${text}% text, light`;
+        img.src = `round-7/${kind}-${width}-${text}-light.png`;
+        img.alt = `Round 7 screen, ${kind}, ${width} px, ${text}% text, light`;
         img.loading = 'lazy';
         shots.append(img);
     }
 }
 for (const special of [
-    ['special-actions-readonly-r6', 'Actions menu read-only with .menu__label, .menu__hint, and Download separator'],
-    ['special-sign-in-empty-320-200-spacing', 'Sign-in empty submit aria-disabled with stated reason at 320 px, 200% text + spacing'],
-    ['special-tooltip-scrolled-out', 'Per-time UTC tooltip closed after scrolling time out of view'],
-    ['special-step-401-error', 'Overview step save 401 with aria-invalid and aria-describedby on checkbox'],
-    ['special-overview-320-200-spacing', 'Overview steps at 320 px with 200% text and spacing'],
-    ['special-first-load-401', 'First-load 401 empty state placed in panel area under tabs']
+    ['special-add-log-aligned-1280', 'Add log .field__hint reason aligned with button text at 1280 px'],
+    ['special-sign-in-aligned-1280', 'Sign in .field__hint reason aligned with button text at 1280 px'],
+    ['special-step-401-aligned-1280', 'Overview step save 401 .field__error aligned under its own checkbox at 1280 px'],
+    ['special-first-load-401-dismissed', 'First-load 401 empty state after Dismiss reading Sign in from the account menu']
 ]) {
     const img = document.createElement('img');
-    img.src = `round-6/${special[0]}.png`;
-    img.alt = `Round 6 special check: ${special[1]}`;
+    img.src = `round-7/${special[0]}.png`;
+    img.alt = `Round 7 special check: ${special[1]}`;
     img.loading = 'lazy';
     shots.append(img);
 }
@@ -222,7 +220,7 @@ const before = document.querySelector('#before');
 const after = document.querySelector('#after');
 function show() {
     before.width = after.width = width.value;
-    before.src = 'old-wireframe-r5.html?theme=' + theme.value + '#wf-steady-refresh';
+    before.src = 'old-wireframe-r6.html?theme=' + theme.value + '#wf-steady-refresh';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#wf-steady-refresh';
 }
 width.onchange = theme.onchange = show;
