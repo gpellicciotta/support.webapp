@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 282.2, input: 139263, output: 24046, cache_read: 2199418}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T20:20:28Z"
 ---
 # T0394: Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh
 
@@ -55,4 +58,7 @@ Size estimate: 2 files, 30 lines
   - Files touched: 2.
   - Lines touched: 41.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
