@@ -347,3 +347,6 @@ The human reviewed round 12 in the session and asked for these changes.
 - [2026-12-23] **[Verify]**
   New round 12 tests failed first (72 of 116, then 3 and 2), then passed; wireframe spec 440/440, preview.cjs 12/12, fast suite 2896/2896. See validation-proof.md.
 
+- [2026-12-23] **[Doc]**
+  Size note: the counted diff is 2 files, 2363 lines, past the large line; the whole screen lives in the shared wireframe page.
+
