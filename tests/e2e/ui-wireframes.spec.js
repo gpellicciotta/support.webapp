@@ -228,3 +228,27 @@ test('scopes the shared screen helpers to one section', async ({ page }) => {
     });
     expect(errors).toEqual([]);
 });
+
+test('draws the Actions menu more icon as vertical dots matching icon-more', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-actions-menu`);
+    const dots = await page.locator('#wf-actions-menu-icon-more circle').evaluateAll(circles => circles.map(circle => ({
+        cx: Number(circle.getAttribute('cx')),
+        cy: Number(circle.getAttribute('cy')),
+        r: Number(circle.getAttribute('r'))
+    })));
+    expect(dots).toHaveLength(3);
+    expect(new Set(dots.map(dot => dot.cx)).size).toBe(1);
+    expect(new Set(dots.map(dot => dot.cy)).size).toBe(3);
+    const sprite = await readFile(new URL('../../src/looks/neutral/icons.svg', import.meta.url), 'utf8');
+    const spriteDots = await page.evaluate(markup => {
+        const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+        return [...doc.querySelectorAll('#icon-more circle')].map(circle => ({
+            cx: Number(circle.getAttribute('cx')),
+            cy: Number(circle.getAttribute('cy')),
+            r: Number(circle.getAttribute('r'))
+        }));
+    }, sprite);
+    expect(dots).toEqual(spriteDots);
+    expect(errors).toEqual([]);
+});

@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Docs: Drew the Actions menu wireframe's more icon as vertical dots, matching `icon-more` and the visual style guide.
 - Components: Stacked field help toggles below their label below 12em so labels stay whole at 200% text.
 - Components: Kept help page and nested card words whole at 320 px with 200% text and text spacing.
 - Components: Kept menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes at 200% text.
