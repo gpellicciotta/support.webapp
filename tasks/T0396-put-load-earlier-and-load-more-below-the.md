@@ -23,7 +23,7 @@ Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0396.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
