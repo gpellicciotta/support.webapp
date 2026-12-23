@@ -1,7 +1,7 @@
 ---
 id: T0367
-owner: "@claude"
-needs: ['T0369']
+owner: "@gemini"
+needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
 status: ready
