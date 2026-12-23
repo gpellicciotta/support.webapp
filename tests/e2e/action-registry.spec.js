@@ -22,23 +22,24 @@ test.describe('action registry', () => {
         const bar = page.locator('body > .app__action-bar[data-screen-action-bar]');
         await expect(bar).toHaveCount(1);
 
-        const exportButton = bar.locator('button[data-action="sample-view.export"]');
+        const menu = page.locator('#screen-actions');
         const publishButton = bar.locator('button[data-action="sample-view.publish"]');
-        const calendarLink = bar.locator('a[data-action="sample-view.calendar"]');
+        const calendarLink = menu.locator('a[data-action="sample-view.calendar"]');
 
         // Disabled actions expose their disabled reasons and do nothing when clicked.
-        await expect(exportButton).toBeEnabled();
         await expect(publishButton).toBeDisabled();
         await expect(publishButton).toHaveAttribute('title', 'Load sample data before publishing');
         await expect(publishButton).toHaveAttribute('aria-description', 'Load sample data before publishing');
+        await page.locator('[popovertarget="screen-actions"]').click();
         await expect(calendarLink).toHaveAttribute('aria-disabled', 'true');
-        await expect(calendarLink).toHaveAttribute('title', 'Load sample data to open calendar');
+        await expect(calendarLink).toHaveAccessibleDescription('Load sample data to open calendar');
 
         await calendarLink.click({ force: true });
         expect(new URL(page.url()).hash).toBe('');
         await expect(page.locator('.toast-region .toast__text')).toHaveCount(0);
+        await page.keyboard.press('Escape');
 
-        // Enabled handler action runs through delegated data-action clicks, including outside the action bar.
+        // Enabled handler action runs through delegated data-action clicks, including outside the Actions menu.
         await page.evaluate(() => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -46,8 +47,10 @@ test.describe('action registry', () => {
             btn.setAttribute('data-action', 'sample-view.export');
             document.querySelector('#sample-view').append(btn);
         });
+        const download = page.waitForEvent('download');
         await page.locator('#sample-view button[data-action="sample-view.export"]').click();
-        await expect(page.locator('.toast-region .toast__text')).toContainText(['Sample summary exported.']);
+        expect((await download).suggestedFilename()).toBe('sample-summary.txt');
+        await expect(page.locator('.toast-region .toast__text')).toContainText(['Downloaded sample-summary.txt.']);
 
         // Loading sample data enables the gated actions through the registry.
         await page.locator('#sample-view [data-view-retry]').click();
@@ -59,15 +62,16 @@ test.describe('action registry', () => {
         await expect(page.locator('.toast-region .toast__text')).toContainText(['Sample data published.']);
 
         // Enabled href action navigates through the registry's onNavigate callback.
+        await page.locator('[popovertarget="screen-actions"]').click();
         await calendarLink.click();
         expect(new URL(page.url()).hash).toBe('#sample-calendar-title');
 
         // Detaching the routed view unregisters its actions; re-attaching registers them cleanly again.
         const toggle = page.locator('[data-demo-view-toggle]');
         await toggle.click();
-        await expect(bar).toHaveCount(0);
+        await expect(publishButton).toHaveCount(0);
         await toggle.click();
-        await expect(bar).toHaveCount(1);
+        await expect(publishButton).toHaveCount(1);
 
         expect(problems).toEqual([]);
     });

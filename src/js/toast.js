@@ -9,12 +9,51 @@
  * With `undoShortcut`, Ctrl+Z or Cmd+Z outside text fields and modal dialogs runs the newest toast's Undo.
  * Only Undo actions answer it: a toast with another action label, such as Reload, needs `undo: true`.
  * Action buttons carry `data-toast-action`: `undo` for Undo actions, `download` for download actions, and `other` for the rest.
+ * A `file` setting keeps that file name in `.toast__file`, which wraps only between the name's parts,
+ * with punctuation right after the name kept on the line of its last part.
  */
 
 import { createFileDownload } from './file-download.js';
 import { createLiveRegion } from './live-region.js';
 
 const DEFAULT_REVOKE_DELAY = 1000;
+
+/**
+ * Fill a toast text element with a message, keeping one file name in it whole between its parts.
+ * A file name wraps only after a hyphen that ends a word, or before a word, so `session-s-0042-raw.log`
+ * may wrap as `session-` | `s-0042-` | `raw.log`.
+ * @param {HTMLElement} text `.toast__text` element
+ * @param {string} message toast text
+ * @param {string} [file] file name inside the message
+ */
+function fillText(text, message, file) {
+    const at = file ? message.indexOf(file) : -1;
+    if (at === -1) {
+        text.textContent = message;
+        return;
+    }
+    const doc = text.ownerDocument;
+    const span = (className, content) => {
+        const node = doc.createElement('span');
+        if (className) {
+            node.className = className;
+        }
+        node.append(content);
+        return node;
+    };
+    const after = message.slice(at + file.length);
+    const [, mark = '', rest = ''] = after.match(/^([^\s\w]*)([\s\S]*)$/u) ?? [];
+    const parts = file.split(/(?<=[a-z]{2}-)|(?<=-)(?=[a-z]{2})/i);
+    const name = span('toast__file', '');
+    parts.forEach((part, index) => {
+        if (index > 0) {
+            name.append(doc.createElement('wbr'));
+        }
+        name.append(index === parts.length - 1 ? span('toast__file-end', span('', part)) : span('', part));
+    });
+    name.lastElementChild.append(mark);
+    text.replaceChildren(message.slice(0, at), name, rest);
+}
 
 /**
  * Create a toaster that shows toasts in a region; the region belongs in the shell overlay layer.
@@ -177,7 +216,7 @@ export function createToast(options = {}) {
         element.className = 'toast';
         const text = doc.createElement('p');
         text.className = 'toast__text';
-        text.textContent = message;
+        fillText(text, message, toast.file);
         element.append(text);
         if (toast.download || toast.onAction) {
             const button = doc.createElement('button');
@@ -232,11 +271,14 @@ export function createToast(options = {}) {
      * @param {boolean} [settings.persistent] keep the toast until it is dismissed, without the 8 second expiry
      * @param {boolean} [settings.undo] whether the action is an Undo for Ctrl+Z; true without an `actionLabel`
      * @param {(reason: string) => void} [settings.onDismiss] called once when the toast goes, with its reason
-     * @returns {() => void} a function that dismisses the toast
+     * @param {string} [settings.file] a file name in the message, kept whole between its parts
+     * @returns {(() => void) & {update: (message: string) => void}} a function that dismisses the toast;
+     *   its `update` rewrites the toast's text without announcing it again, such as for progress
      */
     function show(message, settings = {}) {
         const download = prepareDownload(settings.download);
         const toast = {
+            file: settings.file,
             download,
             onAction: settings.onAction,
             undo: !download && Boolean(settings.onAction) && (settings.undo ?? settings.actionLabel === undefined),
@@ -258,7 +300,12 @@ export function createToast(options = {}) {
         else {
             place(toast);
         }
-        return () => dismiss(toast, 'dismiss');
+        const close = () => dismiss(toast, 'dismiss');
+        close.update = (next) => {
+            toast.message = next;
+            fillText(toast.element.querySelector('.toast__text'), next, toast.file);
+        };
+        return close;
     }
 
     /**

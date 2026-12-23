@@ -6,9 +6,15 @@
  * - `createFileDownload` keeps the object URL alive for later actions, such as a persistent download toast, until
  *   `revoke()` or `destroy()` frees it.
  * - `downloadUrl` triggers a named download for an existing URL without managing object URL lifetime.
+ * - `downloadAction` turns a file source into an action registry descriptor for an Actions menu item, such as
+ *   Download raw: it names the file when it runs, marks itself busy, reports progress and failures in toasts,
+ *   and offers Save in a toast when its work outlasts the click's user activation.
  */
 
 const DEFAULT_REVOKE_DELAY = 1000;
+// Browsers may block a save once the click's user activation has expired, after about five seconds.
+const ACTIVATION_WINDOW = 5000;
+export const DOWNLOAD_BUSY_REASON = 'Preparing the file…';
 
 /**
  * Tell whether a value is a `Blob` instance in this runtime.
@@ -232,4 +238,101 @@ export function downloadJson(value, filename = 'download.json', options = {}) {
  */
 export function downloadFile(source, filename, options = {}) {
     return isBlob(source) ? downloadBlob(source, filename, options) : downloadJson(source, filename, options);
+}
+
+/**
+ * Turn a download source value into a Blob: Blobs stay as they are, strings take `type`, and other values become JSON.
+ * @param {unknown} value source value
+ * @param {string} [type] MIME type for string values, `text/plain;charset=utf-8` by default
+ * @returns {Blob} the file bytes
+ */
+function toBlob(value, type) {
+    if (isBlob(value)) {
+        return value;
+    }
+    if (typeof value === 'string') {
+        return new Blob([value], { type: type ?? 'text/plain;charset=utf-8' });
+    }
+    return resolveBlob(value, type ? { type } : {}).blob;
+}
+
+/**
+ * Create a download action: a registry descriptor whose `run` saves a file, for an Actions menu item.
+ * While it runs, the action is disabled with "Preparing the file…" through `app.disableAction`, and a second run does nothing.
+ * Its toasts read "Preparing {file}…", "Downloaded {file}.", "{file} is ready." with Save, or
+ * "Could not download {file}: {reason}." with Try again.
+ * @param {object} spec action settings
+ * @param {string} spec.id action ID
+ * @param {string} spec.title menu item label, such as `Download raw`
+ * @param {string|(() => string)} spec.filename file name, or a function that names the file when the action runs
+ * @param {unknown|((context: {progress: (text: string) => void}) => unknown)} spec.source file contents: a Blob,
+ *   a string, a JSON value, or a function returning one, maybe through a promise; it may report progress such as `page 2 of 7`
+ * @param {string} [spec.type] MIME type for string contents, `text/plain;charset=utf-8` by default
+ * @param {boolean} [spec.disabled] whether the action starts disabled
+ * @param {string} [spec.disabled-reason] why the action is disabled, shown as the item's hint
+ * @param {(text: string) => void} [spec.onProgress] called with each progress text the source reports
+ * @param {object} [env] environment
+ * @param {{show: Function}} [env.toast] toaster from `createToast` that shows the download's states
+ * @param {{disableAction?: Function, enableAction?: Function}} [env.app] action registry that holds the action
+ * @param {Document} [env.document] document to use, the global one by default
+ * @param {object} [env.url] URL API, global `URL` by default
+ * @param {() => number} [env.now] clock in milliseconds, for tests
+ * @returns {object} the descriptor, with `download: true` and an async `run` that resolves to whether it saved or offered the file
+ */
+export function downloadAction(spec, env = {}) {
+    const { id, title, filename, source, type, onProgress } = spec;
+    const { toast, app, url } = env;
+    const doc = env.document;
+    const now = env.now ?? (() => Date.now());
+    let running = false;
+
+    /**
+     * Save the file now, or offer it in a toast when the user activation has expired.
+     * @returns {Promise<boolean>} true once the file was saved or offered, false when busy or failed
+     */
+    async function run() {
+        if (running) {
+            return false;
+        }
+        running = true;
+        app?.disableAction?.(id, DOWNLOAD_BUSY_REASON);
+        const name = String((typeof filename === 'function' ? filename() : filename) ?? '').trim() || 'download';
+        const started = now();
+        const preparing = toast?.show(`Preparing ${name}…`, { file: name, persistent: true });
+        const progress = (text) => {
+            onProgress?.(text);
+            preparing?.update?.(`Preparing ${name}, ${text}…`);
+        };
+        try {
+            const value = await (typeof source === 'function' ? source({ progress }) : source);
+            const blob = toBlob(value, type);
+            const late = now() - started > ACTIVATION_WINDOW || globalThis.navigator?.userActivation?.isActive === false;
+            preparing?.();
+            if (late && toast) {
+                toast.show(`${name} is ready.`, { file: name, download: { blob, filename: name }, actionLabel: 'Save' });
+            }
+            else {
+                downloadBlob(blob, name, { document: doc, url });
+                toast?.show(`Downloaded ${name}.`, { file: name });
+            }
+            return true;
+        }
+        catch (error) {
+            preparing?.();
+            const reason = String(error?.message ?? error ?? 'unknown error').replace(/[.\s]+$/u, '') || 'unknown error';
+            toast?.show(`Could not download ${name}: ${reason}.`, { file: name, persistent: true, actionLabel: 'Try again', onAction: () => run() });
+            return false;
+        }
+        finally {
+            running = false;
+            app?.enableAction?.(id);
+        }
+    }
+
+    const descriptor = { ...spec, id, title, disabled: Boolean(spec.disabled), download: true, run };
+    delete descriptor.filename;
+    delete descriptor.source;
+    delete descriptor.onProgress;
+    delete descriptor.type;
+    return descriptor;
 }

@@ -71,7 +71,9 @@ describe('ui-wireframes.html', () => {
         const values = select => [...document.querySelectorAll(`${select} option`)].map(option => option.value);
         expect(values('#wireframe-theme')).toEqual(['light', 'dark']);
         expect(values('#wireframe-start')).toEqual(['filled', 'empty', 'loading', 'error', 'readonly']);
-        expect(document.querySelectorAll('select')).toHaveLength(2);
+        // Screens may add their own controls; the page chrome keeps exactly these two.
+        const chromeSelects = [...document.querySelectorAll('select')].filter(select => !select.closest('section.wireframe-screen'));
+        expect(chromeSelects).toHaveLength(2);
     });
 
     it('lists every screen in the index and gives each a titled section', () => {

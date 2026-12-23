@@ -290,12 +290,25 @@ export function attachLabelTooltips(root, options = {}) {
         hovered = false;
         focused = false;
     };
-    // Follow a press or script that renames, hides, or removes the control.
+    const hasOpenPopup = (control) => {
+        const popup = control.getAttribute('aria-haspopup');
+        if (popup && popup !== 'false' && control.getAttribute('aria-expanded') === 'true') {
+            return true;
+        }
+        const target = control.popoverTargetElement ?? doc.getElementById(control.getAttribute('popovertarget'));
+        try {
+            return Boolean(target?.matches(':popover-open'));
+        }
+        catch {
+            return false;
+        }
+    };
+    // Follow a press or script that renames, hides, expands, or removes the control.
     const refresh = () => {
         if (!current) {
             return;
         }
-        if (!current.isConnected || current.getClientRects().length === 0 || !when(current)) {
+        if (!current.isConnected || current.getClientRects().length === 0 || hasOpenPopup(current) || !when(current)) {
             close();
             return;
         }
@@ -304,6 +317,10 @@ export function attachLabelTooltips(root, options = {}) {
     };
     const observer = new view.MutationObserver(refresh);
     const open = (control) => {
+        if (hasOpenPopup(control)) {
+            close();
+            return false;
+        }
         if (control === current) {
             return true;
         }
@@ -323,7 +340,7 @@ export function attachLabelTooltips(root, options = {}) {
         else {
             place();
         }
-        observer.observe(control, { attributes: true, attributeFilter: ['aria-label', 'aria-labelledby'] });
+        observer.observe(control, { attributes: true, attributeFilter: ['aria-label', 'aria-labelledby', 'aria-expanded'] });
         return true;
     };
     const focusVisible = (control) => {

@@ -23,7 +23,7 @@ test.describe('view router', () => {
         const sampleLink = nav.locator('a[href="/demo/shell-portal.html"]');
         const notesLink = nav.locator('a[href="/demo/shell-portal.html?view=notes"]');
         const title = page.locator('[data-view-router-title]');
-        const bar = page.locator('body > .app__action-bar[data-screen-action-bar]');
+        const actions = page.locator('#screen-actions');
 
         // Initial load activates the default routed view and marks its link current.
         await expect(page.locator('#sample-view')).toBeVisible();
@@ -31,7 +31,7 @@ test.describe('view router', () => {
         await expect(title).toHaveText('Sample');
         await expect(sampleLink).toHaveAttribute('aria-current', 'page');
         await expect(notesLink).not.toHaveAttribute('aria-current', 'page');
-        await expect(bar.locator('button[data-action="sample-view.export"]')).toHaveCount(1);
+        await expect(actions.locator('button[data-action="sample-view.export"]')).toHaveCount(1);
 
         // Clicking the Notes link pushes history, switches routed views, updates route marks, and swaps screen actions.
         await notesLink.click();
@@ -41,10 +41,11 @@ test.describe('view router', () => {
         await expect(title).toHaveText('Notes');
         await expect(notesLink).toHaveAttribute('aria-current', 'page');
         await expect(sampleLink).not.toHaveAttribute('aria-current', 'page');
-        await expect(bar.locator('button[data-action="sample-notes-view.archive"]')).toHaveCount(1);
-        await expect(bar.locator('button[data-action="sample-view.export"]')).toHaveCount(0);
+        await expect(actions.locator('button[data-action="sample-notes-view.archive"]')).toHaveCount(1);
+        await expect(actions.locator('button[data-action="sample-view.export"]')).toHaveCount(0);
 
-        await bar.locator('button[data-action="sample-notes-view.archive"]').click();
+        await page.locator('[popovertarget="screen-actions"]').click();
+        await actions.locator('button[data-action="sample-notes-view.archive"]').click();
         await expect(page.locator('.toast-region .toast__text')).toContainText(['Sample notes archived.']);
 
         // Browser Back restores the first routed view without breaking Forward.
@@ -55,7 +56,7 @@ test.describe('view router', () => {
         await expect(title).toHaveText('Sample');
         await expect(sampleLink).toHaveAttribute('aria-current', 'page');
         await expect(notesLink).not.toHaveAttribute('aria-current', 'page');
-        await expect(bar.locator('button[data-action="sample-view.export"]')).toHaveCount(1);
+        await expect(actions.locator('button[data-action="sample-view.export"]')).toHaveCount(1);
 
         // Browser Forward returns to the second routed view cleanly.
         await page.goForward();

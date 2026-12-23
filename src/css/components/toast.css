@@ -42,3 +42,14 @@
 .toast:not(:has(> button)) {
   padding-inline-end: min(var(--space-4), 5vw);
 }
+
+/* A file name moves to the next line whole while it fits; when wider, it wraps only between its parts. */
+.toast__file {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+.toast__file > span,
+.toast__file-end {
+  white-space: nowrap;
+}

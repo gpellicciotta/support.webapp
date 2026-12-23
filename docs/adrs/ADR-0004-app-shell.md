@@ -24,7 +24,9 @@ Optional modules enhance the shell, and the areas never depend on them:
 - [pull-refresh.js](../../src/js/pull-refresh.js) adds pull-to-refresh to installed apps, with the `app__pull-indicator` overlay part.
 - [pane-resizer.js](../../src/js/pane-resizer.js) adds `app__resizer` drag handles to the sidebar and side panel in the wide layout.
 - [view.js](../../src/js/view.js) is the base of views that load their own data, with a wait status and an error page.
-- [screen-action-bar.js](../../src/js/screen-action-bar.js) renders the screen actions of routed views in `.app__action-bar` and removes empty bars.
+- [screen-action-bar.js](../../src/js/screen-action-bar.js) puts the screen actions of routed views in the top bar's Actions menu.
+  Reasoned visible actions also show in an `.app__action-group` at the end of `.app__action-bar`, after the bar's footer.
+  The Actions menu's ⋯ button sits in `.app__top-actions` before the account menu, hidden while a route has no actions.
 - [action-registry.js](../../src/js/action-registry.js) manages app and view actions with enabled state, disabled reasons, events, and `data-action` click delegation.
 - [notices.js](../../src/js/notices.js) routes app and sticky inbox notifications to `.app__banners` and `.toast-region`.
 - [inbox.js](../../src/js/inbox.js) renders the notifications inbox and drives the top-bar `app__notifications-button` and `app__notifications-count` badge.

@@ -90,7 +90,7 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | :--------------- | :------------------ | :------------------------------------------------------ | :---------------------------------------- | :-------------------------------------------------------- |
 | `dialog`         | Dialog              | `dialog.js`: `openDialog`, `confirmDialog`              | modal, type-to-confirm; sheet below 64rem | native dialog; focus trap; Escape; focus return           |
 | `inline-confirm` | Inline confirmation | `inline-confirm.js`: `attachInlineConfirm`              | asking, confirmed, cancelled              | focus moves to the question and back                      |
-| `menu`           | Menu                | `menu.js`: `attachMenu`                                 | items, separators, danger item            | menu roles; roving focus; type-ahead; Escape              |
+| `menu`           | Menu                | `menu.js`: `attachMenu`, `attachMenus`                  | items, separators, danger item, hints     | menu roles; roving focus; type-ahead; Escape              |
 | `popover`        | Popover             | `popover.js`: `attachPopover`                           | anchored panel; light dismiss             | native `popover` attribute; focus returns on close        |
 | `tooltip`        | Tooltip             | `attachTooltip`, `createTooltip`, `attachLabelTooltips` | focus, hover, Escape; `tooltip--label`    | explicit text in `aria-describedby`; labels `aria-hidden` |
 
@@ -103,8 +103,8 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | `icon`                | Icon                  | `icon.js`: `createIcon`                                                                                                                                          | sizes sm, md, lg; stroke token                          | `aria-hidden` unless it carries meaning                           |
 | `theme-switch`        | Theme switch          | `theme-switch.js`: `attachThemeSwitch`, `syncAccountTheme`, `themeOfSettings`; `theme-boot.js`                                                                   | System, Light, Dark; pre-paint boot and account sync    | segmented control of native radios                                |
 | `install-prompt`      | Install prompt        | `install-prompt.js`: `attachInstallPrompt`                                                                                                                       | installable, installed; standalone and `appinstalled`   | app-owned button starts `hidden`; `aria-disabled` while prompting |
-| `file-download`       | File download         | `file-download.js`: `createFileDownload`, `downloadFile`, `downloadJson`, `downloadBlob`                                                                         | JSON or Blob one-shot download; reusable handle         | hidden temporary anchor removed after click; toast action         |
-| `screen-action-bar`   | Screen action bar     | `screen-action-bar.js`: `attachScreenActionBar`                                                                                                                  | buttons, links, disabled hints, empty-bar removal       | native `disabled` on buttons; `aria-disabled` on links            |
+| `file-download`       | File download         | `file-download.js`: `createFileDownload`, `downloadFile`, `downloadJson`, `downloadBlob`, `downloadAction`                                                       | JSON or Blob one-shot download; reusable handle         | hidden temporary anchor removed after click; toast action         |
+| `screen-action-bar`   | Screen action bar     | `screen-action-bar.js`: `attachScreenActionBar`                                                                                                                  | Actions menu, reasoned buttons, hints, empty removal    | native `disabled` on buttons; `aria-disabled` on links            |
 | `action-registry`     | Action registry       | `action-registry.js`: `createActionRegistry`, `attachActionRegistry`                                                                                             | enabled, disabled with reason, scoped lookup, events    | blocks disabled and `aria-disabled` `[data-action]` triggers      |
 | `dom-builders`        | DOM builders          | `dom-builders.js`: `createDomBuilders`, `h`, `setChildren`, and catalog builders                                                                                 | buttons, selects, checkboxes, facts, tables, confirm    | emits catalog ARIA skeletons; text nodes only, no `innerHTML`     |
 | `admin-console`       | Admin console frame   | `admin-console.js`: `createAdminConsole`, `attachAdminConsole`, `parseRoute`, `displayName`, using `account-menu.js`, `app-nav.js`, `dom-builders.js`, `icon.js` | shell with side panel, hash router, gates, signed-out   | skip link focuses `#main`; `aria-current="page"`; single `<main>` |
@@ -890,13 +890,24 @@ Inline confirmation. The second confirmation tier; the third is a dialog asking 
 Menu. `attachMenu` sets `aria-expanded`, roving focus, and type-ahead, and builds on `attachPopover` of `popover.js`.
 
 ```html
-<button class="icon-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for Buy milk" popovertarget="actions">...</button>
+<button class="icon-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for Buy milk" popovertarget="actions" data-menu-align="end">...</button>
 <div class="menu" id="actions" role="menu" aria-label="Actions for Buy milk" popover>
   <button class="menu__item" type="button" role="menuitem">Add to list</button>
+  <button class="menu__item" type="button" role="menuitem" aria-disabled="true" aria-labelledby="move-label" aria-describedby="move-hint">
+    <span class="menu__label" id="move-label">Move down</span><span class="menu__hint" id="move-hint">Already last in the list</span>
+  </button>
   <div class="menu__separator" role="separator"></div>
   <button class="menu__item menu__item--danger" type="button" role="menuitem">Delete</button>
 </div>
 ```
+
+- The menu opens 4 px below its button, or above when only that side fits.
+- When neither side fits, it opens on the roomier side with `data-scroll` and scrolls; it stays 4 px inside the viewport.
+- `data-menu-align="end"` on the button lines up the menu's end edge with the button's; the `align` option wins over it.
+- A disabled item keeps `aria-disabled="true"` and takes focus; its `.menu__hint` says why, and it is never selected.
+- `.menu__label` holds the item's name for `aria-labelledby` and type-ahead; `.menu__group-label` titles a `role="group"`.
+- `attachMenus(root, options)` attaches every `[aria-haspopup="menu"][popovertarget]` button under `root`.
+  It skips buttons that `attachMenu` already owns, and a later `attachMenu` replaces its controller, so one controller owns each button.
 
 ### popover
 Popover.
@@ -1043,6 +1054,16 @@ Hands the viewer a JSON value or `Blob` as a named file through a temporary hidd
 - `downloadUrl(href, filename, options)` clicks a temporary `a[download]` for an existing URL without managing revocation.
 - `createFileDownload(source, filename, options)` returns `{ filename, blob, url, download, revoke, isRevoked, destroy }` to keep an object URL until dismissed.
 - Pass `{ download: { json, filename } }` or `{ download: { blob, filename } }` to `createToast().show()` for a persistent download toast that revokes its URL on dismiss.
+- `downloadAction(spec, { toast, app, document, url })` returns an action registry descriptor with `download: true` for an Actions menu item.
+  - `spec` takes `id`, `title`, `filename`, `source`, `type`, `disabled`, `disabled-reason`, and `onProgress`.
+  - `filename` may be a function, so the file is named when the action runs.
+  - `source` is a `Blob`, a string, a JSON value, or a function returning one, maybe through a promise.
+    The function gets `{ progress(text) }`, whose text shows in the toast, such as `page 2 of 7`.
+  - While it runs, `app.disableAction(id, 'Preparing the file…')` marks it busy, and a second run does nothing.
+  - Its toasts read "Preparing {file}…", then "Downloaded {file}.", or "Could not download {file}: {reason}." with Try again.
+  - When the work outlasts the click's user activation, about five seconds, the toast reads "{file} is ready." with Save.
+- `createToast().show(message, { file })` keeps that file name in `.toast__file`, which wraps only between the name's parts.
+  The returned dismiss function's `update(message)` rewrites the toast's text without announcing it again.
 
 Upgrading an existing app:
 - Replace local helpers such as Auth admin's `saveJson` with `downloadJson`, `downloadBlob`, or `downloadFile` from [file-download.js](../../src/js/file-download.js).
@@ -1051,25 +1072,41 @@ Upgrading an existing app:
 
 ### screen-action-bar
 Screen action bar renderer ([screen-action-bar.js](../../src/js/screen-action-bar.js)).
-Draws the screen actions that `RoutedView` passes to `app.setScreenActions` inside the shell's `.app__action-bar`.
+Puts the screen actions that `RoutedView` passes to `app.setScreenActions` in the top bar's Actions menu.
+Reasoned visible actions also show as buttons in the shell's `.app__action-bar`.
 
 ```html
+<button class="icon-button" type="button" aria-label="Actions" popovertarget="screen-actions" data-menu-align="end" hidden>...</button>
+<div class="menu" id="screen-actions" aria-label="Actions" popover data-screen-actions-menu></div>
 <div class="app__action-bar" data-screen-action-bar>
-  <button class="button button--secondary" type="button" data-screen-action-bar-item data-action="view.save">Save</button>
-  <a class="button button--secondary" href="/help" data-screen-action-bar-item data-action="view.help" aria-disabled="true" title="Load data first" aria-description="Load data first">Help</a>
+  <p>Footer of the portal.</p>
+  <div class="app__action-group" data-screen-action-bar-group>
+    <button class="button button--secondary" type="button" data-screen-action-bar-item data-action="view.publish">Publish</button>
+  </div>
 </div>
 ```
 
-- Call `attachScreenActionBar(root, { app, getAction, events, eventType, before, onAction, document })`.
-- The controller returns `setScreenActions(actions)`, `render()`, `getElement()`, `getActions()`, and `destroy()`.
-- Actions with `href` render as links with `aria-disabled="true"` when disabled; other actions render as native buttons with `disabled`.
-- Disabled actions expose `disabled-reason` (falling back to `description`) in `title` and `aria-description`; empty bars remove `.app__action-bar`.
+- Call `attachScreenActionBar(root, { app, getAction, events, eventType, before, menu, menuButton, onAction, document })`.
+- The controller returns `setScreenActions(actions)`, `render()`, `getElement()`, `getMenu()`, `getActions()`, and `destroy()`.
+- `menu` defaults to `[data-screen-actions-menu]` under `root`; `menuButton` to the button whose `popovertarget` names it.
+- The menu lists every action: plain ones, then downloads (`download: true`) after a separator, then `danger: true` ones last.
+- An action with `visible: true` and a non-empty `visible-reason` also shows as a bar button; it stays in the menu too.
+- `visible: true` without a reason warns once in the console and shows only in the menu.
+- Without an Actions menu, only reasoned visible actions show, and the bar warns once about each of the rest.
+- The bar keeps its authored children, such as a footer, and adds its buttons in one `.app__action-group` at the end edge.
+- A bar without authored children leaves the DOM while it has no buttons, so the shell grid drops its track.
+- The menu button is `hidden` while there are no actions; if it had focus, focus moves to `#main`.
+- Disabled bar buttons use native `disabled`, and disabled links `aria-disabled="true"`, with the reason in `title` and `aria-description`.
+- Disabled menu items stay focusable with `aria-disabled="true"`, described by a `.menu__hint` with the reason.
+- A keyboard selection clicks the item, so the registry's `data-action` delegation runs it once, as for a click.
 - Listening on `ACTION_STATE_CHANGED_EVENT` (`action-state-changed`) redraws on state changes; DOM construction escapes every text and attribute value.
 
 Upgrading an existing app:
 - Replace Auth shell `setScreenActions` and `renderActionBar` methods or counters' local `app-action-bar.mjs` with `attachScreenActionBar` from [screen-action-bar.js](../../src/js/screen-action-bar.js).
 - Mark the sibling that follows the bar with `data-screen-action-bar-before`, or pass `before`, and bind `app.setScreenActions = bar.setScreenActions`.
-- See the [portal shell demo](../../src/demo/shell-portal.html) for a routed view driving the screen action bar.
+- Add the ⋯ Actions button and its `[data-screen-actions-menu]` to the top bar, before the account menu.
+- Mark each action that must stay visible with `visible: true` and a `visible-reason`; every other action moves to the menu.
+- See the [portal shell demo](../../src/demo/shell-portal.html) for a routed view driving the Actions menu and the bar.
 
 ### action-registry
 Action registry ([action-registry.js](../../src/js/action-registry.js)).

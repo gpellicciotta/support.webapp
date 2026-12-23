@@ -113,6 +113,15 @@ The rules of [ADR-0001](ADR-0001-layer-model-and-token-contract.md) apply to com
   One-shot helpers click a temporary anchor and revoke later; persistent download toasts revoke their URL on dismiss.
 - **[Decided]** on 2026-11-23: `screen-action-bar` moved in from Auth's shell and counters as [screen-action-bar.js](../../src/js/screen-action-bar.js).
   It renders routed-view buttons and links in `.app__action-bar`, blocks disabled links, shows disabled hints, and removes empty bars.
+- **[Decided]** on 2026-12-23: the screen action bar puts every screen action in the top bar's Actions menu.
+  An action also shows in `.app__action-bar` only with `visible: true` and a `visible-reason`, and the bar keeps its footer.
+  **[Why]** Each screen keeps its actions in one predictable place, as modernize.server#T0089 set out.
+- **[Decided]** on 2026-12-23: menus anchor 4 px under their button, scroll on the roomier side when neither fits, and keep disabled items focusable with a `.menu__hint`.
+  `data-menu-align="end"` opts a button into end alignment, and one owner registry keeps one controller per button.
+  **[Why]** modernize.server commit `4bf44532` anchors its Actions menu this way, and start alignment keeps text pickers in place.
+- **[Decided]** on 2026-12-23: `downloadAction` in [file-download.js](../../src/js/file-download.js) builds download actions for Actions menus.
+  It names files at run time, shows progress and failures in toasts, and offers Save once the click's activation expires.
+  **[Why]** Downloads now live in Actions menus, and browsers may block a save that starts after the click's activation.
 - **[Decided]** on 2026-11-23: `action-registry` moved in from Auth's `App` and counters as [action-registry.js](../../src/js/action-registry.js).
   It manages action state, disabled reasons, events, and `data-action` clicks, leaving routing in an `onNavigate` callback.
 - **[Decided]** on 2026-11-23: `notices` moved in from Auth and counters as [notices.js](../../src/js/notices.js), using [toast.js](../../src/js/toast.js) and [icon.js](../../src/js/icon.js).

@@ -402,7 +402,7 @@
   overscroll-behavior: contain;
 }
 
-/* Action bar: the main actions of the current screen, or a footer, at the bottom in both scroll modes. */
+/* Action bar: a footer and the current screen's reasoned visible actions, at the bottom in both scroll modes. */
 .app__action-bar {
   display: flex;
   flex-wrap: wrap;
@@ -418,6 +418,15 @@
 
 .app:has(> .app__bottom-nav) > .app__action-bar {
   padding-block-end: var(--space-1);
+}
+
+/* Action group: the screen's reasoned visible actions, at the end edge, wrapping as a whole under the footer. */
+.app__action-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-inline-start: auto;
 }
 
 /* Resize handles (pane-resizer.js): shown in the wide layout only, so phones keep the drawer and the sheet. */

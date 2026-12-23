@@ -308,8 +308,10 @@ describe('click delegation on data-action elements', () => {
 });
 
 describe('RoutedView, screen-action-bar, and contract integration', () => {
-    it('wires a RoutedView to the screen action bar through the registry with live disabled reasons', () => {
-        document.body.innerHTML = '<div id="shell" class="app"><main class="app__main"></main><div class="app__overlays" data-screen-action-bar-before></div></div>';
+    it('wires a RoutedView to the screen Actions menu through the registry with live disabled reasons', () => {
+        document.body.innerHTML = '<div id="shell" class="app"><header class="app__top-bar"><button type="button" aria-label="Actions" popovertarget="actions">⋯</button>'
+            + '<div class="menu" id="actions" popover data-screen-actions-menu></div></header>'
+            + '<main class="app__main"></main><div class="app__overlays" data-screen-action-bar-before></div></div>';
         const shell = document.getElementById('shell');
         const runExport = vi.fn();
         const onNavigate = vi.fn();
@@ -335,7 +337,7 @@ describe('RoutedView, screen-action-bar, and contract integration', () => {
         const exportBtn = shell.querySelector('button[data-action="items.export"]');
         const publishLink = shell.querySelector('a[data-action="items.publish"]');
         expect(publishLink.getAttribute('aria-disabled')).toBe('true');
-        expect(publishLink.getAttribute('title')).toBe('Load items first');
+        expect(publishLink.querySelector('.menu__hint').textContent).toBe('Load items first');
 
         exportBtn.click();
         expect(runExport).toHaveBeenCalledTimes(1);
@@ -351,7 +353,7 @@ describe('RoutedView, screen-action-bar, and contract integration', () => {
 
         view.detach();
         expect(registry.getAction('items.export')).toBeUndefined();
-        expect(bar.getElement()).toBeNull();
+        expect(shell.querySelector('[data-screen-actions-menu]').children).toHaveLength(0);
         bar.destroy();
         registry.destroy();
     });

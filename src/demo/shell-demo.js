@@ -4,6 +4,7 @@ import { initGallery } from './gallery.js';
 import { attachActionRegistry } from '../js/action-registry.js';
 import { attachAppNav } from '../js/app-nav.js';
 import { attachAutoRefresh } from '../js/auto-refresh.js';
+import { downloadAction } from '../js/file-download.js';
 import { attachInbox, attachUnreadButton } from '../js/inbox.js';
 import { attachInstallPrompt } from '../js/install-prompt.js';
 import { attachMenu } from '../js/menu.js';
@@ -28,10 +29,24 @@ class SampleView extends RoutedView {
 
     getActions() {
         const waiting = this.loads < 2;
+        // Every action goes in the Actions menu; Publish also shows in the action bar for its stated reason.
+        // Calendar sets visible without a reason, so the bar warns in the console and keeps it in the menu only.
         return [
-            { id: 'sample-view.export', title: 'Export', description: 'Export the current view summary', run: () => this.app.showToast?.('Sample summary exported.') },
-            { id: 'sample-view.publish', title: 'Publish', description: 'Publish the loaded sample data', disabled: waiting, 'disabled-reason': 'Load sample data before publishing', run: () => this.app.showToast?.('Sample data published.') },
-            { id: 'sample-view.calendar', title: 'Calendar', description: 'Jump to the sample calendar', href: '#sample-calendar-title', disabled: waiting, 'disabled-reason': 'Load sample data to open calendar' }
+            {
+                id: 'sample-view.publish', title: 'Publish', description: 'Publish the loaded sample data',
+                visible: true, 'visible-reason': 'Publishing is the step this view exists for',
+                disabled: waiting, 'disabled-reason': 'Load sample data before publishing',
+                run: () => {
+                    this.app.showToast?.('Sample data published.');
+                    this.app.enableAction?.('sample-view.archive');
+                }
+            },
+            { id: 'sample-view.calendar', title: 'Calendar', description: 'Jump to the sample calendar', href: '#sample-calendar-title', visible: true, disabled: waiting, 'disabled-reason': 'Load sample data to open calendar' },
+            downloadAction({
+                id: 'sample-view.export', title: 'Download summary', filename: 'sample-summary.txt',
+                source: () => `${this.mainUIEl?.querySelector('[data-sample-view-text]')?.textContent ?? ''}\n`
+            }, { toast: this.app.toaster, app: this.app, document: this.app.document }),
+            { id: 'sample-view.archive', title: 'Archive', disabled: true, 'disabled-reason': 'Publish before archiving', run: () => this.app.showToast?.('Sample archived.') }
         ];
     }
 
@@ -123,6 +138,8 @@ function mountSampleView(host, toaster) {
     });
     const app = {
         ...registry,
+        document: doc,
+        toaster,
         showToast: (message) => toaster.show(message)
     };
     const bar = attachScreenActionBar(doc.body, { app });

@@ -2,7 +2,7 @@
 // Unit tests for file-download.js and download toast actions in toast.js.
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createFileDownload, downloadBlob, downloadFile, downloadJson, downloadUrl } from '../../src/js/file-download.js';
+import { createFileDownload, downloadAction, downloadBlob, downloadFile, downloadJson, downloadUrl } from '../../src/js/file-download.js';
 import { createToast } from '../../src/js/toast.js';
 
 /**
@@ -297,5 +297,146 @@ describe('createToast download actions', () => {
         const dismissHttpUrl = toaster.show('Static file.', { download: { url: 'https://example.test/static.json', filename: 'static.json' } });
         dismissHttpUrl();
         expect(url.revokeObjectURL).not.toHaveBeenCalledWith('https://example.test/static.json');
+    });
+});
+
+describe('downloadAction', () => {
+    let region;
+    let url;
+    let toast;
+    let clock;
+    let clicks;
+
+    /**
+     * Create a registry double that records busy state changes.
+     * @returns {{disableAction: Function, enableAction: Function}} the double
+     */
+    function makeApp() {
+        return { disableAction: vi.fn(), enableAction: vi.fn() };
+    }
+
+    /**
+     * Read the toast texts in the region, in order.
+     * @returns {string[]} the texts
+     */
+    function texts() {
+        return [...region.querySelectorAll('.toast__text')].map((node) => node.textContent);
+    }
+
+    beforeEach(() => {
+        document.body.innerHTML = '<div id="region" class="toast-region"></div>';
+        region = document.getElementById('region');
+        url = fakeUrl();
+        toast = createToast({ region, liveRegion: { announce: vi.fn(), destroy: vi.fn() }, url });
+        clock = 0;
+        clicks = watchDownloads(document);
+    });
+
+    afterEach(() => {
+        toast.destroy();
+    });
+
+    it('returns a registry descriptor that keeps its id, title, and disabled reason', () => {
+        const action = downloadAction({ id: 'log.raw', title: 'Download raw', filename: 'raw.log', source: '', 'disabled-reason': 'Operators only', disabled: true });
+        expect(action).toMatchObject({ id: 'log.raw', title: 'Download raw', disabled: true, 'disabled-reason': 'Operators only', download: true });
+        expect(typeof action.run).toBe('function');
+    });
+
+    it('saves a string source as a file named at run time and confirms it in a toast', async () => {
+        let name = 'early.log';
+        const action = downloadAction({ id: 'log.raw', title: 'Download raw', filename: () => name, source: 'line 1\n', type: 'text/plain' }, { toast, url, now: () => clock });
+        name = 'session-s-0042-raw.log';
+        await action.run();
+        expect(clicks).toHaveLength(1);
+        expect(clicks[0].download).toBe('session-s-0042-raw.log');
+        const blob = url.blobs.get(clicks[0].href);
+        expect(blob.type).toMatch(/^text\/plain/);
+        expect(await blob.text()).toBe('line 1\n');
+        expect(texts()).toEqual(['Downloaded session-s-0042-raw.log.']);
+    });
+
+    it('saves Blobs as they are and other values as formatted JSON', async () => {
+        const blob = new Blob(['a,b\r\n'], { type: 'text/csv' });
+        await downloadAction({ id: 'csv', title: 'Download CSV', filename: 'sessions.csv', source: blob }, { toast, url }).run();
+        await downloadAction({ id: 'json', title: 'Download JSON', filename: 'data.json', source: { a: 1 } }, { toast, url }).run();
+        expect(url.blobs.get(clicks[0].href)).toBe(blob);
+        expect(await url.blobs.get(clicks[1].href).text()).toBe('{\n  "a": 1\n}\n');
+    });
+
+    it('awaits an async source, reports its progress, and marks the action busy while it runs', async () => {
+        const app = makeApp();
+        const onProgress = vi.fn();
+        let finish;
+        const action = downloadAction({
+            id: 'log.formatted', title: 'Download formatted', filename: 'session-formatted.txt', onProgress,
+            source: async ({ progress }) => {
+                progress('page 1 of 2');
+                await new Promise((resolve) => {
+                    finish = resolve;
+                });
+                progress('page 2 of 2');
+                return 'text';
+            }
+        }, { toast, url, app });
+        const run = action.run();
+        expect(app.disableAction).toHaveBeenCalledWith('log.formatted', 'Preparing the file…');
+        expect(texts()).toEqual(['Preparing session-formatted.txt, page 1 of 2…']);
+        expect(await action.run()).toBe(false);
+        finish();
+        await run;
+        expect(onProgress.mock.calls.map(([text]) => text)).toEqual(['page 1 of 2', 'page 2 of 2']);
+        expect(app.enableAction).toHaveBeenCalledWith('log.formatted');
+        expect(clicks).toHaveLength(1);
+        expect(texts()).toEqual(['Downloaded session-formatted.txt.']);
+    });
+
+    it('reports a failure with Try again, which runs the download again', async () => {
+        let attempts = 0;
+        const app = makeApp();
+        const action = downloadAction({
+            id: 'log.raw', title: 'Download raw', filename: 'raw.log',
+            source: async () => {
+                attempts += 1;
+                if (attempts === 1) {
+                    throw new Error('the server stopped responding.');
+                }
+                return 'ok';
+            }
+        }, { toast, url, app });
+        await action.run();
+        expect(clicks).toHaveLength(0);
+        expect(texts()).toEqual(['Could not download raw.log: the server stopped responding.']);
+        expect(app.enableAction).toHaveBeenCalledWith('log.raw');
+        const retry = region.querySelector('.toast > button');
+        expect(retry.textContent).toBe('Try again');
+        retry.click();
+        await vi.waitFor(() => expect(clicks).toHaveLength(1));
+        expect(attempts).toBe(2);
+    });
+
+    it('offers Save through the toast when the work outlasts the click\'s user activation', async () => {
+        const action = downloadAction({
+            id: 'log.raw', title: 'Download raw', filename: 'raw.log',
+            source: async () => {
+                clock += 6000;
+                return 'late';
+            }
+        }, { toast, url, now: () => clock });
+        await action.run();
+        expect(clicks).toHaveLength(0);
+        expect(texts()).toEqual(['raw.log is ready.']);
+        const save = region.querySelector('[data-toast-action="download"]');
+        expect(save.textContent).toBe('Save');
+        save.click();
+        expect(clicks).toHaveLength(1);
+        expect(clicks[0].download).toBe('raw.log');
+    });
+
+    it('keeps a file name in its own element that wraps only between its parts', async () => {
+        await downloadAction({ id: 'raw', title: 'Download raw', filename: 'session-s-0042-raw.log', source: 'x' }, { toast, url }).run();
+        const file = region.querySelector('.toast__file');
+        expect(file.textContent).toBe('session-s-0042-raw.log.');
+        expect([...file.querySelectorAll(':scope > span:not(.toast__file-end), .toast__file-end > span')].map((part) => part.textContent)).toEqual(['session-', 's-0042-', 'raw.log']);
+        expect(file.querySelector('.toast__file-end').textContent).toBe('raw.log.');
     });
 });

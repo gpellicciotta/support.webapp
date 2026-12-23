@@ -190,6 +190,34 @@ describe('attachLabelTooltips', () => {
         inner.destroy();
     });
 
+    it('closes when its control expands a menu or popover and stays hidden while expanded', async () => {
+        document.body.innerHTML = '<button id="menu-btn" class="icon-button" aria-label="Actions" aria-haspopup="menu" aria-expanded="false"></button>'
+            + '<button id="nav-btn" class="icon-button" aria-label="Collapse navigation" aria-expanded="true"></button>';
+        const button = document.getElementById('menu-btn');
+        const nav = document.getElementById('nav-btn');
+        controller = attachLabelTooltips(document.body);
+        hover(button);
+        expect(tip().hidden).toBe(false);
+        button.setAttribute('aria-expanded', 'true');
+        await new Promise((resolve) => setTimeout(resolve));
+        expect(tip().hidden).toBe(true);
+        expect(controller.isOpen()).toBe(false);
+        leave(button);
+        hover(button);
+        expect(tip().hidden).toBe(true);
+        button.focus();
+        expect(tip().hidden).toBe(true);
+        button.blur();
+        button.setAttribute('aria-expanded', 'false');
+        leave(button);
+        hover(button);
+        expect(tip().hidden).toBe(false);
+        // Inline disclosures without a popup keep their label tooltip while expanded.
+        hover(nav);
+        expect(tip().hidden).toBe(false);
+        expect(tip().textContent).toBe('Collapse navigation');
+    });
+
     it('removes its tooltip and stops listening on destroy', () => {
         document.body.innerHTML = '<button class="icon-button" aria-label="Help"></button>';
         controller = attachLabelTooltips(document.body);

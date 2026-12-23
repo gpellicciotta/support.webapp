@@ -1549,7 +1549,7 @@
                 <button class="menu__item" type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-close"/></svg>Remove from this list</button>
                 <div class="menu__separator" role="separator"></div>
                 <button class="menu__item" type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-sort"/></svg>Move up</button>
-                <button class="menu__item" type="button" role="menuitem" aria-disabled="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-chevron-down"/></svg>Move down</button>
+                <button class="menu__item" type="button" role="menuitem" aria-disabled="true" aria-labelledby="menu-demo-move-down" aria-describedby="menu-demo-move-down-hint"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-chevron-down"/></svg><span class="menu__label" id="menu-demo-move-down">Move down</span><span class="menu__hint" id="menu-demo-move-down-hint">Already last in the list</span></button>
                 <div class="menu__separator" role="separator"></div>
                 <button class="menu__item menu__item--danger" type="button" role="menuitem"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-bin"/></svg>Delete</button>
             </div>
@@ -1611,15 +1611,20 @@
         </section>
         <section id="file-download" class="gallery-section" aria-labelledby="file-download-title">
             <h2 id="file-download-title">File download</h2>
-            <p>Hands the viewer a JSON value or blob as a named file, directly or from a persistent toast whose URL revokes on dismiss.</p>
+            <p>Hands the viewer a JSON value or blob as a named file, directly or from a persistent toast whose URL revokes on dismiss. The ⋯ menu holds a download action, with its Preparing, Downloaded, and disabled states.</p>
             <div class="toast-demo-actions">
                 <button class="button button--secondary" type="button" data-file-download-json="sample-export.json">Download sample JSON</button>
                 <button class="button button--secondary" type="button" data-file-download-toast="account-export.json">Show download toast</button>
+                <button class="icon-button" type="button" aria-label="Actions for the sample log" aria-haspopup="menu" popovertarget="file-download-actions" data-menu-align="end"><svg class="icon" aria-hidden="true" focusable="false"><use href="../looks/neutral/icons.svg#icon-more"/></svg></button>
             </div>
             <div class="card-specimens">
                 <div class="toast-region" data-file-download-region role="region" aria-label="Download notifications"></div>
             </div>
             <p class="demo-status" data-file-download-result role="status">Download status: no file downloaded yet.</p>
+            <div class="menu" id="file-download-actions" aria-label="Actions for the sample log" popover>
+                <button class="menu__item" type="button" role="menuitem" data-file-download-action aria-labelledby="file-download-raw"><span class="menu__label" id="file-download-raw">Download raw</span></button>
+                <button class="menu__item" type="button" role="menuitem" aria-disabled="true" aria-labelledby="file-download-formatted" aria-describedby="file-download-formatted-hint"><span class="menu__label" id="file-download-formatted">Download formatted</span><span class="menu__hint" id="file-download-formatted-hint">Operators and humans only</span></button>
+            </div>
         </section>
         <section id="avatar" class="gallery-section" aria-labelledby="avatar-title">
             <h2 id="avatar-title">Avatar</h2>

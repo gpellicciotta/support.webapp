@@ -16,7 +16,7 @@ import { attachMenu } from '../js/menu.js';
 import { attachPopover } from '../js/popover.js';
 import { attachLabelTooltips, attachTooltip } from '../js/tooltip.js';
 import { createLiveRegion } from '../js/live-region.js';
-import { downloadJson } from '../js/file-download.js';
+import { downloadAction, downloadJson } from '../js/file-download.js';
 import { createToast } from '../js/toast.js';
 import { attachThemeSwitch } from '../js/theme-switch.js';
 export { applyTheme, themes } from '../js/theme-switch.js';
@@ -479,6 +479,40 @@ if (typeof document !== 'undefined' && document.querySelector('.gallery-main')) 
             const filename = event.currentTarget.dataset.fileDownloadJson;
             downloadJson({ app: 'support.webapp', exportedAt: '2026-11-23T00:00:00Z' }, filename);
             downloadResult.textContent = `Download status: downloaded ${filename}.`;
+        });
+        // A download action runs from its menu item; the item reads "Preparing the file…" while it runs.
+        const rawItem = document.querySelector('[data-file-download-action]');
+        const rawLabel = rawItem.querySelector('.menu__label');
+        const rawLog = downloadAction({
+            id: 'sample-log.raw', title: 'Download raw', filename: () => 'session-s-0042-raw.log',
+            source: async ({ progress }) => {
+                progress('page 1 of 2');
+                await new Promise((resolve) => setTimeout(resolve, 400));
+                progress('page 2 of 2');
+                return '2026-12-22T10:30:00Z INFO step 1 of 2 finished\n2026-12-22T10:30:20Z INFO step 2 of 2 finished\n';
+            }
+        }, {
+            toast: downloadToaster,
+            app: {
+                disableAction: (id, reason) => {
+                    rawItem.setAttribute('aria-disabled', 'true');
+                    rawLabel.after(Object.assign(document.createElement('span'), { className: 'menu__hint', id: 'file-download-raw-hint', textContent: reason }));
+                    rawItem.setAttribute('aria-describedby', 'file-download-raw-hint');
+                },
+                enableAction: () => {
+                    rawItem.removeAttribute('aria-disabled');
+                    rawItem.removeAttribute('aria-describedby');
+                    rawItem.querySelector('.menu__hint')?.remove();
+                    downloadResult.textContent = 'Download status: downloaded session-s-0042-raw.log from the Actions menu.';
+                }
+            }
+        });
+        attachMenu(document.querySelector('[popovertarget="file-download-actions"]'), document.getElementById('file-download-actions'), {
+            onSelect: (item) => {
+                if (item === rawItem) {
+                    rawLog.run();
+                }
+            }
         });
         document.querySelector('[data-file-download-toast]')?.addEventListener('click', (event) => {
             const filename = event.currentTarget.dataset.fileDownloadToast;

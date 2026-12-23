@@ -64,6 +64,9 @@ In Java and Python terms:
 - Each function returns a controller: an object with `destroy()` and the methods the catalog lists.
 - Each function accepts an injected `document`, so unit tests run without a browser.
 - A module may export more functions of its own key, such as `confirmDialog` beside `openDialog`.
+- `attach{{Keys}}(root)`, the plural, attaches every matching element under a root, such as `attachMenus(document)`.
+- `{{verb}}Action(spec)` returns an action registry descriptor, such as `downloadAction` in `js/file-download.js`.
+- A hook that tunes a component from its trigger uses the key, such as `data-menu-align="end"` on a menu button.
 
 ### How `createField` Fits
 A field builder and an attachment helper share one markup contract:

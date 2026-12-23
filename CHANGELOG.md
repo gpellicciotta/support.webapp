@@ -50,6 +50,18 @@ All notable changes to this project are documented here.
 - Docs: Drew the chip combo box in [ui-wireframes.html](docs/design/ui-wireframes.html) with plan's Needs, Agents, and agent-model uses.
 - Components: Added [chip-combo.js](src/js/chip-combo.js), a chip multi-select combo box with type-ahead over labeled array or async choices.
 - DevEx: Made the generated-app integration test borrow Python and `node_modules` from the main checkout when a worktree lacks them.
+- Docs: Added an anchored Actions menu wireframe with download states, promoted from modernize.server commit `4bf44532`, for design approval.
+- Docs: Added the Actions-menu rule to the visual style guide: every screen action and view option goes in its Actions menu, while tables keep their sort headers and phone Sort by select.
+- Docs: Drew the screen action bar in the Actions menu wireframe, where actions with a `visible-reason` also show as bar buttons, and kept it whole at 200% text.
+- Docs: Kept every action in the wireframe's Actions menu, put Delete task last, and kept dates and Sort by whole at 320 px.
+- Components: Made [screen-action-bar.js](src/js/screen-action-bar.js) list every screen action in the top bar's Actions menu; only actions with `visible: true` and a `visible-reason` still show as bar buttons, so apps must mark them.
+- Components: Kept the action bar's authored footer, grouped its buttons at the end edge, and hid the ⋯ while a route has no actions.
+- Components: Anchored menus 4 px under their button with `data-menu-align="end"`, scrolling on the roomier side when neither side fits, and added `attachMenus`.
+- Components: Hid label tooltips in [tooltip.js](src/js/tooltip.js) while their trigger's menu or popover is open, so open menus never sit over a button's tooltip.
+- Components: Kept disabled menu items focusable with a `.menu__hint` that says why, and added `.menu__label` and `.menu__group-label`.
+- Components: Added `downloadAction` to [file-download.js](src/js/file-download.js), with Preparing, Downloaded, Save, and Try again toasts that keep file names whole.
+- Demos: Gave the portal shell demo an Actions menu, a Download summary action, and Publish as its one reasoned bar button.
+- Docs: Added Mode twins to the wireframe's log Actions menu, as the human decided for W6.
 
 ## v0.6.1 [released: 2026-12-11]
 - Shell: Landed hash-linked and `scrollIntoView()` targets clear of the sticky page-scroll top bar, and marked the `:target` with the selected ground.

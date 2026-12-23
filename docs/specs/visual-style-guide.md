@@ -121,6 +121,28 @@ Menus and popovers use the native `popover` attribute, so open panels sit in the
 - The modules keep `anchorPanel` for placement and take over trigger clicks to manage focus.
 - Closed panels no longer use `hidden`; the modules remove it, and the styles still hide it.
 
+#### Actions menu
+Each screen lists its actions and view options in one Actions menu.
+A ⋯ icon button in the top bar, before the account menu, opens it with its end edge under the button's end edge.
+The ⋯ hides while the screen has no actions; if it had focus, focus moves to `#main`.
+- Actions do something, such as Download, Load more, Open task, or Delete.
+- View options change what the screen shows, such as a sort order or a filter.
+- Put every action and view option of the screen in its Actions menu by default.
+- Keep a control visible only where it adds a lot of value, and state that reason in the screen's spec.
+- A visible action stays in the Actions menu too, so the menu always lists every action.
+- Put downloads after a separator, below the other actions.
+- Put a destructive action, such as Delete, last, in its own Danger section after a separator.
+- Give a disabled item a `.menu__hint` that says why; it stays focusable, so keyboard users can read the reason.
+- A log page keeps its mode switch and Live toggle visible, since readers use them while reading.
+- A table keeps its sortable column headers, and below 48rem its cards keep a Sort by select, since sorting belongs to the rows it orders.
+- A row or card with actions of its own gets its own ⋯ menu, which holds only those actions.
+- A screen action also shows as an action bar button only with `visible: true` and a non-empty `visible-reason`.
+- The screen action bar warns in the console about `visible: true` without a reason, and shows that action only in the menu.
+- The action bar groups its buttons at its end edge, and the group wraps as a whole under the footer.
+
+**[Decided]** Every action and view option of a screen goes in its Actions menu; each visible control states its reason.
+**[Why]** Each screen keeps its actions in one predictable place, as modernize.server#T0089 set out.
+
 ### Account menu
 Use [the account menu](../../src/demo/visual-style-gallery.html#account-menu) at the end of the top bar ([ADR-0004](../adrs/ADR-0004-app-shell.md)).
 - `.account-menu` holds a round `.account-menu__button` and a `.menu.account-menu__panel` with `popover`.
@@ -646,7 +668,7 @@ Areas are direct children of `<body class="app">`; only `app__main` is required:
 - `app__sidebar` and `app__bottom-nav`, both `<nav aria-label="Main">`, with `app__nav-list` and `app__nav-item` links.
 - `app__banners`, which takes no room while every banner inside it is hidden.
 - `app__main`, with `id="main"` and `tabindex="-1"` as the skip link target.
-- `app__action-bar`, the screen's main actions or a footer, at the bottom in both scroll modes.
+- `app__action-bar`, a footer and the screen's reasoned visible actions, at the bottom in both scroll modes.
 - `app__side-panel`, shown by removing `hidden`.
 - `app__overlays`, which holds the `.toast-region` and has no box of its own.
 

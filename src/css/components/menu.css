@@ -1,7 +1,8 @@
 /*
  * Menu: an anchored list of actions at --elevation-1, opening in the top layer through the `popover` attribute.
  * Items: `role="menuitem"`, or `role="menuitemradio"` with aria-checked for a choice such as status.
- * Disabled items set aria-disabled="true"; separators use role="separator".
+ * Disabled items set aria-disabled="true" and stay focusable; a `.menu__hint` says why. Separators use role="separator".
+ * A menu that fits on neither side of its button gets `data-scroll` from anchor.js and scrolls in the room it has.
  */
 .menu {
   display: grid;
@@ -14,6 +15,10 @@
   background-color: var(--color-surface);
   color: var(--color-text);
   box-shadow: var(--elevation-1);
+}
+
+.menu[data-scroll] {
+  overflow-y: auto;
 }
 
 /* The display rule would otherwise show closed menus, and menus that still set `hidden`. */
@@ -38,6 +43,7 @@
   color: inherit;
   font: inherit;
   text-align: start;
+  text-decoration: none;
   overflow-wrap: break-word;
   cursor: pointer;
 }
@@ -100,6 +106,32 @@
   background-color: transparent;
   color: var(--color-text-disabled);
   cursor: not-allowed;
+}
+
+/* Hint: a muted second line in an item that says why it is disabled or what it is doing. */
+.menu__item:has(> .menu__hint) {
+  justify-items: start;
+  row-gap: 0;
+}
+
+/* In a menu with icons or check marks, the hint sits under its label, past the icon column. */
+.menu:has(.icon) .menu__hint,
+.menu__item:has(.icon) > .menu__hint {
+  grid-column: 2;
+}
+
+/* A long reason wraps within the item instead of widening the menu. */
+.menu__hint {
+  max-inline-size: min(14rem, 100%);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.menu__group-label {
+  margin: 0;
+  padding: var(--space-1) var(--space-2) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .menu__separator {

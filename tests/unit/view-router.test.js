@@ -432,6 +432,8 @@ describe('shell title, route marks, outside routes, and action-registry integrat
                     <a href="/home" data-action="navigate-home">Home</a>
                     <a href="/notes" data-action="navigate-notes">Notes</a>
                 </nav>
+                <button type="button" aria-label="Actions" popovertarget="actions">⋯</button>
+                <div class="menu" id="actions" popover data-screen-actions-menu></div>
                 <main class="app__main" data-view-router-outlet></main>
                 <div class="app__overlays" data-screen-action-bar-before></div>
             </div>

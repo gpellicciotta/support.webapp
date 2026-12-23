@@ -150,9 +150,10 @@ export function attachPopover(trigger, panel, options = {}) {
             trigger.popoverTargetElement = null;
         }
         if (anchor) {
-            for (const property of ['position', 'margin', 'top', 'right', 'bottom', 'left']) {
+            for (const property of ['position', 'margin', 'top', 'right', 'bottom', 'left', 'max-block-size']) {
                 panel.style.removeProperty(property);
             }
+            delete panel.dataset.scroll;
         }
     }
 
