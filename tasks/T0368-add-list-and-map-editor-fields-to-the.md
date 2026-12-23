@@ -120,3 +120,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 5 rejected by @gpellicciotta: Apply T0375's stacked labels: labels break mid-word at 320 px, and 200% text overflows the form. Queue a chip-combo fix for letter-by-letter Agents chips at 200%.
 
+- [2026-12-23] **[Decide]**
+  Main gained T0382's escape probes; this branch's screens must pass them after rebase, not be skipped, before review.
+
