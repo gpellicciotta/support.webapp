@@ -494,3 +494,95 @@ errors: []
 After: [card help open at 390 px](r11-card-help-open-390-light.png), [table help open at 1280 px](r11-table-help-open-1280-light.png), [read-only dark card at 320 px, 200% text and spacing](r11-readonly-card-320-dark-200-spacing.png), [round 11 review page](r11-review-page.png).
 Before: [card help off-screen at 390 px](review-wireframe-r10-agent/card-help-off-screen-390-light-100.png), [read-only dark card at 320 px, 200% text and spacing](review-wireframe-r10-agent/ae2-readonly-card-models-320-dark-200-spacing.png).
 review.html loaded entries AG1 to AG5 and both panes (round 10 `wireframe-r10.html` vs round 11 `9e7bb6b`) with HTTP 200 and zero console, page, or network errors.
+
+
+## Round 12: fixes for AH1 to AH5 (rebased onto main `22462dd`)
+Verified at commit `605f169`, based on `main` at `22462dd` (which includes `9097fab` click-to-open and `22462dd` T0393 `role="list"` in `src/js/chip-combo.js`; round 11 was `1d64038`, saved as `wireframe-r11.html`).
+
+### Red phase
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "drawn picker chips|hint and help tokens|scrolls opened form help" --reporter=line` (at rebased `a8e26a7` before edits).
+Exit code: 1.
+
+```text
+Running 10 tests using 2 workers
+[... 415 lines omitted ...]
+  1) [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 320 px with normal text
+    +   "support.webapp#T0367 Add a sortable and filterable table: buttons 9 px off the first text line",
+  2) [desktop-light] › tests/e2e/ui-wireframes.spec.js:474:5 › scrolls opened form help into view from the bottom edge at 1280 px with 200% text
+    Error: form help 4: below viewport
+    Expected: <= 900.5
+    Received:    982
+  9) [desktop-light] › tests/e2e/ui-wireframes.spec.js:525:5 › keeps hint and help tokens whole without mid-word breaks at 320 px with 200% text and text spacing
+    +   "week in \"A percent, windows such as 5h=90%,week=80%, or both.\"",
+    +   "Txxxx in \"Tasks that must finish first; other projects’ tasks read project#Txxxx.\"",
+    +   "week in \"Quota usage limits per agent that override work-max-usage. A percent, windows such as 5h=90%,week=80%, or both.\"",
+  10) [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 390 px with 200% text and text spacing
+    +   "claude-code: buttons split between beside and below the label",
+    +   "T0367 in \"support.webapp#T0367 Add a sortable and filterable table\"",
+  10 failed
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:474:5 › scrolls opened form help into view from the bottom edge at 1280 px with 200% text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:474:5 › scrolls opened form help into view from the bottom edge at 320 px with 200% text and text spacing
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 390 px with normal text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 390 px with 200% text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 390 px with 200% text and text spacing
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 320 px with normal text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 320 px with 200% text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:506:9 › keeps file:// drawn picker chips whole with grouped buttons at 320 px with 200% text and text spacing
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:525:5 › keeps hint and help tokens whole without mid-word breaks at 390 px with 200% text and text spacing
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:525:5 › keeps hint and help tokens whole without mid-word breaks at 320 px with 200% text and text spacing
+```
+
+### Green phase
+Command: `python scripts/devops.py lint && python scripts/devops.py tests && npx playwright test tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "markerless list|drawn picker chips|hint and help tokens|scrolls opened form help" --reporter=line` (at `605f169`).
+Exit code: 0.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 0.61s ==============================
+ Test Files  70 passed (70)
+      Tests  2896 passed (2896)
+Running 12 tests using 2 workers
+[... 12 progress lines omitted ...]
+  12 passed (8.3s)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line && node {{companion-dir}}/preview.cjs` (all four Playwright projects plus all 12 preview runs, before amending the T0393 test exemption at `7e78c74`, and targeted markerless-list re-verified at `605f169`).
+Exit code: 0.
+
+```text
+Running 332 tests using 2 workers
+[... 332 progress lines omitted ...]
+  332 passed (2.9m)
+file 390 light passed
+table sweep passed
+390 light 200% text passed
+390 dark 200% text passed
+320 light 200% text passed
+320 dark 200% text passed
+1280 light passed
+1280 dark passed
+390 light passed
+390 dark passed
+320 light passed
+320 dark passed
+```
+
+Command: round 12 capture and `review.html` verification script (`capture-r12.cjs`, at `605f169`).
+Exit code: 0.
+
+```text
+AH1 file 320 200: {"actionGroups":4,"dupOptionValues":0}
+AH3 usage 320 200s: {"http":200,"hint":"A percent, windows such as 5h=90%, week=80%, or both."}
+AH5 form help 1280 200: {"http":200,"helpTop":826,"helpBottom":900,"inViewport":true}
+review.html: {"http":200,"entries":5,"beforeLoaded":true,"afterLoaded":true}
+errors: []
+```
+
+### Screenshots
+After: [file:// drawn pickers at 320 px, 200% text](r12-pickers-file-320-light-200.png), [Agent usage limits hint at 320 px, 200% text and spacing](r12-form-usage-320-light-200s.png), [Program names form help opened from bottom edge at 1280 px, 200% text](r12-form-help-bottom-1280-light-200.png), [round 12 review page](r12-review-page.png).
+Before: [file:// drawn pickers at 320 px, 200% text](review-wireframe-r11-agent/pickers-file-320-light-200.png), [Agent usage limits hint at 320 px, 200% text and spacing](review-wireframe-r11-agent/form-usage-320-light-200s.png).
+review.html loaded entries AI1 to AI5 and both panes (round 11 `wireframe-r11.html` vs round 12 `605f169`) with HTTP 200 and zero console, page, or network errors.

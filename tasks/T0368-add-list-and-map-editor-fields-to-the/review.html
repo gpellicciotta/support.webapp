@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0368 · List and map editor fields · Design approval, round 11</title>
+<title>T0368 · List and map editor fields · Design approval, round 12</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,9 +24,9 @@
 </style>
 </head>
 <body>
-<h1>T0368 · List and map editor fields · Design approval, round 11</h1>
-<p>Left: the round 10 wireframe you rejected (commit <code>f73a3f7</code>). Right: the round 11 wireframe (commit <code>9e7bb6b</code>) in the shared page's List and map screen.
-Both panes load the stylesheets of the current worktree, based on <code>main</code> at <code>e50b2f2</code>. Each entry answers findings of <a href="review-findings-wireframe-r10-agent.md">round 10</a>.
+<h1>T0368 · List and map editor fields · Design approval, round 12</h1>
+<p>Left: the round 11 wireframe you rejected (commit <code>1d64038</code>). Right: the round 12 wireframe (commit <code>605f169</code>) in the shared page's List and map screen.
+Both panes load the stylesheets of the current worktree, based on <code>main</code> at <code>22462dd</code> (which includes <code>9097fab</code> click-to-open and <code>22462dd</code> T0393 <code>role="list"</code> in <code>chip-combo.js</code>). Each entry answers findings of <a href="review-findings-wireframe-r11-agent.md">round 11</a>.
 To see 200% text, set your browser's text size to 200%, or zoom the page; the panes keep their pixel widths.</p>
 <p>The pickers load <code>src/js/chip-combo.js</code>, which needs http. Opened as a file, they are drawn only.
 To type in them, serve the project root, for example <code>python -m http.server 8000</code>, and open <code>http://localhost:8000/.plan/tasks/T0368-add-list-and-map-editor-fields-to-the/review.html</code>.</p>
@@ -37,35 +37,35 @@ To type in them, serve the project root, for example <code>python -m http.server
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 10 wireframe</h3><div class="pane"><iframe id="before" title="Round 10 wireframe"></iframe></div></div>
-    <div><h3>Round 11 wireframe</h3><div class="pane"><iframe id="after" title="Round 11 wireframe"></iframe></div></div>
+    <div><h3>Round 11 wireframe</h3><div class="pane"><iframe id="before" title="Round 11 wireframe"></iframe></div></div>
+    <div><h3>Round 12 wireframe</h3><div class="pane"><iframe id="after" title="Round 12 wireframe"></iframe></div></div>
 </section>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0368-review-r11.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0368-review-r12.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0368-add-list-and-map-editor-fields-to-the/';
 const ENTRIES = [
-    { id: 'AG1', severity: 'major', title: 'Added role="list" to every markerless list on the screen (AF1)',
-      observed: 'AF1: ul.list-field__items, ul.map-field__rows, and drawn ul.chip-combo__chips used list-style: none without role="list", so WebKit and VoiceOver drop list semantics.',
-      proposed: 'Added role="list" to list-field__items, map-field__rows, and drawn chip-combo__chips, and added page tests over http and file://. Queued T0393 in Backlog to add role="list" to src/js/chip-combo.js on main.' },
-    { id: 'AG2', severity: 'minor', title: 'Card Help opens right under the name line above Value, and table Help scrolls into view (AF2)',
-      observed: 'AF2: table and card Help opened its help row after the whole setting editor, off-screen in 29 of 36 openings and up to 1782 px below the Help button in cards.',
-      proposed: 'Grouped each setting row with its help row in its own tbody so card mode places open help directly below the name and Help button, above Value, keeping the name start edge and card width. Opening help also scrolls the help cell into view with block: "nearest", keeping table and card openings inside the viewport. Extended the page tests to table and cards across 1280, 390, and 320 px. See r11-card-help-open-390-light.png and r11-table-help-open-1280-light.png.' },
-    { id: 'AG3', severity: 'minor', title: 'Read-only map values announce their value label via a visually hidden prefix (AF3)',
-      observed: 'AF3: read-only map values rendered as plain spans read as run-on text ("claude-code claude-sonnet-4-5") with no cue naming the value, and took no focus.',
-      proposed: 'Kept the wrapping span.map-field__value-text and prepended a visually hidden value label ("Usage limit: ", "Model: ", "Java name: ") from valueLabel, verified with Playwright accessibility snapshots. Question for human: should read-only map values stay non-focusable text, or take keyboard focus like read-only inputs in the gallery?' },
-    { id: 'AG4', severity: 'minor', title: 'Kept version numbers and decimals whole across break chances (AF4)',
-      observed: 'AF4: breakable() added a <wbr> after every dot, splitting gemini-2.5-pro as "gemini-2." / "5-pro" at 320 px with 200% text and spacing, which text-node-only probes could not see.',
-      proposed: 'Skipped break chances after "." and "," when followed by a digit, so gemini-2.5-pro wraps as "gemini-" / "2.5-pro", and added a whole-text probe across <wbr> nodes to verify version numbers and decimals stay whole. See r11-readonly-card-320-dark-200-spacing.png.' },
-    { id: 'AG5', severity: 'nit', title: 'Restated base e50b2f2 and folded open-help column label alignment question (AF5, AF6)',
-      observed: 'AF5: round 10 review.html and logs cited stale base aca9e92 / 139012d instead of e50b2f2 / f73a3f7. AF6: while column-form help is open, the column label sits level with the help text rather than the editor below it.',
-      proposed: 'Updated review.html, technical-spec.md, and validation-proof.md to cite base e50b2f2 and round 11 evidence. Question for human (AF6 / AE3): accept the column label staying level with open help while the editor moves below it, and should form.css adopt the same placement for tall controls like textareas?' }
+    { id: 'AI1', severity: 'major', title: 'Copied #wf-chip-combo drawn chip markup into the file:// pickers (AH1)',
+      observed: 'AH1: drawnPickers() appended chip buttons straight into each li without span.chip-combo__chip-actions and omitted break chances before # and after / and ., failing squeezedChipButtons and brokenWords in 6 of 9 file:// runs at 390 and 320 px.',
+      proposed: 'Wrapped drawn chip buttons in span.chip-combo__chip-actions, applied chip-combo.js break chances and labelShowsValue to drawn chips and options, and added 6 file:// Playwright tests across 390 and 320 px at normal, 200%, and 200% text with spacing. See r12-pickers-file-320-light-200.png.' },
+    { id: 'AI2', severity: 'nit', title: 'Synced commit and base references and documented click-to-open pickers (AH2)',
+      observed: 'AH2: round 11 review.html and task files cited stale commit 9e7bb6b and base e50b2f2 instead of 1d64038 on 9097fab, and the pickers paragraph still said "Needs candidates load as you type." after 9097fab added click-to-open.',
+      proposed: 'Rebased onto main 22462dd (also picking up T0393 role="list" in chip-combo.js and dropping the test exemption), updated review.html, technical-spec.md, validation-proof.md, and the Execution Log to cite commit 605f169 on base 22462dd, and updated the pickers paragraph to state that clicking or tapping an input opens its full list and typing narrows it.' },
+    { id: 'AI3', severity: 'minor', title: 'Made hint and help tokens breakable so IDs and window specs stay whole (AH3)',
+      observed: 'AH3: 5h=90%,week=80%, split inside "week" and "80" at 390 and 320 px with 200% text and spacing, and project#Txxxx. split inside "Txxxx" at 320 px.',
+      proposed: 'Spaced 5h=90%, week=80% in the Agent usage limits placeholder and hint, passed form and table hints and help through breakable(), rewrote the Needs hint as project#T0101 with a break chance before #, and added brokenWords page tests for hints and open help rows at 390 and 320 px with 200% text and spacing. See r12-form-usage-320-light-200s.png.' },
+    { id: 'AI4', severity: 'minor', title: 'Confirm 1280 px table help row exception to "next to the control" (AH4)',
+      observed: 'AH4: in the 1280 px table, help opens in plan’s .app__row-help row spanning below the whole setting (70 to 235 px below the Help button), separated by the setting row’s bottom border, rather than immediately beside the Help button.',
+      proposed: 'Recorded the table exception in technical-spec.md (matching plan’s .app__row-help approved in round 8, scrolling into view inside the viewport; cards already place open help directly under Name and Help). Question for human: confirm keeping plan’s full-row help placement in 1280 px table mode?' },
+    { id: 'AI5', severity: 'minor', title: 'Scrolled opened form help into view, matching table and card help (AH5)',
+      observed: 'AH5: 8 of 108 form help openings placed help below the viewport when toggled near the bottom edge, because form help did not call scrollIntoView({ block: "nearest" }) as table and card help do.',
+      proposed: 'Called help.scrollIntoView({ block: "nearest" }) when opening form help in fillForm(), recorded it in technical-spec.md, and added page tests opening all 6 form help toggles from the viewport bottom edge at 1280 px (200% text) and 320 px (200% text and spacing). See r12-form-help-bottom-1280-light-200.png. Open questions carried from round 11: read-only map value focusability (AG3) and column label alignment with open help (AG5 / AF6).' }
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0368-review-r11') || '{}');
+const store = JSON.parse(localStorage.getItem('T0368-review-r12') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -100,8 +100,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0368-review-r11', JSON.stringify(store));
-    const lines = ['# T0368 review decisions, round 11', ''];
+    localStorage.setItem('T0368-review-r12', JSON.stringify(store));
+    const lines = ['# T0368 review decisions, round 12', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': **' + saved.choice + '**' + (saved.note ? ' — ' + saved.note.replace(/\s+/g, ' ') : ''));
@@ -147,7 +147,7 @@ window.addEventListener('resize', fit);
 function show() {
     fit();
     const oldStart = start.value;
-    before.src = 'wireframe-r10.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
+    before.src = 'wireframe-r11.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#wf-list-map';
 }
 width.onchange = theme.onchange = start.onchange = show;
