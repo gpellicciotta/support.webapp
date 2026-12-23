@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 3, duration_s: 2247.5, input: 62, output: 10856, cache_read: 4835778, cache_write: 36476}
-work_duration: 2277.1
+work_duration: 3571.3
 ---
 # T0398: Stack a reorderable chip combo's chips one per row, with up and down move buttons
 
