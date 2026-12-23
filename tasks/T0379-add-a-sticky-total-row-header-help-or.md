@@ -21,7 +21,7 @@ work_duration: 1835.1
 Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0379.
+- [x] **[Implement]** Implement required changes for T0379.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
