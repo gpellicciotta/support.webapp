@@ -85,3 +85,8 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
 - [2026-12-23] **[Review]**
   Round 2 requested (mode: human).
 
+- [2026-12-23] **[Implement]**
+  Round 3: popup scrolls within its capped box, never shorter than the input; buttons narrow to the new 44 px --target-floor; only labels beside buttons get top centering padding.
+  - Size note: 15 files, 845 lines; the token needs contract and gallery entries.
+  - Paired the gallery refusal with its chip; kept the live T0106 value-line demo.
+
