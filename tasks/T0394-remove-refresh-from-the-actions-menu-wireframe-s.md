@@ -5,9 +5,9 @@ session: antigravity-20261223-b84110
 needs: []
 branch: task/T0394-remove-refresh-from-the-actions-menu-wireframe-s
 worktree: .plan/work/T0394-remove-refresh-from-the-actions-menu-wireframe-s
-status: active
+status: completed
 started_at: "2026-12-23T20:15:41Z"
-ended_at: —
+ended_at: "2026-12-23T20:27:24Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_requested_at: "2026-12-23T20:20:28Z"
 work_duration: 702.6
 reviewed_by: "@claude"
 review_session: claude-20261223-db8e63
+completion-commit: 7b84626e4e546ab50cffd978cb79b7e8df6b0cd3
 ---
 # T0394: Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh
 
@@ -69,4 +70,7 @@ Size estimate: 2 files, 30 lines
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved: the Sessions place's Actions menu now offers only Download CSV, and a regression test guards every Actions menu.
   - Findings: [review-findings-1.md](T0394-remove-refresh-from-the-actions-menu-wireframe-s/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
