@@ -4,8 +4,8 @@ owner: "@claude"
 needs: []
 branch: task/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-23T11:08:11Z"
 ended_at: —
 review: human
 preview: none
@@ -101,4 +101,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 
 - [2026-12-23] **[Review]**
   Round 2 rejected by @gpellicciotta: Help page steps now clip text at 320 px with 200% text, and chip-combo buttons drop below wrapped labels at normal text sizes. Probe the help page too.
+
+- [2026-12-23] **[Decide]**
+  Human chose to fix the round 2 agent regressions, then approve; the review page is removed.
 
