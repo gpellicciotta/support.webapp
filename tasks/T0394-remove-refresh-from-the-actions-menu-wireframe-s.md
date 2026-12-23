@@ -17,7 +17,7 @@ usage:
 review_status: approved
 review_round: 1
 review_requested_at: "2026-12-23T20:20:28Z"
-work_duration: 509.4
+work_duration: 702.2
 reviewed_by: "@claude"
 review_session: claude-20261223-db8e63
 ---
