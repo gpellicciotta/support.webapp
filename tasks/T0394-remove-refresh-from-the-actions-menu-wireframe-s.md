@@ -14,10 +14,12 @@ protocol: standard
 usage:
   worker: {turns: 1, duration_s: 282.2, input: 139263, output: 24046, cache_read: 2199418}
   review: {turns: 1, duration_s: 217.0, input: 62, output: 14786, cache_read: 1509612, cache_write: 67133}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-23T20:20:28Z"
 work_duration: 509.4
+reviewed_by: "@claude"
+review_session: claude-20261223-db8e63
 ---
 # T0394: Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh
 
@@ -38,7 +40,7 @@ Size estimate: 2 files, 30 lines
 - [x] **[Implement]** Implement required changes for T0394.
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
@@ -63,4 +65,8 @@ Size estimate: 2 files, 30 lines
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 approved by @claude: Approved: the Sessions place's Actions menu now offers only Download CSV, and a regression test guards every Actions menu.
+  - Findings: [review-findings-1.md](T0394-remove-refresh-from-the-actions-menu-wireframe-s/review-findings-1.md).
 
