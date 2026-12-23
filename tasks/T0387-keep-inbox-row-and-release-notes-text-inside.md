@@ -44,3 +44,6 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Review]**
   Review raised from agent to different-agent.
 
+- [2026-12-23] **[Implement]**
+  Removed inbox and release-notes exclusions, captured before screenshots, and confirmed failing escaping-text checks.
+
