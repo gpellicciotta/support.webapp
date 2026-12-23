@@ -1,0 +1,20 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Round 4 wireframe: sortable headers and phone Sort by select (R3-01)", "evidence": "uncommitted ui-wireframes.html; preview.cjs passes 1280/390/320 light and dark"},
+  {"item": "Try again and file names fit in toasts (R3-02, R3-09)", "evidence": "preview.cjs fit assertion at every width"},
+  {"item": "Local times with UTC tooltips (R3-03)", "evidence": "preview.cjs time tooltip check, Europe/Brussels"},
+  {"item": "Hint contrast, reader realm, Raw described, example data (R3-05 to R3-08)", "evidence": "preview.cjs; contrast 7.58:1 light, 6.96:1 dark"},
+  {"item": "Guide rule names visible sort controls, before the account menu (R3-01, R3-10)", "evidence": "uncommitted visual-style-guide.md"},
+  {"item": "Action bar proposal, spec and review page for round 4 (R3-04)", "evidence": "companion technical-spec.md and review.html W3, W12"},
+  {"item": "Wireframe tests", "evidence": "vitest ui-wireframes 14/14; playwright ui-wireframes 32 passed; partial full check: pytest 66, vitest 2814, no browser failures before interruption"}
+ ],
+ "remaining": [
+  "Rerun the full check to completion",
+  "Write round 4 validation-proof.md",
+  "Commit the wireframe, guide and test change",
+  "Log steps, validate the task file",
+  "Request size approval (21 files, 2000 lines) and suspend for round 4 wireframe approval"
+ ],
+ "next_action": "Rerun python scripts/devops.py check under plan tasks supervise, then commit and suspend for review",
+ "blocker": null,
+ "scope": null}
