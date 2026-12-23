@@ -45,3 +45,8 @@ Make the shared chip combo usable on phones, where there are no arrow keys.
 - [2026-12-23] **[Doc]**
   Updated gallery specimen prose, component spec, visual style guide, and CHANGELOG.md.
 
+- [2026-12-23] **[Visual]**
+  Verified before and after chip combo captures at 390 px and 1440 px in light and dark themes.
+  - Before: [before-chip-combo-390-light.png](T0392-let-the-chip-combo-open-its-full-option/before-chip-combo-390-light.png).
+  - After: [after-chip-combo-390-light.png](T0392-let-the-chip-combo-open-its-full-option/after-chip-combo-390-light.png).
+
