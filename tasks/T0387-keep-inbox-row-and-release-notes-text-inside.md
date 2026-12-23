@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1783.9, input: 362621, output: 75861, cache_read: 15349759}
 work_duration: 35.0
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T13:01:23Z"
 ---
 # T0387: Keep inbox row and release notes text inside its boxes on phones with 200% text
 
@@ -72,4 +75,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 
 - [2026-12-23] **[Doc]**
   Updated visual-style-guide.md, CHANGELOG.md, and companion validation-proof.md.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: different-agent).
 
