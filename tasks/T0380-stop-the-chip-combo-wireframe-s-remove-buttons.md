@@ -1,6 +1,7 @@
 ---
 id: T0380
 owner: "@gemini"
+session: antigravity-20261223-5beb3c
 needs: []
 branch: task/T0380-stop-the-chip-combo-wireframe-s-remove-buttons
 worktree: .plan/work/T0380-stop-the-chip-combo-wireframe-s-remove-buttons
