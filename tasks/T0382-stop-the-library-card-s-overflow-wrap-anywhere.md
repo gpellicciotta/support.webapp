@@ -92,7 +92,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - [2026-12-23] **[Verify]**
   Size note: round 2 crosses the typical line at 11 counted files; the probe and both fixes answer one rejection.
   - Files touched: 11.
-  - Lines touched: 365.
+  - Lines touched: 354.
   - Reopenings: 0.
 
 - [2026-12-23] **[Review]**

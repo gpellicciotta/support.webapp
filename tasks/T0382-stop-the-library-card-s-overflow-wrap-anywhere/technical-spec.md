@@ -29,7 +29,7 @@ Mechanical files: src/css/components/account-menu.css, src/css/components/badge.
 
 Size estimate: 8 files, 170 lines
 
-Size note: round 2 adds chip.css, selection.css, and the escaping-text probe, for 11 files and about 360 lines.
+Size note: round 2 adds chip.css, selection.css, and the escaping-text probe, for 11 files and 354 lines.
 The probe and both fixes answer the round 1 rejection together; the probe has no other user.
 
 Size note: the entry-list track fix, found by the full check, adds a ninth file; splitting it would leave main overflowing.
