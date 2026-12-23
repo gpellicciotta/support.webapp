@@ -58,7 +58,7 @@ The human reviewed round 12 in the session and asked for these changes.
   **[Why]** The place to add stays put as the list grows.
 - **[Decided]** Every picker drop-down shows all its options when it opens; only typing narrows them.
   **[Why]** Users see every choice before they know what to type.
-- **[Decided]** Opened help text has no background and uses the hint's color, through `.field__help` and T0397's `--color-help-text`.
+- **[Decided]** Opened help text has no background and uses the hint's color, through `.field__help` and T0397's `--color-text-help`.
   **[Why]** Help reads like a hint, and a dedicated class lets help take its own color later.
 - **[Decided]** On phones, a setting's label becomes a heading above its editor instead of a label column.
   **[Why]** The label column wastes the narrow screen's width.
@@ -68,6 +68,17 @@ The human reviewed round 12 in the session and asked for these changes.
   **[Why]** Help belongs next to the label or name it describes, the same everywhere.
 - **[Decided]** List fields take an opt-in `reorderable` option: each filled row gets Move up and Move down buttons, as T0398 gives chips; the Project roots example uses it.
   **[Why]** Some lists, such as Project roots, carry a meaningful order.
+- **[Decided]** AJ3: the help color token is `--color-text-help`, as T0397 now names it.
+  **[Why]** It matches the library's `--color-text-*` pattern.
+- **[Decided]** AJ7: Copybook libraries is reorderable too.
+  **[Why]** Its libraries are searched in order, so order changes the result.
+
+## Human Review of Wireframe Round 13 (2026-12-23)
+The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to AJ6.
+- **[Decided]** In the settings table, each help button sits at the end edge of the Name column, not right after the name text.
+  **[Why]** In a table, help buttons aligned on one edge read as a column of controls.
+- **[Decided]** Opened help always appears right under its label or name; in a side label column it wraps inside that column, as in the settings table.
+  **[Why]** The help keeps its visual tie to the label, the same everywhere.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -359,4 +370,7 @@ The human reviewed round 12 in the session and asked for these changes.
 
 - [2026-12-23] **[Size]**
   Size approved by @gpellicciotta for 2 files, 2363 lines.
+
+- [2026-12-23] **[Review]**
+  Round 13 reviewed by @gpellicciotta: AJ1-AJ5 and AJ7 approved; AJ6 needs table help buttons at the Name column's end edge and form help under its label.
 
