@@ -57,6 +57,10 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - **[Decided]** R6-03: keep Filter sessions and Status visible, state the reason in the screen intro, and list Clear filters in the Actions menu while a filter is active.
   **[Why]** Filters narrow the rows beside them, like sorting; the Actions menu rule allows visible controls with a stated reason.
 
+## Human Decision (2026-12-23, round 7)
+- **[Decided]** The Actions menu holds view-global actions only (support.webapp#T0395); the pager and the error state's Retry stay where they act, outside the menu.
+  **[Why]** They act on the table's rows and its failed load, not on the whole screen, so R7-01 needs no menu items.
+
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
@@ -191,6 +195,9 @@ Claude decided this in the user's name, under the user's delegation of final rev
 
 - [2026-12-23] **[Review]**
   Wireframe round 7 at commit ec1bdaea awaits approval in review.html before app implementation.
+
+- [2026-12-23] **[Review]**
+  Round 7 wireframe rejected by @gpellicciotta: fix R7-02 and the Lows; R7-01 is settled by the round 7 Human Decision, so add no pager or Retry menu items.
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
