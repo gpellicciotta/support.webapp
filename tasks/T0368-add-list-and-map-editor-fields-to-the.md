@@ -380,3 +380,6 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
   - Form help opens under its label, inside the label column.
   - Cards keep the help button right after the name.
 
+- [2026-12-23] **[Verify]**
+  New AJ6 tests failed first (24 of 44), then passed; wireframe spec 448/448, preview.cjs passed, fast suite 2910/2910, lint passed. See validation-proof.md.
+
