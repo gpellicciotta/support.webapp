@@ -62,3 +62,6 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - Lines touched: 228.
   - Reopenings: 0.
 
+- [2026-12-23] **[Doc]**
+  Updated visual-style-guide.md wrapping rules and recorded the change under v0.5.2-pre in CHANGELOG.md.
+
