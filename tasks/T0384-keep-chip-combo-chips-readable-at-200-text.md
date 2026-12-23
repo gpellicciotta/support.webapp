@@ -50,3 +50,6 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   Took over from idle session claude-20261223-e3206d at the user's request; committed its 491 uncommitted lines as found.
   - Rebased on main after T0382 and T0381.
 
+- [2026-12-23] **[Implement]**
+  Resolved rebase conflicts: kept T0382's label flex basis 0 with T0384's grouped buttons, so desktop buttons stay beside labels.
+
