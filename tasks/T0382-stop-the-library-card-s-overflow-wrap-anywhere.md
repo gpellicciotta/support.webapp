@@ -32,7 +32,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - Browser tests at 390 and 320 px with 200% text on the gallery and the shared wireframe page assert no breaks inside words.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0382.
+- [x] **[Implement]** Implement required changes for T0382.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
