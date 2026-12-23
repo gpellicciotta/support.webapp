@@ -5,9 +5,9 @@ session: claude-20261223-0e6076
 needs: []
 branch: task/T0398-stack-a-reorderable-chip-combo-s-chips-one
 worktree: .plan/work/T0398-stack-a-reorderable-chip-combo-s-chips-one
-status: active
+status: completed
 started_at: "2026-12-23T22:47:34Z"
-ended_at: —
+ended_at: "2026-12-23T23:53:15Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T23:47:37Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261223-92afb8
+completion-commit: 054978e8124e566575d232c0b829b0e33de4588d
 ---
 # T0398: Stack a reorderable chip combo's chips one per row, with up and down move buttons
 
@@ -62,4 +63,7 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
 - [2026-12-23] **[Review]**
   Round 1 approved by @gemini: Approved.
   - Findings: [review-findings-1.md](T0398-stack-a-reorderable-chip-combo-s-chips-one/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
