@@ -312,3 +312,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Size]**
   Size approved by @gpellicciotta for 2 files, 1911 lines.
 
+- [2026-12-23] **[Decide]**
+  Size approval resumed T0368 at 605f169 while supervised devops check (PID 837644) is still running. Suspending for human approval of wireframe round 12 (AI1 to AI5) in review.html.
+
