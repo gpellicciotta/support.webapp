@@ -50,3 +50,10 @@ Make the shared chip combo usable on phones, where there are no arrow keys.
   - Before: [before-chip-combo-390-light.png](T0392-let-the-chip-combo-open-its-full-option/before-chip-combo-390-light.png).
   - After: [after-chip-combo-390-light.png](T0392-let-the-chip-combo-open-its-full-option/after-chip-combo-390-light.png).
 
+- [2026-12-23] **[Verify]**
+  Recorded verification results and task outcomes.
+  - ESLint, Markdown lint, 2895 Vitest, 178 chip-combo, 8 word-wrap, and 61 verify-ui tests passed.
+  - Files touched: 6.
+  - Lines touched: 130.
+  - Reopenings: 0.
+
