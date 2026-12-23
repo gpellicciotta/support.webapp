@@ -2,6 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
+- [ ] T0390 Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing.
 - [x] T0389 Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding.
 - [ ] T0380 [owner: @claude] Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.
 - [x] T0388 Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text.
@@ -17,4 +18,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370, T0379, T0380] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 
 ## Backlog
-- [ ] T0390 Keep field labels beside a help toggle whole at 320 px with 200% text and text spacing.
+*(Currently no tasks)*
