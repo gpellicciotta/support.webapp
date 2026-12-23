@@ -20,10 +20,12 @@ Sections: banner, table, collapsible, inline-confirm, segmented, theme-switch, t
 ## Source
 The escaping-text probe from support.webapp#T0382 (2026-12-23) flagged these sections at 320 and 390 px with 200% text, with and without WCAG 1.4.12 text spacing.
 Banner text leaves its box; the summary table without a scroll frame overflows its section; gallery h2 headings, notes, inline code, and token samples run past their boxes; the wf-chip-combo screen heading overflows.
+The help page demo also has three: the top bar Gallery button and an inline code sample escape their boxes, and step words break mid-word at 320 px.
 Most of this predates T0382; T0382 excluded these sections from its page-wide checks, naming this task.
 
 ## Requirements
 - Remove this task's sections from the known-escape exclusions in `tests/e2e/word-wrap.spec.js` or `tests/e2e/ui-wireframes.spec.js` first, and record the failing run.
+- Also remove the help page test's known escapes and its 320 px mid-word skip in `tests/e2e/word-wrap.spec.js`.
 - Wrap text between words; break only long paths, IDs, and emails; never break a plain word to fit.
 - Truncate only where the design specifies it, with a visible ellipsis and the full text as tooltip and accessible name.
 - Check each flagged spot on a screenshot first; a probe false positive gets a probe fix and a unit fixture instead.
