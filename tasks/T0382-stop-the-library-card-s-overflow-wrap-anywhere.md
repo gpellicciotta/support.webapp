@@ -34,7 +34,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0382.
 - [x] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
