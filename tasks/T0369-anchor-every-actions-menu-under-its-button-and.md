@@ -216,6 +216,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Implement]**
   Fixed Round 7 defect in e2f9dd5: hid label tooltips while a trigger's menu or popover is open, removed duplicate gallery title, and added TDD tests.
 
+- [2026-12-23] **[Size]**
+  Size note: Round 7 rework adds src/js/tooltip.js and tests/unit/tooltip.test.js, bringing totals to 31 counted files and 2823 lines.
+
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
 - **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
