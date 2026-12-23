@@ -1,0 +1,18 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Sticky total row (total, totalLabel) in its own tbody, static card in card mode", "evidence": "uncommitted worktree diff; tests/unit/table.test.js T0379 block, 15 of 15 pass"},
+  {"item": "Header help button, help link, and label link beside an icon-only sort button", "evidence": "tests/unit/table.test.js header help test; tests/e2e/table.spec.js 'gallery totals table' passes in 4 projects"},
+  {"item": "Load more paging with last-page hint, busy state, failure announcement, appendRows and setHasMore", "evidence": "tests/unit/table.test.js Load more tests; e2e gallery totals test"},
+  {"item": "Gallery specimen, components.md, visual-style-guide.md, CHANGELOG entry", "evidence": "uncommitted worktree diff"},
+  {"item": "Red phase recorded and fast suite green", "evidence": "validation-proof.md red block; vitest 2917 of 2917 pass"},
+  {"item": "Before and after screenshots at 1440 and 390 px, light and dark, plus 320 px and 200% text", "evidence": "before/ and after/ in the companion directory"}
+ ],
+ "remaining": [
+  "Rerun python scripts/devops.py check to completion; the last run stopped at session end after 1306 Playwright passes and no failures",
+  "Paste final check output into validation-proof.md, replacing the final-evidence placeholder",
+  "Link screenshots and log progress in the task file, then check steps 1 to 3",
+  "Commit the worktree changes on the task branch"
+ ],
+ "next_action": "Run plan tasks supervise T0379 -- python scripts/devops.py check, since the full check exceeds 10 minutes",
+ "blocker": null,
+ "scope": null}
