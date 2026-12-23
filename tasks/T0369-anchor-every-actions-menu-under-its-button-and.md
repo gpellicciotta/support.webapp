@@ -202,6 +202,10 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Lines touched: 2740.
   - Reopenings: 0.
 
+- [2026-12-23] **[Verify]**
+  Completion validation found 3 errors; pending fix turn 1 of 2.
+  - TF017.
+
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
 - **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
