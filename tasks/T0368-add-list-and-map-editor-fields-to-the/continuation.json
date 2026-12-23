@@ -1,0 +1,14 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Round 7 findings Z1 to Z5 fixed in the wireframe", "evidence": "commit 1ae7b5e; ten new ui-wireframes.spec.js tests failed first, then passed (176 of 176)"},
+  {"item": "Z6 stale base hash and round 8 review page", "evidence": "review.html entries AA1 to AA6, wireframe-r7.html, validation-proof.md round 8"},
+  {"item": "CHANGELOG entry for round 8", "evidence": "commit 1ae7b5e"}
+ ],
+ "remaining": [
+  "Fix the Z5 border rule so the unit screen-scope test passes",
+  "Rerun python scripts/devops.py check under plan tasks supervise",
+  "Human approval of wireframe round 8 (step 4, Decide)"
+ ],
+ "next_action": "Split '> :is(th, td)' in the Z5 rule into two '#wf-list-map'-prefixed selectors, run tests/unit/ui-wireframes.test.js, commit, then rerun the supervised check.",
+ "blocker": {"code": "wireframe-approval", "actor": "human", "item": "Decide step 4: approve wireframe round 8", "unblock": "Human decides AA1 to AA6 in review.html"},
+ "scope": null}
