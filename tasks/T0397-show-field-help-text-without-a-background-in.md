@@ -33,20 +33,20 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   Companion task file scaffolded at task creation.
 
 - [2026-12-23] **[Implement]**
-  Added --color-text-help to contract and all looks, and styled .field__help without background in --color-text-help.
-  - Size note: 14 files needed for atomic contract, look, gallery, doc, and test parity.
+  Added `--color-help-text` to contract and all looks, placed column-form help buttons beside labels, enabled focus preview, and styled `.field__help` without background.
+  - Size note: 17 files needed for atomic contract, look, field/form, gallery, doc, and test parity.
 
 - [2026-12-23] **[Verify]**
-  Verified Vitest (2946), Playwright (288 field/form/wrap, 20 gallery verifier), pytest (68), ESLint, and Markdown lint.
+  Verified Vitest (2946), Playwright (208 form/wireframes/field/polish, 180 word-wrap/gallery), pytest (68), ESLint, and Markdown lint.
   - Before: [field](T0397-show-field-help-text-without-a-background-in/before-field-desktop-light.png), [form](T0397-show-field-help-text-without-a-background-in/before-form-desktop-light.png).
   - After: [field](T0397-show-field-help-text-without-a-background-in/after-field-desktop-light.png), [form](T0397-show-field-help-text-without-a-background-in/after-form-desktop-light.png).
 
 - [2026-12-23] **[Doc]**
-  Updated visual-style-guide.md, components.md, gallery token specimen, and CHANGELOG.md for --color-text-help and .field__help.
+  Updated visual-style-guide.md, components.md, gallery token specimen, and CHANGELOG.md for `--color-help-text`, focus preview, and help button placement.
 
 - [2026-12-23] **[Verify]**
   Recorded task outcomes.
-  - Files touched: 14.
-  - Lines touched: 106.
+  - Files touched: 17.
+  - Lines touched: 205.
   - Reopenings: 0.
 
