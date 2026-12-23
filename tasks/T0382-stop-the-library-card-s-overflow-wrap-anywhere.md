@@ -79,3 +79,8 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - [2026-12-23] **[Decide]**
   Human chose follow-up tasks for overflow outside the review findings: T0385 to T0388 own the excluded gallery sections.
 
+- [2026-12-23] **[Implement]**
+  Added the escaping-text probe; selection rows use a grid with narrow-screen stacking; chips cap at container width; entry-list chips wrap.
+  - Commit: 75cb03a and follow-ups.
+  - Chip-combo button grouping, review F3, stays with T0384.
+
