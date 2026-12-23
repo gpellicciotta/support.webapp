@@ -36,3 +36,6 @@ Found as N12 in the T0370 round 2 wireframe review.
 - [2026-12-23] **[Suspended]**
   Circuit breaker tripped after 3 consecutive no-op turns.
 
+- [2026-12-23] **[Implement]**
+  Top-aligned .banner items, offset .banner > .icon to the first text line, and preserved inline action centering with unit and Playwright tests.
+
