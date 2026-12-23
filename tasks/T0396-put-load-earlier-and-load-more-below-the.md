@@ -33,3 +33,9 @@ Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
 - [2026-12-23] **[Implement]**
   Moved Load earlier and Load more out of Actions menus to end-aligned buttons below each list with focusable aria-disabled hints.
 
+- [2026-12-23] **[Verify]**
+  Verified Playwright wireframe suite, Vitest suite, ESLint, markdown lint, and before/after UI screenshots.
+  - Playwright ui-wireframes.spec.js: 80 passed; Vitest: 2896 passed.
+  - Before: [before-log-desktop.png](T0396-put-load-earlier-and-load-more-below-the/before-log-desktop.png) and [before-task-desktop.png](T0396-put-load-earlier-and-load-more-below-the/before-task-desktop.png).
+  - After: [after-log-desktop.png](T0396-put-load-earlier-and-load-more-below-the/after-log-desktop.png) and [after-task-closed-desktop.png](T0396-put-load-earlier-and-load-more-below-the/after-task-closed-desktop.png).
+
