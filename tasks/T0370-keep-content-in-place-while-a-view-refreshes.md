@@ -5,8 +5,8 @@ session: claude-20261223-db5edf
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: suspended
-started_at: "2026-12-23T14:05:27Z"
+status: ready
+started_at: —
 ended_at: —
 review: agent
 preview: none
@@ -17,8 +17,11 @@ review_status: rejected
 review_round: 3
 reviewed_by: "@gpellicciotta"
 work_duration: 1873.0
-size_status: requested
+size_status: approved
 size_estimate: 13 files, 1700 lines
+size_approved: 13 files, 1700 lines
+size_approved_by: "@gpellicciotta"
+size_approved_at: "2026-12-23T14:55:01Z"
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
@@ -111,4 +114,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Size]**
   Size approval requested for 13 files, 1700 lines.
+
+- [2026-12-23] **[Size]**
+  Size approved by @gpellicciotta for 13 files, 1700 lines.
 
