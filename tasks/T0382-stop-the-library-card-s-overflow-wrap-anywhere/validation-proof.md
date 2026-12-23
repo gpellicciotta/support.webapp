@@ -272,3 +272,48 @@ Screenshots at 320 px with 200% text and text spacing, before (main) and after:
 - Selection: [before](round2-before-selection-320-200sp-light.png), [after](round2-after-selection-320-200sp-light.png); dark: [before](round2-before-selection-320-200sp-dark.png), [after](round2-after-selection-320-200sp-dark.png).
 - Entry list: [before](round2-before-entry-list-320-200sp-light.png), [after](round2-after-entry-list-320-200sp-light.png); dark: [before](round2-before-entry-list-320-200sp-dark.png), [after](round2-after-entry-list-320-200sp-dark.png).
 - Chip: [before](round2-before-chip-320-200sp-light.png), [after](round2-after-chip-320-200sp-light.png); dark: [before](round2-before-chip-320-200sp-dark.png), [after](round2-after-chip-320-200sp-dark.png).
+
+## Round 3
+
+Red phase for the round 2 agent findings, on the mobile-light project:
+
+```text
+$ npx playwright test tests/e2e/word-wrap.spec.js --project mobile-light -g "help page|beside a wrapped|hidden entry-list"
+exit 1
+1) [mobile-light] › tests/e2e/word-wrap.spec.js:130:9 › the help page keeps its text inside its boxes and its words whole at 390 px with 200% text and text spacing 
+2) [mobile-light] › tests/e2e/word-wrap.spec.js:130:9 › the help page keeps its text inside its boxes and its words whole at 320 px with 200% text 
+3) [mobile-light] › tests/e2e/word-wrap.spec.js:130:9 › the help page keeps its text inside its boxes and its words whole at 320 px with 200% text and text spacing 
+4) [mobile-light] › tests/e2e/word-wrap.spec.js:147:5 › chip-combo chips keep their buttons beside a wrapped label at 390 px with 100% text 
+5) [mobile-light] › tests/e2e/word-wrap.spec.js:147:5 › chip-combo chips keep their buttons beside a wrapped label at 1280 px with 100% text 
+6) [mobile-light] › tests/e2e/word-wrap.spec.js:165:1 › a hidden entry-list chip stays hidden ────
+Received: "grid"
+6 failed
+1 passed (4.1s)
+```
+
+Green phase, related specs on all four projects:
+
+```text
+$ npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/chip-combo.spec.js tests/e2e/entry-list.spec.js tests/e2e/help-page.spec.js tests/e2e/selection.spec.js
+exit 0
+250 passed (56.4s)
+```
+
+First full check: 9 browser tests failed amid 61 net::ERR_NETWORK_CHANGED errors on the test host.
+A rerun of those four specs passed:
+
+```text
+$ npx playwright test tests/e2e/segmented.spec.js tests/e2e/shell.spec.js tests/e2e/table.spec.js tests/e2e/verify-ui.spec.js
+exit 0
+342 passed (2.0m)
+```
+
+Second full check after the last code change, with no network errors:
+
+```text
+$ python scripts/devops.py check
+exit 0
+All 29 markdown files passed linting.
+Tests  2828 passed (2828)
+1446 passed (6.1m)
+```

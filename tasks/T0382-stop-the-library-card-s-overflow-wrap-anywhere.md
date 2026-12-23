@@ -4,7 +4,7 @@ owner: "@claude"
 needs: []
 branch: task/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
-status: active
+status: suspended
 started_at: "2026-12-23T11:08:11Z"
 ended_at: —
 review: human
@@ -13,10 +13,9 @@ protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1948.7, input: 38, output: 9777, cache_read: 3539041, cache_write: 24397}
 work_duration: 1864.9
-review_status: rejected
-review_round: 2
-review_requested_at: "2026-12-23T09:53:48Z"
-reviewed_by: "@gpellicciotta"
+review_status: pending
+review_round: 3
+review_requested_at: "2026-12-23T11:32:46Z"
 ---
 # T0382: Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text
 
@@ -118,4 +117,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
   - Files touched: 12.
   - Lines touched: 366.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 3 requested (mode: human).
 
