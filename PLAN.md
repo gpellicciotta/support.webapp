@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [ ] T0389 Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding.
+- [~] T0389 [owner: @gemini] Keep help page card words whole at 320 px with 200% text and text spacing, easing nested card padding.
 - [ ] T0380 [needs: T0384] [owner: @claude] Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.
 - [x] T0388 Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text.
 - [x] T0387 Keep inbox row and release notes text inside its boxes on phones with 200% text.

@@ -1,11 +1,11 @@
 ---
 id: T0389
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0389-keep-help-page-card-words-whole-at-320
+worktree: .plan/work/T0389-keep-help-page-card-words-whole-at-320
+status: active
+started_at: "2026-12-23T13:42:27Z"
 ended_at: —
 review: different-agent
 preview: none
