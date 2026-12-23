@@ -212,7 +212,7 @@
   flex-direction: column;
   gap: var(--space-2);
   min-inline-size: 0;
-  padding: var(--space-4);
+  padding: min(var(--space-4), 5vw);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
@@ -234,7 +234,11 @@
 .token.is-undefined .token__sample { border-style: dashed; }
 
 /* Specimen kinds; each reads the token its card maps to --specimen. */
-.token__sample { display: block; }
+.token__sample {
+  display: block;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
 
 .token__sample--swatch {
   block-size: var(--space-11);

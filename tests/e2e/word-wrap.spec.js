@@ -6,9 +6,7 @@ import { TEXT_200, TEXT_SPACING, escapingText, midWordBreaks, openGallery } from
 const KNOWN_ESCAPES = {
     form: 'T0385', field: 'T0385', 'field-group': 'T0385', switch: 'T0385',
     menu: 'T0386', popover: 'T0386', tooltip: 'T0386', toast: 'T0386', 'account-menu': 'T0386', 'detail-panel': 'T0386',
-    inbox: 'T0387', 'release-notes': 'T0387',
-    banner: 'T0388', table: 'T0388', collapsible: 'T0388', 'inline-confirm': 'T0388', segmented: 'T0388',
-    'theme-switch': 'T0388', 'tokens-fonts': 'T0388', 'tokens-type': 'T0388'
+    inbox: 'T0387', 'release-notes': 'T0387'
 };
 
 for (const width of [390, 320]) {
@@ -136,14 +134,8 @@ for (const width of [390, 320]) {
             for (const content of styles) {
                 await page.addStyleTag({ content });
             }
-            // T0388 fixes the top bar's Gallery button and the inline code sample, which escape on main too.
-            const known = (entry) => (entry.element === 'a.button.button--quiet' && entry.escapes === 'header.app__top-bar')
-                || (entry.element === 'code' && entry.escapes === 'p');
-            expect((await escapingText(page.locator('body'))).filter((entry) => !known(entry))).toEqual([]);
-            // At 320 px a step line is 144 px, narrower than words such as "unrecognized"; T0388 gives the steps room.
-            if (width > 320) {
-                expect(await midWordBreaks(page.locator('body'))).toEqual([]);
-            }
+            expect(await escapingText(page.locator('body'))).toEqual([]);
+            expect(await midWordBreaks(page.locator('body'))).toEqual([]);
             expect(errors).toEqual([]);
         });
     }

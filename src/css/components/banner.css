@@ -7,12 +7,14 @@
  */
 .banner {
   --_banner-text-pad: var(--space-2);
+  --_banner-gap-inline: min(var(--space-3), 3.75vw);
+  --_banner-pad-end: min(var(--space-2), 2.5vw);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-2) var(--_banner-gap-inline);
   padding-block: var(--space-2);
-  padding-inline: var(--space-4) var(--space-2);
+  padding-inline: min(var(--space-4), 5vw) var(--_banner-pad-end);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface-sunken);
@@ -41,16 +43,18 @@
  */
 .banner__text {
   flex: 1 1 auto;
+  min-inline-size: 0;
   max-inline-size: 100%;
   margin: 0;
   padding-block: var(--_banner-text-pad);
   /* With the banner's end padding, text keeps the same inset at the end as at the start. */
-  padding-inline-end: var(--space-2);
+  padding-inline-end: var(--_banner-pad-end);
+  overflow-wrap: break-word;
 }
 
 /* Leave room for the icon, so long text wraps beside it instead of moving to its own line. */
 .banner > .icon + .banner__text {
-  max-inline-size: calc(100% - var(--icon-md) - var(--space-3));
+  max-inline-size: calc(100% - var(--icon-md) - var(--_banner-gap-inline));
 }
 
 /* An action that wraps below the text moves to the end edge. */

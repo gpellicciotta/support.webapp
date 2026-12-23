@@ -6,6 +6,7 @@
  * and release-notes markup without styling those blocks directly.
  */
 .help-page {
+  container: help-page / inline-size;
   display: grid;
   gap: var(--space-5);
   min-inline-size: 0;
@@ -57,6 +58,14 @@
   gap: var(--space-2);
   margin: 0;
   padding-inline-start: var(--space-6);
+}
+
+/* Below 12em, as on a phone with 200% text, move markers inside so step words keep room. */
+@container help-page (inline-size < 12em) {
+  .help-page .help-page__steps {
+    padding-inline-start: 0;
+    list-style-position: inside;
+  }
 }
 
 .help-page__links {

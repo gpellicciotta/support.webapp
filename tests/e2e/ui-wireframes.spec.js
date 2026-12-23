@@ -106,8 +106,7 @@ for (const width of [390, 320]) {
                 await page.addStyleTag({ content });
             }
             const escaped = [];
-            // T0388 fixes the wf-chip-combo screen heading, which still escapes its box with 200% text and text spacing.
-            for (const id of screens.filter((screen) => screen !== 'wf-chip-combo')) {
+            for (const id of screens) {
                 escaped.push(...(await escapingText(page.locator(`#${id}`))).map((entry) => ({ screen: id, ...entry })));
             }
             expect(escaped).toEqual([]);

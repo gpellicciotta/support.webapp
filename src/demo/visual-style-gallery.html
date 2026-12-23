@@ -1153,14 +1153,16 @@
                 </table>
             </div>
             <h3>Dense table</h3>
-            <table class="table table--dense">
-                <caption class="table__caption">Summary totals</caption>
-                <thead><tr><th scope="col">Meter</th><th scope="col" class="table__numeric">Energy used</th></tr></thead>
-                <tbody>
-                    <tr><th scope="row">Kitchen</th><td class="table__numeric">27.75 kWh</td></tr>
-                    <tr><th scope="row">Workshop</th><td class="table__numeric">105.00 kWh</td></tr>
-                </tbody>
-            </table>
+            <div class="table__scroll" role="region" aria-labelledby="summary-caption" tabindex="0">
+                <table class="table table--dense">
+                    <caption class="table__caption" id="summary-caption">Summary totals</caption>
+                    <thead><tr><th scope="col">Meter</th><th scope="col" class="table__numeric">Energy used</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Kitchen</th><td class="table__numeric">27.75 kWh</td></tr>
+                        <tr><th scope="row">Workshop</th><td class="table__numeric">105.00 kWh</td></tr>
+                    </tbody>
+                </table>
+            </div>
             <h3>Framed table and row states</h3>
             <p>A framed region rounds the card border. Rows show hover feedback, and a selected row adds the selected ground and a primary start edge.</p>
             <div class="table__frame" role="region" aria-labelledby="accounts-caption" tabindex="0">

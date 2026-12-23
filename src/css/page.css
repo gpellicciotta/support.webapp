@@ -19,6 +19,7 @@
   font-family: var(--font-heading);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
+  overflow-wrap: break-word;
 }
 
 :where(:root:not([data-page-base='off']) h1) {
@@ -45,6 +46,7 @@
 :where(:root:not([data-page-base='off']) code) {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
+  overflow-wrap: break-word;
 }
 
 /* `hidden` hides even where a component sets its own display; a panel hidden until found keeps its box for find in page. */

@@ -252,10 +252,14 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
   The button grows instead, and `.card__actions` or the row around it wraps the button to a new line.
 - A layout gives each text box room for its words, rather than squeezing a column narrower than a word:
   - Card padding stops at 7.5% of the viewport width, so large text keeps room on a 320 px phone.
+  - Banner inline padding and icon gap stop at a viewport share, so text keeps room beside the icon.
   - `.list--facts` stacks each term above its value when the list is narrower than 16em.
   - `.chip-combo__chip` wraps its move and remove buttons below the label when they do not fit beside it.
   - `.selection` and `.entry-list__item` padding and the selection row gap stop at a share of the viewport width.
   - `.selection__row` stacks its checkbox above its words when the fieldset is narrower than 9em.
+  - `.help-page__steps` moves its list markers inside below 12em, so step words keep the card width.
+  - `.app__top-bar` wraps its actions to a new row when brand and actions exceed the bar width.
+  - Headings and inline `code` wrap with `overflow-wrap: break-word` in [page.css](../../src/css/page.css).
 
 **[Decided]** Replace `overflow-wrap: anywhere` with `break-word` in every library and gallery stylesheet.
 **[Why]** Reviews of T0367, T0369, and T0370 at 200% text found words broken mid-word, Retry included.
@@ -473,7 +477,7 @@ Use [data tables](../../src/demo/visual-style-gallery.html#table) when values sh
 Keep the native table display, a visible or visually hidden caption, and scoped column and row headers.
 Use `.table__numeric` for end-aligned numbers with tabular figures.
 Use `.table--dense` to reduce cell padding in compact data views; nested controls retain their own touch targets.
-Wrap wide tables in `.table__scroll`, or `.table__frame` for a bordered card frame, with `role="region"`, `tabindex="0"`, and `aria-labelledby`.
+Wrap tables, including compact summary tables, in `.table__scroll` or `.table__frame` with `role="region"`, `tabindex="0"`, and `aria-labelledby`.
 The wrapper contains horizontal overflow; its keyboard focus uses the global glow.
 Tab visits the wrapper and nested controls; static cells stay outside the tab order.
 Body rows show hover feedback; `tr[aria-selected="true"]` adds `--color-surface-selected` and a primary inline-start edge.
