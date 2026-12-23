@@ -1,6 +1,7 @@
 ---
 id: T0395
 owner: "@gemini"
+session: antigravity-20261223-965e9a
 needs: []
 branch: task/T0395-limit-the-actions-menu-rule-to-view-global
 worktree: .plan/work/T0395-limit-the-actions-menu-rule-to-view-global
