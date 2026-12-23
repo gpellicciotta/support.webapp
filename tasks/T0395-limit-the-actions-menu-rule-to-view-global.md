@@ -27,7 +27,7 @@ Completion check: `python scripts/devops.py tests` and `lint-markdown`.
 Size estimate: 1 file, 20 lines
 
 ## Task Execution Steps
-- [ ] **[Doc]**       Rewrite the Actions menu rule for view-global actions and single row actions.
+- [x] **[Doc]**       Rewrite the Actions menu rule for view-global actions and single row actions.
 - [ ] **[Verify]**    Run the fast tests and the Markdown linter.
 
 ## Execution Log
