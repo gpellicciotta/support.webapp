@@ -1,6 +1,6 @@
 ---
 id: T0397
-owner: "@gemini"
+owner: "@claude"
 session: antigravity-20261223-0bf1d1
 needs: []
 branch: task/T0397-show-field-help-text-without-a-background-in
@@ -20,6 +20,7 @@ review_requested_at: "2026-12-23T22:21:18Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-a5e40e
 work_duration: 1459.2
+contributors: "@gemini"
 ---
 # T0397: Show field help text without a background, in the hint color, through its own help-text token
 
