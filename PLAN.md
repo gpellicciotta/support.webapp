@@ -13,7 +13,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0384 Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [~] T0367 [owner: @gemini] Add a sortable and filterable table to the design system, promoted from modernize.server.
-- [!] T0368 [reason: continuation checkpoint: needs human action: Human decides AC1 to AC4 in review.html] [owner: @gemini] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
+- [~] T0368 [owner: @gemini] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
 - [x] T0369 Anchor every Actions menu under its button and add Download actions, promoted from modernize.server.
 - [!] T0370 [reason: Awaiting human approval of review.html round 5 entries W1-W20 before changing the library] [owner: @gemini] Keep content in place while a view refreshes, replacing it only after the refresh succeeds.
 - [ ] T0372 [needs: T0367, T0368, T0370, T0379, T0380] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
