@@ -31,6 +31,7 @@ All notable changes to this project are documented here.
 - Components: Added a `gap` option to `attachTooltip` and `createTooltip`.
 - Docs: Drew the chip combo box in [ui-wireframes.html](docs/design/ui-wireframes.html) with plan's Needs, Agents, and agent-model uses.
 - Components: Added [chip-combo.js](src/js/chip-combo.js), a chip multi-select combo box with type-ahead over labeled array or async choices.
+- DevEx: Made the generated-app integration test borrow Python and `node_modules` from the main checkout when a worktree lacks them.
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.

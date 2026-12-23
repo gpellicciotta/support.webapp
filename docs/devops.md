@@ -100,7 +100,12 @@ Template rules:
 - `<!-- if:{{condition}} -->` and `<!-- end:{{condition}} -->` lines in HTML files keep a block only when the options select it.
 - Conditions are `sidebar`, `bottom`, `menu`, `breadcrumb`, `action-bar`, and `side-panel`; a `!` prefix negates one.
 - Markdown lint and ESLint skip `template/`; [generate-app.test.js](../tests/integration/generate-app.test.js) generates one app per look.
-  Each generated app then runs its own `check`, borrowing this repository's `node_modules` through a junction.
+  Each generated app then runs its own `check` with borrowed tools, never global ones.
+  - Python comes from `SUPPORT_WEBAPP_PYTHON`, which the devops script sets to its own interpreter.
+  - Without that variable, the test uses this checkout's `.venv`, then the main checkout's `.venv`.
+  - `node_modules` comes from this checkout, or else the main checkout, through a junction.
+  - The test skips any `node_modules` that lacks a generated app's development dependency, such as a cache-only folder.
+  - [shared-tools.js](../tests/integration/shared-tools.js) holds this lookup.
 
 ---
 

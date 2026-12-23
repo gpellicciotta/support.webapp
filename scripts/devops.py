@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -33,6 +34,7 @@ from support_python.devops.release import ReleasePipeline  # noqa: E402
 from support_python.files import atomic_write_text  # noqa: E402
 
 LOCKFILE_NAME = "package-lock.json"
+PYTHON_VARIABLE = "SUPPORT_WEBAPP_PYTHON"
 
 
 LOCKFILE_VERSIONS = (
@@ -157,6 +159,11 @@ class WebProject(NodeProject):
         return self._npm("pack", "--dry-run")
 
 
+def export_python(environ=os.environ) -> None:
+    """Expose this interpreter to child processes, so the integration tests run generated apps with support.python."""
+    environ.setdefault(PYTHON_VARIABLE, sys.executable)
+
+
 def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
     """Create the shared CLI with test and local server actions."""
     project = WebProject(root)
@@ -196,4 +203,5 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
 
 
 if __name__ == "__main__":
+    export_python()
     sys.exit(build_cli().run())
