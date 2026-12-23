@@ -252,3 +252,30 @@ $ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.
 exit 0
 422 passed (6.4m)
 ```
+
+### Round 5: agent review findings F21 and F22
+
+The new test, run before the fixes (F22 first, then F21 with the scroll margin in place):
+
+```text
+$ npx playwright test tests/e2e/chip-combo.spec.js -g "snapping back" --project desktop-light
+exit 1
+Expected: > 0
+Received:   -0
+$ npx playwright test tests/e2e/chip-combo.spec.js -g "snapping back" --project desktop-light   # 60 px scroll, without the place() fix
+exit 1
+Expected: 60
+Received: 0
+1 failed
+```
+
+After the fixes:
+
+```text
+$ npx vitest run tests/unit
+exit 0
+Tests  2864 passed (2864)
+$ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/word-wrap.spec.js
+exit 0
+394 passed (5.2m)
+```
