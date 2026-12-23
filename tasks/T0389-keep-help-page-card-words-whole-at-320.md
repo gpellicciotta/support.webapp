@@ -1,6 +1,7 @@
 ---
 id: T0389
 owner: "@gemini"
+session: antigravity-20261223-fb29cb
 needs: []
 branch: task/T0389-keep-help-page-card-words-whole-at-320
 worktree: .plan/work/T0389-keep-help-page-card-words-whole-at-320
