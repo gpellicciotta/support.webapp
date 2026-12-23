@@ -10,7 +10,7 @@
     "codex": "week=100%"
   },
   "work-agent-default-models": {
-    "antigravity": "claude-opus-5-5-high",
+    "antigravity": "gemini-4-argon-high",
     "claude-code": "claude-opus-5-5"
   }
 }
