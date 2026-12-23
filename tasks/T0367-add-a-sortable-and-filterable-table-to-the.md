@@ -206,6 +206,11 @@ Claude decided this in the user's name, under the user's delegation of final rev
   - Account button keeps title stepped aside by tooltips; read-only rows show Open log.
   - Size note: review rework pushed ui-wireframes.html to 1,549 changed lines.
 
+- [2026-12-23] **[Verify]**
+  Red-phase checks failed 3 R7 tests plus 1 read-only test; after rework, 158 wireframe checks, lint, 2,964 fast tests, and 190 sweep renders passed.
+  - 29 wireframe views and 8 fresh gallery captures in review-wireframe-r8/.
+  - Updated review.html with live round 7 (ec1bdaea) beside live round 8 (e5b2bb14).
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
