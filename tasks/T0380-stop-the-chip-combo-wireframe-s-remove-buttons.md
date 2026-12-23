@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1781.9, input: 244808, output: 41717, cache_read: 6928541}
 work_duration: 1789.0
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T17:43:38Z"
 ---
 # T0380: Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text
 
@@ -58,4 +61,7 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
   - Files touched: 2.
   - Lines touched: 22.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: different-agent).
 
