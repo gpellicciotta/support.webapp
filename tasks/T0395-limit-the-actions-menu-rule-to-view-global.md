@@ -37,3 +37,6 @@ Size estimate: 1 file, 20 lines
 - [2026-12-23] **[Review]**
   Review lowered from agent to none by @gpellicciotta: The human dictated this rule in the session.
 
+- [2026-12-23] **[Doc]**
+  Updated the Actions menu rule in the visual style guide for view-global actions and single row buttons, and updated CHANGELOG.md.
+
