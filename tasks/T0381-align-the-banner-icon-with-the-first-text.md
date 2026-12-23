@@ -46,3 +46,6 @@ Found as N12 in the T0370 round 2 wireframe review.
   - Before 1440px: [before-banner-1440-light.png](T0381-align-the-banner-icon-with-the-first-text/before-banner-1440-light.png).
   - After 1440px: [after-banner-1440-light.png](T0381-align-the-banner-icon-with-the-first-text/after-banner-1440-light.png).
 
+- [2026-12-23] **[Doc]**
+  Documented banner icon first-line alignment in visual-style-guide.md and added a Components entry to CHANGELOG.md.
+
