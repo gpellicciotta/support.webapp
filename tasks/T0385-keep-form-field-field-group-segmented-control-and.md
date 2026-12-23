@@ -5,9 +5,9 @@ session: antigravity-20261223-8b35e3
 needs: []
 branch: task/T0385-keep-form-field-field-group-segmented-control-and
 worktree: .plan/work/T0385-keep-form-field-field-group-segmented-control-and
-status: active
+status: completed
 started_at: "2026-12-23T12:07:09Z"
-ended_at: —
+ended_at: "2026-12-23T13:45:04Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T13:30:48Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-a09cd1
+completion-commit: 843fb011846a53c35c1d3a1603f594b90be38e48
 ---
 # T0385: Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text
 
@@ -74,4 +75,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved: the five sections keep their text inside at 390 and 320 px with 200% text and text spacing.
   - Findings: [review-findings-1.md](T0385-keep-form-field-field-group-segmented-control-and/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
