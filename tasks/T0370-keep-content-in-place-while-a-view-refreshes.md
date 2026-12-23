@@ -44,7 +44,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that samples a refreshing view every 100 ms and never sees the loading state after the first load.
 
 ## Task Execution Steps
-- [ ] **[Decide]**    Obtain human approval of the round 7 wireframe review entries before changing the library.
+- [ ] **[Decide]**    Obtain human approval of the round 8 wireframe review entries before changing the library.
 - [ ] **[Implement]** Author unit and browser tests for the approved entries and prove they fail.
 - [ ] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
@@ -166,4 +166,7 @@ Claude decided this in the user's name, under the user's delegation of final rev
 
 - [2026-12-23] **[Review]**
   Round 7 wireframe rejected by @gpellicciotta after a Claude Code review: put Add log and Sign in on the end edge as R7-01 proposes, and fix R7-02.
+
+- [2026-12-23] **[Doc]**
+  Rebased on main (22462dd) and finished round 8 at f855f27, fixing R7-01 and R7-02. Updated review.html with 204 screenshots; lint, 2964 fast tests, 76 wireframe tests, and 126 strict probes passed.
 
