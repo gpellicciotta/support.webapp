@@ -4,10 +4,13 @@ round: 1
 verdict: approved
 blocking: 0
 reviewer: "@claude"
-reviewed_at: 2026-12-23T13:01:23Z
+reviewed_at: 2026-12-23T13:12:47Z
 reviewed_commit: "11608ce"
 base_commit: "65af129"
 branch: task/T0387-keep-inbox-row-and-release-notes-text-inside
+session: claude-20261223-d6a2cf
+session_agent: claude-code
+session_created_at: 2026-12-23T13:01:23Z
 ---
 # Review Findings: Task T0387 (Round 1)
 
