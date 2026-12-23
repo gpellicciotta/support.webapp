@@ -67,3 +67,6 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
 - [2026-12-23] **[Complete]**
   Task completed successfully.
 
+- [2026-12-23] **[Review]**
+  Final check by @gpellicciotta on main: 57 unit and 274 chip combo and wireframe browser tests pass; chips stack one per row with Move up and Move down at 1280, 390 and 320 px with 200% text.
+
