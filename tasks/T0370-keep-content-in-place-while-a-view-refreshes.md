@@ -48,7 +48,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [x] **[Implement]** Author unit and browser tests for the approved entries and prove they fail.
 - [x] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [x] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
