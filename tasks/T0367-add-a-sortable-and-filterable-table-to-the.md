@@ -97,6 +97,12 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 3 rejected by @gpellicciotta: Show Started as local time with a UTC tooltip. Keep row and screen menus inside the viewport and anchored on scroll. Fix "Sessi/ons" at 200% text. Open log goes in the row menu.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto eeb3137 and answered round 3 findings X1 to X9 at commit a7003b6.
+  - Local Started times with UTC tooltips.
+  - Menus flip above, clamp, and follow scroll.
+  - Read-only rows keep the menu with Open log.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
