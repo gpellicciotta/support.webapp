@@ -132,6 +132,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Round 5 wireframe at 751d4cf fits menus and toasts at 200% text, stops mid-word breaks, draws the reasoned action bar, and drops the fallback.
 
+- [2026-12-23] **[Verify]**
+  Both previews passed at 1280, 390 and 320 px, including 200% text and text spacing; devops check exited 0 with 1342 browser tests passed.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
