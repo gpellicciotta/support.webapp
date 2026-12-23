@@ -155,3 +155,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Decide]**
   Approve review.html round 6 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
 
+- [2026-12-23] **[Review]**
+  Round 6 wireframe rejected by @gpellicciotta after a Claude Code review: fix R6-01 and R6-02, then R6-03 to R6-08, in review-findings-wireframe-r6-agent.md.
+
