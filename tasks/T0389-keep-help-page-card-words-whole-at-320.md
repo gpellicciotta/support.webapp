@@ -67,3 +67,7 @@ Size estimate: 3 files, 60 lines
   Round 1 rejected by @claude: The help page goal is met; the global `--gutter` cap breaks drawer glyph alignment at 200% text on phones.
   - Findings: [review-findings-1.md](T0389-keep-help-page-card-words-whole-at-320/review-findings-1.md).
 
+- [2026-12-23] **[Implement]**
+  Aligned drawer nav item inset with --gutter at 200% text, updated JSDoc, and documented card containment.
+  - Additional undeclared files: src/css/shell.css, tests/e2e/shell.spec.js.
+
