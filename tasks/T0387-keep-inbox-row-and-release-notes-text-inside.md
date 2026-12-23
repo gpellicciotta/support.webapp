@@ -47,3 +47,6 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Implement]**
   Removed inbox and release-notes exclusions, captured before screenshots, and confirmed failing escaping-text checks.
 
+- [2026-12-23] **[Implement]**
+  Constrained inbox and release-notes grids, stacked narrow rows and status icons, and wrapped page headings.
+
