@@ -142,3 +142,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 6 rejected by @gpellicciotta after Antigravity's agent review: fix X1 to X5 in review-findings-wireframe-r6-agent.md; X7 is T0384's; recheck X6 on the latest main.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main cde3ce8 and fixed round 6 findings X1 to X5 at f17fa2a.
+  - Errors wrap in their field; card help rows honor hidden.
+  - Read-only rows keep one inset; no overflow-wrap anywhere.
+  - setError returns its row's input, or null without a row.
+
