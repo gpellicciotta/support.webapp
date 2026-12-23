@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 778.4, input: 96, output: 23915, cache_read: 2737188, cache_write: 63767}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-23T09:01:09Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-4cbf7e
 ---
 # T0383: Make the generated-app integration tests pass on main and in task worktrees
 
@@ -37,7 +39,7 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - [x] **[Implement]** Implement required changes for T0383.
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
@@ -63,4 +65,8 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 approved by @claude: Approved: the change meets all three requirements, and the full check passes in the worktree.
+  - Findings: [review-findings-1.md](T0383-make-the-generated-app-integration-tests-pass-on/review-findings-1.md).
 
