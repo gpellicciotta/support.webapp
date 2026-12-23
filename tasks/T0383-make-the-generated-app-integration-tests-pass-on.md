@@ -1,11 +1,11 @@
 ---
 id: T0383
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0383-make-the-generated-app-integration-tests-pass-on
+worktree: .plan/work/T0383-make-the-generated-app-integration-tests-pass-on
+status: active
+started_at: "2026-12-23T08:47:56Z"
 ended_at: —
 review: agent
 preview: none
