@@ -7,7 +7,7 @@ worktree: —
 status: ready
 started_at: —
 ended_at: —
-review: agent
+review: human
 preview: none
 protocol: standard
 ---
@@ -25,3 +25,7 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Review]**
+  Review raised from agent to human.
+
