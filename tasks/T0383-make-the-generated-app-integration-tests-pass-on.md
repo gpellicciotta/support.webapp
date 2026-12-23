@@ -53,3 +53,6 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - [2026-12-23] **[Verify]**
   devops check exited 0 in the worktree; generate-app passed 3 of 3 without worktree node_modules and without any .venv. See validation-proof.md.
 
+- [2026-12-23] **[Doc]**
+  Updated docs/devops.md App Generator notes and added a DevEx CHANGELOG bullet under v0.5.2-pre.
+
