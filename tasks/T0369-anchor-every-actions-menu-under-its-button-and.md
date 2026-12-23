@@ -97,6 +97,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-22] **[Review]**
   Round 3 rejected by @gpellicciotta: Keep phones' Sort by select and sortable headers, per the human rule and T0367. Fix Try again overflow. Show local times with UTC tooltips. Do the action bar here.
 
+- [2026-12-23] **[Doc]**
+  Round 4 wireframe keeps T0367 sorting, shows local times with UTC tooltips, fits toasts, and applies the reader realm.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
