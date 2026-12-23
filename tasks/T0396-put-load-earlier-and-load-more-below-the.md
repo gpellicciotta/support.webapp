@@ -15,7 +15,10 @@ protocol: standard
 # T0396: Put Load earlier and Load more below the list they page, out of the Actions menu, in the guide and wireframe
 
 ## Goals
-Put Load earlier and Load more below the list they page, out of the Actions menu, in the guide and wireframe.
+Put paging controls below the list or table they page, never in the Actions menu, as the human decided on 2026-12-23.
+Update the style guide's Actions menu rule and T0369's `#wf-actions-menu` Log page and Task log tab places.
+Follow the exact change in technical-spec.md.
+Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0396.
