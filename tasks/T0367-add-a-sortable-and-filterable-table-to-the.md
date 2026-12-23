@@ -217,6 +217,9 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Suspended]**
   Continuation checkpoint suspended the task: needs human action: Approve wireframe round 8 at commit e5b2bb14 in review.html or return rework findings. Next action: Approve wireframe round 8 at commit e5b2bb14 in review.html or return rew...
 
+- [2026-12-23] **[Review]**
+  Wireframe round 8 at e5b2bb1 approved by @gpellicciotta in the session: sorting, filtering, phone cards, paging and error handling checked; start building the table component.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
