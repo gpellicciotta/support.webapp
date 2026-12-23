@@ -383,3 +383,6 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - [2026-12-23] **[Verify]**
   New AJ6 tests failed first (24 of 44), then passed; wireframe spec 448/448, preview.cjs passed, fast suite 2910/2910, lint passed. See validation-proof.md.
 
+- [2026-12-23] **[Doc]**
+  Size note: the counted diff is 2 files, 2427 lines, past the large line; the whole screen lives in the shared wireframe page.
+
