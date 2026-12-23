@@ -157,3 +157,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Size note: the counted diff is 2 files, 1251 lines, past the large line; the whole screen lives in the shared wireframe page.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 7 awaits approval in review.html, entries Y1 to Y7; X8 to X10 left for a later decision.
+
