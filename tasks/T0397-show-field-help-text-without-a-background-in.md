@@ -1,7 +1,7 @@
 ---
 id: T0397
 owner: "@claude"
-session: claude-20261223-2983ff
+session: claude-20261223-47369f
 needs: []
 branch: task/T0397-show-field-help-text-without-a-background-in
 worktree: .plan/work/T0397-show-field-help-text-without-a-background-in
