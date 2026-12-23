@@ -53,3 +53,8 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
   Replaced overflow-wrap anywhere with break-word, kept button labels whole, and fixed squeezed cards, facts lists, chips, and entry-list tracks.
   - Commit: f49870c.
 
+- [2026-12-23] **[Verify]**
+  Focused specs pass on all four projects; full check passes apart from load flakes that pass on rerun.
+  - Proof: validation-proof.md.
+  - Screenshots: before and after pairs at 320 px, 200% text.
+
