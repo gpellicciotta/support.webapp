@@ -24,7 +24,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0397.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
+- [x] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
