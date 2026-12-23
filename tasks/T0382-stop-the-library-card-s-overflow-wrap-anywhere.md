@@ -49,3 +49,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - [2026-12-23] **[Review]**
   Review raised from agent to human.
 
+- [2026-12-23] **[Implement]**
+  Replaced overflow-wrap anywhere with break-word, kept button labels whole, and fixed squeezed cards, facts lists, chips, and entry-list tracks.
+  - Commit: f49870c.
+
