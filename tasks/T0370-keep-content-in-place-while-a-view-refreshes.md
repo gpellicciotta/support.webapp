@@ -78,3 +78,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Rebased on main and redrew the screen as #wf-steady-refresh in the shared page at 15c5a56, answering round 2 findings N1 to N13. Preview passed at 1280, 390 and 320 px.
 
+- [2026-12-23] **[Decide]**
+  Approve review.html round 3 entries W1 to W12 before implementation. W5 specifies the plan adoption task; approving it authorizes queuing that task in plan's Backlog.
+
