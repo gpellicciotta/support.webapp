@@ -1,6 +1,7 @@
 ---
 id: T0386
 owner: "@gemini"
+session: antigravity-20261223-919485
 needs: []
 branch: task/T0386-keep-menu-popover-tooltip-toast-account-menu-and
 worktree: .plan/work/T0386-keep-menu-popover-tooltip-toast-account-menu-and
