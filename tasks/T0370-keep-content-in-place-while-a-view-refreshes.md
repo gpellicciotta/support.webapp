@@ -1,7 +1,7 @@
 ---
 id: T0370
 owner: "@gemini"
-session: antigravity-20261223-cc455d
+session: antigravity-20261223-55e2fb
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
