@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1.7, input: 0, output: 0, cache_read: 0}
 ---
 # T0381: Align the banner icon with the first text line instead of centering it beside multi-line text
 
