@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1170.3, input: 339841, output: 62119, cache_read: 11981814}
 work_duration: 47.1
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T12:50:28Z"
 ---
 # T0388: Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text
 
@@ -62,4 +65,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
   - Files touched: 10.
   - Lines touched: 102.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: different-agent).
 
