@@ -5,9 +5,9 @@ session: antigravity-20261223-ebe4e3
 needs: []
 branch: task/T0391-draw-the-actions-menu-wireframe-s-more-icon
 worktree: .plan/work/T0391-draw-the-actions-menu-wireframe-s-more-icon
-status: active
+status: completed
 started_at: "2026-12-23T16:47:15Z"
-ended_at: —
+ended_at: "2026-12-23T16:54:52Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-23T16:52:13Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261223-a40135
+completion-commit: aca9e9243507d6e02135c201351ae22c882ff2b2
 ---
 # T0391: Draw the Actions menu wireframe's more icon as vertical dots, matching icon-more and the style guide
 
@@ -66,4 +67,7 @@ Size estimate: 2 files, 20 lines
 - [2026-12-23] **[Review]**
   Round 1 approved by @gemini: Approved (0 blocking defects).** Commit `ce240a9` meets every goal of T0391 cleanly and follows project guidelines:.
   - Findings: [review-findings-1.md](T0391-draw-the-actions-menu-wireframe-s-more-icon/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
