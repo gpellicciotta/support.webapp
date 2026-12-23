@@ -17,6 +17,7 @@ usage:
 review_status: pending
 review_round: 1
 review_requested_at: "2026-12-23T20:20:28Z"
+work_duration: 282.2
 ---
 # T0394: Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh
 
