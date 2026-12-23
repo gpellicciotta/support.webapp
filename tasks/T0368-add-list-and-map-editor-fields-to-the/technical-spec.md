@@ -2,8 +2,8 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
-Rounds 1 to 4 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), and [round 4](review-findings-wireframe-r4.md).
-The round 5 decisions awaiting approval are in [review.html](review.html), entries R1 to R8 and questions S1 to S3.
+Rounds 1 to 6 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), and [round 6](review-findings-wireframe-r6-agent.md).
+The round 7 decisions awaiting approval are in [review.html](review.html), entries Y1 to Y7.
 The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize.server `views/profile.js`.
 
 ### Pickers for Plan's Task Pages
@@ -28,7 +28,8 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Both editors set `white-space: normal`, so they wrap inside nowrap table cells such as plan's.
 - List field: one sunken row per item, in insertion order; a remove icon button ends each row.
 - List field: below 14em of field width, as at 200% text on phones, remove takes its own line at the row end.
-- List field: item text has a `<wbr>` break chance after each `/`, `.`, `:`, and `-`, and wraps anywhere as a last resort.
+- List field: item text has a `<wbr>` break chance after each `/`, `.`, `:`, and `-`.
+- List field: item text uses `overflow-wrap: break-word`, breaking inside a part only when it is wider than its line.
 - List field: remove hover raises the button to the surface, as the removable chip does.
 - List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
 - List field: `Add` is disabled while blank; a duplicate, or an item `validate(item)` refuses, shows an error line.
@@ -44,7 +45,9 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Map field: `Add` sits at the field end, appends the first unused key, prefills `defaultValue(key)`, and focuses the select.
 - Map field: `Add` is disabled when every key has a row.
 - Map field: rows the user touched are validated with `validate(value)`; untouched stored rows are left to the server.
-- Map field: `setError(key, message)` shows a server error on that key's row and returns its control, or `null` without a row.
+- Map field: `setError(key, message)` shows a server error on that key's row and returns that row's value input.
+- Map field: `setError` returns `null` without a row, even while another row is invalid.
+- Both fields: an error line wraps its message in a span beside the alert icon, so long paths wrap inside it.
 - Map field: `suggest(key)` offers value suggestions in a datalist, such as each agent's reported models.
 - Map field: below 30rem of field width, key and remove share a line and the value takes the next.
 - Map field: below 16rem, key, value, notes, errors, and remove each take a line, remove at the end.

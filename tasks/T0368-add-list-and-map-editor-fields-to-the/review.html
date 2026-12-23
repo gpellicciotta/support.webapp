@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0368 · List and map editor fields · Design approval, round 6</title>
+<title>T0368 · List and map editor fields · Design approval, round 7</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,9 +24,9 @@
 </style>
 </head>
 <body>
-<h1>T0368 · List and map editor fields · Design approval, round 6</h1>
-<p>Left: the round 5 wireframe you rejected. Right: the round 6 wireframe in the shared page's List and map screen.
-Both panes load the stylesheets of the current worktree, which is rebased on main at 843fb01. Each entry answers findings of <a href="review-findings-wireframe-r5.md">round 5</a>.
+<h1>T0368 · List and map editor fields · Design approval, round 7</h1>
+<p>Left: the round 6 wireframe you rejected. Right: the round 7 wireframe in the shared page's List and map screen.
+Both panes load the stylesheets of the current worktree, which is rebased on main at 6f3b062. Each entry answers findings of <a href="review-findings-wireframe-r6-agent.md">round 6</a>.
 To see 200% text, set your browser's text size to 200%, or zoom the page; the panes keep their pixel widths.</p>
 <p>The pickers load <code>src/js/chip-combo.js</code>, which needs http. Opened as a file, they are drawn only.
 To type in them, serve the project root, for example <code>python -m http.server 8000</code>, and open <code>http://localhost:8000/.plan/tasks/T0368-add-list-and-map-editor-fields-to-the/review.html</code>.</p>
@@ -37,41 +37,41 @@ To type in them, serve the project root, for example <code>python -m http.server
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 5 wireframe</h3><div class="pane"><iframe id="before" title="Round 5 wireframe"></iframe></div></div>
-    <div><h3>Round 6 wireframe</h3><div class="pane"><iframe id="after" title="Round 6 wireframe"></iframe></div></div>
+    <div><h3>Round 6 wireframe</h3><div class="pane"><iframe id="before" title="Round 6 wireframe"></iframe></div></div>
+    <div><h3>Round 7 wireframe</h3><div class="pane"><iframe id="after" title="Round 7 wireframe"></iframe></div></div>
 </section>
 
 <h2>Entries</h2>
 <div id="entries"></div>
-<p><a id="export" download="T0368-review-r6.md" href="#">Export decisions as Markdown</a></p>
+<p><a id="export" download="T0368-review-r7.md" href="#">Export decisions as Markdown</a></p>
 
 <script>
 const root = '../../work/T0368-add-list-and-map-editor-fields-to-the/';
 const ENTRIES = [
-    { id: 'T1', severity: 'major', title: 'Labels that do not fit stack above their editors',
-      observed: 'V1: at 320 px, labels broke mid-word: Proje|ct roots, Embe|d origin|s, Agent defaul|t models.',
-      proposed: 'The label-column form runs main’s fitColumnLabels from form.js; opened as a file, a drawn copy of its measure runs instead. At 320 px, Project roots, Embed origins and Agent default models stack; Agent usage limits stays in the column. The known limit L1 is gone from the spec.' },
-    { id: 'T2', severity: 'major', title: '200% text keeps the form inside the page',
-      observed: 'V2: with 200% text the page scrolled 144 px at 390 and 214 px at 320; 31 controls sat outside the viewport.',
-      proposed: 'Below 16em of form width, main’s form.css stacks every label, so nothing scrolls sideways and every control stays inside. The wireframe’s own placement rule now follows form.css: only at 16em and up, and never for stacked fields. After the rebase, it had put each editor above its label once the form stacked.' },
-    { id: 'T3', severity: 'minor', title: 'List rows give the text the full row',
-      observed: 'V2: paths wrapped every three or four letters, beside a 44 px remove button.',
-      proposed: 'Below 14em of field width, 224 px at normal text, remove takes its own line at the row end, inside its row. That covers phones with 200% text, and the label-column list rows at 390 px with normal text. Paths still break after / . : and -; a part longer than the row, such as modernization in a 320 px card, still breaks as the last resort.' },
-    { id: 'T4', severity: 'minor', title: 'Setting names in cards stay whole',
-      observed: 'Main’s new escape probe: at 320 px with 200% text, server-project-roots escaped its card name cell by 34 px beside an 88 px Help button.',
-      proposed: 'Below 10em of card width, Help takes its own line below the name, at the end. Card padding stops at 5vw, as main’s entry lists do.' },
-    { id: 'T5', severity: 'nit', title: 'The intro breaks after modernize.',
-      observed: 'Main’s escape probe: with 200% text and text spacing at 320 px, modernize.server ran 43 px past the intro.',
-      proposed: 'A break chance after the dot.' },
-    { id: 'T6', severity: 'nit', title: 'Rebased, with the 200% text checks',
-      observed: 'R8 sat on eeb3137; the round 5 checks never ran 200% text.',
-      proposed: 'Rebased onto main at 843fb01. Main’s mid-word and escape probes now pass for this screen, at 390 and 320 px with 200% text and text spacing. A new page test checks the form labels at 390 and 320 px, with normal and 200% text, over file and http. The preview script adds 200% text runs, opening every help toggle and the Needs list.' },
-    { id: 'T7', severity: 'nit', title: 'Chip combo follow-up queued',
-      observed: 'V3: Agents chips broke letter by letter at 200% text; S2 and S3 wanted refusal reasons and no repeated IDs.',
-      proposed: 'T0384 holds V3, S2 and S3, and awaits your review. On main since 9209b0d, chip buttons wrap below the label, so Agents chips no longer break letter by letter; their remaining layout stays with T0384.' }
+    { id: 'Y1', severity: 'major', title: 'List errors wrap inside their field',
+      observed: 'X1: with 200% text, a duplicate long path scrolled the page 194 px sideways at 320 px; the origin error escaped by 63 to 130 px.',
+      proposed: 'Both editors get one minmax(0, 1fr) column. The error text is its own span beside the alert icon, so it shrinks and wraps; echoed paths and URLs break after / . : and -. See r7-errors-320-light-200-spacing.png.' },
+    { id: 'Y2', severity: 'major', title: 'Card help rows stay hidden until Help opens them',
+      observed: 'X2: in cards, all four help rows showed at load, and Help never hid them.',
+      proposed: 'The card row rule skips hidden rows, so [hidden] applies again. A page test checks 0 px help rows at load, one row after Help, and none after a second click. See r7-cards-help-390-light-200.png.' },
+    { id: 'Y3', severity: 'minor', title: 'Read-only list rows keep one end inset',
+      observed: 'X3: below 14em, read-only rows padded their end twice, leaving 147 px for text; modernization broke on it.',
+      proposed: 'The extra end inset applies only to rows with a remove button. Read-only rows give text the same width as other rows. See r7-readonly-cards-320-dark-200.png.' },
+    { id: 'Y4', severity: 'minor', title: 'No text breaks anywhere',
+      observed: 'X4: overflow-wrap: anywhere remained on item text and the value panel.',
+      proposed: 'Both use break-word now, which breaks inside a part only when it is wider than its line. A page test fails on anywhere or break-all in this screen’s styles; the spec drops “wraps anywhere”.' },
+    { id: 'Y5', severity: 'minor', title: 'setError returns the matched row, or null',
+      observed: 'X5: with another row invalid, a server error for a key without a row focused that other row and was lost.',
+      proposed: 'setError returns null without a row, so the banner shows the error. With a row, it returns that row’s value input. A touched row’s error now stays shown when another row re-renders. A page test covers both.' },
+    { id: 'Y6', severity: 'nit', title: 'Copybook label break queued as T0390',
+      observed: 'X6: still reproduces on main 6f3b062. Copybook (177 px) breaks on a 156 px line beside its help toggle at 320 px with 200% text and text spacing.',
+      proposed: 'This comes from field.css, so T0390 fixes it in the library. The new read-only and empty page tests exempt only that label until T0390 lands.' },
+    { id: 'Y7', severity: 'nit', title: 'Left as they are',
+      observed: 'X7 popup placement; X8 native select clipping at 320 px with 200% text; X9 file-only picker drawing; X10 icon path drift.',
+      proposed: 'X7 stays with T0384. X8 to X10 are low and outside this round’s X1 to X5 scope. The spec no longer names round 5 entries.' }
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0368-review-r6') || '{}');
+const store = JSON.parse(localStorage.getItem('T0368-review-r7') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -106,8 +106,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0368-review-r6', JSON.stringify(store));
-    const lines = ['# T0368 review decisions, round 6', ''];
+    localStorage.setItem('T0368-review-r7', JSON.stringify(store));
+    const lines = ['# T0368 review decisions, round 7', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': **' + saved.choice + '**' + (saved.note ? ' — ' + saved.note.replace(/\s+/g, ' ') : ''));
@@ -153,7 +153,7 @@ window.addEventListener('resize', fit);
 function show() {
     fit();
     const oldStart = start.value;
-    before.src = 'wireframe-r5.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
+    before.src = 'wireframe-r6.html?theme=' + theme.value + '&start=' + oldStart + '#wf-list-map';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '&start=' + start.value + '#wf-list-map';
 }
 width.onchange = theme.onchange = start.onchange = show;
