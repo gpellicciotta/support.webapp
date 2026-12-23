@@ -195,6 +195,13 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Size]**
   Size note: 29 counted files and 2740 lines exceed the 21-file, 2000-line estimate after adding 8 undeclared toast, popover, shell, gallery, and router test files.
 
+- [2026-12-23] **[Verify]**
+  Verified cc2c536: lint, 68 pytest, 2872 Vitest, 662 affected Playwright, 7 integration, pack dry-run, and side-by-side portal pairs passed.
+  - Side-by-side captures: phase-2-portal-{1280,390,320}-{light,dark}.png.
+  - Files touched: 29.
+  - Lines touched: 2740.
+  - Reopenings: 0.
+
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
 - **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
