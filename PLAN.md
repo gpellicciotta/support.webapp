@@ -8,7 +8,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0387 Keep inbox row and release notes text inside its boxes on phones with 200% text.
 - [x] T0386 Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text.
 - [x] T0385 Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text.
-- [!] T0384 [reason: awaiting human review] [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
+- [~] T0384 [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [ ] T0367 [needs: T0369] [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [!] T0368 [reason: needs review: approve wireframe round 6 in review.html, entries T1 to T7] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
