@@ -28,7 +28,7 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
 - [x] **[Implement]** Add the button containment assertion and record its first run.
 - [x] **[Implement]** Fix any leftover overflow in the wireframe section.
 - [x] **[Verify]**    Run the wireframe spec, then the full devops check.
-- [ ] **[Doc]**       Update CHANGELOG.md.
+- [x] **[Doc]**       Update CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
