@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1260.1, input: 382415, output: 90291, cache_read: 14807859}
 work_duration: 43.0
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T13:12:48Z"
 ---
 # T0386: Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text
 
@@ -67,4 +70,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 
 - [2026-12-23] **[Doc]**
   Updated visual-style-guide.md wrapping rules and recorded the change under v0.5.2-pre in CHANGELOG.md.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: different-agent).
 
