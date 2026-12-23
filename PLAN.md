@@ -4,7 +4,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 ## Next Milestone
 - [x] T0381 Align the banner icon with the first text line instead of centering it beside multi-line text.
 - [ ] T0380 [needs: T0384] [owner: @claude] Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.
-- [ ] T0388 [owner: @gemini] Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text.
+- [~] T0388 [owner: @gemini] Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text.
 - [ ] T0387 [owner: @gemini] Keep inbox row and release notes text inside its boxes on phones with 200% text.
 - [ ] T0386 [owner: @gemini] Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text.
 - [ ] T0385 [owner: @gemini] Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text.

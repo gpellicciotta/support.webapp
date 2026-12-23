@@ -2,10 +2,10 @@
 id: T0388
 owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0388-keep-banner-summary-table-gallery-heading-token-sample
+worktree: .plan/work/T0388-keep-banner-summary-table-gallery-heading-token-sample
+status: active
+started_at: "2026-12-23T11:48:16Z"
 ended_at: —
 review: different-agent
 preview: none
