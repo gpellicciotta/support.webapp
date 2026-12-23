@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1445.3, input: 379419, output: 95097, cache_read: 15558149}
 work_duration: 42.6
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-23T13:30:48Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-a09cd1
 ---
 # T0385: Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text
 
@@ -41,7 +43,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [x] **[Implement]** Fix the flagged components in their stylesheets, with gallery and guide updates.
 - [x] **[Verify]**    Run the word-wrap and wireframe specs, then the full devops check.
 - [x] **[Doc]**       Update the visual style guide and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
@@ -67,4 +69,8 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: different-agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 approved by @claude: Approved: the five sections keep their text inside at 390 and 320 px with 200% text and text spacing.
+  - Findings: [review-findings-1.md](T0385-keep-form-field-field-group-segmented-control-and/review-findings-1.md).
 
