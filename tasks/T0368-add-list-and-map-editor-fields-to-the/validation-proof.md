@@ -1,23 +1,47 @@
 ## Walkthrough & Validation
-The round 4 wireframe is verified at commit `ed0b998`, in screen `#wf-list-map` of T0376's shared page.
-Implementation waits for approval of [review.html](review.html), entries P1 to P11, L1, and M1.
+The round 5 wireframe is verified on the task branch, rebased onto `main` at `eeb3137` (T0378's chip combo box).
+It answers [round 4](review-findings-wireframe-r4.md) findings Q1 to Q8 in screen `#wf-list-map`.
+Implementation waits for approval of [review.html](review.html), entries R1 to R8 and questions S1 to S3.
 
-### Wireframe check, round 4
+### Wireframe check, round 5
 Command, run from the task worktree: `node {{companion-dir}}/preview.cjs`.
-It runs at 1280, 390, and 320 px, in light and dark, and checks:
-- empty, read-only, and filled starts, with no page overflow and no editor spill, also in nowrap table cells;
-- no overlapping parts in table rows, cards, and editor rows; it fails on the round 4 card height bug;
-- phone table cards: no sideways frame scroll and every control inside the frame below 600 px;
-- divided narrow map rows, with each remove ending above the next row;
-- key select and value text fit, except label-column inputs at 320 px, the known limit L1 that T0375 covers;
-- read-only insets, label alignment, `aria-describedby`, help toggles, scoped screen scripts, and inset focus glow;
-- one change per edit, no change from add-input typing or Escape, and `get()` without `error` when valid;
-- aliases in default models, model suggestions, unknown keys, plan's grammar on twelve specs, and key order;
-- server row errors, the banner for errors without a row, Save focus, `FormData`, and re-addable stored choices.
+It serves the worktree over http, so the pickers load `src/js/chip-combo.js`; one run opens the page as a file.
+New round 5 checks:
+- file origin: the pickers are drawn, with chips and move buttons, and say that typing needs http;
+- table sweep, 560 to 1100 px viewports, with and without WCAG 1.4.12 text spacing:
+  - no sideways frame scroll;
+  - cards below 40rem of frame width, with Value and Context captions;
+  - card editors as wide as their card;
+- a 240-character help row wraps at 1280 px and keeps the frame from scrolling;
+- list paths carry `<wbr>` break chances after `/ . : -`;
+- the danger banner takes focus for a server error without a row;
+- Needs: loading line, labeled async options, no self task, Enter and click add;
+- Agents: Move earlier reorders and announces `codex moved to 1 of 2`;
+- Agent models: a taken agent offers no pair, ArrowDown adds nothing, Enter adds, and the value is a map;
+- removing an agent that has a model shows `codex is not in Agents: add it there or remove its model.`;
+- empty and read-only starts: empty values, then chips without inputs or buttons.
 
-Exit code: 0.
+All round 4 checks still run at 1280, 390, and 320 px in light and dark.
+
+Failing first, before the wireframe change, exit code 1:
 
 ```text
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  assert.ok(await pickers.getByText('Opened as a file, the pickers are drawn: serve the page over http to type in them.').isVisible())
+```
+
+The card width check was added after a screenshot showed a 42 px wide map editor in cards.
+With the fix reverted it failed, exit code 1:
+
+```text
+AssertionError [ERR_ASSERTION]: sweep 560: card editors narrower than their card
+```
+
+After the change, exit code 0:
+
+```text
+file 390 light passed
+table sweep passed
 1280 light passed
 1280 dark passed
 390 light passed
@@ -30,65 +54,44 @@ Screenshots, each at 1280, 390, and 320 px in light and dark:
 - Filled after edits: [1280 light](wireframe-filled-1280-light.png), [390 dark](wireframe-filled-390-dark.png), [320 light](wireframe-filled-320-light.png).
 - Read-only: [1280 dark](wireframe-readonly-1280-dark.png), [390 light](wireframe-readonly-390-light.png), [320 dark](wireframe-readonly-320-dark.png).
 - Empty: [1280 light](wireframe-empty-1280-light.png), [390 dark](wireframe-empty-390-dark.png), [320 light](wireframe-empty-320-light.png).
-- [Review page](review-page.png), comparing round 3 with round 4.
+- [Pickers drawn from a file at 390 px](wireframe-pickers-file-390-light.png), and a [long help row at 1280 px](wireframe-table-long-help-1280-light.png).
+- [Review page](review-page.png), comparing round 4 with round 5.
 
 ### Shared page checks
 Command: `npx vitest run tests/unit/ui-wireframes.test.js`.
 Exit code: 0.
 
 ```text
- Test Files  1 passed (1)
       Tests  14 passed (14)
 ```
 
-Command: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
+The first full check failed in `tests/e2e/ui-wireframes.spec.js:106`: navigating away aborted the pickers' icon sprite request.
+
+```text
+    + Array [
+    +   "failed http://127.0.0.1:40477/src/looks/neutral/icons.svg",
+    + ]
+```
+
+The spec now ignores only `net::ERR_ABORTED` failures; 404 responses still fail it.
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --repeat-each 5`.
 Exit code: 0.
 
 ```text
-  32 passed (9.2s)
-```
-
-The `loading` and `error` starts show the filled screen with no page errors:
-
-```text
-loading 8 form server-project-roots: {"value":[...],"edited":false}
-error 8 form server-project-roots: {"value":[...],"edited":false}
-errors []
+  160 passed (30.2s)
 ```
 
 ### Full check
-Command: `.venv/bin/python scripts/devops.py check`.
-Exit code: 1, from a failure that predates this branch.
-
-```text
-============================== 66 passed in 0.74s ==============================
- Test Files  66 passed (66)
-      Tests  2759 passed (2759)
-  8 failed
-  1236 passed (5.0m)
-```
-
-All 8 failures are `tests/e2e/button-alignment.spec.js` lines 142 and 179.
-They fail with `locator('#form .form') resolved to 2 elements` and `Expected: 6, Received: 7`.
-The branch changes only `CHANGELOG.md` and `docs/design/ui-wireframes.html` against `main`, so `main` fails the same way.
-Backlog task T0377 tracks the fix.
-
-### Lint
-Command: `.venv/bin/python scripts/devops.py lint`.
+Command: `python scripts/devops.py check`.
 Exit code: 0.
 
 ```text
 All 29 markdown files passed linting.
 All checks passed!
-9 files already formatted
-> @gpellicciotta/support.webapp@0.5.2-pre lint
-> eslint .
-```
-
-### Markdown links
-Command: `.venv/bin/python -m pytest -q tests/test_markdown_links.py`.
-Exit code: 0.
-
-```text
-3 passed in 0.77s
+============================== 66 passed in 0.66s ==============================
+ Test Files  67 passed (67)
+      Tests  2814 passed (2814)
+  1342 passed (4.9m)
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
 ```
