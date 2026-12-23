@@ -5,9 +5,9 @@ session: antigravity-20261223-566cc9
 needs: []
 branch: task/T0392-let-the-chip-combo-open-its-full-option
 worktree: .plan/work/T0392-let-the-chip-combo-open-its-full-option
-status: active
+status: completed
 started_at: "2026-12-23T19:01:44Z"
-ended_at: —
+ended_at: "2026-12-23T19:20:06Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-23T19:15:42Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-1b7976
+completion-commit: 9097fab6e96bcfb4e52eecc79905299355b4e2f4
 ---
 # T0392: Let the chip combo open its full option list on click or tap, so touch users see every choice without typing
 
@@ -71,4 +72,7 @@ Make the shared chip combo usable on phones, where there are no arrow keys.
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved: a click or tap on a closed, editable input now opens the list with no active option.
   - Findings: [review-findings-1.md](T0392-let-the-chip-combo-open-its-full-option/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
