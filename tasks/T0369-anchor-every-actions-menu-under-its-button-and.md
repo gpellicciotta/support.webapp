@@ -13,15 +13,15 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 12, duration_s: 10392.4, input: 398, output: 152220, cache_read: 33425613, cache_write: 670242}
-review_status: rejected
-review_round: 5
-reviewed_by: "@gpellicciotta"
+review_status: pending
+review_round: 6
 work_duration: 1834.0
 size_status: approved
 size_estimate: 21 files, 2000 lines
 size_approved: 21 files, 2000 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T07:26:20Z"
+review_requested_at: "2026-12-23T14:36:14Z"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -162,6 +162,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - W5: base-select Sort by, or a Sort menu button?.
   - W6: keep the Live menu twin; add Mode twins?.
   - W9, W10, W11: toast position, empty menu, Why line.
+
+- [2026-12-23] **[Review]**
+  Round 6 requested (mode: agent).
 
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
