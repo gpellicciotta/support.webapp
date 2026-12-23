@@ -176,6 +176,12 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 6 rejected by @gemini: the round 6 wireframe passes, but Phase 2 is missing and waits for human wireframe approval. Unchecked steps 1 to 3, which covered only Phase 1.
 
+- [2026-12-23] **[Review]**
+  Suspended for human approval of the round 6 wireframe in review.html before Phase 2.
+  - W5: base-select Sort by, or a Sort menu button?.
+  - W6: keep the Live menu twin; add Mode twins?.
+  - W9, W10, W11: toast position, empty menu, Why line.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - The action stays in the menu too, as recorded in full in modernize.server#T0093 on 2026-12-22.
