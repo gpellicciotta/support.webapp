@@ -84,3 +84,6 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Suspended]**
   Circuit breaker tripped after 3 consecutive completion refusals.
 
+- [2026-12-23] **[Implement]**
+  Claude merged main by hand after the circuit breaker; kept both sides, then 216 related browser and 9 unit tests passed.
+
