@@ -8,7 +8,7 @@ worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 status: active
 started_at: "2026-12-23T07:31:32Z"
 ended_at: —
-review: agent
+review: human
 preview: none
 protocol: standard
 ---
@@ -42,4 +42,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
   Started the full check in the background as PID 1892996, task bkxd2jgv3.
   - Command: python3 scripts/devops.py check.
   - Output: /tmp/t0382/check.txt.
+
+- [2026-12-23] **[Review]**
+  Review raised from agent to human.
 
