@@ -1,6 +1,7 @@
 ---
 id: T0385
 owner: "@gemini"
+session: antigravity-20261223-8b35e3
 needs: []
 branch: task/T0385-keep-form-field-field-group-segmented-control-and
 worktree: .plan/work/T0385-keep-form-field-field-group-segmented-control-and
