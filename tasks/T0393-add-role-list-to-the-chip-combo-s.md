@@ -1,11 +1,11 @@
 ---
 id: T0393
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0393-add-role-list-to-the-chip-combo-s
+worktree: .plan/work/T0393-add-role-list-to-the-chip-combo-s
+status: active
+started_at: "2026-12-23T20:30:34Z"
 ended_at: —
 review: agent
 preview: none
