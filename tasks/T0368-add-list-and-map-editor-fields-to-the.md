@@ -229,3 +229,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 9 wireframe rejected by @gpellicciotta after a Claude Code review: rebase onto main (AD1), fix AD2, and address AD3 and AD4 in review-findings-wireframe-r9-agent.md.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main aca9e92 and fixed round 9 findings AD1 to AD4 at 139012d.
+  - Dropped the obsolete Copybook libraries exemption; X6 and X7 fixed upstream.
+  - Rendered read-only map values as wrapping spans and dropped narrow key end insets.
+  - Placed open column-form help above editors and cleared stale list duplicate errors.
+
