@@ -1,6 +1,7 @@
 ---
 id: T0388
 owner: "@gemini"
+session: antigravity-20261223-b9349b
 needs: []
 branch: task/T0388-keep-banner-summary-table-gallery-heading-token-sample
 worktree: .plan/work/T0388-keep-banner-summary-table-gallery-heading-token-sample
