@@ -182,6 +182,22 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - W6: keep the Live menu twin; add Mode twins?.
   - W9, W10, W11: toast position, empty menu, Why line.
 
+- [2026-12-23] **[Review]**
+  Round 6 wireframe approved by @gpellicciotta after Antigravity's review passed it and Claude's own screenshot check; W5, W6, W9 to W11 decided under Human Decision; start Phase 2.
+
+## Human Decision (2026-12-23)
+Claude decided these in the user's name, under the user's delegation of final reviews.
+- **[Decided]** W5: accept `appearance: base-select`, so Sort by stays a native select that wraps its option.
+  **[Why]** One native control beats a new menu button; only browsers without base-select clip, at 320 px with 200% text.
+- **[Decided]** W6: keep the Live checkbox twin, and add Mode as three radio items in the Actions menu.
+  **[Why]** The Actions-menu rule keeps every visible action in the menu too.
+- **[Decided]** W9: keep the shell's single toast region, as ADR-0004 places it.
+  **[Why]** No recorded rule moves toasts next to their control, and one region stays predictable.
+- **[Decided]** W10: hide the ⋯ while a route registers no actions, moving focus to `#main` if it had focus.
+  **[Why]** A menu with only a disabled item is a dead end.
+- **[Decided]** W11: confirm the Why line, since modernize.server#T0089 states that goal.
+  **[Why]** The approved task names predictable action placement as its aim.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - The action stays in the menu too, as recorded in full in modernize.server#T0093 on 2026-12-22.
