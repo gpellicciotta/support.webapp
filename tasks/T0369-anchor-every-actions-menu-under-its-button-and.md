@@ -1,6 +1,6 @@
 ---
 id: T0369
-owner: "@claude"
+owner: "@gemini"
 session: claude-20261223-95c71b
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
@@ -25,6 +25,7 @@ size_approved_at: "2026-12-23T07:26:20Z"
 review_requested_at: "2026-12-23T14:36:14Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261223-e3bcc0
+contributors: "@claude"
 ---
 # T0369: Anchor every Actions menu under its button and add Download actions, promoted from modernize.server
 
@@ -184,6 +185,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Round 6 wireframe approved by @gpellicciotta after Antigravity's review passed it and Claude's own screenshot check; W5, W6, W9 to W11 decided under Human Decision; start Phase 2.
+
+- [2026-12-23] **[Decided]**
+  Work loop handed the task from @claude, removed from the loop agents, to @gemini in a new session.
 
 ## Human Decision (2026-12-23)
 Claude decided these in the user's name, under the user's delegation of final reviews.
