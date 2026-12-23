@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="en">
+<!--
+    UI wireframes of the screens the design system proposes, shown for design approval.
+    The page is static: open it as a file or over http, with classic inline scripts only.
+
+    Adding a screen:
+    - Each screen is one <section id="wf-{{name}}" class="wireframe-screen">, listed in the screen index.
+    - Prefix every id and class the screen adds with its section name, such as #wf-table-filter or .wf-table-row.
+      Design system classes, such as .table or .button, keep their own names.
+    - Put the screen's styles in its <style data-screen="wf-{{name}}"> block, starting each selector with #wf-{{name}}.
+    - Put the screen's script in the one classic <script> at the end of its section.
+      The script runs in its own scope, an arrow function called at once, and declares no top-level name.
+      It reaches its markup only through wireframe.screen('wf-{{name}}'), never through document queries.
+    - Put screen-only controls in a .wireframe-controls bar inside the screen, with prefixed ids.
+    - Show the filled state for a start state the screen does not have.
+    - Mark invented data as examples, and never use real user data.
+
+    Shared helpers on window.wireframe, defined once by the page script:
+    - wireframe.theme: the shown theme, light or dark.
+    - wireframe.start: the chosen start state: filled, empty, loading, error, or readonly.
+    - wireframe.params: a fresh copy of the page's query parameters.
+    - wireframe.onTheme(listener): calls listener(theme) after each theme change.
+    - wireframe.screen(id): returns { root, $, $$, say } for one screen; say(text) sets its status line.
+    - wireframe.element(tag, props, ...children): builds an element; props may hold dataset and attributes.
+-->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../work/T0370-keep-content-in-place-while-a-view-refreshes/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed and sunken, so it stays apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-header {
+            padding: var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+        }
+        .wireframe-header > h1 { margin: 0; }
+        .wireframe-header > p {
+            margin: var(--space-2) 0 0;
+            color: var(--color-text-muted);
+        }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            margin-block-start: var(--space-3);
+            font-size: var(--text-sm);
+        }
+        .wireframe-controls > label {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .wireframe-controls select {
+            min-block-size: 44px;
+            font: inherit;
+        }
+        .wireframe-index {
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            font-size: var(--text-sm);
+        }
+        .wireframe-index > ol {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2) var(--space-4);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .wireframe-index a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+        }
+        .wireframe-screen {
+            max-inline-size: var(--width-content);
+            margin-inline: auto;
+            padding: var(--space-6) var(--space-4);
+        }
+        .wireframe-screen + .wireframe-screen { border-block-start: var(--border-width) dashed var(--color-border-strong); }
+        .wireframe-screen > h2 { margin-block-start: 0; }
+        .wireframe-placeholder {
+            padding: var(--space-4);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            color: var(--color-text-muted);
+        }
+        .wireframe-log {
+            margin: var(--space-3) 0 0;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        .wireframe-log:empty { display: none; }
+    </style>
+    <style data-screen="wf-table">
+        /* Screen styles of #wf-table. */
+    </style>
+
+    <style data-screen="wf-list-map">
+        /* Screen styles of #wf-list-map. */
+    </style>
+
+    <style data-screen="wf-actions-menu">
+        /* Screen styles of #wf-actions-menu. */
+    </style>
+
+    <style data-screen="wf-steady-refresh">
+        /* Screen styles of #wf-steady-refresh: a sample plan shell around a task detail that refreshes in place. */
+        #wf-steady-refresh .wf-steady-refresh-app {
+            margin-block-start: var(--space-4);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-card);
+            background-color: var(--color-bg);
+        }
+        #wf-steady-refresh .wf-steady-refresh-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            border-block-end: var(--border-width) solid var(--color-border);
+            background-color: var(--color-surface);
+        }
+        /* The end buttons wrap together, so the Account button never sits alone on a row. */
+        #wf-steady-refresh .wf-steady-refresh-bar-end {
+            display: flex;
+            gap: var(--space-2);
+            margin-inline-start: auto;
+        }
+        #wf-steady-refresh .wf-steady-refresh-bar-title {
+            flex: 1 1 auto;
+            min-inline-size: 0;
+            margin: 0;
+            font-weight: 600;
+            overflow-wrap: break-word;
+        }
+        #wf-steady-refresh .wf-steady-refresh-notices:empty { display: none; }
+        #wf-steady-refresh .wf-steady-refresh-notices { padding: var(--space-3) var(--space-3) 0; }
+        #wf-steady-refresh .wf-steady-refresh-view {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            padding: var(--space-4) var(--space-3);
+        }
+        #wf-steady-refresh .wf-steady-refresh-slot:empty { display: none; }
+        #wf-steady-refresh .wf-steady-refresh-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        #wf-steady-refresh .wf-steady-refresh-meta > h3 {
+            flex-basis: 100%;
+            min-inline-size: 0;
+            margin: 0;
+            font-size: var(--text-xl);
+        }
+        /* plan's tabs: links that wrap, the current one underlined. */
+        #wf-steady-refresh .wf-steady-refresh-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 var(--space-4);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-steady-refresh .wf-steady-refresh-tabs > a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: var(--target-min);
+            min-inline-size: var(--target-min);
+            border-block-end: var(--border-width-strong) solid transparent;
+            color: var(--color-text-muted);
+            text-decoration: none;
+        }
+        #wf-steady-refresh .wf-steady-refresh-tabs > a[aria-current="page"] {
+            border-block-end-color: var(--color-primary);
+            color: var(--color-text);
+            font-weight: 600;
+        }
+        #wf-steady-refresh .wf-steady-refresh-entries {
+            max-block-size: 12rem;
+            margin: 0;
+            padding: 0;
+            overflow-y: auto;
+            list-style: none;
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-control);
+        }
+        #wf-steady-refresh .wf-steady-refresh-entries > li {
+            padding: var(--space-2) var(--space-3);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-steady-refresh .wf-steady-refresh-entries > li:last-child { border-block-end: 0; }
+        #wf-steady-refresh .wf-steady-refresh-entries time,
+        #wf-steady-refresh .wf-steady-refresh-runs time { color: var(--color-text-muted); font-family: var(--font-mono); }
+        /* Local times carry their UTC instant in one shared tooltip, which opens on hover or focus and closes on Escape.
+           Each time is one tab stop. On phones it is a 44 px target and wraps between its date and its time. */
+        #wf-steady-refresh time[tabindex] {
+            text-decoration: underline dotted;
+            text-underline-offset: 0.2em;
+            border-radius: var(--radius-control);
+        }
+        #wf-steady-refresh time[tabindex]:focus-visible {
+            outline: var(--focus-ring-width) solid transparent;
+            box-shadow: var(--focus-glow);
+        }
+        #wf-steady-refresh time > span > span { white-space: nowrap; }
+        @media (max-width: 48rem) {
+            #wf-steady-refresh time[tabindex] {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-block-size: var(--target-min);
+                min-inline-size: var(--target-min);
+                vertical-align: middle;
+            }
+        }
+        #wf-steady-refresh .wf-steady-refresh-reason {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        #wf-steady-refresh .wf-steady-refresh-hint {
+            display: block;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        #wf-steady-refresh .wf-steady-refresh-add {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: var(--space-2);
+        }
+        #wf-steady-refresh .wf-steady-refresh-add > .field { flex: 1 1 12rem; min-inline-size: 0; margin: 0; }
+        #wf-steady-refresh .wf-steady-refresh-steps,
+        #wf-steady-refresh .wf-steady-refresh-runs { margin: 0; padding: 0; list-style: none; }
+        /* The step list is the checkboxes' size container, so below 9em, as at 320 px with 200% text,
+           each checkbox stacks its box above its label and the label keeps whole words. */
+        #wf-steady-refresh .wf-steady-refresh-steps { container-type: inline-size; }
+        #wf-steady-refresh .wf-steady-refresh-runs > li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2);
+            padding-block: var(--space-2);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        /* The sign-in card never grows past its column, whatever its content. */
+        #wf-steady-refresh .wf-steady-refresh-narrow {
+            box-sizing: border-box;
+            inline-size: 100%;
+            min-inline-size: 0;
+            max-inline-size: min(100%, var(--width-narrow));
+            margin-inline: auto;
+        }
+        /* The token path breaks after its slashes, where <wbr> marks a break. */
+        #wf-steady-refresh .wf-steady-refresh-path { overflow-wrap: break-word; }
+        #wf-steady-refresh .wf-steady-refresh-footer {
+            margin: 0;
+            padding: var(--space-2) var(--space-3);
+            border-block-start: var(--border-width) solid var(--color-border);
+            color: var(--color-text-muted);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+        }
+        #wf-steady-refresh .wf-steady-refresh-sim {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        /* On phones the sample app fills the screen's width, as plan fills a phone, and nested insets shrink,
+           so 200% text on a 320 px phone keeps lines at least half the viewport wide and words whole. */
+        @media (max-width: 30rem) {
+            #wf-steady-refresh .wf-steady-refresh-app {
+                /* Cancels the shared .wireframe-screen inline padding, var(--space-4). */
+                margin-inline: calc(-1 * var(--space-4));
+                border-inline: 0;
+                border-radius: 0;
+            }
+            #wf-steady-refresh .wf-steady-refresh-bar,
+            #wf-steady-refresh .wf-steady-refresh-notices,
+            #wf-steady-refresh .wf-steady-refresh-view,
+            #wf-steady-refresh .wf-steady-refresh-footer,
+            #wf-steady-refresh .wf-steady-refresh-entries > li { padding-inline: min(var(--space-3), 2.5vw); }
+            /* Cards use the phone inset of the view, so headings and banners at 200% text with text spacing keep words whole. */
+            #wf-steady-refresh .card { --_card-padding: min(var(--space-6), 2.5vw); }
+            /* An empty state inside a panel card keeps its block padding and drops most of its inline padding. */
+            #wf-steady-refresh .card .empty-state { padding-inline: min(var(--space-4), 2.5vw); }
+            /* A banner inside a panel card spans the card's full width, so its text keeps room for whole words. */
+            #wf-steady-refresh .card .banner {
+                margin-inline: calc(-1 * var(--_card-padding));
+                border-radius: 0;
+            }
+        }
+    </style>
+
+    <style data-screen="wf-chip-combo">
+        /* Screen styles of #wf-chip-combo: the four example uses side by side, and a drawn popup in the flow. */
+        #wf-chip-combo .wf-chip-combo-uses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+            gap: var(--space-6);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-chip-combo .wf-chip-combo-use > h3 { margin-block: 0 var(--space-1); }
+        #wf-chip-combo .wf-chip-combo-use > p {
+            margin-block: 0 var(--space-3);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        /* The drawing keeps the open popup in the flow under its input; the component opens it in the top layer. */
+        #wf-chip-combo .chip-combo__popup { position: static; }
+    </style>
+</head>
+<body>
+    <header class="wireframe-header">
+        <h1>UI wireframes</h1>
+        <p>Wireframe · example data only</p>
+        <div class="wireframe-controls" role="group" aria-label="Wireframe controls">
+            <label>Theme
+                <select id="wireframe-theme"><option value="light">light</option><option value="dark">dark</option></select>
+            </label>
+            <label>Start state
+                <select id="wireframe-start">
+                    <option value="filled">filled</option>
+                    <option value="empty">empty</option>
+                    <option value="loading">loading</option>
+                    <option value="error">error</option>
+                    <option value="readonly">read-only</option>
+                </select>
+            </label>
+        </div>
+    </header>
+
+    <nav class="wireframe-index" aria-label="Screens">
+        <ol>
+            <li><a href="#wf-table">Sortable and filterable table</a></li>
+            <li><a href="#wf-list-map">List and map editor fields</a></li>
+            <li><a href="#wf-actions-menu">Anchored Actions menu</a></li>
+            <li><a href="#wf-steady-refresh">View that refreshes in place</a></li>
+            <li><a href="#wf-chip-combo">Chip combo box</a></li>
+        </ol>
+    </nav>
+
+    <script>
+        // Page script: the shared theme and start-state controls, and the helpers every screen script uses.
+        (() => {
+            const root = document.documentElement;
+            const themeControl = document.querySelector('#wireframe-theme');
+            const startControl = document.querySelector('#wireframe-start');
+            const query = new URLSearchParams(location.search);
+            const starts = [...startControl.options].map(option => option.value);
+            const themeListeners = [];
+
+            const asked = query.get('theme');
+            const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            let theme = ['light', 'dark'].includes(asked) ? asked : system;
+            const start = starts.includes(query.get('start')) ? query.get('start') : 'filled';
+
+            root.dataset.theme = theme;
+            root.dataset.wireframeStart = start;
+            themeControl.value = theme;
+            startControl.value = start;
+
+            // A theme change applies in place and stays in the address, so a shared link shows the same theme.
+            themeControl.addEventListener('change', () => {
+                theme = themeControl.value;
+                root.dataset.theme = theme;
+                const url = new URL(location.href);
+                url.searchParams.set('theme', theme);
+                history.replaceState(history.state, '', url);
+                for (const listener of themeListeners) {
+                    listener(theme);
+                }
+            });
+
+            // A start state applies on load, so every screen starts from it; the reload keeps the screen anchor.
+            startControl.addEventListener('change', () => {
+                const url = new URL(location.href);
+                url.searchParams.set('start', startControl.value);
+                location.assign(url);
+            });
+
+            function element(tag, props = {}, ...children) {
+                const node = document.createElement(tag);
+                const { dataset = {}, attributes = {}, ...rest } = props;
+                Object.assign(node, rest);
+                Object.assign(node.dataset, dataset);
+                for (const [name, value] of Object.entries(attributes)) {
+                    node.setAttribute(name, value);
+                }
+                node.append(...children);
+                return node;
+            }
+
+            function screen(id) {
+                const section = document.getElementById(id);
+                if (!section || !section.classList.contains('wireframe-screen')) {
+                    throw new Error(`No wireframe screen #${id}.`);
+                }
+                const log = section.querySelector('.wireframe-log');
+                return Object.freeze({
+                    root: section,
+                    $: selector => section.querySelector(selector),
+                    $$: selector => [...section.querySelectorAll(selector)],
+                    say: text => {
+                        log.textContent = text;
+                    }
+                });
+            }
+
+            window.wireframe = Object.freeze({
+                get theme() {
+                    return theme;
+                },
+                start,
+                get params() {
+                    return new URLSearchParams(location.search);
+                },
+                onTheme: listener => {
+                    themeListeners.push(listener);
+                },
+                screen,
+                element
+            });
+        })();
+    </script>
+
+    <main>
+        <section id="wf-table" class="wireframe-screen" aria-labelledby="wf-table-title">
+            <h2 id="wf-table-title">Sortable and filterable table</h2>
+            <p class="wireframe-placeholder">Screen to come: a table with text filtering and three-state sorting.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-table, in its own scope.
+                (() => {
+                    wireframe.screen('wf-table');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-list-map" class="wireframe-screen" aria-labelledby="wf-list-map-title">
+            <h2 id="wf-list-map-title">List and map editor fields</h2>
+            <p class="wireframe-placeholder">Screen to come: list and per-key settings editor fields.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-list-map, in its own scope.
+                (() => {
+                    wireframe.screen('wf-list-map');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-actions-menu" class="wireframe-screen" aria-labelledby="wf-actions-menu-title">
+            <h2 id="wf-actions-menu-title">Anchored Actions menu</h2>
+            <p class="wireframe-placeholder">Screen to come: Actions menus anchored under their buttons, with Download actions.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-actions-menu, in its own scope.
+                (() => {
+                    wireframe.screen('wf-actions-menu');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-steady-refresh" class="wireframe-screen" aria-labelledby="wf-steady-refresh-title">
+            <h2 id="wf-steady-refresh-title">View that refreshes in place</h2>
+            <p>
+                A plan task detail that keeps its content while it refreshes, and patches changed data in place.
+                The loading line shows on the first load only, after 300 ms; a failed refresh warns above the kept content.
+                A 401 pauses every refresh until sign‑in, and the sign‑in page never polls.
+                Times are local; hover, focus or tap one for UTC. Example data.
+            </p>
+            <div class="wireframe-controls" role="group" aria-label="Refresh simulation">
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="wf-steady-refresh-slow">
+                    <span class="checkbox__label">Slow server, 1.5 s</span>
+                </label>
+                <div class="wf-steady-refresh-sim" role="group" aria-label="Next refresh outcome">
+                    <span>Next refresh:</span>
+                    <button class="button button--secondary button--small" type="button" data-wf-steady-refresh-next="same">Same data</button>
+                    <button class="button button--secondary button--small" type="button" data-wf-steady-refresh-next="turn">Turn advances</button>
+                    <button class="button button--secondary button--small" type="button" data-wf-steady-refresh-next="entry">New log entry</button>
+                    <button class="button button--secondary button--small" type="button" data-wf-steady-refresh-next="failed">Fails</button>
+                    <button class="button button--secondary button--small" type="button" data-wf-steady-refresh-next="unauthorized">Session expires</button>
+                </div>
+                <div class="wf-steady-refresh-sim" role="group" aria-label="Run">
+                    <button class="button button--secondary button--small" type="button" data-wf-steady-refresh-run="refresh">Refresh now</button>
+                    <button class="button button--secondary button--small" type="button" data-wf-steady-refresh-run="reopen">Open the view again</button>
+                    <label class="checkbox">
+                        <input class="checkbox__control" type="checkbox" id="wf-steady-refresh-poll">
+                        <span class="checkbox__label">Poll every 2 s</span>
+                    </label>
+                </div>
+                <span>On the sign‑in page, the token <code>wrong</code> is invalid; any other token signs in.</span>
+            </div>
+            <!-- Inline copies of the neutral sprite's glyphs, so the page also works when opened as a file. -->
+            <svg hidden>
+                <symbol id="wf-steady-refresh-icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
+                <symbol id="wf-steady-refresh-icon-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M17.7 2.6v3.7h-3.7"/></symbol>
+                <symbol id="wf-steady-refresh-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+                <symbol id="wf-steady-refresh-icon-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+                <symbol id="wf-steady-refresh-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+                <symbol id="wf-steady-refresh-icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></symbol>
+                <symbol id="wf-steady-refresh-icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+                <symbol id="wf-steady-refresh-icon-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5Z"/><path d="M14 20v-5h5"/></symbol>
+            </svg>
+            <div class="wf-steady-refresh-app">
+                <header class="wf-steady-refresh-bar">
+                    <button class="button button--secondary button--small" type="button" popovertarget="wf-steady-refresh-projects" aria-haspopup="menu" aria-expanded="false" data-menu-align="start" data-wf-steady-refresh-menu-button>
+                        rate-limiter <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-steady-refresh-icon-chevron-down"/></svg>
+                    </button>
+                    <div class="menu" id="wf-steady-refresh-projects" role="menu" aria-label="Projects" popover>
+                        <button class="menu__item" type="button" role="menuitemradio" aria-checked="true"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-steady-refresh-icon-check"/></svg>rate-limiter</button>
+                        <button class="menu__item" type="button" role="menuitemradio" aria-checked="false"><svg class="icon menu__check" aria-hidden="true" focusable="false"><use href="#wf-steady-refresh-icon-check"/></svg>billing-exports</button>
+                        <div class="menu__separator" role="separator"></div>
+                        <button class="menu__item" type="button" role="menuitem">All projects</button>
+                    </div>
+                    <p class="wf-steady-refresh-bar-title">Task detail</p>
+                    <div class="wf-steady-refresh-bar-end">
+                        <!-- Disabled while the view has no actions: during its first load, after a failed first load, and on sign-in. -->
+                        <button class="icon-button" type="button" popovertarget="wf-steady-refresh-actions" aria-haspopup="menu" aria-expanded="false" aria-label="Actions" disabled data-menu-align="end" data-wf-steady-refresh-menu-button>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-steady-refresh-icon-more"/></svg>
+                        </button>
+                        <div class="menu" id="wf-steady-refresh-actions" role="menu" aria-label="Actions" popover></div>
+                        <!-- The script draws the face and the panel for the current session. -->
+                        <div class="account-menu">
+                            <button class="account-menu__button" type="button" popovertarget="wf-steady-refresh-account" aria-haspopup="menu" aria-expanded="false" aria-label="Alex North" data-menu-align="end" data-wf-steady-refresh-menu-button></button>
+                            <div class="menu account-menu__panel" id="wf-steady-refresh-account" role="menu" aria-labelledby="wf-steady-refresh-account-name" popover></div>
+                        </div>
+                    </div>
+                </header>
+                <div class="wf-steady-refresh-notices"></div>
+                <div class="wf-steady-refresh-view"></div>
+                <p class="wf-steady-refresh-footer">stream: connecting</p>
+                <div class="visually-hidden wf-steady-refresh-live" role="status" aria-live="polite" aria-atomic="true"></div>
+                <span class="tooltip" id="wf-steady-refresh-utc" role="tooltip" popover="manual"></span>
+                <span class="tooltip tooltip--label" id="wf-steady-refresh-label" role="tooltip" aria-hidden="true" popover="manual"></span>
+            </div>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-steady-refresh, in its own scope.
+                (() => {
+                    const screen = wireframe.screen('wf-steady-refresh');
+                    const start = wireframe.start;
+                    const readOnly = start === 'readonly';
+                    const params = wireframe.params;
+                    const view = screen.$('.wf-steady-refresh-view');
+                    const notices = screen.$('.wf-steady-refresh-notices');
+                    const footer = screen.$('.wf-steady-refresh-footer');
+                    const live = screen.$('.wf-steady-refresh-live');
+                    const actionsMenu = screen.$('#wf-steady-refresh-actions');
+                    const slow = screen.$('#wf-steady-refresh-slow');
+                    const pollBox = screen.$('#wf-steady-refresh-poll');
+                    const LOADING_DELAY = 300;
+                    slow.checked = params.get('speed') === 'slow' || start === 'loading';
+
+                    // Proposed dom-patch.js, part 1: plan-style el() takes attributes only, and listen() records
+                    // each listener it adds, so a patch can move the current listeners onto a reused node.
+                    const LISTENERS = new WeakMap();
+                    function listen(node, type, handler) {
+                        node.addEventListener(type, handler);
+                        LISTENERS.set(node, [...(LISTENERS.get(node) || []), [type, handler]]);
+                        return node;
+                    }
+                    function el(tag, attributes = {}, ...children) {
+                        const node = document.createElement(tag);
+                        for (const [name, value] of Object.entries(attributes || {})) {
+                            if (name.startsWith('on')) {
+                                throw new TypeError(`Use listen() for ${name}.`);
+                            }
+                            if (value !== null && value !== undefined && value !== false) {
+                                node.setAttribute(name, value === true ? '' : String(value));
+                            }
+                        }
+                        node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+                        return node;
+                    }
+                    function glyph(name) {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'icon');
+                        svg.setAttribute('aria-hidden', 'true');
+                        svg.setAttribute('focusable', 'false');
+                        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                        use.setAttribute('href', '#wf-steady-refresh-icon-' + name);
+                        svg.append(use);
+                        return svg;
+                    }
+
+                    // Proposed dom-patch.js, part 2: patchChildren reuses nodes matched by data-key, else by position
+                    // and tag. Attributes are copied; the browser's own dirty-value rule then keeps a value or check
+                    // the user changed. A [data-patch-keep] subtree belongs to a nested loader and is left alone.
+                    const keyOf = node => (node.nodeType === 1 ? node.getAttribute('data-key') : null);
+                    const sameKind = (a, b) => a.nodeType === b.nodeType && (a.nodeType !== 1 || a.tagName === b.tagName);
+                    function patchAttributes(current, next) {
+                        for (const { name, value } of [...next.attributes]) {
+                            if (current.getAttribute(name) !== value) {
+                                current.setAttribute(name, value);
+                            }
+                        }
+                        for (const { name } of [...current.attributes]) {
+                            if (!next.hasAttribute(name)) {
+                                current.removeAttribute(name);
+                            }
+                        }
+                        for (const [type, handler] of LISTENERS.get(current) || []) {
+                            current.removeEventListener(type, handler);
+                        }
+                        const fresh = LISTENERS.get(next) || [];
+                        for (const [type, handler] of fresh) {
+                            current.addEventListener(type, handler);
+                        }
+                        LISTENERS.set(current, fresh);
+                    }
+                    function patchNode(current, next) {
+                        if (current.nodeType !== 1) {
+                            if (current.data !== next.data) {
+                                current.data = next.data;
+                            }
+                            return;
+                        }
+                        if (current.hasAttribute('data-patch-keep')) {
+                            return;
+                        }
+                        patchAttributes(current, next);
+                        patchChildren(current, [...next.childNodes]);
+                    }
+                    function patchChildren(parent, nodes) {
+                        const old = [...parent.childNodes];
+                        const keyed = new Map(old.filter(keyOf).map(node => [keyOf(node), node]));
+                        const used = new Set();
+                        let cursor = 0;
+                        const result = nodes.map(next => {
+                            let match = null;
+                            const key = keyOf(next);
+                            if (key) {
+                                const candidate = keyed.get(key);
+                                match = candidate && sameKind(candidate, next) && !used.has(candidate) ? candidate : null;
+                            }
+                            else {
+                                while (cursor < old.length && (used.has(old[cursor]) || keyOf(old[cursor]))) {
+                                    cursor += 1;
+                                }
+                                if (cursor < old.length && sameKind(old[cursor], next)) {
+                                    match = old[cursor];
+                                    cursor += 1;
+                                }
+                            }
+                            if (!match) {
+                                return next;
+                            }
+                            used.add(match);
+                            patchNode(match, next);
+                            return match;
+                        });
+                        for (const node of old) {
+                            if (!used.has(node)) {
+                                node.remove();
+                            }
+                        }
+                        result.forEach((node, index) => {
+                            if (parent.childNodes[index] !== node) {
+                                parent.insertBefore(node, parent.childNodes[index] || null);
+                            }
+                        });
+                    }
+                    // The proposed functions, reachable for probes of this drawing only.
+                    screen.root.steadyRefresh = Object.freeze({ el, listen, patchChildren });
+
+                    // Example times, in UTC as a server sends them: today's entries start 40 minutes before the page opened,
+                    // and turn 1 ran yesterday, so its time shows a date.
+                    const BASE = Math.floor(Date.now() / 60000) * 60000 - 40 * 60000;
+                    const at = minutes => new Date(BASE + minutes * 60000).toISOString();
+                    const yesterday = new Date(BASE - 24 * 3600000).toISOString();
+                    const now = () => new Date(Math.floor(Date.now() / 60000) * 60000).toISOString();
+
+                    // Example server: one invented task. Reads and writes count as requests; a lost session answers 401.
+                    const server = {
+                        session: true,
+                        failFirst: start === 'error',
+                        turn: 3,
+                        steps: [
+                            { id: 1, text: 'Add failing unit tests', done: true },
+                            { id: 2, text: 'Implement limiter middleware', done: true },
+                            { id: 3, text: 'Verify integration suite', done: false }
+                        ],
+                        entries: start === 'empty' ? [] : [
+                            { id: 1, at: at(4), tag: 'Implement', text: 'Added token bucket tests in tests/test_limiter.py.' },
+                            { id: 2, at: at(8), tag: 'Implement', text: 'Implemented the middleware; 14 of 14 unit tests pass.' },
+                            { id: 3, at: at(11), tag: 'Verify', text: 'Started the integration suite against a local Redis.' }
+                        ],
+                        runs: start === 'empty' ? [] : [
+                            { turn: 3, agent: 'gemini', at: at(10) },
+                            { turn: 2, agent: 'gemini', at: at(5) },
+                            { turn: 1, agent: 'claude', at: yesterday }
+                        ]
+                    };
+                    let next = 'same';
+                    let requests = 0;
+                    let runs = 0;
+                    let paused = false;
+                    let dismissed = false;
+                    let route = 'task';
+                    let tab = ['overview', 'log', 'agent-logs'].includes(params.get('tab')) ? params.get('tab') : 'log';
+
+                    function say(text) {
+                        screen.say(`Refresh ${runs} · requests ${requests} · ${text}`);
+                        screen.root.dataset.requests = String(requests);
+                    }
+
+                    function request(answer, { read = true } = {}) {
+                        requests += 1;
+                        const outcome = next;
+                        const wait = slow.checked ? 1500 : 150;
+                        return new Promise((resolve, reject) => {
+                            setTimeout(() => {
+                                if (!server.session) {
+                                    reject(Object.assign(new Error('Not signed in'), { status: 401 }));
+                                }
+                                else if (read && (outcome === 'failed' || server.failFirst)) {
+                                    server.failFirst = false;
+                                    reject(new Error('Service temporarily unavailable'));
+                                }
+                                else {
+                                    resolve(JSON.parse(JSON.stringify(answer())));
+                                }
+                            }, wait);
+                        });
+                    }
+
+                    // Times: the reader's local time as HH:mm, with the date for an earlier day, and the UTC instant
+                    // in a design system tooltip. The format and the tooltip match the other screens of this page.
+                    function formatTime(iso, timeZone, withDate = false) {
+                        const options = { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+                        if (withDate) {
+                            Object.assign(options, { year: 'numeric', month: '2-digit', day: '2-digit' });
+                        }
+                        const part = Object.fromEntries(new Intl.DateTimeFormat('en', options).formatToParts(new Date(iso)).map(item => [item.type, item.value]));
+                        return withDate ? `${part.year}-${part.month}-${part.day} ${part.hour}:${part.minute}` : `${part.hour}:${part.minute}`;
+                    }
+                    const localText = iso => formatTime(iso, undefined, new Date(iso).toDateString() !== new Date().toDateString());
+                    // A time is one tab stop; its date and its time each stay whole, and wrap between them.
+                    function timeNode(iso) {
+                        const parts = localText(iso).split(' ').map(part => el('span', null, part));
+                        return el('time', { datetime: iso, tabindex: '0' },
+                            el('span', null, ...parts.flatMap((part, index) => (index ? [' ', part] : [part]))));
+                    }
+
+                    // One shared UTC tooltip, delegated from the screen, which a refresh never replaces: patched and new
+                    // times need no setup, and one tooltip shows at a time. As the library's attachTooltip, it sits below
+                    // the time, flips above it when it lacks room, stays inside the viewport, and stays while hovered.
+                    const tip = screen.$('#wf-steady-refresh-utc');
+                    let tipFor = null;
+                    let tipTimer = 0;
+                    // A time is out of view when any scrolling ancestor, or the viewport, clips part of it.
+                    function clipped(node) {
+                        const box = node.getBoundingClientRect();
+                        const outside = (edge, start, end) => edge.top < start.top - 1 || edge.bottom > end.bottom + 1 || edge.left < start.left - 1 || edge.right > end.right + 1;
+                        const viewport = { top: 0, left: 0, bottom: innerHeight, right: innerWidth };
+                        if (!node.isConnected || outside(box, viewport, viewport)) {
+                            return true;
+                        }
+                        for (let parent = node.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+                            const style = getComputedStyle(parent);
+                            if (style.overflowX !== 'visible' || style.overflowY !== 'visible') {
+                                const area = parent.getBoundingClientRect();
+                                if (outside(box, area, area)) {
+                                    return true;
+                                }
+                            }
+                        }
+                        return false;
+                    }
+                    function placeTip() {
+                        if (!tipFor) {
+                            return;
+                        }
+                        // The tooltip never floats away from its time: when the time scrolls out of view, it closes.
+                        if (clipped(tipFor)) {
+                            hideTip();
+                            return;
+                        }
+                        Object.assign(tip.style, { position: 'fixed', margin: '0', inset: '0 auto auto 0' });
+                        const box = tipFor.getBoundingClientRect();
+                        const size = tip.getBoundingClientRect();
+                        const below = box.bottom + 4 + size.height <= innerHeight - 4;
+                        tip.style.top = `${below ? box.bottom + 4 : Math.max(4, box.top - 4 - size.height)}px`;
+                        tip.style.left = `${Math.max(4, Math.min(box.left, innerWidth - size.width - 4))}px`;
+                    }
+                    // Only the time showing the tooltip is described by it, so no other time reads its UTC instant.
+                    function showTip(time) {
+                        clearTimeout(tipTimer);
+                        if (tipFor && tipFor !== time) {
+                            tipFor.removeAttribute('aria-describedby');
+                        }
+                        tipFor = time;
+                        tip.textContent = `${formatTime(time.getAttribute('datetime'), 'UTC', true)} UTC`;
+                        time.setAttribute('aria-describedby', tip.id);
+                        if (!tip.matches(':popover-open')) {
+                            tip.showPopover();
+                            addEventListener('scroll', placeTip, true);
+                            addEventListener('resize', placeTip);
+                        }
+                        placeTip();
+                    }
+                    function hideTip() {
+                        clearTimeout(tipTimer);
+                        tipFor?.removeAttribute('aria-describedby');
+                        tipFor = null;
+                        tip.textContent = '';
+                        if (tip.matches(':popover-open')) {
+                            tip.hidePopover();
+                        }
+                        removeEventListener('scroll', placeTip, true);
+                        removeEventListener('resize', placeTip);
+                    }
+                    // Leaving a time waits a moment, so the pointer can move onto the tooltip to read it.
+                    function hideTipSoon() {
+                        clearTimeout(tipTimer);
+                        tipTimer = setTimeout(() => {
+                            if (!tipFor || document.activeElement !== tipFor) {
+                                hideTip();
+                            }
+                        }, 150);
+                    }
+                    const timeOf = event => event.target.closest?.('time[datetime][tabindex]');
+                    screen.root.addEventListener('pointerover', event => {
+                        if (timeOf(event)) {
+                            showTip(timeOf(event));
+                        }
+                    });
+                    screen.root.addEventListener('pointerout', event => {
+                        if (timeOf(event) && !timeOf(event).contains(event.relatedTarget)) {
+                            hideTipSoon();
+                        }
+                    });
+                    screen.root.addEventListener('focusin', event => {
+                        if (timeOf(event)) {
+                            showTip(timeOf(event));
+                        }
+                    });
+                    screen.root.addEventListener('focusout', event => {
+                        if (timeOf(event)) {
+                            hideTip();
+                        }
+                    });
+                    screen.root.addEventListener('keydown', event => {
+                        if (event.key === 'Escape' && tipFor) {
+                            hideTip();
+                        }
+                    });
+                    tip.addEventListener('pointerenter', () => clearTimeout(tipTimer));
+                    tip.addEventListener('pointerleave', hideTipSoon);
+                    // A patch copies a time's attributes from the server's version, which has no description,
+                    // so the time showing the tooltip takes it back; a time the patch removed closes the tooltip.
+                    function syncTip() {
+                        if (tipFor && tipFor.isConnected) {
+                            showTip(tipFor);
+                        }
+                        else if (tipFor) {
+                            hideTip();
+                        }
+                    }
+
+                    // Icon-only controls show their name in a label tooltip on mouse hover and keyboard focus,
+                    // as the library's attachLabelTooltips: below the control, flipping above, inside the viewport.
+                    // The name is already the accessible name, so the tooltip stays aria-hidden. An open menu wins.
+                    const label = screen.$('#wf-steady-refresh-label');
+                    let labelFor = null;
+                    const iconControl = target => target.closest?.('.wf-steady-refresh-app :is(.icon-button, .account-menu__button)');
+                    function placeLabel() {
+                        if (!labelFor) {
+                            return;
+                        }
+                        if (clipped(labelFor)) {
+                            hideLabel();
+                            return;
+                        }
+                        Object.assign(label.style, { position: 'fixed', margin: '0', inset: '0 auto auto 0' });
+                        const box = labelFor.getBoundingClientRect();
+                        const size = label.getBoundingClientRect();
+                        const below = box.bottom + 4 + size.height <= innerHeight - 4;
+                        label.style.top = `${below ? box.bottom + 4 : Math.max(4, box.top - 4 - size.height)}px`;
+                        label.style.left = `${Math.max(4, Math.min(box.left + (box.width - size.width) / 2, innerWidth - size.width - 4))}px`;
+                    }
+                    function showLabel(control) {
+                        if (screen.root.querySelector('.menu:popover-open')) {
+                            return;
+                        }
+                        labelFor = control;
+                        label.textContent = control.getAttribute('aria-label');
+                        if (label.matches(':popover-open')) {
+                            placeLabel();
+                            return;
+                        }
+                        // As the library's showPopoverWhenFree: while another popover is opening or closing, as when
+                        // Escape returns focus from a menu to its button, the label waits one task, then shows.
+                        const reveal = () => {
+                            label.showPopover();
+                            addEventListener('scroll', placeLabel, true);
+                            addEventListener('resize', placeLabel);
+                            placeLabel();
+                        };
+                        try {
+                            reveal();
+                        }
+                        catch (error) {
+                            if (error.name !== 'InvalidStateError') {
+                                throw error;
+                            }
+                            setTimeout(() => {
+                                if (labelFor === control && control.isConnected && !label.matches(':popover-open')) {
+                                    reveal();
+                                }
+                            });
+                        }
+                    }
+                    function hideLabel() {
+                        labelFor = null;
+                        if (label.matches(':popover-open')) {
+                            label.hidePopover();
+                        }
+                        removeEventListener('scroll', placeLabel, true);
+                        removeEventListener('resize', placeLabel);
+                    }
+                    screen.root.addEventListener('pointerover', event => {
+                        const control = iconControl(event.target);
+                        if (control && event.pointerType === 'mouse' && control !== labelFor) {
+                            showLabel(control);
+                        }
+                    });
+                    screen.root.addEventListener('pointerout', event => {
+                        if (labelFor && !labelFor.contains(event.relatedTarget) && document.activeElement !== labelFor) {
+                            hideLabel();
+                        }
+                    });
+                    screen.root.addEventListener('focusin', event => {
+                        const control = iconControl(event.target);
+                        if (control && control.matches(':focus-visible')) {
+                            showLabel(control);
+                        }
+                    });
+                    screen.root.addEventListener('focusout', event => {
+                        if (event.target === labelFor) {
+                            hideLabel();
+                        }
+                    });
+                    screen.root.addEventListener('click', () => hideLabel(), true);
+                    screen.root.addEventListener('keydown', event => {
+                        if (event.key === 'Escape' && labelFor) {
+                            hideLabel();
+                        }
+                    });
+
+                    // Proposed data loader: first load shows a delayed loading line; later loads keep the content,
+                    // patch changed data in place, skip unchanged data, and warn above the kept content on failure.
+                    const loaders = new Set();
+                    function createLoader({ what, host, slot, fetch, render, onData = () => {}, follow = null }) {
+                        const state = { shown: null, loadedAt: null, run: 0 };
+                        function clearWarning() {
+                            slot.querySelector('[data-wf-steady-refresh-warning]')?.remove();
+                        }
+                        function warning(error) {
+                            return el('div', { class: 'banner banner--warning', 'data-wf-steady-refresh-warning': '', 'data-key': 'warning' },
+                                glyph('alert'),
+                                el('p', { class: 'banner__text' }, `${what} could not be refreshed: ${error.message}.`, el('br'), 'Showing data from ', timeNode(state.loadedAt.toISOString()), '.'),
+                                listen(el('button', { class: 'button button--secondary', type: 'button', 'data-wf-steady-refresh-retry': '', disabled: paused }, glyph('refresh'), 'Retry'),
+                                    'click', event => retry(event.currentTarget)));
+                        }
+                        async function retry(button) {
+                            if (paused) {
+                                return;
+                            }
+                            button.disabled = true;
+                            const ok = await load();
+                            if (ok) {
+                                // The focused Retry left with its banner, so focus moves to the task heading.
+                                (view.querySelector('h3[tabindex]') || host).focus();
+                            }
+                            else if (button.isConnected) {
+                                button.disabled = paused;
+                            }
+                        }
+                        async function load({ first = false } = {}) {
+                            state.run += 1;
+                            const mine = state.run;
+                            if (first) {
+                                state.shown = null;
+                                clearWarning();
+                            }
+                            let loadingTimer = null;
+                            if (state.shown === null) {
+                                host.replaceChildren();
+                                loadingTimer = setTimeout(() => host.replaceChildren(el('p', { class: 'loading__status', role: 'status', 'aria-live': 'polite', 'data-wf-steady-refresh-loading': '' }, `Loading ${what.toLowerCase()}…`)), LOADING_DELAY);
+                            }
+                            else {
+                                host.setAttribute('aria-busy', 'true');
+                            }
+                            try {
+                                const data = await fetch();
+                                if (mine !== state.run) {
+                                    return false;
+                                }
+                                clearWarning();
+                                const key = JSON.stringify(data);
+                                if (key !== state.shown) {
+                                    const end = follow ? follow() : null;
+                                    const wasAtEnd = end && end.scrollTop + end.clientHeight >= end.scrollHeight - 2;
+                                    if (state.shown === null) {
+                                        host.replaceChildren(...render(data));
+                                    }
+                                    else {
+                                        patchChildren(host, render(data));
+                                        syncTip();
+                                    }
+                                    const after = follow ? follow() : null;
+                                    if (wasAtEnd && after) {
+                                        after.scrollTop = after.scrollHeight;
+                                    }
+                                    say(`${what}: ${state.shown === null ? 'loaded' : 'changed data patched in place'}.`);
+                                    state.shown = key;
+                                    onData(data);
+                                }
+                                else {
+                                    say(`${what}: data unchanged, nothing rendered.`);
+                                }
+                                state.loadedAt = new Date();
+                                return true;
+                            }
+                            catch (error) {
+                                if (mine !== state.run) {
+                                    return false;
+                                }
+                                if (error.status === 401) {
+                                    if (state.shown === null) {
+                                        host.replaceChildren(emptyState('Not signed in', `Sign in to see the ${what.toLowerCase()}.`));
+                                    }
+                                    signedOut();
+                                    return false;
+                                }
+                                if (state.shown === null) {
+                                    host.replaceChildren(el('div', { class: 'banner banner--danger', role: 'alert' },
+                                        glyph('alert'),
+                                        el('p', { class: 'banner__text' }, `${what} could not be loaded: ${error.message}.`),
+                                        listen(el('button', { class: 'button button--secondary', type: 'button', 'data-wf-steady-refresh-retry': '' }, glyph('refresh'), 'Retry'),
+                                            'click', event => retry(event.currentTarget))));
+                                    say(`${what}: first load failed.`);
+                                    return false;
+                                }
+                                const fresh = warning(error);
+                                const shown = slot.querySelector('[data-wf-steady-refresh-warning]');
+                                const text = `${what} could not be refreshed: ${error.message}. Showing data from ${localText(state.loadedAt.toISOString())}.`;
+                                if (!shown) {
+                                    slot.prepend(fresh);
+                                    // A new failure episode is announced again, even with the same text.
+                                    live.textContent = '';
+                                    setTimeout(() => {
+                                        live.textContent = text;
+                                    }, 50);
+                                }
+                                else {
+                                    // A different failure updates the kept banner in place, and announces the new text.
+                                    patchNode(shown, fresh);
+                                    syncTip();
+                                    if (live.textContent !== text) {
+                                        live.textContent = text;
+                                    }
+                                }
+                                say(`${what}: refresh failed, content kept.`);
+                                return false;
+                            }
+                            finally {
+                                clearTimeout(loadingTimer);
+                                if (mine === state.run) {
+                                    host.removeAttribute('aria-busy');
+                                }
+                            }
+                        }
+                        const loader = { load, clearWarning, state, host };
+                        loaders.add(loader);
+                        return loader;
+                    }
+
+                    // The catalog empty state: a decorative icon, a title and a line of text.
+                    function emptyState(title, text, key = 'empty') {
+                        const icon = glyph('note');
+                        icon.classList.add('icon--lg');
+                        return el('div', { class: 'empty-state', 'data-key': key }, icon, el('h4', { class: 'empty-state__title' }, title), el('p', { class: 'empty-state__text' }, text));
+                    }
+                    // A field error line: the alert icon, then the text; the control is marked invalid while it shows.
+                    function showError(line, control, ...text) {
+                        // The error line is a flex row, so text with inline code goes in one span that wraps as prose.
+                        line.replaceChildren(glyph('alert'), el('span', null, ...text));
+                        line.hidden = false;
+                        control?.setAttribute('aria-invalid', 'true');
+                    }
+                    function clearError(line, control) {
+                        line.hidden = true;
+                        line.replaceChildren();
+                        control?.removeAttribute('aria-invalid');
+                    }
+
+                    // Views of the task. Rows carry data-key; their handlers are added with listen(), so they follow a patch.
+                    function renderHeader(task) {
+                        return [el('section', { class: 'card', 'data-key': 'header', 'aria-labelledby': 'wf-steady-refresh-task' },
+                            el('div', { class: 'wf-steady-refresh-meta' },
+                                el('h3', { id: 'wf-steady-refresh-task', tabindex: '-1' }, 'T0104: Implement rate limiter'),
+                                el('span', { class: 'badge badge--success' }, 'active'),
+                                el('span', { class: 'badge' }, 'Implement'),
+                                el('span', { class: 'badge', 'data-wf-steady-refresh-turn': '' }, `Turn ${task.turn}/8`),
+                                el('span', null, 'Owner: @gemini')))];
+                    }
+                    function renderActions(task) {
+                        return [
+                            el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'copy' }, 'Copy link'),
+                            el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'agent-log' }, `Open turn ${task.turn} agent log`),
+                            el('div', { class: 'menu__separator', role: 'separator', 'data-key': 'separator' }),
+                            readOnly
+                                ? el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'note', 'aria-disabled': 'true', 'aria-describedby': 'wf-steady-refresh-note-hint' },
+                                    el('span', null, 'Add a note', el('span', { class: 'wf-steady-refresh-hint', id: 'wf-steady-refresh-note-hint' }, 'Read-only access')))
+                                : el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'note' }, 'Add a note'),
+                            el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'download' }, 'Download formatted')
+                        ];
+                    }
+                    function renderSteps(task) {
+                        return [el('ol', { class: 'wf-steady-refresh-steps', 'data-key': 'steps' }, task.steps.map(step => el('li', { 'data-key': `step-${step.id}` },
+                            el('label', { class: 'checkbox' },
+                                listen(el('input', { class: 'checkbox__control', type: 'checkbox', checked: step.done, disabled: readOnly }), 'change', event => saveStep(step, event.currentTarget)),
+                                el('span', { class: 'checkbox__label' }, step.text)))))];
+                    }
+                    function renderEntries(entries) {
+                        if (!entries.length) {
+                            return [emptyState('No log entries yet', 'Entries appear here as the agent records them.')];
+                        }
+                        return [el('ol', { class: 'wf-steady-refresh-entries', tabindex: '0', 'aria-label': 'Execution Log entries', 'data-key': 'entries' },
+                            entries.map(entry => el('li', { 'data-key': `entry-${entry.id}` },
+                                timeNode(entry.at), ' ', el('strong', null, `[${entry.tag}]`), ' ', entry.text)))];
+                    }
+                    function renderRuns(items) {
+                        if (!items.length) {
+                            return [emptyState('No agent logs yet', 'Each agent turn adds its log here.')];
+                        }
+                        return [el('ul', { class: 'wf-steady-refresh-runs', 'data-key': 'runs' }, items.map(item => el('li', { 'data-key': `run-${item.turn}` },
+                            el('span', null, timeNode(item.at), ` Turn ${item.turn} · ${item.agent}`),
+                            listen(el('button', { class: 'button button--secondary button--small', type: 'button' }, `View log`, el('span', { class: 'visually-hidden' }, ` of turn ${item.turn}`)),
+                                'click', () => say(`Opened the agent log of turn ${item.turn}.`)))))];
+                    }
+
+                    // Persistent parts of the task view, each made once per mount: the outer loader patches the header,
+                    // the steps and the View actions menu; the Execution Log and Agent Logs panels each own a nested loader,
+                    // mounted once when their tab first shows, never inside a render.
+                    let mount = null;
+                    function mountTask() {
+                        const warningSlot = el('div', { class: 'wf-steady-refresh-slot' });
+                        const header = el('div');
+                        const tabs = el('nav', { class: 'wf-steady-refresh-tabs', 'aria-label': 'Task sections' });
+                        const panelSlot = el('div');
+                        view.replaceChildren(warningSlot, header, tabs, panelSlot);
+                        const panels = {};
+                        const outer = createLoader({
+                            what: 'Task', host: header, slot: warningSlot,
+                            fetch: () => request(() => ({ turn: server.turn, steps: server.steps })),
+                            render: renderHeader,
+                            onData: task => {
+                                mount.task = task;
+                                patchChildren(actionsMenu, renderActions(task));
+                                drawShell();
+                                if (panels.overview) {
+                                    patchChildren(panels.overview.list, renderSteps(task));
+                                }
+                                if (!mount.panelSlot.firstChild) {
+                                    showTab(tab);
+                                }
+                            }
+                        });
+                        mount = { outer, panels, panelSlot, tabs, task: null, warningSlot };
+                        return mount;
+                    }
+
+                    function panelFor(name) {
+                        const { panels } = mount;
+                        if (panels[name]) {
+                            return panels[name];
+                        }
+                        if (name === 'overview') {
+                            const list = el('div');
+                            const message = el('p', { class: 'field__error', role: 'alert', hidden: true });
+                            const node = el('section', { class: 'card', 'aria-labelledby': 'wf-steady-refresh-steps-title' },
+                                el('p', null, 'Token-bucket rate limiting middleware per API key with Redis fallback.'),
+                                el('h4', { id: 'wf-steady-refresh-steps-title' }, 'Execution Steps'),
+                                readOnly ? el('p', { class: 'wf-steady-refresh-reason' }, 'Read-only access: you cannot check steps.') : null,
+                                list, message);
+                            panels.overview = { node, list, message, refresh: async () => true };
+                            if (mount.task) {
+                                list.replaceChildren(...renderSteps(mount.task));
+                            }
+                        }
+                        else if (name === 'log') {
+                            const slot = el('div', { class: 'wf-steady-refresh-slot' });
+                            const host = el('div', { 'data-patch-keep': '' });
+                            const node = el('section', { class: 'card', 'aria-label': 'Execution Log' }, slot, host);
+                            const loader = createLoader({
+                                what: 'Log entries', host, slot,
+                                fetch: () => request(() => server.entries),
+                                render: renderEntries,
+                                follow: () => host.querySelector('.wf-steady-refresh-entries')
+                            });
+                            // Read-only access keeps the form in place, disabled, and says why once for the panel.
+                            const reason = readOnly ? el('p', { class: 'wf-steady-refresh-reason', id: 'wf-steady-refresh-note-reason' }, 'Read-only access: you cannot add log entries.') : null;
+                            const input = el('input', { class: 'field__control', id: 'wf-steady-refresh-note', type: 'text', autocomplete: 'off', placeholder: 'Append execution log entry…', disabled: readOnly, 'aria-describedby': readOnly ? 'wf-steady-refresh-note-reason' : 'wf-steady-refresh-note-error' });
+                            const error = el('p', { class: 'field__error', id: 'wf-steady-refresh-note-error', hidden: true });
+                            // Add log stays disabled until the draft has text, as the style guide asks of a submit button.
+                            const button = el('button', { class: 'button', type: 'submit', disabled: true, 'aria-describedby': readOnly ? 'wf-steady-refresh-note-reason' : null }, 'Add log');
+                            listen(input, 'input', () => {
+                                clearError(error, input);
+                                button.disabled = readOnly || !input.value.trim();
+                            });
+                            const form = listen(el('form', { class: 'wf-steady-refresh-add' },
+                                el('div', { class: 'field' }, el('label', { class: 'visually-hidden', for: 'wf-steady-refresh-note' }, 'Append execution log entry'), input, error),
+                                button), 'submit', event => {
+                                event.preventDefault();
+                                addEntry(input, error, button);
+                            });
+                            node.append(...[form, reason].filter(Boolean));
+                            panels.log = { node, refresh: () => loader.load() };
+                            loader.load({ first: true });
+                        }
+                        else if (name === 'agent-logs') {
+                            const slot = el('div', { class: 'wf-steady-refresh-slot' });
+                            const host = el('div');
+                            const node = el('section', { class: 'card', 'aria-label': 'Agent Logs' }, slot, host);
+                            const loader = createLoader({ what: 'Agent logs', host, slot, fetch: () => request(() => server.runs), render: renderRuns });
+                            panels['agent-logs'] = { node, refresh: () => loader.load() };
+                            loader.load({ first: true });
+                        }
+                        else {
+                            panels[name] = { node: el('p', { class: 'wireframe-placeholder' }, 'This tab is not part of this drawing.'), refresh: async () => true };
+                        }
+                        return panels[name];
+                    }
+
+                    // Tabs switch at once: the header stays, and the panel shows its kept content or its own first load.
+                    const TABS = [['overview', 'Overview & Steps'], ['log', 'Execution Log'], ['agent-logs', 'Agent Logs'], ['diff', 'Diff'], ['reviews', 'Reviews']];
+                    function renderTabs() {
+                        return TABS.map(([name, label]) => listen(el('a', { href: `?tab=${name}#wf-steady-refresh`, 'data-key': name, 'aria-current': name === tab ? 'page' : null }, label),
+                            'click', event => {
+                                event.preventDefault();
+                                showTab(name);
+                            }));
+                    }
+                    function showTab(name) {
+                        tab = name;
+                        patchChildren(mount.tabs, renderTabs());
+                        const known = Boolean(mount.panels[name]);
+                        const panel = panelFor(name);
+                        mount.panelSlot.replaceChildren(panel.node);
+                        if (known && !paused) {
+                            panel.refresh();
+                        }
+                    }
+
+                    function openTask() {
+                        route = 'task';
+                        footer.textContent = 'stream: live';
+                        // A view's actions leave with it; the new view adds its own once its data loads.
+                        actionsMenu.replaceChildren();
+                        drawShell();
+                        mountTask();
+                        patchChildren(mount.tabs, renderTabs());
+                        mount.outer.load({ first: true });
+                    }
+
+                    // One refresh, as a stream event or a poll would run it; skipped while paused or on the sign-in page.
+                    async function refresh() {
+                        runs += 1;
+                        if (route === 'sign-in') {
+                            say('Skipped: the sign-in page never polls.');
+                            return false;
+                        }
+                        if (paused) {
+                            say('Skipped: refreshes are paused until sign-in.');
+                            return false;
+                        }
+                        if (next === 'turn') {
+                            server.turn = server.turn >= 8 ? 3 : server.turn + 1;
+                            server.runs.unshift({ turn: server.turn, agent: 'gemini', at: now() });
+                        }
+                        else if (next === 'entry') {
+                            const id = server.entries.length + 1;
+                            server.entries.push({ id, at: now(), tag: 'Verify', text: `Integration check ${id} passed.` });
+                        }
+                        else if (next === 'unauthorized') {
+                            server.session = false;
+                        }
+                        const ok = await mount.outer.load();
+                        if (ok && !paused) {
+                            await mount.panels[tab]?.refresh();
+                        }
+                        return ok;
+                    }
+
+                    // Writes: a 401 keeps the draft or reverts the check, and says why; the pause stays.
+                    async function addEntry(input, error, button) {
+                        const text = input.value.trim();
+                        if (!text) {
+                            return;
+                        }
+                        button.disabled = true;
+                        let saved = false;
+                        try {
+                            await request(() => {
+                                server.entries.push({ id: server.entries.length + 1, at: now(), tag: 'Note', text });
+                                return {};
+                            }, { read: false });
+                            input.value = '';
+                            clearError(error, input);
+                            saved = true;
+                            await mount.panels.log.refresh();
+                        }
+                        catch (failure) {
+                            showError(error, input, failure.status === 401 ? 'Not saved: you are not signed in. Sign in, then add the entry again.' : `Not saved: ${failure.message}.`);
+                            if (failure.status === 401) {
+                                signedOut();
+                            }
+                        }
+                        finally {
+                            button.disabled = saved || !input.value.trim();
+                        }
+                    }
+                    async function saveStep(step, box) {
+                        const done = box.checked;
+                        const message = mount.panels.overview.message;
+                        say(`Saving step ${step.id}…`);
+                        try {
+                            await request(() => {
+                                server.steps.find(item => item.id === step.id).done = done;
+                                return {};
+                            }, { read: false });
+                            clearError(message);
+                            say(`Saved step ${step.id}.`);
+                        }
+                        catch (failure) {
+                            // The app reverts its own optimistic change; a refresh keeps a value the user changed.
+                            box.checked = !done;
+                            showError(message, null, failure.status === 401 ? `Step ${step.id} not saved: you are not signed in.` : `Step ${step.id} not saved: ${failure.message}.`);
+                            if (failure.status === 401) {
+                                signedOut();
+                            }
+                        }
+                    }
+
+                    // Shell: the top bar follows the route and the session. The sign-in page shows no project and no
+                    // view actions; Actions is disabled while the view has none; the account face and menu follow the session.
+                    const projectButton = screen.$('[popovertarget="wf-steady-refresh-projects"]');
+                    const actionsButton = screen.$('[popovertarget="wf-steady-refresh-actions"]');
+                    const accountButton = screen.$('[popovertarget="wf-steady-refresh-account"]');
+                    const accountMenu = screen.$('#wf-steady-refresh-account');
+                    const barTitle = screen.$('.wf-steady-refresh-bar-title');
+                    function drawShell() {
+                        const signedIn = server.session && !paused;
+                        projectButton.hidden = route === 'sign-in';
+                        actionsButton.hidden = route === 'sign-in';
+                        actionsButton.disabled = route === 'sign-in' || !actionsMenu.querySelector('[role^="menuitem"]');
+                        barTitle.textContent = route === 'sign-in' ? 'Sign in' : 'Task detail';
+                        const name = signedIn ? 'Alex North' : 'Not signed in';
+                        accountButton.setAttribute('aria-label', name);
+                        patchChildren(accountButton, [signedIn
+                            ? el('span', { class: 'avatar avatar--sm avatar--initials', 'aria-hidden': 'true' }, 'AN')
+                            : el('span', { class: 'avatar avatar--sm', 'aria-hidden': 'true' }, glyph('user'))]);
+                        patchChildren(accountMenu, [
+                            el('p', { class: 'account-menu__name', id: 'wf-steady-refresh-account-name', 'aria-hidden': 'true', 'data-key': 'name' }, name),
+                            ...(signedIn
+                                ? [el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'settings' }, 'Settings'),
+                                    el('div', { class: 'menu__separator', role: 'separator', 'data-key': 'separator' }),
+                                    el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'sign-out', 'data-wf-steady-refresh-action': 'sign-out' }, 'Sign out')]
+                                : [el('button', { class: 'menu__item', type: 'button', role: 'menuitem', 'data-key': 'sign-in', 'data-wf-steady-refresh-action': 'sign-in' }, 'Sign in')])
+                        ]);
+                        accountButton.parentElement.hidden = route === 'sign-in';
+                    }
+                    function pause() {
+                        paused = true;
+                        footer.textContent = 'stream: paused until sign-in';
+                        for (const loader of loaders) {
+                            loader.clearWarning();
+                        }
+                    }
+
+                    // A 401 pauses every refresh, drops refresh warnings with their Retry, and shows the notice once.
+                    function signedOut() {
+                        if (!paused) {
+                            pause();
+                            if (!dismissed) {
+                                notices.replaceChildren(el('div', { class: 'banner banner--warning', 'data-wf-steady-refresh-notice': '' },
+                                    glyph('alert'),
+                                    el('p', { class: 'banner__text' }, 'Not signed in.', el('br'), 'Updates are paused until you sign in.'),
+                                    listen(el('a', { class: 'button', href: '#wf-steady-refresh' }, 'Sign in'), 'click', event => {
+                                        event.preventDefault();
+                                        openSignIn();
+                                    }),
+                                    listen(el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Dismiss sign-in notice' }, glyph('close')), 'click', () => {
+                                        dismissed = true;
+                                        notices.replaceChildren();
+                                        // The focused Dismiss left with the notice, so focus moves to the view heading,
+                                        // or to the account button, whose menu still offers Sign in.
+                                        (view.querySelector('h3[tabindex]') || accountButton).focus();
+                                        say('Notice dismissed; refreshes stay paused.');
+                                    })));
+                                live.textContent = 'Not signed in. Updates are paused until you sign in.';
+                            }
+                            drawShell();
+                        }
+                        say('401: refreshes paused until sign-in.');
+                    }
+
+                    // Signing out pauses refreshes and opens the sign-in page.
+                    function signOut() {
+                        server.session = false;
+                        pause();
+                        openSignIn();
+                        say('Signed out: refreshes paused until sign-in.');
+                    }
+
+                    function openSignIn({ focus = true } = {}) {
+                        route = 'sign-in';
+                        mount = null;
+                        hideTip();
+                        notices.replaceChildren();
+                        footer.textContent = 'stream: offline on the sign-in page';
+                        const input = el('input', { class: 'field__control', id: 'wf-steady-refresh-token', type: 'password', autocomplete: 'off', placeholder: 'Paste server token…', 'aria-describedby': 'wf-steady-refresh-token-hint wf-steady-refresh-token-error' });
+                        const hint = el('p', { class: 'field__hint', id: 'wf-steady-refresh-token-hint' }, 'No token? Run ', el('code', null, 'plan project ui'), ' to sign in.');
+                        const error = el('p', { class: 'field__error', id: 'wf-steady-refresh-token-error', hidden: true });
+                        const status = el('div', { 'data-wf-steady-refresh-signin-message': '' });
+                        // Sign in stays disabled until a token is entered.
+                        const submit = el('button', { class: 'button', type: 'submit', disabled: true }, 'Sign in');
+                        listen(input, 'input', () => {
+                            clearError(error, input);
+                            submit.disabled = !input.value.trim();
+                        });
+                        const form = listen(el('form', { class: 'card wf-steady-refresh-narrow', 'aria-labelledby': 'wf-steady-refresh-signin-title', 'data-wf-steady-refresh-signin': '' },
+                            el('h3', { id: 'wf-steady-refresh-signin-title' }, 'Sign in to plan'),
+                            el('p', null, 'Paste the machine token from:'),
+                            el('code', { class: 'wf-steady-refresh-path' }, ...'~/.local/state/plan/server/server.token'.split('/').flatMap((part, index) => (index ? ['/', el('wbr'), part] : [part]))),
+                            el('div', { class: 'field' }, el('label', { class: 'field__label', for: 'wf-steady-refresh-token' }, 'Bearer token'), input, hint, error),
+                            status,
+                            el('div', null, submit)), 'submit', async event => {
+                            event.preventDefault();
+                            const token = input.value.trim();
+                            if (!token) {
+                                return;
+                            }
+                            submit.disabled = true;
+                            const verifying = setTimeout(() => status.replaceChildren(el('p', { class: 'loading__status', role: 'status' }, 'Verifying token with server…')), LOADING_DELAY);
+                            requests += 1;
+                            await new Promise(done => setTimeout(done, slow.checked ? 1500 : 150));
+                            clearTimeout(verifying);
+                            status.replaceChildren();
+                            submit.disabled = false;
+                            if (token === 'wrong') {
+                                // The sign-in request's own 401 is a field error, never the shell notice.
+                                showError(error, input, 'Invalid token. Check the token file and try again.');
+                                error.setAttribute('role', 'alert');
+                                say('Sign-in: invalid token.');
+                                input.focus();
+                                return;
+                            }
+                            // Signing in resumes refreshes: the shell calls resume() before it opens the destination.
+                            server.session = true;
+                            paused = false;
+                            dismissed = false;
+                            next = 'same';
+                            markNext();
+                            say('Signed in: refreshes resumed.');
+                            openTask();
+                        });
+                        view.replaceChildren(form);
+                        drawShell();
+                        // The control that opened the page left with the view, so focus moves to the token field.
+                        if (focus) {
+                            input.focus();
+                        }
+                        say('Sign-in page: no polling.');
+                    }
+
+                    // Shell menus, as T0369 draws them: 4 px under the button, above it when only that side fits,
+                    // otherwise on the roomier side, scrolling; 4 px inside every viewport edge; data-menu-align picks
+                    // the aligned edge. Keys: arrows, Home, End and type-ahead move focus; Escape and Tab close.
+                    // A refresh patches items in place, so an open menu and its focused item stay.
+                    const GAP = 4;
+                    function place(menu, button) {
+                        Object.assign(menu.style, { position: 'fixed', margin: '0', inset: '0 auto auto 0', maxBlockSize: '', overflowY: '' });
+                        const box = button.getBoundingClientRect();
+                        const size = menu.getBoundingClientRect();
+                        const roomBelow = innerHeight - box.bottom - 2 * GAP;
+                        const roomAbove = box.top - 2 * GAP;
+                        let top = box.bottom + GAP;
+                        if (size.height > roomBelow) {
+                            if (size.height <= roomAbove) {
+                                top = box.top - GAP - size.height;
+                            }
+                            else {
+                                menu.style.maxBlockSize = `${Math.max(roomAbove, roomBelow)}px`;
+                                menu.style.overflowY = 'auto';
+                                top = roomAbove > roomBelow ? GAP : box.bottom + GAP;
+                            }
+                        }
+                        const end = (button.dataset.menuAlign ?? 'start') === 'end';
+                        const rtl = getComputedStyle(button).direction === 'rtl';
+                        const left = end === rtl ? box.left : box.right - size.width;
+                        menu.style.top = `${top}px`;
+                        menu.style.left = `${Math.max(GAP, Math.min(left, innerWidth - size.width - GAP))}px`;
+                    }
+                    for (const button of screen.$$('[data-wf-steady-refresh-menu-button]')) {
+                        const menu = screen.$('#' + button.getAttribute('popovertarget'));
+                        const items = () => [...menu.querySelectorAll('[role^="menuitem"]')];
+                        const reposition = () => place(menu, button);
+                        button.addEventListener('keydown', event => {
+                            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                if (!menu.matches(':popover-open')) {
+                                    menu.dataset.focus = event.key === 'ArrowUp' ? 'last' : 'first';
+                                    menu.showPopover();
+                                }
+                            }
+                        });
+                        menu.addEventListener('toggle', event => {
+                            const open = event.newState === 'open';
+                            button.setAttribute('aria-expanded', String(open));
+                            if (open) {
+                                hideLabel();
+                                for (const node of items()) {
+                                    node.tabIndex = -1;
+                                }
+                                reposition();
+                                (menu.dataset.focus === 'last' ? items().at(-1) : items()[0])?.focus();
+                                delete menu.dataset.focus;
+                                addEventListener('scroll', reposition, true);
+                                addEventListener('resize', reposition);
+                            }
+                            else {
+                                removeEventListener('scroll', reposition, true);
+                                removeEventListener('resize', reposition);
+                            }
+                        });
+                        menu.addEventListener('keydown', event => {
+                            const list = items();
+                            const index = list.indexOf(event.target.closest('[role^="menuitem"]'));
+                            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                list[(index + (event.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].focus();
+                            }
+                            else if (event.key === 'Home' || event.key === 'End') {
+                                event.preventDefault();
+                                (event.key === 'Home' ? list[0] : list.at(-1)).focus();
+                            }
+                            else if (event.key === 'Escape') {
+                                event.preventDefault();
+                                menu.hidePopover();
+                                button.focus();
+                            }
+                            else if (event.key === 'Tab') {
+                                menu.hidePopover();
+                            }
+                            else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && event.key !== ' ') {
+                                const wanted = event.key.toLowerCase();
+                                for (let step = 1; step <= list.length; step += 1) {
+                                    const candidate = list[(index + step) % list.length];
+                                    if (candidate.textContent.trim().toLowerCase().startsWith(wanted)) {
+                                        candidate.focus();
+                                        break;
+                                    }
+                                }
+                            }
+                        });
+                        menu.addEventListener('click', event => {
+                            const item = event.target.closest('[role^="menuitem"]');
+                            if (!item || item.getAttribute('aria-disabled') === 'true') {
+                                return;
+                            }
+                            menu.hidePopover();
+                            button.focus();
+                            const action = item.dataset.wfSteadyRefreshAction;
+                            if (action === 'sign-in') {
+                                openSignIn();
+                                return;
+                            }
+                            if (action === 'sign-out') {
+                                signOut();
+                                return;
+                            }
+                            if (item.getAttribute('role') === 'menuitemradio') {
+                                for (const radio of menu.querySelectorAll('[role="menuitemradio"]')) {
+                                    radio.setAttribute('aria-checked', String(radio === item));
+                                }
+                            }
+                            say(`${item.textContent.trim()}: the app runs this action.`);
+                        });
+                    }
+
+                    // Simulation controls.
+                    function markNext() {
+                        for (const button of screen.$$('[data-wf-steady-refresh-next]')) {
+                            button.setAttribute('aria-pressed', String(button.dataset.wfSteadyRefreshNext === next));
+                        }
+                    }
+                    for (const button of screen.$$('[data-wf-steady-refresh-next]')) {
+                        button.addEventListener('click', () => {
+                            next = button.dataset.wfSteadyRefreshNext;
+                            markNext();
+                        });
+                    }
+                    markNext();
+                    screen.$('[data-wf-steady-refresh-run="refresh"]').addEventListener('click', () => refresh());
+                    screen.$('[data-wf-steady-refresh-run="reopen"]').addEventListener('click', () => {
+                        if (route === 'task' && !paused) {
+                            openTask();
+                        }
+                        else {
+                            say('Sign in first: the view opens after sign-in.');
+                        }
+                    });
+
+                    // Polls are timed from when the previous refresh settles, so they never overlap.
+                    let timer = null;
+                    async function poll() {
+                        if (!document.hidden) {
+                            await refresh();
+                        }
+                        if (pollBox.checked) {
+                            timer = setTimeout(poll, 2000);
+                        }
+                    }
+                    pollBox.addEventListener('change', () => {
+                        clearTimeout(timer);
+                        if (pollBox.checked) {
+                            timer = setTimeout(poll, 2000);
+                        }
+                    });
+
+                    if (params.get('route') === 'sign-in') {
+                        server.session = false;
+                        paused = true;
+                        openSignIn({ focus: false });
+                    }
+                    else {
+                        openTask();
+                    }
+                })();
+            </script>
+        </section>
+
+        <section id="wf-chip-combo" class="wireframe-screen" aria-labelledby="wf-chip-combo-title">
+            <h2 id="wf-chip-combo-title">Chip combo box</h2>
+            <p>
+                Chosen values show as chips under the input; typing narrows the candidates, and Enter or a click adds one.
+                Down and Up move through the list, Escape closes it, and Backspace in an empty input removes the last chip.
+            </p>
+            <!-- Inline copies of the neutral sprite's glyphs, so the page also works when opened as a file. -->
+            <svg hidden>
+                <symbol id="wf-chip-combo-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+                <symbol id="wf-chip-combo-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            </svg>
+            <ol class="wf-chip-combo-uses"></ol>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-chip-combo, in its own scope: draws each use in the page's start state.
+                (() => {
+                    const screen = wireframe.screen('wf-chip-combo');
+                    const el = wireframe.element;
+                    const start = wireframe.start;
+                    const readOnly = start === 'readonly';
+                    const glyph = (name) => {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'icon');
+                        svg.setAttribute('aria-hidden', 'true');
+                        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                        use.setAttribute('href', '#wf-chip-combo-icon-' + name);
+                        svg.append(use);
+                        return svg;
+                    };
+
+                    // Example data only: invented tasks, agents, models, and folders.
+                    const uses = [
+                        {
+                            id: 'needs', title: 'Needs', source: 'plan New Task and Edit Task',
+                            note: 'Async candidates from every project; the label adds the task title to the project#Txxxx value.',
+                            placeholder: 'Add a task by ID or title…', query: 'T03', popup: true,
+                            chips: [['support.webapp#T0367', 'support.webapp#T0367 Sortable table']],
+                            options: [
+                                ['support.webapp#T0368', 'T0368 Add list and map editor fields'],
+                                ['support.webapp#T0369', 'T0369 Anchor every Actions menu'],
+                                ['plan#T0312', 'T0312 Show the review queue']
+                            ],
+                            more: 'And 9 more. Type more to narrow the list.'
+                        },
+                        {
+                            id: 'agents', title: 'Agents', source: 'plan New Task and Edit Task', reorderable: true,
+                            note: 'Order is preference, so chips move with the back and forward buttons or a mouse drag.',
+                            placeholder: 'Add an agent…',
+                            chips: [['claude', 'claude'], ['codex', 'codex'], ['gemini', 'gemini']]
+                        },
+                        {
+                            id: 'models', title: 'Agent models', source: 'plan New Task and Edit Task',
+                            note: 'Each value pairs an agent with a model; an agent with a model leaves the list through exclude.',
+                            placeholder: 'Add an agent and model…',
+                            chips: [['claude=opus', 'claude · opus'], ['codex=gpt-5', 'codex · gpt-5']]
+                        },
+                        {
+                            id: 'folders', title: 'Copybook libraries', source: 'modernize.server profile view',
+                            note: 'Suggested folders, plus allowNew for any typed folder.',
+                            placeholder: 'Add a folder…',
+                            chips: [['copylib', 'copylib'], ['src/main/cobol/copy-books-from-the-old-mainframe', 'src/main/cobol/copy-books-from-the-old-mainframe']]
+                        }
+                    ];
+
+                    function chip(use, [value, label], index, count) {
+                        const parts = [el('span', { className: 'chip-combo__chip-label' }, label)];
+                        if (!readOnly && use.reorderable) {
+                            parts.push(
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === 0,
+                                    attributes: { 'aria-label': 'Move ' + label + ' earlier', 'data-chip-combo-move': 'earlier' } }, glyph('chevron-down')),
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === count - 1,
+                                    attributes: { 'aria-label': 'Move ' + label + ' later', 'data-chip-combo-move': 'later' } }, glyph('chevron-down')));
+                        }
+                        if (!readOnly) {
+                            parts.push(el('button', { className: 'chip__remove', type: 'button', attributes: { 'aria-label': 'Remove ' + label } }, glyph('close')));
+                        }
+                        return el('li', { className: readOnly ? 'chip chip-combo__chip' : 'chip chip--removable chip-combo__chip', dataset: { value } }, ...parts);
+                    }
+
+                    function popup(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const listbox = el('ul', { className: 'chip-combo__listbox', id: id + '-listbox', attributes: { role: 'listbox', 'aria-labelledby': id + '-label' } });
+                        const message = el('p', { className: 'chip-combo__message' });
+                        if (start === 'loading') {
+                            message.textContent = 'Loading tasks…';
+                        }
+                        else if (start === 'error') {
+                            message.textContent = 'Could not load tasks. Type again to retry.';
+                        }
+                        else if (start === 'empty') {
+                            message.textContent = 'No matching tasks.';
+                        }
+                        else {
+                            listbox.append(...use.options.map(([value, label], index) => el('li', {
+                                className: 'chip-combo__option', id: id + '-option-' + index,
+                                attributes: { role: 'option', 'aria-selected': String(index === 0) }
+                            }, el('span', { className: 'chip-combo__option-label' }, label), el('span', { className: 'chip-combo__option-value' }, value))));
+                            message.textContent = use.more;
+                        }
+                        return el('div', { className: 'chip-combo__popup', id: id + '-popup' }, listbox, message);
+                    }
+
+                    function field(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const chips = start === 'empty' ? [] : use.chips;
+                        const open = use.popup && !readOnly;
+                        const input = el('input', {
+                            className: 'field__control chip-combo__input', id, placeholder: use.placeholder, autocomplete: 'off', spellcheck: false,
+                            value: open && start !== 'empty' ? use.query : open ? 'T9' : '',
+                            attributes: { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': String(open), 'aria-controls': id + '-listbox' }
+                        });
+                        if (open && !['loading', 'error', 'empty'].includes(start)) {
+                            input.setAttribute('aria-activedescendant', id + '-option-0');
+                        }
+                        const list = el('ul', { className: 'chip-combo__chips', attributes: { 'aria-label': 'Chosen ' + use.title.toLowerCase() } },
+                            ...chips.map((pair, index) => chip(use, pair, index, chips.length)));
+                        return el('div', { className: 'field chip-combo', dataset: { chipCombo: '' } },
+                            el('label', { className: 'field__label', id: id + '-label', htmlFor: id }, use.title),
+                            ...(readOnly ? [] : [input]),
+                            ...(open ? [popup(use)] : []),
+                            ...(chips.length ? [list] : []),
+                            ...(readOnly && !chips.length ? [el('p', { className: 'chip-combo__none' }, 'None')] : []));
+                    }
+
+                    screen.$('.wf-chip-combo-uses').append(...uses.map(use => el('li', { className: 'wf-chip-combo-use' },
+                        el('h3', {}, use.source), el('p', {}, use.note), field(use))));
+
+                    // Buttons only report what the component does, so the drawing stays static.
+                    screen.root.addEventListener('click', event => {
+                        const button = event.target.closest('button');
+                        if (button) {
+                            screen.say(button.getAttribute('aria-label') + ': the component updates the chips and announces the change.');
+                        }
+                    });
+                })();
+            </script>
+        </section>
+    </main>
+</body>
+</html>

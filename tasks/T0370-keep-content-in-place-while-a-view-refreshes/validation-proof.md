@@ -1,7 +1,113 @@
 ## Walkthrough & Validation
 Phase 1 adds the refreshing-view wireframe for design approval; the library is unchanged.
-Rounds 1 to 4 were rejected; round 5 updates `#wf-steady-refresh` for round 4 findings R4-01 to R4-12 and strict banner word wrapping.
-Review it in [review.html](review.html), which shows the round 4 and round 5 screens side by side, both live.
+Rounds 1 to 5 were rejected; round 6 rebases `#wf-steady-refresh` on `main` (`aca9e92`) and fixes round 5 findings R5-01 to R5-09 (applying the Human Decision on R5-03).
+Review it in [review.html](review.html), which shows the round 5 and round 6 screens side by side, both live.
+
+### Round 6 screen checks
+Round 6 rebased on `main` (`aca9e92`) and updated `#wf-steady-refresh` at `f16e4d4`:
+- R5-01: hid empty Actions, moved focus to the view when Actions hid while focused, separated `Download formatted`, and used `.menu__label` + `.menu__hint` with `aria-labelledby`/`aria-describedby`.
+- R5-02: kept focus on Retry (`aria-disabled="true"`) and kept the first-load danger banner in place across failing retries; focused the view then task heading after keyboard sign-in.
+- R5-03 (Human Decision): kept `Add log` and `Sign in` focusable with `aria-disabled="true"` and visible stated reasons linked via `aria-describedby` until non-whitespace text is entered.
+- R5-04: mounted empty polite `.loading__status` elements before requests and updated text in place without replacing the live region.
+- R5-05: kept native `title` on `Actions`, `Account`, and `Dismiss`, temporarily removing it while `.tooltip--label` shows.
+- R5-06: switched to per-time UTC tooltips with permanent unique `aria-describedby`, matching `#wf-actions-menu` (T0369).
+- R5-07: marked failed Overview step checkboxes with `aria-invalid="true"` and `aria-describedby`.
+- R5-08: corrected W14 to note that 288 px (`9em`) keeps labels whole beside checkboxes at 320 px with 200% text and spacing.
+- R5-09: placed the first-load 401 empty state in the panel area under the tabs with non-repetitive wording, and noted T0369 owns download toasts.
+
+Command: `npx vitest run tests/unit/ui-wireframes.test.js` (exit code: 0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  17:21:31
+   Duration  812ms (tests 54%, import 43%, transform 2%)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` (exit code: 0)
+
+```text
+Running 72 tests using 2 workers
+[... 72 lines omitted ...]
+  72 passed (30.1s)
+```
+
+Command: `STRICT=1 node round-6/probe.mjs {{worktree}}` (exit code: 0)
+
+```text
+[]
+{
+ "R5-01": {
+  "error": {
+   "hidden": true,
+   "disabled": false
+  },
+  "loading": {
+   "hidden": true,
+   "disabled": false
+  },
+[... 214 lines omitted ...]
+ "R5-08": {
+  "listWidth": 288,
+  "breaks": 0,
+  "escapes": 0
+ },
+ "R5-09": {
+  "emptyUnderTabs": true,
+  "title": "Sign in to view this task",
+  "text": "Use Sign in above or in the account menu to resume updates.",
+  "notice": "Not signed in.Updates are paused until you sign in.",
+  "downloadLog": "Refresh 0 · requests 2 · Download formatted: download progress and completion toasts are owned by #wf-actions-menu (T0369)."
+ },
+ "glyphs": {
+  "alert": true,
+  "refresh": true,
+  "close": true,
+  "more": true,
+  "chevron-down": true,
+  "user": true,
+  "check": true,
+  "note": true
+ }
+}
+126 runs, 0 with problems
+```
+
+Command: `node round-6/probe.mjs {{worktree}} --shots` (exit code: 0)
+
+```text
+[... 1 line of menu/time geometry JSON omitted ...]
+180 runs, 0 with problems
+```
+
+Command: `.venv/bin/python scripts/devops.py lint && .venv/bin/python scripts/devops.py tests` (exit code: 0)
+
+```text
+[... 2 lines omitted ...]
+All 29 markdown files passed linting.
+[... 2 lines omitted ...]
+All checks passed!
+[... 2 lines omitted ...]
+10 files already formatted
+[... 2 lines omitted ...]
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+[... 14 lines omitted ...]
+============================== 68 passed in 0.66s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2892 passed (2892)
+   Start at  17:28:24
+   Duration  4.83s (environment 39%, tests 31%, import 21%, transform 9%, worker 1%)
+```
+
+`review.html` check in Playwright (exit code: 0): `{"errors":[],"entries":20,"imgs":206,"broken":[]}`.
+Screenshots are in [round-6/](round-6/) (206 captures), including:
+- [Actions read-only menu with hint and Download separator, 1280 px light](round-6/special-actions-readonly-r6.png)
+- [First-load 401 empty state under tabs, 1280 px light](round-6/special-first-load-401.png)
+- [Overview step save 401 with aria-invalid checkbox, 1280 px light](round-6/special-step-401-error.png)
+- [Sign-in aria-disabled submit with reason, 320 px 200% + spacing](round-6/special-sign-in-empty-320-200-spacing.png)
+- [Refresh failed, 320 px 200% dark](round-6/refresh-failed-320-200-dark.png)
 
 ### Round 5 screen checks
 Round 5 checked R4-05 against `src/looks/neutral/icons.svg` and `src/demo/visual-style-gallery.html` (`icon-more` uses vertical dots).
