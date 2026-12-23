@@ -44,6 +44,13 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [ ] **[Implement]** Rebase on main; make T0382's wireframe and gallery escape checks pass for this task's screens.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
+## Human Decision (2026-12-23, round 5)
+Claude decided these in the user's name, under the user's delegation of final reviews.
+- **[Decided]** Z4: drop Refresh from the screen's Actions menu.
+  **[Why]** ADR-0003 and the Refresh pattern rule out manual refresh; auto-refresh and the error state's Retry cover it.
+- **[Decided]** Y8: accept that hyphenated identifiers may wrap at a hyphen, never mid-word.
+  **[Why]** It matches main's word-break rule and its midWordBreaks check.
+
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
@@ -141,6 +148,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Claude Code round 5 review (review-T0367-wf5) stopped on its five-hour limit before writing findings; rerun it after the limit resets.
+
+- [2026-12-23] **[Review]**
+  Round 5 wireframe rejected by @gpellicciotta after a Claude Code review: fix Z1 to Z6 and the Lows in review-findings-wireframe-r5-agent.md; Z4 and Y8 decided above; rebase on main.
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
