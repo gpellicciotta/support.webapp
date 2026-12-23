@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 778.4, input: 96, output: 23915, cache_read: 2737188, cache_write: 63767}
 ---
 # T0383: Make the generated-app integration tests pass on main and in task worktrees
 
