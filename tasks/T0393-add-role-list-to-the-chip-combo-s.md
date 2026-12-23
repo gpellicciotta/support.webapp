@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 380.4, input: 138700, output: 20319, cache_read: 2219489}
 ---
 # T0393: Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js
 
