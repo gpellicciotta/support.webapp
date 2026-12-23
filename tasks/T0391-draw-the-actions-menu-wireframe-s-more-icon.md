@@ -36,3 +36,10 @@ Size estimate: 2 files, 20 lines
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-23] **[Verify]**
+  Verified Playwright, Vitest, ESLint, Markdown lint, and desktop/mobile light/dark screenshots.
+  - Desktop light: [before](T0391-draw-the-actions-menu-wireframe-s-more-icon/before-desktop-light.png), [after](T0391-draw-the-actions-menu-wireframe-s-more-icon/after-desktop-light.png).
+  - Mobile dark: [before](T0391-draw-the-actions-menu-wireframe-s-more-icon/before-mobile-dark.png), [after](T0391-draw-the-actions-menu-wireframe-s-more-icon/after-mobile-dark.png).
+  - Playwright 72 passed; Vitest 2892 passed; ESLint and Markdown lint green.
+
