@@ -14,7 +14,18 @@ protocol: standard
 # T0392: Let the chip combo open its full option list on click or tap, so touch users see every choice without typing
 
 ## Goals
-Let the chip combo open its full option list on click or tap, so touch users see every choice without typing.
+Make the shared chip combo usable on phones, where there are no arrow keys.
+
+## Source
+2026-12-23: plan#T0926 aligned its agent and model pickers with this chip combo. Today a click or tap only focuses the input; typing or arrow keys open the list, so a touch user must guess a letter before seeing any option. The human decided the shared component should open its list on click or tap, so plan inherits it.
+
+## Requirements
+- Clicking or tapping the input opens the full list; typing still filters it.
+- Keep the existing keyboard model, ARIA and stray-text validation unchanged.
+- Update the gallery specimen, the component docs and the visual style guide.
+
+## Verification
+- Browser test: a tap on the input opens the listbox with every option at 390 px.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0392.
