@@ -2,10 +2,10 @@
 id: T0387
 owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0387-keep-inbox-row-and-release-notes-text-inside
+worktree: .plan/work/T0387-keep-inbox-row-and-release-notes-text-inside
+status: active
+started_at: "2026-12-23T11:48:18Z"
 ended_at: —
 review: different-agent
 preview: none
