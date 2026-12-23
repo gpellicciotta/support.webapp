@@ -178,6 +178,12 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Review]**
   Round 6 wireframe rejected by @gpellicciotta after a Claude Code review: fix R6-01, R6-02 and Z5, apply the R6-03 decision, and fix the Lows.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto main (22462ddd) and resolved round 6 findings R6-01–R6-11 and Z5 plus decision R6-03 at commit ec1bdaea.
+  - Retry loading state and focus, Clear filters in Actions menu, filter help toggle.
+  - Shortened Cards below options, centered label tooltips, aligned times, unbroken pager ranges.
+  - Size note: review rework pushed ui-wireframes.html to 1,457 changed lines.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
