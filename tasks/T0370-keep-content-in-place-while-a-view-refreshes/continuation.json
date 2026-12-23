@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "completed": [
+    {
+      "item": "Phase 1 wireframe (#wf-steady-refresh) approved by @gpellicciotta and step 1 checked off",
+      "evidence": "commits bacf59bd..6f2bfe2c; step 1 checked via plan tasks step"
+    },
+    {
+      "item": "Author failing unit and Playwright tests (Red phase) and check off step 2",
+      "evidence": "tests/unit/dom-patch.test.js, tests/unit/data-loader.test.js, tests/unit/auto-refresh.test.js, tests/e2e/data-loader.spec.js proven failing before implementation; step 2 checked"
+    },
+    {
+      "item": "Implement Phase 2 library changes (dom-patch.js, dom-builders.js, data-loader.js, auto-refresh.js, contract.json) and check off step 3",
+      "evidence": "working tree edits; 71/71 Vitest files (2905/2905 tests) and 31/31 desktop-light Playwright tests across data-loader and all 7 admin specs passed; step 3 checked"
+    },
+    {
+      "item": "Update documentation, ADR-0003, naming.md, and CHANGELOG.md and pass lint",
+      "evidence": "python scripts/devops.py lint exit 0 (29 markdown files, ruff check/format, eslint)"
+    },
+    {
+      "item": "Capture and inspect side-by-side after screenshots at 1280 and 390 px, light and dark, with tooltip and account menu open",
+      "evidence": "after-loaded-{1280,390}-{light,dark}.png and after-refresh-failed-{1280,390}-{light,dark}.png saved in task companion dir with 0 errors and 0 overflow"
+    }
+  ],
+  "remaining": [
+    "Commit Phase 2 library, test, and doc changes on branch task/T0370-keep-content-in-place-while-a-view-refreshes",
+    "Complete full python scripts/devops.py check (prior run passed lint, pytest, 2905 vitest tests, and 1263/1263 Playwright tests before server restart interrupted mobile-dark) via plan tasks supervise T0370",
+    "Append Phase 2 verification output and screenshot links to validation-proof.md, log undeclared admin test updates and outcomes in task Execution Log, and check off steps 4 and 5"
+  ],
+  "next_action": "Commit the verified Phase 2 working tree changes on the task branch and launch python scripts/devops.py check via plan tasks supervise T0370.",
+  "blocker": null,
+  "scope": null
+}
