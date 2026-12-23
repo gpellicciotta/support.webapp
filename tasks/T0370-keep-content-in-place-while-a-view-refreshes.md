@@ -84,3 +84,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Queued T0381 in Backlog for N12, the banner icon centered across multi-line text. Size estimate rose to 10 files and 560 lines; see the size note in technical-spec.md.
 
+- [2026-12-23] **[Doc]**
+  Size note: the screen adds about 900 lines to docs/design/ui-wireframes.html, which main now tracks, so it counts. That is wireframe-only drawing code; the library estimate stays 10 files and 560 lines.
+
