@@ -39,97 +39,85 @@ Running 6 tests using 6 workers
   1 passed (2.9s)
 ```
 
-### Green Phase: Completion Check and Affected Browser Specs
+### Round 2 Red Phase: Failing Drawer Glyph Alignment Check at 200% Text
 
-Command: `npx playwright test tests/e2e/word-wrap.spec.js -g "help page" && SUPPORT_WEBAPP_PYTHON=/mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python npm run test:integration && npm pack --dry-run`
-Exit code: `0`
+Command: `npx playwright test tests/e2e/shell.spec.js -g "drawer glyphs line up" --project=mobile-light`
+Exit code: `1`
 
 ```text
-Running 20 tests using 6 workers
-[... 30 lines omitted ...]
-  ✓  18 … text inside its boxes at 390 px with 200% text and text spacing (1.2s)  ✓  17 …lp page keeps its text inside its boxes at 320 px with 200% text (1.3s)  ✓  19 … text inside its boxes at 320 px with 200% text and text spacing (1.2s)  ✓  20 …ease notes words whole at 320 px with 200% text and text spacing (1.4s)
-  20 passed (9.3s)
+Running 2 tests using 2 workers
 
-> @gpellicciotta/support.webapp@0.5.2-pre test:integration
-> vitest run --config vitest.integration.config.js
+     1 …nsole drawer glyphs line up with the nav toggle at 320 px with 200% text
+     2 …nsole drawer glyphs line up with the nav toggle at 390 px with 200% text
+  ✘  1 …rawer glyphs line up with the nav toggle at 320 px with 200% text (1.3s)  ✘  2 …rawer glyphs line up with the nav toggle at 390 px with 200% text (1.3s)
 
- RUN  v5.1.0 /mnt/dev-volume/Dev-Projects/support.webapp/.plan/work/T0389-keep-help-page-card-words-whole-at-320
+  1) [mobile-light] › tests/e2e/shell.spec.js:521:5 › admin-console drawer glyphs line up with the nav toggle at 320 px with 200% text 
 
- Test Files  3 passed (3)
-      Tests  7 passed (7)
-   Start at  13:54:40
-   Duration  50.48s (tests 100%)
-[... 160 lines omitted ...]
-npm notice total files: 146
-npm notice
-gpellicciotta-support.webapp-0.5.2-pre.tgz
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 0.5
+    Received:   8
+[... 12 lines omitted ...]
+  2) [mobile-light] › tests/e2e/shell.spec.js:521:5 › admin-console drawer glyphs line up with the nav toggle at 390 px with 200% text 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 0.5
+    Received:   4.5
+[... 12 lines omitted ...]
+  2 failed
+    [mobile-light] › tests/e2e/shell.spec.js:521:5 › admin-console drawer glyphs line up with the nav toggle at 320 px with 200% text 
+    [mobile-light] › tests/e2e/shell.spec.js:521:5 › admin-console drawer glyphs line up with the nav toggle at 390 px with 200% text 
 ```
 
-Command: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/help-page.spec.js tests/e2e/card.spec.js`
+### Round 2 Green Phase: Completion Check, Affected Browser Specs, Fast Suite, and Linters
+
+Command: `npx playwright test tests/e2e/shell.spec.js -g "drawer glyphs line up" && npm run lint && npm test && /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/lint-markdown check --offline && /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python -m ruff check scripts tests && /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python -m ruff format --check scripts tests && /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python -m pytest`
 Exit code: `0`
 
 ```text
-Running 144 tests using 6 workers
-[... 145 lines omitted ...]
-  ✓  141 …he portal inbox keeps its text inside at 320 px with 200% text (963ms)  ✓  140 …d release notes keep their text inside at 320 px with 200% text (1.5s)  ✓  138 …eep their text inside at 390 px with 200% text and text spacing (1.6s)  ✓  143 …eeps its text inside at 320 px with 200% text and text spacing (810ms)  ✓  144 …ec.js:251:1 › hidden inbox and release-notes chips stay hidden (836ms)  ✓  142 …eep their text inside at 320 px with 200% text and text spacing (1.4s)
-  144 passed (33.1s)
-```
+Running 8 tests using 6 workers
+[... 10 lines omitted ...]
+  8 passed (5.6s)
 
-Command: `npx playwright test tests/e2e/shell.spec.js tests/e2e/gallery.spec.js`
-Exit code: `0`
-
-```text
-Running 184 tests using 6 workers
-[... 185 lines omitted ...]
-  ✓  179 …sole opens its navigation as a drawer under the bar below 64rem (1.6s)
-  24 skipped
-  160 passed (29.3s)
-```
-
-Command: `npx playwright test tests/e2e/ui-wireframes.spec.js`
-Exit code: `0`
-
-```text
-Running 56 tests using 6 workers
-[... 72 lines omitted ...]
-  ✓  54 …ps every screen's text inside its boxes at 320 px with 200% text (1.3s)  ✓  56 …spec.js:159:1 › scopes the shared screen helpers to one section (822ms)
-  56 passed (22.1s)
-```
-
-### Fast Suite and Linters
-
-Command: `npm run lint && npm test`
-Exit code: `0`
-
-```text
 > @gpellicciotta/support.webapp@0.5.2-pre lint
 > eslint .
 
 > @gpellicciotta/support.webapp@0.5.2-pre test
 > vitest run
 
- RUN  v5.1.0 /mnt/dev-volume/Dev-Projects/support.webapp/.plan/work/T0389-keep-help-page-card-words-whole-at-320
-
  Test Files  70 passed (70)
       Tests  2835 passed (2835)
-   Start at  13:53:27
-   Duration  4.39s (environment 37%, tests 28%, import 18%, transform 16%, worker 1%)
-```
+   Start at  14:02:07
+   Duration  8.94s (environment 42%, tests 30%, import 24%, transform 3%, worker 1%)
 
-Command: `/mnt/dev-volume/Dev-Projects/support.python/.venv/bin/lint-markdown check --offline && /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python -m ruff check scripts tests && /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python -m ruff format --check scripts tests && /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python -m pytest`
-Exit code: `0`
-
-```text
 All 29 markdown files passed linting.
 All checks passed!
 10 files already formatted
 ============================= test session starts ==============================
 platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
 [... 11 lines omitted ...]
-============================== 68 passed in 0.99s ==============================
+============================== 68 passed in 0.89s ==============================
 ```
 
-### Before and After Screenshots (320 px, 200% Text + WCAG 1.4.12 Text Spacing)
+Command: `npx playwright test tests/e2e/word-wrap.spec.js -g "help page" && npx playwright test tests/e2e/shell.spec.js tests/e2e/card.spec.js tests/e2e/help-page.spec.js tests/e2e/word-wrap.spec.js`
+Exit code: `0`
 
-- Help page (light): [before light](before-help-page-320-light.png), [after light](after-help-page-320-light.png)
-- Help page (dark): [before dark](before-help-page-320-dark.png), [after dark](after-help-page-320-dark.png)
+```text
+Running 20 tests using 6 workers
+[... 26 lines omitted ...]
+  ✓  18 …p page keeps its text inside its boxes at 320 px with 200% text (979ms)  ✓  16 …lp page keeps its text inside its boxes at 390 px with 200% text (1.4s)  ✓  15 …ease notes words whole at 320 px with 200% text and text spacing (1.7s)  ✓  19 … text inside its boxes at 320 px with 200% text and text spacing (1.1s)  ✓  20 …ease notes words whole at 320 px with 200% text and text spacing (1.5s)
+  20 passed (9.3s)
+
+Running 336 tests using 6 workers
+[... 340 lines omitted ...]
+  ✓  333 …he portal inbox keeps its text inside at 320 px with 200% text (891ms)  ✓  330 …eep their text inside at 390 px with 200% text and text spacing (1.5s)  ✓  332 …d release notes keep their text inside at 320 px with 200% text (1.6s)  ✓  335 …eeps its text inside at 320 px with 200% text and text spacing (877ms)  ✓  336 …ec.js:251:1 › hidden inbox and release-notes chips stay hidden (921ms)  ✓  334 …eep their text inside at 320 px with 200% text and text spacing (1.5s)
+  24 skipped
+  312 passed (58.4s)
+```
+
+### Before and After Screenshots (320 px, 200% Text)
+
+- Help page with text spacing (light): [before light](before-help-page-320-light.png), [after light](after-help-page-320-light.png)
+- Help page with text spacing (dark): [before dark](before-help-page-320-dark.png), [after dark](after-help-page-320-dark.png)
+- Admin console drawer glyph alignment (200% text): [after light](after-drawer-320-light.png), [after dark](after-drawer-320-dark.png)
