@@ -89,3 +89,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 3 rejected by @gpellicciotta: Show local times in time elements with UTC tooltips. At 390 and 320 px with 200% text, stop mid-word breaks, and keep the View actions menu inside the viewport.
 
+- [2026-12-23] **[Decide]**
+  Human Q6: each time is one tab stop. Use one shared pattern across T0367, T0369 and T0370: time element with datetime plus the library tooltip, one open at a time, wrapping, 44 px tap area on phones.
+
