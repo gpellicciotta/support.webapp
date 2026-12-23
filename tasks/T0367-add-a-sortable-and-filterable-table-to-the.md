@@ -5,7 +5,7 @@ session: antigravity-20261223-ab2e46
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: active
+status: suspended
 started_at: "2026-12-23T16:56:56Z"
 ended_at: —
 review: agent
@@ -213,6 +213,9 @@ Claude decided this in the user's name, under the user's delegation of final rev
 
 - [2026-12-23] **[Review]**
   Wireframe round 8 at commit e5b2bb14 awaits approval in review.html before app implementation.
+
+- [2026-12-23] **[Suspended]**
+  Continuation checkpoint suspended the task: needs human action: Approve wireframe round 8 at commit e5b2bb14 in review.html or return rework findings. Next action: Approve wireframe round 8 at commit e5b2bb14 in review.html or return rew...
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
