@@ -100,6 +100,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Round 4 wireframe keeps T0367 sorting, shows local times with UTC tooltips, fits toasts, and applies the reader realm.
 
+- [2026-12-23] **[Decide]**
+  Screen actions go in the top bar Actions menu; only visible actions with a visible-reason render as bar buttons.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
