@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 282.2, input: 139263, output: 24046, cache_read: 2199418}
 ---
 # T0394: Remove Refresh from the Actions menu wireframe's Sessions place, as ADR-0003 rules out manual refresh
 
