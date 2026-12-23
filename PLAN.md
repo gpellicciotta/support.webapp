@@ -15,4 +15,5 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0372 [needs: T0367, T0368, T0369, T0370] Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels.
 
 ## Backlog
+- [ ] T0381 Align the banner icon with the first text line instead of centering it beside multi-line text.
 - [ ] T0380 Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.
