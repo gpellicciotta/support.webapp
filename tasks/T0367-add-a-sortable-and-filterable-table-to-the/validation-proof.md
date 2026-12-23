@@ -1,5 +1,92 @@
 ## Walkthrough & Validation
 
+### Wireframe Round 5 (2026-12-23)
+The branch was rebased onto `main` (`aca9e92`). The `#wf-table` screen answers round 4 findings Y1–Y10, Human Q6, T0369 R5-05, and T0382's escape probes.
+Screenshots: [review-wireframe-r5/](review-wireframe-r5/). Review page: [review.html](review.html) (live round 4 beside live round 5).
+The app, gallery, guide and `table-state.js` stay unchanged until the wireframe is approved.
+
+#### Failing Checks First (Red Phase)
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project desktop-light --reporter=line`
+Exit code: 1, against the rebased round 4 screen. All 3 failures are T0382's escape probes on `#wf-table`.
+
+```text
+  3 failed
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:131:9 › keeps every screen's text inside its boxes at 390 px with 200% text and text spacing 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:131:9 › keeps every screen's text inside its boxes at 320 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:131:9 › keeps every screen's text inside its boxes at 320 px with 200% text and text spacing 
+  15 passed (11.7s)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js --project desktop-light --reporter=line --timeout=5000`
+Exit code: 1, against the rebased round 4 screen. All 5 failures are the new/updated Y1–Y7 checks.
+
+```text
+  5 failed
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:293:1 › places screen actions in the top bar before the account menu and downloads CSV after a separator 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:322:1 › toggles menus on click, supports type-ahead including disabled items, and scrolls when short of room 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:472:1 › shows one UTC tooltip at a time and gives Started a 44 px tap target on phones 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:493:1 › keeps menus, tooltips, cards, and Sort by inside the viewport at 320 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:547:1 › keeps an open menu anchored to its button on scroll and resize 
+  31 passed (20.2s)
+```
+
+#### Passing Wireframe, Escape, Lint, and Fast Suite Checks
+Command: `npx vitest run tests/unit/ui-wireframes.test.js && npx playwright test tests/e2e/ui-wireframes.spec.js tests/e2e/ui-wireframes-table.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+[... 214 lines omitted ...]
+[215/216] …n's text only between words at 390 px with 200% text and text spacing
+[216/216] …n's text only between words at 320 px with 200% text and text spacing
+  72 skipped
+  144 passed (1.0m)
+```
+
+Command: `python3 scripts/devops.py versions && python3 scripts/devops.py lint`
+Exit code: 0.
+
+```text
+Version file: 0.7.0-pre
+CHANGELOG.md: 0.7.0-pre
+Versions agree.
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+```
+
+Command: `python3 scripts/devops.py tests`
+Exit code: 0.
+
+```text
+============================= 68 passed in 51.99s ==============================
+ Test Files  70 passed (70)
+      Tests  2892 passed (2892)
+```
+
+#### Screenshot & Review Page Pass
+All 27 views from `file://` (light and dark, 1280/820/390/320 px, open menus, wrapping tooltip, 200% text) reported zero `#wf-table` overflow and zero console errors.
+
+```text
+default-1280-light overflowing 0 errors 0
+[... 22 lines omitted ...]
+text-200-320-row-menu-light overflowing 0 errors 0
+text-200-320-screen-menu-light overflowing 0 errors 0
+text-200-320-tooltip-light overflowing 0 errors 0
+readonly-menu-390-light overflowing 0 errors 0
+client-pages-320-light overflowing 0 errors 0
+server-next-1280-light overflowing 0 errors 0
+```
+
+Review page verification (live round 4 + round 5 iframes, keyboard persistence, all evidence links):
+
+```text
+{"progress":"1 of 18 decided","rows":18,"prevRows":12,"nextRows":12,"missing":[],"errors":[]}
+```
+
 ### Wireframe Round 4 (2026-12-23)
 The branch was rebased onto `eeb3137`. The `#wf-table` screen answers round 3 findings X1 to X9.
 Screenshots: [review-wireframe-r4/](review-wireframe-r4/). Review page: [review.html](review.html).
