@@ -171,3 +171,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 7 wireframe rejected by @gpellicciotta after Antigravity's review: fix Z1 to Z6 in review-findings-wireframe-r7-agent.md; X1 to X5 are fixed.
 
+- [2026-12-23] **[Implement]**
+  Fixed round 7 findings Z1 to Z6 at 1ae7b5e.
+  - Opened card help rows span the card; closed last rows drop borders.
+  - Errors start at control text, and flow as text below 16rem.
+  - Map Escape restores row state, form data, and shown errors.
+
