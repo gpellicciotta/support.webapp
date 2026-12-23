@@ -50,3 +50,9 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Implement]**
   Fixed menu, popover, checkbox, tooltip, toast, account-menu, detail-panel, inline-confirm, button, selection, and gallery styles, adding open-overlay browser and unit tests.
 
+- [2026-12-23] **[Visual]**
+  Captured before and after screenshots for all six sections at 320 px with 200% text in light and dark themes.
+  - Before light: [menu](T0386-keep-menu-popover-tooltip-toast-account-menu-and/before-menu-320-light.png), [detail-panel](T0386-keep-menu-popover-tooltip-toast-account-menu-and/before-detail-panel-320-light.png), [toast](T0386-keep-menu-popover-tooltip-toast-account-menu-and/before-toast-320-light.png).
+  - After light: [menu](T0386-keep-menu-popover-tooltip-toast-account-menu-and/after-menu-320-light.png), [detail-panel](T0386-keep-menu-popover-tooltip-toast-account-menu-and/after-detail-panel-320-light.png), [toast](T0386-keep-menu-popover-tooltip-toast-account-menu-and/after-toast-320-light.png).
+  - Full set of 24 screenshots linked in validation-proof.md.
+
