@@ -215,3 +215,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Command: python scripts/devops.py check.
   - Run 20261223T161415-975767-6d80f9.
 
+- [2026-12-23] **[Implement]**
+  Split the wireframe :is(th, td) selector at 4992f54 so ui-wireframes.test.js passes (14/14, full fast suite 2845/2845).
+
