@@ -2,15 +2,12 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [x] T0381 Align the banner icon with the first text line instead of centering it beside multi-line text.
 - [ ] T0380 [needs: T0384] [owner: @claude] Stop the chip combo wireframe's remove buttons overflowing 320 px screens at 200% text.
 - [~] T0388 [owner: @gemini] Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text.
 - [~] T0387 [owner: @gemini] Keep inbox row and release notes text inside its boxes on phones with 200% text.
 - [~] T0386 [owner: @gemini] Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text.
 - [~] T0385 [owner: @gemini] Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text.
 - [!] T0384 [reason: awaiting human review] [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
-- [x] T0383 Make the generated-app integration tests pass on main and in task worktrees.
-- [x] T0382 Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [ ] T0367 [needs: T0369] [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [ ] T0368 [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
