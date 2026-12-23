@@ -278,3 +278,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Suspended]**
   Continuation checkpoint suspended the task: needs human action: Human approves round 11 (entries AG1 to AG5) in review.html. Next action: Human approves round 11 (entries AG1 to AG5) in review.html.
 
+- [2026-12-23] **[Review]**
+  Round 11 wireframe rejected by @gpellicciotta after a Claude Code review: copy #wf-chip-combo's drawn chip markup into the file:// pickers (AH1), and fix AH2 to AH5.
+
