@@ -109,3 +109,6 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   Round 4: only chips with buttons align to the top; a cramped input scrolls to the viewport top so its list fits; screenshots regenerated.
   - Left F18 nested scrolling, Low: both scrollers stay usable.
 
+- [2026-12-23] **[Verify]**
+  Round 4 check failed only on a verify-ui load timeout that passes alone; after rebasing onto the merged main, 2864 unit and 422 related browser tests passed.
+
