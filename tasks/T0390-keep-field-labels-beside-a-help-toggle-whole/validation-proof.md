@@ -45,20 +45,7 @@ Running 1 test using 1 worker
     +     "text": "Copybook libraries",
     +     "word": "libraries",
     +   },
-    +   Object {
-    +     "element": "label.field__label",
-    +     "size": "178 px word on a 39 px line",
-    +     "text": "Copybook libraries",
-    +     "word": "Copybook",
-    +   },
-    +   Object {
-    +     "element": "label.field__label",
-    +     "size": "144 px word on a 39 px line",
-    +     "text": "Copybook libraries",
-    +     "word": "libraries",
-    +   },
-    + ]
-[... 10 lines omitted ...]
+[... 23 lines omitted ...]
   1 failed
     [mobile-light] › tests/e2e/word-wrap.spec.js:199:1 › a field stacks its help toggle below its label at 320 px with 200% text and text spacing so words stay whole 
 ```
