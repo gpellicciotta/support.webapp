@@ -5,7 +5,7 @@ session: antigravity-20261223-919485
 needs: []
 branch: task/T0386-keep-menu-popover-tooltip-toast-account-menu-and
 worktree: .plan/work/T0386-keep-menu-popover-tooltip-toast-account-menu-and
-status: active
+status: suspended
 started_at: "2026-12-23T11:48:19Z"
 ended_at: —
 review: different-agent
@@ -80,4 +80,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved.
   - Findings: [review-findings-1.md](T0386-keep-menu-popover-tooltip-toast-account-menu-and/review-findings-1.md).
+
+- [2026-12-23] **[Suspended]**
+  Circuit breaker tripped after 3 consecutive completion refusals.
 
