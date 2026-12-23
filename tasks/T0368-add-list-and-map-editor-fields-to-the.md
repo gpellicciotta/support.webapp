@@ -344,3 +344,6 @@ The human reviewed round 12 in the session and asked for these changes.
   - Plain help with tooltips, opened under names; no Help column.
   - Phone headings below 40rem; stacked Agents chips with up and down.
 
+- [2026-12-23] **[Verify]**
+  New round 12 tests failed first (72 of 116, then 3 and 2), then passed; wireframe spec 440/440, preview.cjs 12/12, fast suite 2896/2896. See validation-proof.md.
+
