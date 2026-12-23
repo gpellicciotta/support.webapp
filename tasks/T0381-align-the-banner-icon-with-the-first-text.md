@@ -24,7 +24,7 @@ The layout rules forbid centering across multi-line text.
 Found as N12 in the T0370 round 2 wireframe review.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0381.
+- [x] **[Implement]** Implement required changes for T0381.
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
