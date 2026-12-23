@@ -111,3 +111,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Needs, Agents, Agent models pickers from the chip combo.
   - Labeled cards below 40rem; help rows wrap.
 
+- [2026-12-23] **[Verify]**
+  Round 5 preview checks failed first, then passed at 1280, 390 and 320 px with a 560 to 1100 px card sweep. Full devops check passed; see validation-proof.md.
+
