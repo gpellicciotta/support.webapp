@@ -87,3 +87,6 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - [2026-12-23] **[Verify]**
   Red phase: new probe tests failed on selection rows and entry-list chips; word-wrap and wireframe specs then passed, 108 of 108.
 
+- [2026-12-23] **[Verify]**
+  Full devops check passed after the last change: 2828 unit tests and 1418 browser tests; proof and round 2 screenshots in validation-proof.md.
+
