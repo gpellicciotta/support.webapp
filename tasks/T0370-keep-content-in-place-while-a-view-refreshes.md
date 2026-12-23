@@ -191,3 +191,8 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Review]**
   Wireframe round 9 approved by @gpellicciotta in the session after looking through it; start Phase 2: change data-loader.js and auto-refresh.js to match it.
 
+- [2026-12-23] **[Implement]**
+  Implemented Phase 2 at c6c7506b: dom-patch.js, steady refreshes and inline warnings in data-loader.js, pausable non-overlapping polls in auto-refresh.js, docs, and CHANGELOG.md.
+  - Undeclared tests updated for 300 ms delay and warning banners: 6 admin test files.
+  - Size recount: 17 modified files, 3481 lines (1645 wireframe plus 1836 Phase 2).
+
