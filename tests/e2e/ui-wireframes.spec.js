@@ -309,3 +309,130 @@ test('offers no Refresh item in any Actions menu on the page', async ({ page }) 
     }
     expect(errors).toEqual([]);
 });
+
+test('keeps Load earlier and Load more out of every Actions menu and below the lists they page', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-actions-menu`);
+    await page.waitForLoadState('networkidle');
+    const screen = page.locator('#wf-actions-menu');
+    const checkMenus = async (context) => {
+        let checked = 0;
+        for (const trigger of await screen.locator('button[aria-haspopup="menu"]').all()) {
+            const label = await trigger.getAttribute('aria-label') ?? '';
+            if (!/\bactions\b/i.test(label) || !(await trigger.isVisible())) {
+                continue;
+            }
+            const menu = screen.locator(`#${await trigger.getAttribute('popovertarget')}`);
+            await trigger.click();
+            await expect(menu, `${context}: ${label}`).toBeVisible();
+            const items = await menu.locator('[role^="menuitem"]').allTextContents();
+            expect(items.length, `${context}: ${label}`).toBeGreaterThan(0);
+            expect(items.filter(text => /\bload (earlier|more)/i.test(text)), `${context}: ${label}`).toEqual([]);
+            expect(await menu.evaluate(node => [node.firstElementChild, node.lastElementChild].some(el => el?.getAttribute('role') === 'separator'))).toBe(false);
+            await page.keyboard.press('Escape');
+            checked++;
+        }
+        return checked;
+    };
+    for (const realm of ['operator', 'reader']) {
+        await screen.locator(`input[name="wf-actions-menu-realm"][value="${realm}"]`).check();
+        for (const place of ['sessions', 'log', 'task', 'portal']) {
+            await screen.locator(`input[name="wf-actions-menu-place"][value="${place}"]`).check();
+            const views = place === 'portal' ? ['sample', 'notes'] : [null];
+            for (const view of views) {
+                if (view) {
+                    await screen.locator(`.wf-actions-menu-views button[data-view="${view}"]`).click();
+                }
+                const label = view ? `${realm}:portal:${view}` : `${realm}:${place}`;
+                expect(await checkMenus(label), label).toBeGreaterThan(0);
+            }
+        }
+    }
+
+    // Log page: Load earlier and Load more sit below the log, beside "Page 7 of 7", with visible aria-describedby hints.
+    await screen.locator('input[name="wf-actions-menu-realm"][value="operator"]').check();
+    await screen.locator('input[name="wf-actions-menu-place"][value="log"]').check();
+    const logPlace = screen.locator('.wf-actions-menu-place[data-place="log"]');
+    const logList = logPlace.locator('.wf-actions-menu-log');
+    const pageLine = logPlace.locator('.wf-actions-menu-page');
+    const loadEarlier = logPlace.getByRole('button', { name: 'Load earlier' });
+    const loadMore = logPlace.getByRole('button', { name: 'Load more' });
+    await expect(pageLine).toContainText('Page 7 of 7');
+    await expect(loadEarlier).toBeVisible();
+    await expect(loadMore).toBeVisible();
+    await expect(loadEarlier).toHaveClass(/\bbutton\b/);
+    await expect(loadMore).toHaveClass(/\bbutton\b/);
+    const geometry = await Promise.all([logList.boundingBox(), pageLine.boundingBox(), loadEarlier.boundingBox(), loadMore.boundingBox()]);
+    const [logBox, pageBox, earlierBox, moreBox] = geometry;
+    expect(earlierBox.y).toBeGreaterThanOrEqual(logBox.y + logBox.height - 1);
+    expect(moreBox.y).toBeGreaterThanOrEqual(logBox.y + logBox.height - 1);
+    expect(moreBox.x + moreBox.width).toBeCloseTo(logBox.x + logBox.width, 0);
+    if (page.viewportSize().width >= 768) {
+        expect(earlierBox.x).toBeGreaterThan(pageBox.x + pageBox.width);
+        expect(Math.abs((pageBox.y + pageBox.height / 2) - (earlierBox.y + earlierBox.height / 2))).toBeLessThanOrEqual(4);
+    }
+    else {
+        expect(earlierBox.y).toBeGreaterThanOrEqual(pageBox.y + pageBox.height - 1);
+    }
+    await expect(loadEarlier).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(loadMore).toHaveAttribute('aria-disabled', 'true');
+    await expect(loadMore).not.toHaveAttribute('disabled');
+    await loadMore.focus();
+    await expect(loadMore).toBeFocused();
+    const moreHintId = await loadMore.getAttribute('aria-describedby');
+    expect(moreHintId).toBeTruthy();
+    const moreHint = screen.locator(`#${moreHintId}`);
+    await expect(moreHint).toBeVisible();
+    await expect(moreHint).toContainText('This is the last page');
+    await loadEarlier.click();
+    await expect(screen.locator('.wireframe-log')).toHaveText('Loaded page 6 of 7.');
+
+    // Turning Live on disables both paging buttons with aria-disabled and explains why via aria-describedby.
+    await logPlace.locator('.wf-actions-menu-live').check();
+    await expect(loadEarlier).toHaveAttribute('aria-disabled', 'true');
+    await expect(loadMore).toHaveAttribute('aria-disabled', 'true');
+    await expect(loadEarlier).not.toHaveAttribute('disabled');
+    await expect(loadMore).not.toHaveAttribute('disabled');
+    for (const button of [loadEarlier, loadMore]) {
+        await button.focus();
+        await expect(button).toBeFocused();
+        const hintId = await button.getAttribute('aria-describedby');
+        expect(hintId).toBeTruthy();
+        const hint = screen.locator(`#${hintId}`);
+        await expect(hint).toBeVisible();
+        await expect(hint).toContainText('Turn off Live to page');
+    }
+    await logPlace.locator('.wf-actions-menu-live').uncheck();
+    await expect(loadEarlier).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(loadMore).toHaveAttribute('aria-disabled', 'true');
+    await expect(moreHint).toContainText('This is the last page');
+
+    // Task log tab: Load earlier sits as a button below the execution log entries.
+    await screen.locator('input[name="wf-actions-menu-place"][value="task"]').check();
+    const taskPlace = screen.locator('.wf-actions-menu-place[data-place="task"]');
+    const entries = taskPlace.locator('.wf-actions-menu-entries');
+    const taskEarlier = taskPlace.getByRole('button', { name: 'Load earlier' });
+    await expect(taskEarlier).toBeVisible();
+    await expect(taskEarlier).toHaveClass(/\bbutton\b/);
+    const [entriesBox, taskEarlierBox] = await Promise.all([entries.boundingBox(), taskEarlier.boundingBox()]);
+    expect(taskEarlierBox.y).toBeGreaterThanOrEqual(entriesBox.y + entriesBox.height - 1);
+    await taskEarlier.click();
+    await expect(screen.locator('.wireframe-log')).toHaveText('Loaded earlier entries.');
+
+    // Paging controls stay free of mid-word breaks and escaping text at 320 px with 200% text and text spacing.
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.addStyleTag({ content: TEXT_200 });
+    await page.addStyleTag({ content: TEXT_SPACING });
+    await screen.locator('input[name="wf-actions-menu-place"][value="log"]').check();
+    for (const target of [logPlace.locator('.wf-actions-menu-log-pager'), logPlace.locator('.wf-actions-menu-paging-hint')]) {
+        expect(await midWordBreaks(target), 'log').toEqual([]);
+        expect(await escapingText(target), 'log').toEqual([]);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'log').toBeLessThanOrEqual(320);
+    await screen.locator('input[name="wf-actions-menu-place"][value="task"]').check();
+    const taskPaging = taskPlace.locator('.wf-actions-menu-entries-paging');
+    expect(await midWordBreaks(taskPaging), 'task').toEqual([]);
+    expect(await escapingText(taskPaging), 'task').toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'task').toBeLessThanOrEqual(320);
+    expect(errors).toEqual([]);
+});

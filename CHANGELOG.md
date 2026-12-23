@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Docs: Put Load earlier and Load more below the list they page, out of the Actions menu.
 - Docs: Limited the Actions menu rule to view-global actions, and showed a row's single action as one button.
 - Components: Added `role="list"` to the chip combo's markerless chosen-chip list so screen readers keep list semantics.
 - Docs: Removed the manual Refresh item from the Actions menu wireframe's Sessions place, matching the Refresh pattern.

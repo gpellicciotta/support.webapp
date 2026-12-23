@@ -125,10 +125,11 @@ Menus and popovers use the native `popover` attribute, so open panels sit in the
 Each screen lists its view-global actions and view options in one Actions menu.
 A ⋯ icon button in the top bar, before the account menu, opens it with its end edge under the button's end edge.
 The ⋯ hides while the screen has no actions; if it had focus, focus moves to `#main`.
-- Actions do something, such as Download, Load more, Open task, or Delete.
+- Actions do something, such as Download, Open task, or Delete.
 - View options change what the screen shows, such as a sort order or a filter.
 - A view-global action acts on the whole screen, such as Download or Delete of the screen's item.
 - Keep controls that act on part of the screen where they act, such as a step's checkbox, a form's submit, or a row's button; never list them in the Actions menu.
+- Put paging controls, such as Load earlier, Load more or a pager, below the list or table they page; never list them in the Actions menu.
 - Put every view-global action and view option in the Actions menu by default.
 - Keep a control visible only where it adds a lot of value, and state that reason in the screen's spec.
 - A visible view-global action stays in the Actions menu too, so the menu lists every view-global action.

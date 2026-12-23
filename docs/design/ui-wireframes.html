@@ -190,7 +190,24 @@
             white-space: pre-wrap;
         }
         #wf-actions-menu .wf-actions-menu-log > li { margin: 0; }
-        #wf-actions-menu .wf-actions-menu-page { margin: var(--space-2) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+        #wf-actions-menu .wf-actions-menu-paging-buttons {
+            margin-inline-start: auto;
+            justify-content: flex-end;
+            max-inline-size: 100%;
+        }
+        #wf-actions-menu .wf-actions-menu-paging-hint {
+            margin: var(--space-1) 0 0;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            text-align: end;
+            overflow-wrap: break-word;
+        }
+        #wf-actions-menu .wf-actions-menu-entries-paging {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            margin-block-start: var(--space-3);
+        }
         #wf-actions-menu .wf-actions-menu-cards {
             display: none;
             margin: 0;
@@ -513,7 +530,8 @@
             </svg>
             <p class="wf-actions-menu-intro">Plan's web UI after plan#T0934, with its Sessions page, a session's log page, and a task's Execution Log tab.
                 The Portal place draws the library's shell portal sample view with the proposed screen action bar.
-                Every action stays in its Actions menu; a bar button only repeats one with a stated reason.
+                Every view-global action stays in its Actions menu; a bar button only repeats one with a stated reason.
+                Paging controls sit below the list they page, never in the Actions menu.
                 Every Actions menu opens 4 px under its ⋯ button, end edges aligned; the project switcher aligns start edges.
                 Promoted from the modernize.<wbr>server Actions menu, commit <code>4bf44532</code>.</p>
             <div class="wireframe-controls wf-actions-menu-controls" role="group" aria-label="Actions menu wireframe controls">
@@ -604,7 +622,14 @@
                         <label class="switch"><input class="switch__control wf-actions-menu-live" type="checkbox" role="switch" data-tip="Stream new lines and stay at the end"><span class="switch__label">Live</span></label>
                     </div>
                     <ol class="wf-actions-menu-log" aria-label="Log lines"></ol>
-                    <p class="wf-actions-menu-page">Page 7 of 7 · 680 entries</p>
+                    <nav class="pager wf-actions-menu-log-pager" aria-label="Log pages">
+                        <p class="pager__text wf-actions-menu-page">Page 7 of 7 · 680 entries</p>
+                        <div class="pager__buttons wf-actions-menu-paging-buttons">
+                            <button class="button button--secondary wf-actions-menu-load-earlier" type="button">Load earlier</button>
+                            <button class="button button--secondary wf-actions-menu-load-more" type="button" aria-disabled="true" aria-describedby="wf-actions-menu-paging-hint">Load more</button>
+                        </div>
+                    </nav>
+                    <p class="wf-actions-menu-paging-hint" id="wf-actions-menu-paging-hint">Load more: This is the last page.</p>
                 </div>
 
                 <div class="wf-actions-menu-place" data-place="task" hidden>
@@ -620,6 +645,9 @@
                         </div>
                         <div class="tabs__panel" role="tabpanel" id="wf-actions-menu-tab-log-panel" aria-labelledby="wf-actions-menu-tab-log" tabindex="0">
                             <ol class="wf-actions-menu-entries"></ol>
+                            <div class="wf-actions-menu-entries-paging">
+                                <button class="button button--secondary wf-actions-menu-entries-earlier" type="button">Load earlier</button>
+                            </div>
                             <form class="wf-actions-menu-add-log" novalidate>
                                 <div class="field">
                                     <label class="field__label" for="wf-actions-menu-log-text">Log entry</label>
@@ -1011,7 +1039,6 @@
                         }
                         const liveSwitch = $('.wf-actions-menu-live');
                         const live = liveSwitch.checked;
-                        const paging = live ? 'Turn off Live to page' : '';
                         if (place === 'log') {
                             return [
                                 item('Open task T0123', { run: () => show('task') }),
@@ -1031,8 +1058,6 @@
                                     liveSwitch.checked = !live;
                                     liveSwitch.dispatchEvent(new Event('change'));
                                 } }),
-                                item('Load earlier', { reason: paging, run: () => say('Loaded page 6 of 7.') }),
-                                item('Load more', { reason: paging || 'This is the last page', run: () => say('Loaded more.') }),
                                 separator(),
                                 ...downloadItems('log-s-0042', 'session-s-0042', actionsButton)
                             ];
@@ -1042,7 +1067,7 @@
                         return [
                             group('Task', item('Add to queue', { reason: readOnly, run: () => say('Added T0123 to the queue.') })),
                             separator(),
-                            group('Execution log', item('Load earlier', { run: () => say('Loaded earlier entries.') }),
+                            group('Execution log',
                                 downloadItem('Download formatted', {
                                     source: 'task-T0123', kind: 'formatted', filename: () => 'task-T0123-execution-log.txt',
                                     text: () => ENTRIES.map(entry => `${formatTime(entry.time, undefined, true)} [${entry.tag}] ${entry.text}`).join('\n') + '\n'
@@ -1329,7 +1354,45 @@
                     for (const input of $$('input[name="wf-actions-menu-mode"]')) {
                         input.addEventListener('change', drawLog);
                     }
-                    $('.wf-actions-menu-live').addEventListener('change', event => say(event.target.checked ? 'Live: streaming new lines.' : 'Live is off.'));
+                    const logEarlier = $('.wf-actions-menu-load-earlier');
+                    const logMore = $('.wf-actions-menu-load-more');
+                    const pagingHint = $('#wf-actions-menu-paging-hint');
+                    function syncLogPaging() {
+                        const live = $('.wf-actions-menu-live').checked;
+                        if (live) {
+                            logEarlier.setAttribute('aria-disabled', 'true');
+                            logEarlier.setAttribute('aria-describedby', pagingHint.id);
+                            logMore.setAttribute('aria-disabled', 'true');
+                            logMore.setAttribute('aria-describedby', pagingHint.id);
+                            pagingHint.textContent = 'Turn off Live to page.';
+                        }
+                        else {
+                            logEarlier.removeAttribute('aria-disabled');
+                            logEarlier.removeAttribute('aria-describedby');
+                            logMore.setAttribute('aria-disabled', 'true');
+                            logMore.setAttribute('aria-describedby', pagingHint.id);
+                            pagingHint.textContent = 'Load more: This is the last page.';
+                        }
+                    }
+                    logEarlier.addEventListener('click', () => {
+                        if (logEarlier.getAttribute('aria-disabled') === 'true') {
+                            say('Turn off Live to page.');
+                            return;
+                        }
+                        say('Loaded page 6 of 7.');
+                    });
+                    logMore.addEventListener('click', () => {
+                        if (logMore.getAttribute('aria-disabled') === 'true') {
+                            say($('.wf-actions-menu-live').checked ? 'Turn off Live to page.' : 'This is the last page.');
+                            return;
+                        }
+                        say('Loaded more.');
+                    });
+                    $('.wf-actions-menu-entries-earlier').addEventListener('click', () => say('Loaded earlier entries.'));
+                    $('.wf-actions-menu-live').addEventListener('change', event => {
+                        syncLogPaging();
+                        say(event.target.checked ? 'Live: streaming new lines.' : 'Live is off.');
+                    });
                     $('.wf-actions-menu-add-log').addEventListener('submit', event => {
                         event.preventDefault();
                         say('Added the log entry.');
@@ -1345,6 +1408,7 @@
                     attach($('[popovertarget="wf-actions-menu-account"]'), $('#wf-actions-menu-account'));
                     drawSessions();
                     drawLog();
+                    syncLogPaging();
                     drawPortal();
                     applyRealm();
                 })();
