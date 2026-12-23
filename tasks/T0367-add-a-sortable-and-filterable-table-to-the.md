@@ -106,6 +106,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Added T0369 to needs: its anchored menu replaces the wireframe menu sketch in the app phase.
 
+- [2026-12-23] **[Verify]**
+  New X1 to X9 checks failed 11 times first; then 98 wireframe checks passed and the full check passed.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
