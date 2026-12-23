@@ -5,7 +5,7 @@ session: claude-20261223-7aaa34
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: suspended
+status: active
 started_at: "2026-12-23T14:55:03Z"
 ended_at: —
 review: agent
