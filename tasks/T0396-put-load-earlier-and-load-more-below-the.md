@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 531.4, input: 237592, output: 39118, cache_read: 6727703}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T21:45:58Z"
 ---
 # T0396: Put Load earlier and Load more below the list they page, out of the Actions menu, in the guide and wireframe
 
@@ -46,4 +49,7 @@ Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
   - Files touched: 3.
   - Lines touched: 210.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: agent).
 
