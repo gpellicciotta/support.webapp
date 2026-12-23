@@ -5,9 +5,9 @@ session: antigravity-20261223-d1f9ca
 needs: []
 branch: task/T0393-add-role-list-to-the-chip-combo-s
 worktree: .plan/work/T0393-add-role-list-to-the-chip-combo-s
-status: active
+status: completed
 started_at: "2026-12-23T20:30:34Z"
-ended_at: —
+ended_at: "2026-12-23T20:44:22Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T20:37:33Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-66e925
+completion-commit: 22462dddcbb0b3d81aead1d229728ae583b8d0e9
 ---
 # T0393: Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js
 
@@ -80,4 +81,7 @@ Size estimate: 6 files, 40 lines
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved (0 blocking defects).** Commit `a84e03c6` gives every chosen-chip `ul.chip-combo__chips` `role="list"`, as the goals require.
   - Findings: [review-findings-1.md](T0393-add-role-list-to-the-chip-combo-s/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
