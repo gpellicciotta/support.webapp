@@ -183,3 +183,8 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Wireframe round 8 awaits approval in review.html, entries AA1 to AA6, beside round 7's wireframe-r7.html.
 
+- [2026-12-23] **[Verify]**
+  Started the full check under plan tasks supervise, PID 279020.
+  - Command: python scripts/devops.py check.
+  - Run 20261223T155117-278068-128f44.
+
