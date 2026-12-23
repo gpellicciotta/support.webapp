@@ -1,6 +1,7 @@
 ---
 id: T0384
 owner: "@claude"
+session: claude-20261223-e3206d
 needs: []
 branch: task/T0384-keep-chip-combo-chips-readable-at-200-text
 worktree: .plan/work/T0384-keep-chip-combo-chips-readable-at-200-text
