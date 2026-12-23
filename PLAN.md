@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [~] T0382 [owner: @claude] Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text.
+- [ ] T0382 [owner: @claude] Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.
 - [ ] T0367 [needs: T0369] [owner: @claude] Add a sortable and filterable table to the design system, promoted from modernize.server.
 - [!] T0368 [reason: needs review: approve wireframe round 5 in review.html, entries R1 to R8 and questions S1 to S3] [owner: @claude] Add list and map editor fields to the design system, promoted from the modernize.server profile view.
