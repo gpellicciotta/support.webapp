@@ -39,7 +39,7 @@ async function assertNoOverlap(page, label) {
     const overlaps = await page.evaluate(() => {
         const hit = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
         // Table rows compare what their cells hold, since content can spill out of a fixed-height cell.
-        const cells = [...document.querySelectorAll('#wf-list-map-table-body > tr')].map(row => [...row.querySelectorAll(':scope > td > *')]);
+        const cells = [...document.querySelectorAll('#wf-list-map-table tbody > tr')].map(row => [...row.querySelectorAll(':scope > td > *')]);
         const rows = [...document.querySelectorAll('.map-field__row, .list-field__item, .list-field__add')].map(row => [...row.children]);
         const groups = [...cells, ...rows].map(parts => parts.filter(node => node.getClientRects().length && !node.matches('datalist, input[type=hidden]')));
         return groups.flatMap(parts => parts.flatMap((part, at) => parts.slice(at + 1)
@@ -194,10 +194,10 @@ async function checkPickers(page, label) {
             // A long help text wraps inside its help row at 1280 px.
             await page.setViewportSize({ width: 1280, height: 900 });
             await page.getByRole('button', { name: 'Help for work-agent-max-usage' }).click();
-            await page.locator('#wf-list-map-table-work-agent-max-usage-help > td').evaluate(cell => {
+            await page.locator('#wf-list-map-table-work-agent-max-usage-help').evaluate(cell => {
                 cell.textContent = 'Quota usage limits per agent that override work-max-usage. '.repeat(4);
             });
-            const help = await page.locator('#wf-list-map-table-work-agent-max-usage-help > td').evaluate(cell => getComputedStyle(cell).whiteSpace);
+            const help = await page.locator('#wf-list-map-table-work-agent-max-usage-help').evaluate(cell => getComputedStyle(cell).whiteSpace);
             assert.equal(help, 'normal', 'help rows keep nowrap');
             await assertTableLayout(page, 'long help 1280');
             await page.screenshot({ path: path.join(shots, 'wireframe-table-long-help-1280-light.png'), fullPage: false });

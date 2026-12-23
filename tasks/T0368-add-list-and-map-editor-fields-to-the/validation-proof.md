@@ -391,3 +391,106 @@ errors: []
 After: [Agent models picker at 390 px](r10-pickers-models-390-light.png), [Needs picker at 320 px, 200% text and spacing](r10-pickers-needs-320-light-200-spacing.png), [read-only dark card at 320 px, 200% text and spacing](r10-readonly-card-320-dark-200-spacing.png), [read-only dark card at 390 px, 200% text](r10-readonly-card-390-dark-200.png), [column form help open at 1280 px](r10-form-help-open-1280-light.png), [column form help open at 390 px](r10-form-help-open-390-light.png), [list duplicate error cleared on remove and Escape](r10-list-duplicate-cleared-1280-light.png), [round 10 review page](r10-review-page.png).
 Before: [readonly-card-value-clipped-320-dark-200-spacing.png](review-wireframe-r9-agent/readonly-card-value-clipped-320-dark-200-spacing.png), [readonly-card-value-clipped-390-dark-200.png](review-wireframe-r9-agent/readonly-card-value-clipped-390-dark-200.png), [help-far-from-toggle-1280-light.png](review-wireframe-r9-agent/help-far-from-toggle-1280-light.png), [help-far-from-toggle-390-light.png](review-wireframe-r9-agent/help-far-from-toggle-390-light.png), [stale-duplicate-error-1280-light.png](review-wireframe-r9-agent/stale-duplicate-error-1280-light.png).
 review.html loaded entries AE1 to AE5 and both panes (round 9 vs round 10) with HTTP 200 and zero console, page, or network errors.
+
+
+## Round 11: fixes for AF1 to AF4 and metadata sync (AF5, AF6)
+Verified at commit `9e7bb6b`, based on `main` at `e50b2f2` (round 10 was `f73a3f7`).
+Queued `T0393` in Backlog for adding `role="list"` to `src/js/chip-combo.js`.
+
+### Red phase
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "markerless list|read-only map value its label|version numbers and decimals|opens table and card help" --reporter=line` (at `f73a3f7` before edits).
+Exit code: 1.
+
+```text
+Running 9 tests using 2 workers
+[... 540 lines omitted ...]
+    Error: filled missing role="list"
+    +   "ul.list-field__items (Project roots)",
+    +   "ul.map-field__rows (Agent usage limits)",
+    +   "ul.chip-combo__chips (Needs chosen)",
+    Error: setting 0: help below viewport
+    Expected: <= 900.5
+    Received:    1128
+    Error: setting 0: card help far from toggle
+    Expected: <= 40
+    Received:    538
+    Error: setting 3: help below viewport
+    Expected: <= 640.5
+    Received:    2882
+    Error: readonly split tokens
+    +     "lines": 2,
+    +     "size": "55 px on 172 px",
+    +     "text": "gemini-2.5-pro",
+    +     "token": "2.5",
+  9 failed
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:270:5 › gives every markerless list on the list and map screen role="list" over file 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:270:5 › gives every markerless list on the list and map screen role="list" over http 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:294:1 › gives every read-only map value its label in the accessibility tree 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:320:1 › keeps version numbers and decimals whole across break chances at 320 px with 200% text and text spacing 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:388:5 › opens table and card help inside the viewport, and right under the name line in cards, at 1280 px with normal text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:388:5 › opens table and card help inside the viewport, and right under the name line in cards, at 1280 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:388:5 › opens table and card help inside the viewport, and right under the name line in cards, at 390 px with normal text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:388:5 › opens table and card help inside the viewport, and right under the name line in cards, at 390 px with 200% text 
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:388:5 › opens table and card help inside the viewport, and right under the name line in cards, at 320 px with 200% text and text spacing 
+```
+
+### Green phase
+Command: `python scripts/devops.py lint && python scripts/devops.py tests && npx playwright test tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "markerless list|read-only map value its label|version numbers and decimals|opens table and card help" --reporter=line` (at `9e7bb6b`).
+Exit code: 0.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 0.68s ==============================
+ Test Files  70 passed (70)
+      Tests  2892 passed (2892)
+Running 9 tests using 2 workers
+[... 9 progress lines omitted ...]
+  9 passed (8.5s)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line` (at `9e7bb6b`, all four projects).
+Exit code: 0.
+
+```text
+Running 288 tests using 2 workers
+[... 288 progress lines omitted ...]
+  288 passed (3.1m)
+```
+
+Command: `node {{companion-dir}}/preview.cjs` (at `9e7bb6b`).
+Exit code: 0.
+
+```text
+file 390 light passed
+table sweep passed
+390 light 200% text passed
+390 dark 200% text passed
+320 light 200% text passed
+320 dark 200% text passed
+1280 light passed
+1280 dark passed
+390 light passed
+390 dark passed
+320 light passed
+320 dark passed
+```
+
+Command: round 11 capture and `review.html` verification script (at `9e7bb6b`).
+Exit code: 0.
+
+```text
+AF2 card 390: {"http":200,"toggleBottom":444,"helpTop":452,"helpBottom":524,"valueTop":532,"inViewport":true}
+AF2 table 1280: {"http":200,"helpTop":681,"helpBottom":730,"inViewport":true}
+AF4 card 320 dark: {"http":200}
+review.html: {"http":200,"entries":5,"beforeLoaded":true,"afterLoaded":true}
+errors: []
+```
+
+### Screenshots
+After: [card help open at 390 px](r11-card-help-open-390-light.png), [table help open at 1280 px](r11-table-help-open-1280-light.png), [read-only dark card at 320 px, 200% text and spacing](r11-readonly-card-320-dark-200-spacing.png), [round 11 review page](r11-review-page.png).
+Before: [card help off-screen at 390 px](review-wireframe-r10-agent/card-help-off-screen-390-light-100.png), [read-only dark card at 320 px, 200% text and spacing](review-wireframe-r10-agent/ae2-readonly-card-models-320-dark-200-spacing.png).
+review.html loaded entries AG1 to AG5 and both panes (round 10 `wireframe-r10.html` vs round 11 `9e7bb6b`) with HTTP 200 and zero console, page, or network errors.

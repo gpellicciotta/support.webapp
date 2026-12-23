@@ -2,8 +2,8 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
-Rounds 1 to 9 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), [round 7](review-findings-wireframe-r7-agent.md), [round 8](review-findings-wireframe-r8-agent.md), and [round 9](review-findings-wireframe-r9-agent.md).
-The round 10 decisions awaiting approval are in [review.html](review.html), entries AE1 to AE5.
+Rounds 1 to 10 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), [round 7](review-findings-wireframe-r7-agent.md), [round 8](review-findings-wireframe-r8-agent.md), [round 9](review-findings-wireframe-r9-agent.md), and [round 10](review-findings-wireframe-r10-agent.md).
+The round 11 decisions awaiting approval are in [review.html](review.html), entries AG1 to AG5 (based on `main` at `e50b2f2`).
 The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize.server `views/profile.js`.
 
 ### Pickers for Plan's Task Pages
@@ -26,9 +26,10 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Both fields sit in a `.field` with a `span.field__label`, an optional help toggle, and a hint.
 - Each editor is a `role="group"` node named by `aria-labelledby` and described by its hint and help ids.
 - Both editors set `white-space: normal`, so they wrap inside nowrap table cells such as plan's.
+- Markerless editor lists (`ul.list-field__items`, `ul.map-field__rows`, and drawn `ul.chip-combo__chips`) set `role="list"` so WebKit and VoiceOver keep list semantics; `src/js/chip-combo.js` is tracked separately as T0393.
 - List field: one sunken row per item, in insertion order; a remove icon button ends each row.
 - List field: below 14em of field width, as at 200% text on phones, remove takes its own line at the row end.
-- List field: item text has a `<wbr>` break chance after each `/`, `.`, `:`, `=`, `,`, and `-`.
+- List field: item text has a `<wbr>` break chance after `/`, `:`, `=`, `-`, and after `.` or `,` not followed by a digit, keeping version numbers and decimals whole.
 - List field: item text uses `overflow-wrap: break-word`, breaking inside a part only when it is wider than its line.
 - List field: remove hover raises the button to the surface, as the removable chip does.
 - List field: a text input and a secondary `Add` button with the plus icon at the field end; Enter adds.
@@ -55,7 +56,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Map field: below 30rem of field width, key and remove share a line and the value takes the next.
 - Map field: below 16rem, key, value, notes, errors, and remove each take a line, remove at the end.
 - Map field: below 16rem, a divider and one spacing step separate rows, so remove ends inside its own row.
-- `readOnly` hides Add, remove, and the add input; read-only maps drop the remove column, keep row end insets, and render values as wrapping `span.map-field__value-text` boxes.
+- `readOnly` hides Add, remove, and the add input; read-only maps drop the remove column, keep row end insets, and render values as wrapping `span.map-field__value-text` boxes with a visually hidden `{{valueLabel}}: ` prefix.
 - Both fields show an app-worded muted empty line, aligned with control text, while empty.
 - Escape restores a value input or add input to its value on focus; an add resets that value.
 - Escape dispatches `change` only when the restored value differs from the last committed value.
@@ -69,7 +70,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - A `name` option adds a hidden input holding the JSON value, so `FormData` carries it.
 - The editors do not join `attachForm` in this task; apps read `get()`, as plan and modernize do.
 - The `.form--columns` placement rule lives in the editor stylesheets; `form.css` stays unchanged.
-- In `.form--columns`, an open `.field__help` sits in row 1 beside its toggle and above the list or map editor.
+- In `.form--columns`, an open `.field__help` sits in row 1 beside its toggle and above the list or map editor (leaving the label level with the open help text; see AG5 for confirmation).
 - That rule applies only at 16em of form width and up, and skips `.field--stacked`, as `form.css` does.
 - Label-column forms run `fitColumnLabels`, so a label whose word does not fit stacks above its editor.
 - In a table cell, the consumer gives the editor `min-inline-size: var(--width-text-min)`.
@@ -79,7 +80,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - The Value caption takes its own line, and the editor below it spans the card width.
 - The cards reset the `.table` cell `block-size`, which a block cell would otherwise keep as a fixed height.
 - Help rows set `white-space: normal`, as plan's `.app__row-help td` does, so long help wraps in table and cards.
-- An opened help row spans the card, starting where its setting name starts; a closed last help row leaves no border.
+- Each setting row and its help row share a `tbody` so cards place opened help directly below the name and Help button, above Value, starting where the name starts; opening help scrolls its cell into view with `block: 'nearest'`.
 - The view's danger banner has `tabindex="-1"`, so focus can move to it.
 - The editors take their help toggle, with its desktop hover tooltip, from `field.js` in the app phase.
 - Plan's adapter sends `get().value`, refuses Save while `error` is set, and compares JSON text.
