@@ -5,9 +5,9 @@ session: claude-20261222-0d25fe
 needs: []
 branch: task/T0378-add-a-chip-multi-select-combo-box-with
 worktree: .plan/work/T0378-add-a-chip-multi-select-combo-box-with
-status: active
+status: completed
 started_at: "2026-12-22T22:57:58Z"
-ended_at: —
+ended_at: "2026-12-23T00:08:04Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 2
 review_requested_at: "2026-12-23T00:04:50Z"
 review_session: claude-20261223-5b09c4
 reviewed_by: "@claude"
+completion-commit: eeb313759de43a959675f6bef6466e99fb74d38d
 ---
 # T0378: Add a chip multi-select combo box with type-ahead over labeled, async choices, promoted from modernize.server's profile view
 
@@ -102,4 +103,7 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-23] **[Review]**
   Round 2 approved by @claude: Approved: the round 1 rework fixes the stale async lookup, and the non-blocking notes are handled too.
   - Findings: [review-findings-2.md](T0378-add-a-chip-multi-select-combo-box-with/review-findings-2.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
