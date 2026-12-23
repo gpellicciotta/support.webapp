@@ -1,5 +1,8 @@
 import { defineConfig } from 'vitest/config';
 
+// A machine-wide VITEST_MAX_WORKERS would override fileParallelism: false below.
+delete process.env.VITEST_MAX_WORKERS;
+
 export default defineConfig({
     test: {
         include: ['tests/integration/**/*.test.js'],

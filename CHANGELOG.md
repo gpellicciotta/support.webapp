@@ -9,7 +9,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## v0.5.2-pre
+## v0.7.0-pre
 - Components: Kept help page and nested card words whole at 320 px with 200% text and text spacing.
 - Components: Kept menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes at 200% text.
 - Components: Kept form, field, field-group, segmented, and switch text inside its boxes at 320 px with 200% text.
@@ -43,6 +43,16 @@ All notable changes to this project are documented here.
 - Docs: Drew the chip combo box in [ui-wireframes.html](docs/design/ui-wireframes.html) with plan's Needs, Agents, and agent-model uses.
 - Components: Added [chip-combo.js](src/js/chip-combo.js), a chip multi-select combo box with type-ahead over labeled array or async choices.
 - DevEx: Made the generated-app integration test borrow Python and `node_modules` from the main checkout when a worktree lacks them.
+
+## v0.6.1 [released: 2026-12-11]
+- Shell: Landed hash-linked and `scrollIntoView()` targets clear of the sticky page-scroll top bar, and marked the `:target` with the selected ground.
+- Components: Made [tooltip.js](src/js/tooltip.js) show a tooltip once a running popover show or hide ends, instead of throwing when a closing menu refocuses its trigger.
+- DevEx: Capped Playwright at two workers (override with `PW_WORKERS`) and kept integration tests serial under `VITEST_MAX_WORKERS`.
+- Template: Capped Playwright at two workers per run in generated apps; override with `PW_WORKERS`.
+
+## v0.6.0 [released: 2026-12-03]
+- Looks: Drew `--color-status-cancelled` gray as the muted text color in the neutral and template looks, instead of the danger color.
+- Tokens: Required [contract.json](src/contract.json) `--color-status-cancelled` to stay at least 60 apart from `--color-danger`.
 
 ## v0.5.1 [released: 2026-11-24]
 - Looks: Added the Hiscores podium app icon in all four styles and previewed it in the app icon gallery.

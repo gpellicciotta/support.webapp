@@ -2,6 +2,32 @@
 import { anchorPanel } from './anchor.js';
 
 /**
+ * Show a manual popover now, or once the show or hide the platform is running has finished.
+ * Chromium refuses `showPopover` during another popover's show or hide, such as when hiding a menu returns focus to its trigger.
+ * @param {HTMLElement} element popover to show
+ * @param {() => boolean} wanted whether the popover should still show when the retry runs
+ * @param {() => void} shown called once the popover shows
+ */
+function showPopoverWhenFree(element, wanted, shown) {
+    try {
+        element.showPopover();
+    }
+    catch (error) {
+        if (error.name !== 'InvalidStateError') {
+            throw error;
+        }
+        element.ownerDocument.defaultView.setTimeout(() => {
+            if (wanted() && element.isConnected && !element.matches(':popover-open')) {
+                element.showPopover();
+                shown();
+            }
+        });
+        return;
+    }
+    shown();
+}
+
+/**
  * Enhance an authored trigger and text-only tooltip. Returns reversible lifecycle methods.
  * The tooltip sits flush below the trigger, or `gap` pixels below it, flipping above when it lacks room.
  */
@@ -71,11 +97,13 @@ export function attachTooltip(trigger, element, { showOnFocus = true, getText, g
             element.textContent = text;
         }
         element.hidden = false;
-        if (nativePopover) {
-            element.showPopover();
-        }
         opened = true;
-        reposition();
+        if (nativePopover) {
+            showPopoverWhenFree(element, () => opened && !destroyed, reposition);
+        }
+        else {
+            reposition();
+        }
     };
     const leave = () => {
         view.clearTimeout(timer);
@@ -290,9 +318,11 @@ export function attachLabelTooltips(root, options = {}) {
         element.textContent = name;
         element.hidden = false;
         if (nativePopover) {
-            element.showPopover();
+            showPopoverWhenFree(element, () => current === control, place);
         }
-        place();
+        else {
+            place();
+        }
         observer.observe(control, { attributes: true, attributeFilter: ['aria-label', 'aria-labelledby'] });
         return true;
     };
