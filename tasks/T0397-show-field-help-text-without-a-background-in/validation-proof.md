@@ -1,8 +1,8 @@
 ## Walkthrough & Validation
 
 ### Key Changes
-- Added required look token `--color-help-text` to `src/contract.json` (`Text` category) and mapped it to `var(--color-text-muted)` in `neutral`, `warm`, `bright`, and `_template` looks.
-- Removed background, border radius, and block padding from `.field__help` in `src/css/components/field.css`, styled it with `color: var(--color-help-text)`, and aligned it via `padding-inline: var(--_field-text-inset)`.
+- Added required look token `--color-text-help` to `src/contract.json` (`Text` category) and mapped it to `var(--color-text-muted)` in `neutral`, `warm`, `bright`, and `_template` looks.
+- Removed background, border radius, and block padding from `.field__help` in `src/css/components/field.css`, styled it with `color: var(--color-text-help)`, and aligned it via `padding-inline: var(--_field-text-inset)`.
 - Placed `.field__help-toggle` directly beside `.field__label` inside the label column in `src/css/components/form.css` (never in a separate column) while keeping every control aligned in one column.
 - Removed `showOnFocus: false` in `src/js/field.js` so hovering or focusing the help button shows the tooltip preview first, and clicking toggles inline help.
 - Updated `src/demo/visual-style-gallery.html`, `src/demo/gallery.css`, `docs/specs/visual-style-guide.md`, `docs/specs/components.md`, `CHANGELOG.md`, and unit/Playwright tests.
@@ -86,4 +86,84 @@ Running 180 tests using 2 workers
 [... 178 lines omitted ...]
   ✓  180 …ec.js:393:1 › hidden inbox and release-notes chips stay hidden (887ms)
   180 passed (3.0m)
+```
+
+### Round 2 Rework
+- `src/css/components/form.css` gives a column-form field with a help toggle and a counter a fourth `max-content` track for the counter.
+- Track 3 is `0fr`, and a zero-height `::after` spans tracks 3 and 4 at the control column width.
+  Track 3 grows only to fit that span, so the control keeps the shared start column.
+- The fixed `6ch` hint reservation is gone, and the header comment no longer says help toggles share column 1.
+- The token is now `--color-text-help`, matching `--color-text` and `--color-text-muted`, as decided before review.
+  Round 1 outputs below keep the old name verbatim.
+- `tests/e2e/form.spec.js` adds a regression test at 390, 800, and 1440 px with a long hint and a `1200 / 5000` counter.
+  It asserts the hint text box ends before the counter text box, and the control keeps the shared start column.
+
+Screenshots of the gallery's column-form Title field with that long hint and counter:
+- Before: [mobile light](before-counter-mobile-light.png), [desktop light](before-counter-desktop-light.png), [desktop dark](before-counter-desktop-dark.png).
+- After: [mobile light](after-counter-mobile-light.png), [desktop light](after-counter-desktop-light.png), [desktop dark](after-counter-desktop-dark.png).
+- The capture script reported no console, page, or HTTP problems in either run.
+
+Red phase, before the CSS change:
+
+Command: `npx playwright test tests/e2e/form.spec.js -g "long hint clear" --project=desktop-light`
+Exit code: `1`
+```text
+Running 1 test using 1 worker
+
+  ✘  1 [desktop-light] › tests/e2e/form.spec.js:410:1 › column form help field keeps a long hint clear of a wide counter (1.3s)
+
+
+  1) [desktop-light] › tests/e2e/form.spec.js:410:1 › column form help field keeps a long hint clear of a wide counter 
+
+    Error: 390px hint ends before the counter starts
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 275
+    Received:   293
+[... 12 lines omitted ...]
+  1 failed
+    [desktop-light] › tests/e2e/form.spec.js:410:1 › column form help field keeps a long hint clear of a wide counter
+```
+
+Green phase:
+
+Command: `npx playwright test tests/e2e/form.spec.js -g "long hint clear"`
+Exit code: `0`
+```text
+Running 4 tests using 2 workers
+
+  ✓  1 [desktop-light] › tests/e2e/form.spec.js:410:1 › column form help field keeps a long hint clear of a wide counter (1.4s)
+  ✓  2 [desktop-dark] › tests/e2e/form.spec.js:410:1 › column form help field keeps a long hint clear of a wide counter (1.4s)
+  ✓  3 [mobile-light] › tests/e2e/form.spec.js:410:1 › column form help field keeps a long hint clear of a wide counter (1.3s)
+  ✓  4 [mobile-dark] › tests/e2e/form.spec.js:410:1 › column form help field keeps a long hint clear of a wide counter (1.3s)
+
+  4 passed (3.9s)
+```
+
+Full project check, run after the CSS and test changes:
+
+Command: `.venv/bin/python scripts/devops.py check > /tmp/t0397-check.log 2>&1; echo exit=$?`
+Exit code: `0`
+```text
+[... 2 lines omitted ...]
+All 29 markdown files passed linting.
+[... 2 lines omitted ...]
+All checks passed!
+[... 2 lines omitted ...]
+10 files already formatted
+[... 18 lines omitted ...]
+============================== 68 passed in 0.78s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2946 passed (2946)
+[... 2013 lines omitted ...]
+  62 skipped
+  1722 passed (19.0m)
+[... 5 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+[... 167 lines omitted ...]
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+exit=0
 ```
