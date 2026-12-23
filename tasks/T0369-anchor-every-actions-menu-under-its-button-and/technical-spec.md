@@ -1,13 +1,16 @@
 ## Technical Specifications
 Phase 1 adds a wireframe for design approval.
 Phase 2 changes the library only after the human approves the [review page](review.html) entries W1 to W12.
-Round 4 answers the round 3 findings in [review-findings-wireframe-r3.md](review-findings-wireframe-r3.md) and [review-findings-3.md](review-findings-3.md).
+Round 5 answers the round 4 findings in [review-findings-wireframe-r4.md](review-findings-wireframe-r4.md) and [review-findings-4.md](review-findings-4.md).
 
 ### Source
 - modernize.server commit `4bf44532` attaches its Actions menu with `attachMenu(..., { align: 'end' })`.
 - plan#T0934, approved by the human, opens logs as a full page.
   It keeps one mode switch and a Live toggle visible and moves downloads into the Actions menu.
 - T0367, approved by the human, gives tables sortable headers and phone cards a Sort by select.
+  T0367 owns the Sessions table; this screen follows its sorting and its Refresh and Download CSV actions.
+- The human decided T0367's Q6 for T0367, T0369 and T0370: each time is one tab stop.
+  It is a `<time datetime>` with the library tooltip, one open at a time, wrapping, and a 44 px target on phones.
 - The plan web UI opens its View actions menu with `popovertarget` only, so the browser centers it.
 
 ### Proposed Behavior
@@ -17,11 +20,18 @@ Round 4 answers the round 3 findings in [review-findings-wireframe-r3.md](review
 - `attachScreenActionBar(root, { app, menu })` puts screen actions in the top bar's Actions menu (W3).
   - `menu` defaults to `[data-screen-actions-menu]` under `root`.
   - Only an action with `visible: true` and a non-empty `visible-reason` renders as a button in `.app__action-bar`.
-  - With no screen actions, the menu shows one disabled item, "No actions in this view".
-  - A shell without an Actions menu keeps today's bar.
-- Toast buttons never shrink; messages wrap beside or above them; file names stay on one line (W4).
+  - `visible: true` without a reason stays in the menu, and the bar warns in the console.
+  - The bar keeps its authored footer and adds reasoned buttons after it; with none, only the footer shows.
+  - Without an Actions menu, only reasoned visible actions render, and the bar warns about the rest.
+  - The empty Actions menu waits for the human's answer to R4-10.
+- Toast buttons never shrink; messages wrap beside or above them (W4).
+  - A file name moves to the next line whole while it fits; when wider, it wraps only between its parts.
 - Times show in the viewer's zone in `<time>`, with the UTC instant in an `attachTooltip` tooltip (W5).
-- `.menu__hint` uses `--color-text-muted` and wraps at 14rem (W6).
+  - The tooltip follows scroll and resize, and stays while the pointer is over it.
+  - On phones each time is at least a 44 px target and wraps between its date and its time.
+- `.menu` is never wider than the viewport less 4 px on each side: `min(var(--width-menu), 100vw - 8px)` (R4-01).
+- `.menu__hint` uses `--color-text-muted` and wraps at `min(14rem, 100%)` (W6).
+- Identifiers and hyphenated words, such as `s-0042` and read-only, stay on one line (R4-12).
 - Disabled items stay focusable and inert; a label names the item and its hint describes it (W6, W11).
 - `attachMenu` keeps `align: 'start'` as its default; `data-menu-align="end"` on a trigger opts in (W11).
 - One owner registry in `menu.js` lets the later of `attachMenus` and `attachMenu` own a trigger (W11).
@@ -69,8 +79,10 @@ The human asked for the screen action bar in this task, since `downloadAction` d
 - Unit: `data-menu-align` and the option pick the edge; `attachMenus` and `attachMenu` own a trigger once in either order.
 - Unit: disabled items take focus, are described by their hint, and never select.
 - Unit: `downloadAction` saves strings, Blobs, JSON, and async sources, names files at run time, and reports failures.
-- Unit: the bar puts actions in the menu, shows only reasoned `visible` actions as buttons, and keeps today's bar without a menu.
+- Unit: the bar puts actions in the menu and shows only reasoned `visible` actions as buttons, after its footer.
+- Unit: the bar warns on `visible: true` without a reason, and without a menu renders only reasoned actions.
 - Integration: a Playwright test measures each menu next to its button at 1280, 390 and 320 px, top and bottom of the page.
+- Integration: the same test repeats at 320 px with 200% text, asserting menus inside the viewport and no mid-word breaks.
 - Integration: the same test asserts the first animation frame already shows the settled position.
 - Integration: the shell portal shows routed view actions in its Actions menu and its footer in the bar.
 

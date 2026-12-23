@@ -299,7 +299,10 @@ async function closeMenu(page, id) {
                 results.push({ width, theme, where: 'task actions', ...m });
                 assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="group"]').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))), ['Task', 'Execution log']);
                 await shot('task');
-                assert.match(await screen.locator('.wf-actions-menu-entries li').first().innerText(), /^11:32\s*Implement Anchored the Actions menu\.$/);
+                // The entry reads time, tag, text; an open tooltip under the pointer is left out.
+                const entryText = await screen.locator('.wf-actions-menu-entries li').first().evaluate(node => [...node.childNodes]
+                    .filter(child => !child.classList?.contains('tooltip')).map(child => child.textContent).join(' '));
+                assert.match(entryText, /^11:32\s*Implement\s+Anchored the Actions menu\.$/);
                 await closeMenu(page, m.id);
                 // Readers see task changes disabled with their reason, including the Add log form.
                 await radio('realm', 'reader').check();
@@ -320,6 +323,23 @@ async function closeMenu(page, id) {
                 const taskFile = page.waitForEvent('download');
                 await screen.getByRole('menuitem', { name: 'Download formatted' }).click();
                 assert.equal((await taskFile).suggestedFilename(), 'task-T0123-execution-log.txt');
+
+                // Portal: the action bar shows the footer and Publish, the one reasoned visible action; the rest sit in the menu.
+                await radio('place', 'portal').check();
+                await page.evaluate(() => document.querySelector('.wf-actions-menu-frame').scrollIntoView({ block: 'start' }));
+                const bar = screen.locator('.app__action-bar');
+                assert.deepEqual(await bar.getByRole('button').allInnerTexts(), ['Publish']);
+                await shot('portal');
+                m = await openMenu(page, actions);
+                assertPlaced(m, { align: 'end' }, 'portal actions');
+                assert.deepEqual(await screen.locator('#wf-actions-menu-actions [role="menuitem"] > span:first-child').allInnerTexts(), ['Calendar', 'Download summary', 'Archive']);
+                await shot('portal-actions');
+                await closeMenu(page, m.id);
+                await screen.getByRole('button', { name: 'Notes', exact: true }).click();
+                assert.equal(await bar.getByRole('button').count(), 0, 'the Notes view shows the footer-only bar');
+                await shot('portal-notes');
+                await screen.getByRole('button', { name: 'Sample', exact: true }).click();
+                await radio('place', 'task').check();
 
                 // A short window: the menu scrolls inside the roomier side.
                 await page.setViewportSize({ width, height: 150 });

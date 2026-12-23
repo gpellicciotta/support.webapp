@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T0369 · Anchored Actions menus and Download actions · Design approval, round 4</title>
+<title>T0369 · Anchored Actions menus and Download actions · Design approval, round 5</title>
 <style>
     body { font: 16px/1.45 system-ui, sans-serif; margin: 1.5rem; color: #1b1f24; background: #fff; }
     header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
@@ -24,10 +24,11 @@
 </style>
 </head>
 <body>
-<h1>T0369 · Anchored Actions menus and Download actions · Design approval, round 4</h1>
-<p>Round 4 answers the round 3 findings R3-01 to R3-10 in <a href="review-findings-wireframe-r3.md">review-findings-wireframe-r3.md</a> and the human's notes in <a href="review-findings-3.md">review-findings-3.md</a>.
-Left: the round 3 wireframe, live. Right: the round 4 screen in the shared page, live.
-In the right pane, switch Place, Realm and Downloads; open every menu; sort the Sessions; hover or focus a time, a Mode option and Live.
+<h1>T0369 · Anchored Actions menus and Download actions · Design approval, round 5</h1>
+<p>Round 5 answers the round 4 findings R4-01 to R4-13 in <a href="review-findings-wireframe-r4.md">review-findings-wireframe-r4.md</a> and the human's notes in <a href="review-findings-4.md">review-findings-4.md</a>.
+Left: the round 4 wireframe, live. Right: the round 5 screen in the shared page, live.
+In the right pane, switch Place, Realm and Downloads; open every menu; sort the Sessions; hover or focus a time; open the Portal place for the action bar.
+To try 200% text, set the browser's text size or zoom to 200%; the large-text screenshots below show it at 1280, 390 and 320 px.
 The anchoring is promoted from the modernize.server Actions menu at commit <code>4bf44532</code>.</p>
 <header>
     <label>Width <select id="width"><option>1280</option><option>390</option><option>320</option></select></label>
@@ -35,13 +36,16 @@ The anchoring is promoted from the modernize.server Actions menu at commit <code
     <span>Keys: <kbd>j</kbd>/<kbd>k</kbd> step entries, <kbd>1</kbd>–<kbd>4</kbd> Accept, Change, Drop, Discuss</span>
 </header>
 <section class="panes" aria-label="Side by side">
-    <div><h3>Round 3 wireframe</h3><iframe id="before" title="Round 3 wireframe"></iframe></div>
-    <div><h3>Round 4 wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
+    <div><h3>Round 4 wireframe</h3><iframe id="before" title="Round 4 wireframe"></iframe></div>
+    <div><h3>Round 5 wireframe</h3><iframe id="after" title="Proposed wireframe"></iframe></div>
 </section>
 
 <h2>Screenshots</h2>
-<p>Taken by <code>preview.cjs</code> in Europe/Brussels time: switcher, Sessions, sorted, bottom row, reader, Raw for readers, tooltip, log page, pending, failed, task tab, and task tab for readers.</p>
+<p>Taken by <code>preview.cjs</code> in Europe/Brussels time: switcher, Sessions, sorted, bottom row, reader, Raw for readers, tooltip, log page, pending, failed, task tab, task tab for readers, and the Portal's action bar, menu and Notes view.</p>
 <div class="shots" id="shots"></div>
+<h3>200% text and text spacing</h3>
+<p>Taken by <code>preview-large-text.cjs</code>: each place with and without its Actions menu, the Portal's Notes view, the switcher, a row menu, a time tooltip, and the failure toast.</p>
+<div class="shots" id="shots-large"></div>
 
 <h2>Entries</h2>
 <div id="entries"></div>
@@ -50,45 +54,51 @@ The anchoring is promoted from the modernize.server Actions menu at commit <code
 <script>
 const root = '../../work/T0369-anchor-every-actions-menu-under-its-button-and/';
 const ENTRIES = [
-    { id: 'W1', severity: 'major', title: 'Rule text names the standing visible controls (R3-01, R3-10)',
-      observed: 'The round 3 guide named only the log page\'s mode switch and Live toggle as visible controls, and placed the ⋯ button "at the end of the top bar".',
-      proposed: 'The guide adds a line: a table keeps its sortable column headers, and below 48rem its cards keep a Sort by select, since sorting belongs to the rows it orders. The ⋯ button sits before the account menu. The Why line, "One menu gives every screen the same predictable place for its actions", is still our inference: please confirm or correct it.' },
-    { id: 'W2', severity: 'major', title: 'Sessions keep T0367\'s sorting (R3-01)',
-      observed: 'Round 3 moved the sort order into the Actions menu at every width, and the Started header carried aria-sort without being a button.',
-      proposed: 'As in T0367: on wide screens each header is a sort button with aria-sort and an arrow; below 48rem the cards get a Sort by select whose options say column and direction in words, such as "Started, oldest first". Headers and select stay in sync, and a status line says "Sorted by Started, oldest first." The Sessions screen has no screen actions left, so its Actions menu shows one disabled item, "No actions in this view", with the hint "Use each row\'s ⋯ menu".' },
-    { id: 'W3', severity: 'major', title: 'Screen action bar follows the rule, in this task (R3-04)',
-      observed: 'screen-action-bar.js renders every registered action as a visible button, so the first downloadAction in a shell would show as a button. Only support.webapp\'s demo and tests call attachScreenActionBar.',
-      proposed: 'attachScreenActionBar(root, { app, menu }) takes the top bar\'s Actions menu, found by default as [data-screen-actions-menu]. Every screen action becomes a menu item there, with its disabled-reason as the item\'s hint. Only an action with visible: true and a non-empty visible-reason renders as a button in .app__action-bar; visible: true without a reason stays in the menu. With no screen actions, the menu shows "No actions in this view". A shell without an Actions menu keeps today\'s bar, so footer-only pages still work. We change the module, its unit and browser tests, shell-demo.js, the shell portal demo with an Actions button, ADR-0004 and components.md.' },
-    { id: 'W4', severity: 'major', title: 'Toast buttons and file names fit (R3-02, R3-09)',
-      observed: 'Try again shrank below its label and overflowed the toast at 390 and 320 px; a file name split as "session-s-" over "0042-raw.log".',
-      proposed: 'A toast button never shrinks and keeps its label on one line; the message wraps beside it, or above it when narrow. File names stay on one line and wrap as a whole. preview.cjs asserts at every width that the button and toast do not overflow, the button stays inside the toast, and the file name is one line.' },
-    { id: 'W5', severity: 'major', title: 'Local times with UTC tooltips (R3-03)',
-      observed: 'Times were UTC clock text, with no time element and no tooltip.',
-      proposed: 'Every time renders in the viewer\'s zone in a time element with datetime set: a date and time in lists, the time alone in the log. Hover or focus shows the UTC instant in a design-system tooltip, such as "2026-12-22 10:30 UTC"; Escape closes it. One tooltip shows at a time. Apps use the library\'s attachTooltip.' },
-    { id: 'W6', severity: 'minor', title: 'Disabled reasons readable (R3-05)',
-      observed: 'Hints measured 2.56:1 light and 2.36:1 dark, inheriting the disabled label\'s color.',
-      proposed: 'The hint uses --color-text-muted: 7.58:1 light and 6.96:1 dark on the menu, measured; the label keeps the disabled look. A long reason wraps at 14rem instead of widening the menu.' },
-    { id: 'W7', severity: 'minor', title: 'Reader realm covers the task tab (R3-06)',
-      observed: 'Readers kept enabled Add to queue, Delete task and Add log.',
-      proposed: 'For readers, Add to queue and Delete task stay in the menu, disabled with the hint "Read-only access". The Add log field and button are disabled, and a hint under them says "Read-only access: you cannot add log entries."' },
-    { id: 'W8', severity: 'minor', title: 'Raw is reachable and described; Mode and Live use tooltips (R3-07)',
-      observed: 'Raw was a native disabled radio that keyboards skip; its reason was not tied to it; Mode and Live explained themselves only in title tooltips.',
-      proposed: 'For readers Raw stays focusable with aria-disabled, never gets checked, and is described by "Raw: operators and humans only." Each Mode option and Live has a design-system tooltip on hover and focus, wired with aria-describedby.' },
-    { id: 'W9', severity: 'minor', title: 'Consistent example data (R3-08)',
-      observed: 'Newest first listed s-0042 at 10:00 before s-0041 at 10:30, and log entries showed raw Markdown.',
-      proposed: 'Sessions start 30 minutes apart, newest first by default. The log is an ordered list. Execution Log entries render as plan does: time, a bold tag, then the text.' },
-    { id: 'W10', severity: 'minor', title: 'Download labels in sentence case (round 3 W11)',
-      observed: 'plan#T0934 writes Download Formatted and Download Raw; every other menu item is in sentence case.',
-      proposed: 'Download formatted and Download raw, as the reviewer recommends. plan#T0934 follows when it adopts the library.' },
-    { id: 'W11', severity: 'minor', title: 'Carried over unchanged from round 3',
-      observed: 'Round 3 raised no findings on these.',
-      proposed: 'attachMenu keeps align start as its default, and ⋯ triggers opt in with data-menu-align="end". One owner registry decides between attachMenus and attachMenu in either order. Disabled items stay focusable. Download state, toasts and file names are kept per source, and a save that outlasts the click\'s activation offers Save. Placement: 4 px below, above when only that fits, else scrolling on the roomier side, 4 px inside every edge, settled on the first frame.' },
-    { id: 'W12', severity: 'major', title: 'Declared files and size',
-      observed: 'The wireframe alone is 798 changed lines, measured; the action bar adds the bar module, two tests, two demo files, ADR-0004 and components.md.',
-      proposed: 'technical-spec.md declares 21 counted files and an estimated 2000 changed lines, past the large line of 18 files and 1000 lines. We request size approval with this review, since splitting would ship downloadAction before the bar can put it in a menu.' },
+    { id: 'W1', severity: 'major', title: 'Menus stay 4 px inside the viewport at 200% text (R4-01)',
+      observed: 'At 320 px with 200% text the Actions menu was 384 px wide, since the library .menu sets min-inline-size: 12rem, and spanned 4 to 388 px.',
+      proposed: 'Proposed for menu.css: min-inline-size: min(var(--width-menu), 100vw - 8px) and max-inline-size: min(var(--width-side-panel), 100vw - 8px). Items wrap between words, and a hint wraps at min(14rem, 100%). Project names wrap only after their dot, such as modernize. | server. preview-large-text.cjs asserts every menu 4 px inside the viewport at 1280, 390 and 320 px with 200% text, and at 390 and 320 px with text spacing.' },
+    { id: 'W2', severity: 'major', title: 'The failure toast fits at 200% text (R4-02)',
+      observed: 'At 320 px with 200% text the toast spanned 32 to 420 px: the file name session-s-0042-raw.log kept one 338 px line.',
+      proposed: 'A file name moves to the next line whole while it fits a line. When wider, it wraps only between its parts, such as session- | s-0042- | raw.log, each part kept whole. The toast, its text and Try again stay inside the viewport; at 100% text the name still keeps one line.' },
+    { id: 'W3', severity: 'major', title: 'No mid-word breaks or overlap at 200% text (R4-03, R4-12)',
+      observed: 'The task tab broke Impl/ement, Anchor/ed and Place/ment, stacked Log entry one letter per line, and the field overlapped Add log. s-/0042 and read-/only broke at hyphens.',
+      proposed: 'The screen overrides the library\'s overflow-wrap: anywhere on the tab panel, tooltips and the log, as T0382 proposes for the library. The Add log button moves under its field when the field would get less than 12rem. Identifiers and hyphenated words, such as s-0042 and read-only, stay on one line. A check walks every text node of the screen and its open popovers: a word that fits its line never splits.' },
+    { id: 'W4', severity: 'major', title: 'The action bar is drawn (R4-04)',
+      observed: 'Round 4 asked to approve the bar\'s design without drawing it.',
+      proposed: 'The Portal place draws the library\'s shell portal sample view. Publish has visible: true and a visible-reason, so it shows as a bar button after the portal\'s footer. Calendar has visible: true without a reason, so it stays in the Actions menu and the console warns. Download summary and Archive, disabled with "Publish before archiving", sit in the menu. The Notes view shows the footer-only bar. A list under the view states where each registered action lands, and why.' },
+    { id: 'W5', severity: 'major', title: 'The fallback that shows every action is dropped (R4-05)',
+      observed: 'Round 4 kept today\'s bar, with every action as a button, for a shell without an Actions menu.',
+      proposed: 'No app calls attachScreenActionBar besides our demo and tests, so we drop it. Without a menu, the bar renders only reasoned visible actions, and warns in the console about the rest. visible: true without a visible-reason warns too.' },
+    { id: 'W6', severity: 'minor', title: 'The switcher keeps its name (R4-06)',
+      observed: 'At 390 and 320 px with 200% text the project name shrank to 0 px, and the switcher was 32 px wide.',
+      proposed: 'The top bar wraps: the switcher keeps its line, and the ⋯ and account buttons move under it together, at the end. The switcher is at least one target wide. A name longer than the whole bar ends in an ellipsis, with the full name in its title.' },
+    { id: 'W7', severity: 'major', title: 'Times follow the shared pattern (R4-07, R4-13, the human\'s Q6)',
+      observed: 'Time tooltips stayed put on scroll and closed when the pointer moved onto them.',
+      proposed: 'As decided for T0367, T0369 and T0370: each time is a time element with datetime and one tab stop. Its library tooltip shows the UTC instant, one open at a time, and wraps between words. It follows scroll and resize, and stays while the pointer is over it. On phones each time is at least a 44 px target and wraps between its date and its time.' },
+    { id: 'W8', severity: 'minor', title: 'T0367 owns the Sessions table (R4-08, R4-10)',
+      observed: 'Headers toggled between two states, the Sort by select had no default option, cards used a media query, and Sessions showed a ⋯ with one disabled item.',
+      proposed: 'The screen follows T0367: a header goes to its first direction, then the other, then back to the default. The select starts with "Started, newest first (default)". Cards show below 48rem of the sessions\' own width. The Actions menu holds Refresh and Download CSV, as T0367 Y5 does. Columns, cards and row menus stay T0367\'s to define.' },
+    { id: 'W9', severity: 'minor', title: 'Raw describes itself (R4-09)',
+      observed: 'Raw\'s own aria-describedby held only its tooltip.',
+      proposed: 'For readers, Raw is described by "Raw: operators and humans only." and its tooltip.' },
+    { id: 'W10', severity: 'minor', title: 'An empty Actions menu (R4-10)',
+      observed: 'No drawn screen has an empty Actions menu now, but the bar must handle a view without actions.',
+      proposed: 'Feedback needed. We recommend hiding the ⋯ button while a view registers no actions, since a menu whose only item is disabled is a dead end. The alternative keeps it with one disabled "No actions in this view" for a steady top bar.' },
+    { id: 'W11', severity: 'minor', title: 'Guide wording (R4-11)',
+      observed: 'The guide called the action bar "the screen\'s main actions or a footer".',
+      proposed: 'It now says "a footer and the screen\'s reasoned visible actions". The Actions menu rule adds the visible-reason rule, the console warning, and the menu width cap.' },
+    { id: 'W12', severity: 'minor', title: 'The Why line',
+      observed: '"One menu gives every screen the same predictable place for its actions" is our inference.',
+      proposed: 'Feedback needed: please confirm or replace it.' },
+    { id: 'W13', severity: 'minor', title: 'The native Sort by select clips at 320 px with 200% text',
+      observed: 'A native select cannot wrap, so "Started, newest first (default)" shows as "Started, n" at 320 px with 200% text.',
+      proposed: 'T0367 owns the select and its labels, so we raise it there rather than change it here.' },
+    { id: 'W14', severity: 'minor', title: 'Carried over from round 4',
+      observed: 'Round 4 entries W4 to W11 drew no new findings at 100% text.',
+      proposed: 'Disabled items stay focusable and described by their hint. Download state, toasts and file names are kept per source; a slow save offers Save. Readers get disabled task changes with "Read-only access". Download labels are in sentence case. Placement: 4 px below, above when only that fits, else scrolling on the roomier side, end-aligned for ⋯ triggers.' },
 ];
 const CHOICES = ['Pending', 'Accept', 'Change', 'Drop', 'Discuss'];
-const store = JSON.parse(localStorage.getItem('T0369-review-r4') || '{}');
+const store = JSON.parse(localStorage.getItem('T0369-review-r5') || '{}');
 const box = document.querySelector('#entries');
 let current = 0;
 
@@ -123,8 +133,8 @@ function mark(index) {
 }
 
 function save() {
-    localStorage.setItem('T0369-review-r4', JSON.stringify(store));
-    const lines = ['# T0369 review decisions, round 4', ''];
+    localStorage.setItem('T0369-review-r5', JSON.stringify(store));
+    const lines = ['# T0369 review decisions, round 5', ''];
     for (const entry of ENTRIES) {
         const saved = store[entry.id] || { choice: 'Pending', note: '' };
         lines.push('- ' + entry.id + ' ' + entry.title + ': ' + saved.choice + (saved.note ? ' (' + saved.note.replace(/\s+/g, ' ') + ')' : ''));
@@ -149,7 +159,7 @@ document.addEventListener('keydown', event => {
 });
 
 const shots = document.querySelector('#shots');
-for (const where of ['switcher', 'sessions', 'sorted', 'bottom', 'reader', 'raw-reader', 'tooltip', 'log', 'pending', 'failed', 'task', 'task-reader']) {
+for (const where of ['switcher', 'sessions', 'sorted', 'bottom', 'reader', 'raw-reader', 'tooltip', 'log', 'pending', 'failed', 'task', 'task-reader', 'portal', 'portal-actions', 'portal-notes']) {
     for (const width of [1280, 390, 320]) {
         for (const theme of ['light', 'dark']) {
             const img = document.createElement('img');
@@ -161,12 +171,24 @@ for (const where of ['switcher', 'sessions', 'sorted', 'bottom', 'reader', 'raw-
     }
 }
 
+const large = document.querySelector('#shots-large');
+for (const mode of ['text200', 'spacing']) {
+    for (const width of mode === 'text200' ? [1280, 390, 320] : [390, 320]) {
+        for (const where of ['switcher', 'sessions', 'sessions-actions', 'log', 'log-actions', 'task', 'task-actions', 'portal', 'portal-actions', 'portal-notes', 'row-menu', 'tooltip', 'failed']) {
+            const img = document.createElement('img');
+            img.src = `wireframe-${mode}-${where}-${width}.png`;
+            img.alt = `Wireframe, ${mode === 'text200' ? '200% text' : 'text spacing'}, ${where}, ${width} px`;
+            img.loading = 'lazy';
+            large.append(img);
+        }
+    }
+}
 const [width, theme] = ['#width', '#theme'].map(id => document.querySelector(id));
 const before = document.querySelector('#before');
 const after = document.querySelector('#after');
 function show() {
     before.width = after.width = width.value;
-    before.src = 'wireframe-r3.html?theme=' + theme.value + '#wf-actions-menu';
+    before.src = 'wireframe-r4.html?theme=' + theme.value + '#wf-actions-menu';
     after.src = root + 'docs/design/ui-wireframes.html?theme=' + theme.value + '#wf-actions-menu';
 }
 width.onchange = theme.onchange = show;
