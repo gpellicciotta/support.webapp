@@ -350,3 +350,7 @@ The human reviewed round 12 in the session and asked for these changes.
 - [2026-12-23] **[Doc]**
   Size note: the counted diff is 2 files, 2363 lines, past the large line; the whole screen lives in the shared wireframe page.
 
+- [2026-12-23] **[Review]**
+  Wireframe round 13 awaits human approval in review.html, entries AJ1 to AJ7, beside round 12's wireframe-r12.html.
+  - Questions: help token name (AJ3); reorderable Copybook libraries (AJ7).
+
