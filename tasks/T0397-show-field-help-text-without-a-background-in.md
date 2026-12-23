@@ -28,7 +28,7 @@ contributors: "@gemini"
 Make field help consistent, as the human decided on 2026-12-23 in T0368's round 12 review.
 - The help button always sits beside the label or name it describes, never in a column of its own.
 - Hovering or focusing the help button shows the help as a tooltip first.
-- Clicking it shows the help inline, directly right of or under that label or name.
+- Clicking it shows the help inline, right under that label or name; in a side label column it wraps inside that column.
 - Opened help text has no background and the hint's color, through `.field__help` and a new `--color-text-help` token.
 Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wireframes.spec.js` and the CSS contract unit tests.
 
@@ -89,4 +89,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-23] **[Verify]**
   Started the post-rename full devops check on 7404e380 under plan tasks supervise, since the earlier rerun ended with its session.
   - Vitest 2946 passed and ESLint passed after the rename.
+
+- [2026-12-23] **[Decide]**
+  Human decided in T0368 round 13: opened help always appears under its label; in a side label column it wraps inside that column.
 
