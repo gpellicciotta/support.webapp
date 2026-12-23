@@ -3,7 +3,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
 - [ ] T0388 Keep banner, summary table, gallery heading, token sample, and wireframe heading text inside its boxes with 200% text.
-- [ ] T0387 Keep inbox row and release notes text inside its boxes on phones with 200% text.
+- [ ] T0387 [needs: T0382] [owner: @claude] Keep inbox row and release notes text inside its boxes on phones with 200% text.
 - [ ] T0386 [needs: T0382] [owner: @claude] Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text.
 - [ ] T0385 [needs: T0382] [owner: @claude] Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text.
 - [~] T0384 [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
