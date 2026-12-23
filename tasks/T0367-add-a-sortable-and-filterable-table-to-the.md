@@ -242,6 +242,13 @@ Claude decided this in the user's name, under the user's delegation of final rev
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF017.
 
+- [2026-12-23] **[Verify]**
+  Linked gallery #table baseline screenshots from main, captured at round 8 before src changes, beside the app captures.
+  - Before: [before 1280 light](T0367-add-a-sortable-and-filterable-table-to-the/review-wireframe-r8/gallery-table-1280-light.png), [before 1280 dark](T0367-add-a-sortable-and-filterable-table-to-the/review-wireframe-r8/gallery-table-1280-dark.png).
+  - Before: [before 390 light](T0367-add-a-sortable-and-filterable-table-to-the/review-wireframe-r8/gallery-table-390-light.png), [before 390 dark](T0367-add-a-sortable-and-filterable-table-to-the/review-wireframe-r8/gallery-table-390-dark.png).
+  - After: [after 1280 light](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-desktop-light.png), [after 1280 dark](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-desktop-dark.png).
+  - After: [after 390 light](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-mobile-light.png), [after 390 dark](T0367-add-a-sortable-and-filterable-table-to-the/app-proof/gallery-table-after-mobile-dark.png).
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
