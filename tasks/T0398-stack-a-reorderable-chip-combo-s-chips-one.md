@@ -38,3 +38,6 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
 - [2026-12-23] **[Decided]**
   Added icon-chevron-up to the core list and every sprite, superseding the rotated-chevron decision, as the technical spec directs.
 
+- [2026-12-23] **[Verify]**
+  Unit, lint, fast suite, and the completion-check Playwright specs pass in all four projects; screenshots and output are in validation-proof.md.
+
