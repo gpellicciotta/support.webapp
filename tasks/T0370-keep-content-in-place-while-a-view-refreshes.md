@@ -5,7 +5,7 @@ session: claude-20261223-6cf1c9
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: active
+status: suspended
 started_at: "2026-12-23T14:55:03Z"
 ended_at: —
 review: agent
@@ -123,4 +123,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-23] **[Review]**
   Round 4 rejected by @gpellicciotta after Antigravity's review: fix R4-01 to R4-12 in review-findings-wireframe-r4-agent.md; check R4-05 against the gallery's icon-more first.
+
+- [2026-12-23] **[Suspended]**
+  Continuation checkpoint suspended the task: needs human action: A human approves review.html round 5 entries after the remaining docs updates. Next action: A human approves review.html round 5 entries after the remaining docs updates.
 
