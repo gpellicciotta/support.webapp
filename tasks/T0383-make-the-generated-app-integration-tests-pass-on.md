@@ -14,7 +14,18 @@ protocol: standard
 # T0383: Make the generated-app integration tests pass on main and in task worktrees
 
 ## Goals
-Make the generated-app integration tests pass on main and in task worktrees.
+Keep `devops.py check` green so workers can finish their proof runs.
+
+## Source
+Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-app.test.js` failed 3 of 3 on main with `ModuleNotFoundError: support_python`, and in the T0382 worktree because the generated app could not find `@stylistic/eslint-plugin` (the worktree `node_modules` held only caches).
+
+## Requirements
+- Find why the generated app's Python step cannot import support_python on main, and fix the setup the test uses.
+- Make the generated app resolve its ESLint plugins in a fresh worktree, by installing them or sharing the main checkout's packages explicitly.
+- Keep the tests hermetic: no reliance on globally installed packages.
+
+## Verification
+- `python scripts/devops.py check` passes on main and in a fresh worktree.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0383.
