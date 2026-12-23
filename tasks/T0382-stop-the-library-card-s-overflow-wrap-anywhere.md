@@ -61,6 +61,9 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - [2026-12-23] **[Verify]**
   Recorded the task outcomes.
   - Files touched: 9.
-  - Lines touched: 166.
+  - Lines touched: 173.
   - Reopenings: 0.
+
+- [2026-12-23] **[Verify]**
+  Size note: the entry-list track fix adds a ninth counted file; it fixes a regression this sweep caused, so it stays.
 
