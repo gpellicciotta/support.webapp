@@ -38,3 +38,6 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
   - Gallery Example work logs table shows all three features.
   - Size note: 9 files, 961 lines; one component and one specimen.
 
+- [2026-12-23] **[Verify]**
+  Unit tests failed 6 times first, then 2917 fast tests and the new gallery browser test passed in four projects.
+
