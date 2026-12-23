@@ -1,6 +1,7 @@
 ---
 id: T0390
 owner: "@gemini"
+session: antigravity-20261223-d7e878
 needs: []
 branch: task/T0390-keep-field-labels-beside-a-help-toggle-whole
 worktree: .plan/work/T0390-keep-field-labels-beside-a-help-toggle-whole
