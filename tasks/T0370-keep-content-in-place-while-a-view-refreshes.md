@@ -170,3 +170,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Doc]**
   Rebased on main (22462dd) and finished round 8 at f855f27, fixing R7-01 and R7-02. Updated review.html with 204 screenshots; lint, 2964 fast tests, 76 wireframe tests, and 126 strict probes passed.
 
+- [2026-12-23] **[Decide]**
+  Approve review.html round 8 entries W1 to W20 before changing the library. W5 approval authorizes queuing plan's adoption task.
+
