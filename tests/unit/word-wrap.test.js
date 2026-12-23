@@ -27,6 +27,33 @@ it('keeps button labels whole inside a container that breaks anywhere', () => {
     expect(button).toMatch(/word-break:\s*normal;/u);
 });
 
+it('constrains inbox grids and stacks the notification body below the checkbox in narrow lists', () => {
+    const css = readFileSync(join(root, 'css', 'components', 'inbox.css'), 'utf8');
+    const inbox = css.match(/^\.inbox\s*\{([^}]*)\}/mu)[1];
+    const main = css.match(/^\.inbox__main\s*\{([^}]*)\}/mu)[1];
+    expect(inbox).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\);/u);
+    expect(main).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\);/u);
+    expect(css).toMatch(/@container\s+row-list\s*\(inline-size\s*<\s*14em\)\s*\{[\s\S]*?\.inbox__main\s*\{[^}]*flex:\s*1\s+1\s+100%;/u);
+});
+
+it('constrains release-notes grid containers to a single shrinkable column', () => {
+    const css = readFileSync(join(root, 'css', 'components', 'release-notes.css'), 'utf8');
+    for (const selector of ['.release-notes', '.release-notes__list', '.release-notes__release--open', '.release-notes__panel', '.release-notes__group', '.release-notes__entries']) {
+        const pattern = new RegExp(`^\\${selector}\\s*\\{([^}]*)\\}`, 'mu');
+        const block = css.match(pattern)?.[1] ?? '';
+        expect(block, selector).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\);/u);
+    }
+});
+
+it('lets inbox metadata and release-notes status chips shrink their text track without shrinking icons', () => {
+    const inboxCss = readFileSync(join(root, 'css', 'components', 'inbox.css'), 'utf8');
+    const releaseNotesCss = readFileSync(join(root, 'css', 'components', 'release-notes.css'), 'utf8');
+    expect(inboxCss).toMatch(/\.inbox__meta\s*>\s*:not\(\[hidden\]\)\s*\{[^}]*display:\s*inline-grid;/u);
+    expect(inboxCss).toMatch(/\.inbox__meta\s*>\s*:not\(\[hidden\]\):has\(>\s*svg\)\s*\{[^}]*grid-template-columns:\s*auto\s+minmax\(0,\s*1fr\);/u);
+    expect(releaseNotesCss).toMatch(/:is\(\.release-notes__toggle,\s*\.release-notes__head\)\s*>\s*\[data-release-notes-status\]:not\(\[hidden\]\)\s*\{[^}]*display:\s*inline-grid;/u);
+    expect(releaseNotesCss).toMatch(/:is\(\.release-notes__toggle,\s*\.release-notes__head\)\s*>\s*\[data-release-notes-status\]:not\(\[hidden\]\):has\(>\s*svg\)\s*\{[^}]*grid-template-columns:\s*auto\s+minmax\(0,\s*1fr\);/u);
+});
+
 it('lets base headings, inline code, and banner text wrap without breaking words early', () => {
     const page = readFileSync(join(root, 'css', 'page.css'), 'utf8');
     const headings = page.match(/:is\(h1, h2, h3, h4, h5, h6\)\)\s*\{([^}]*)\}/u)[1];

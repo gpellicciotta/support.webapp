@@ -5,8 +5,7 @@ import { TEXT_200, TEXT_SPACING, escapingText, midWordBreaks, openGallery } from
 // Gallery sections whose text still escapes its boxes with 200% text, each with the task that fixes it.
 const KNOWN_ESCAPES = {
     form: 'T0385', field: 'T0385', 'field-group': 'T0385', switch: 'T0385',
-    menu: 'T0386', popover: 'T0386', tooltip: 'T0386', toast: 'T0386', 'account-menu': 'T0386', 'detail-panel': 'T0386',
-    inbox: 'T0387', 'release-notes': 'T0387'
+    menu: 'T0386', popover: 'T0386', tooltip: 'T0386', toast: 'T0386', 'account-menu': 'T0386', 'detail-panel': 'T0386'
 };
 
 for (const width of [390, 320]) {
@@ -171,5 +170,62 @@ test('a hidden entry-list chip stays hidden', async ({ page }) => {
         return getComputedStyle(chip).display;
     });
     expect(display).toBe('none');
+    expect(problems).toEqual([]);
+});
+
+for (const width of [390, 320]) {
+    for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+        test(`inbox and expanded release notes keep their text inside at ${width} px with ${name}`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 });
+            const problems = await openGallery(page);
+            await page.locator('#release-notes [data-release-notes-filter="all"]').click();
+            await page.locator('#release-notes [data-release-notes-more]').click();
+            while (await page.locator('#release-notes button[aria-expanded="false"]').count() > 0) {
+                await page.locator('#release-notes button[aria-expanded="false"]').first().click();
+            }
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            for (const id of ['inbox', 'release-notes']) {
+                expect(await escapingText(page.locator(`#${id}`)), id).toEqual([]);
+                expect(await midWordBreaks(page.locator(`#${id}`)), id).toEqual([]);
+            }
+            expect(problems).toEqual([]);
+        });
+
+        test(`the portal inbox keeps its text inside at ${width} px with ${name}`, async ({ page }) => {
+            const errors = [];
+            page.on('pageerror', (error) => errors.push(String(error)));
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto('/demo/shell-portal.html', { waitUntil: 'networkidle' });
+            await page.locator('#sample-inbox [data-selection-item]').first().check();
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            expect(await escapingText(page.locator('#sample-inbox'))).toEqual([]);
+            expect(await midWordBreaks(page.locator('#sample-inbox'))).toEqual([]);
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+test('hidden inbox and release-notes chips stay hidden', async ({ page }) => {
+    const problems = await openGallery(page);
+    const hiddenDisplays = await page.evaluate(() => {
+        const inboxMeta = document.querySelector('#inbox .inbox__meta');
+        const inboxChip = document.createElement('span');
+        inboxChip.className = 'chip';
+        inboxChip.hidden = true;
+        inboxChip.textContent = 'Hidden source';
+        inboxMeta.append(inboxChip);
+
+        const releaseStatus = document.querySelector('#release-notes [data-release-notes-status]');
+        const clone = releaseStatus.cloneNode(true);
+        clone.hidden = true;
+        releaseStatus.after(clone);
+
+        return [getComputedStyle(inboxChip).display, getComputedStyle(clone).display];
+    });
+    expect(hiddenDisplays).toEqual(['none', 'none']);
     expect(problems).toEqual([]);
 });

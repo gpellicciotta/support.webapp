@@ -3,24 +3,36 @@
  * Reuses collapsible, badge, chip, and button markup without styling those blocks directly.
  */
 .release-notes {
+  container: release-notes / inline-size;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
+  min-inline-size: 0;
 }
 
 .release-notes__filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.release-notes__filters > :not([hidden]) {
+  padding-inline: min(var(--space-3), 3.75vw);
 }
 
 .release-notes__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
+  min-inline-size: 0;
 }
 
 .release-notes__release--open {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
+  min-inline-size: 0;
   padding-block-end: var(--space-4);
   border-block-end: var(--border-width) solid var(--color-border);
 }
@@ -34,7 +46,7 @@
 .release-notes__toggle {
   flex-wrap: wrap;
   min-inline-size: 0;
-  padding-block: var(--space-2);
+  padding: var(--space-2) min(var(--space-2), 2.5vw);
 }
 
 .release-notes__head {
@@ -42,12 +54,42 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
+  min-inline-size: 0;
+}
+
+/*
+ * The status chip sits in a wrapping header row so it takes its own line first;
+ * a shrinkable text track beside the icon keeps wide words inside narrow phone boxes.
+ */
+:is(.release-notes__toggle, .release-notes__head) > [data-release-notes-status]:not([hidden]) {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, auto);
+  max-inline-size: 100%;
+  padding-inline: min(var(--space-2), 2.5vw);
+  overflow-wrap: break-word;
+}
+
+:is(.release-notes__toggle, .release-notes__head) > [data-release-notes-status]:not([hidden]):has(> svg) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+/* Below 9em, as on a 320 px phone with 200% text, stack the status chip icon above its words so long words stay whole. */
+@container release-notes (inline-size < 9em) {
+  :is(.release-notes__toggle, .release-notes__head) > [data-release-notes-status]:not([hidden]):has(> svg) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    padding-block: var(--space-1);
+  }
 }
 
 .release-notes__version {
   margin: 0;
+  min-inline-size: 0;
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
+  overflow-wrap: break-word;
 }
 
 .release-notes__tag {
@@ -60,7 +102,9 @@
 
 .release-notes__panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
+  min-inline-size: 0;
 }
 
 /* Keep hidden panels collapsed while sparing hidden="until-found" for find in page. */
@@ -70,19 +114,25 @@
 
 .release-notes__group {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
+  min-inline-size: 0;
 }
 
 .release-notes__area {
   margin: 0;
+  min-inline-size: 0;
   color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
+  overflow-wrap: break-word;
 }
 
 .release-notes__entries {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
+  min-inline-size: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -93,6 +143,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-2);
+  min-inline-size: 0;
 }
 
 .release-notes__badges {
@@ -118,4 +169,5 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  min-inline-size: 0;
 }

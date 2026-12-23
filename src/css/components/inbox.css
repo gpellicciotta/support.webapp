@@ -5,7 +5,9 @@
  */
 .inbox {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
+  min-inline-size: 0;
 }
 
 .inbox [hidden]:not([hidden='until-found' i]) {
@@ -19,7 +21,7 @@
 .inbox__list > .inbox__item {
   align-items: flex-start;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-3) min(var(--space-2), 2.5vw);
 }
 
 /* Unread rows pair an inline-start accent edge with a bold title and visible Unread badge. */
@@ -45,7 +47,9 @@
 
 .inbox__main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
+  min-inline-size: 0;
 }
 
 .inbox__heading,
@@ -54,9 +58,29 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+/*
+ * Chips in the wrapping metadata row get a line of their own first; a zero-minimum text track
+ * lets long source names or time labels wrap beside an icon without escaping the row.
+ */
+.inbox__meta > :not([hidden]) {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, auto);
+  max-inline-size: 100%;
+  padding-inline: min(var(--space-2), 2.5vw);
+  overflow-wrap: break-word;
+}
+
+.inbox__meta > :not([hidden]):has(> svg) {
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
 .inbox__title {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   font-weight: var(--weight-medium);
   overflow-wrap: break-word;
 }
@@ -86,6 +110,13 @@
   .inbox__main {
     flex: 1 1 calc(100% - var(--target-min) - var(--space-3));
     padding-block: 0;
+  }
+}
+
+/* Below 14em, as on a phone with 200% text, stack the notification body below the checkbox so words stay whole. */
+@container row-list (inline-size < 14em) {
+  .inbox__main {
+    flex: 1 1 100%;
   }
 }
 

@@ -257,6 +257,8 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
   - `.chip-combo__chip` wraps its move and remove buttons below the label when they do not fit beside it.
   - `.selection` and `.entry-list__item` padding and the selection row gap stop at a share of the viewport width.
   - `.selection__row` stacks its checkbox above its words when the fieldset is narrower than 9em.
+  - `.inbox__item` stacks its body below the checkbox below 14em, and shrinks metadata chip text tracks beside icons.
+  - `.release-notes` constrains its grid tracks to `minmax(0, 1fr)` and stacks status chip icons above text below 9em.
   - `.help-page__steps` moves its list markers inside below 12em, so step words keep the card width.
   - `.app__top-bar` wraps its actions to a new row when brand and actions exceed the bar width.
   - Headings and inline `code` wrap with `overflow-wrap: break-word` in [page.css](../../src/css/page.css).

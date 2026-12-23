@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.5.2-pre
+- Components: Kept inbox rows, release notes, and page headings inside their boxes on phones with 200% text.
 - Components: Kept banners, top bars, help steps, headings, inline code, and summary tables inside their boxes at 200% text.
 - Components: Aligned banner icons with the first text line instead of centering them beside wrapped text.
 - Components: Made library text and button labels wrap only between words at 200% text, replacing `overflow-wrap: anywhere` with `break-word`.
