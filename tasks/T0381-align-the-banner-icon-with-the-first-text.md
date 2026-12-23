@@ -5,9 +5,9 @@ session: antigravity-20261223-873daa
 needs: []
 branch: task/T0381-align-the-banner-icon-with-the-first-text
 worktree: .plan/work/T0381-align-the-banner-icon-with-the-first-text
-status: active
+status: completed
 started_at: "2026-12-23T11:34:56Z"
-ended_at: —
+ended_at: "2026-12-23T11:47:23Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T11:44:58Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261223-5a58e1
+completion-commit: 65af12935c438516c90c50700ee4e19359c72cc8
 ---
 # T0381: Align the banner icon with the first text line instead of centering it beside multi-line text
 
@@ -67,4 +68,7 @@ Found as N12 in the T0370 round 2 wireframe review.
 - [2026-12-23] **[Review]**
   Round 1 approved by @gemini: Approved.
   - Findings: [review-findings-1.md](T0381-align-the-banner-icon-with-the-first-text/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
