@@ -31,7 +31,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - Capture before and after screenshots at 320 px with 200% text in light and dark themes.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Remove the exclusions and record the failing escaping-text checks.
+- [x] **[Implement]** Remove the exclusions and record the failing escaping-text checks.
 - [ ] **[Implement]** Fix the flagged components in their stylesheets, with gallery and guide updates.
 - [ ] **[Verify]**    Run the word-wrap and wireframe specs, then the full devops check.
 - [ ] **[Doc]**       Update the visual style guide and CHANGELOG.md.
