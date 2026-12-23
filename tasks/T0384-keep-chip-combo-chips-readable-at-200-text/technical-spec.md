@@ -25,6 +25,7 @@
 Size estimate: 11 files, 520 lines
 
 Measured: 12 files and 580 lines, after fixing the load-sensitive banner test that blocked the full check.
+Round 2 measured 12 files and 729 lines, below the large line, after the list placement and button row fixes.
 
 Size note: one component change needs its wireframe, gallery, docs, and three test files; splitting would leave the wireframe and app apart.
 
@@ -34,5 +35,7 @@ Size note: one component change needs its wireframe, gallery, docs, and three te
 - Integration: `tests/e2e/chip-combo.spec.js` asserts whole-word labels and grouped buttons at 200% text, and visible refusal reasons.
 - Integration: `tests/e2e/ui-wireframes.spec.js` checks `#wf-chip-combo` at 1280, 390, and 320 px with 200% text.
 - Integration: `tests/e2e/word-wrap.spec.js` from T0382 keeps buttons beside wrapped labels at 100% text.
+- Integration: `tests/e2e/chip-combo.spec.js` opens lists near the viewport bottom and asserts they stay inside it, 4 px or 8 px from the input.
+- Integration: the shared `squeezedChipButtons` helper asserts one button row, level with the label's first line.
 
 Completion check: python scripts/devops.py check

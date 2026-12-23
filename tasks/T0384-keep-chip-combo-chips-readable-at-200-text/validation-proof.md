@@ -67,3 +67,69 @@ All 29 markdown files passed linting.
 Tests  2840 passed (2840)
 1490 passed (5.1m)
 ```
+
+### Round 2: agent review findings F1, F2, F3, F6, F7
+
+New tests, run before the fixes:
+
+```text
+$ npx vitest run tests/unit/chip-combo.test.js
+exit 1
+× shows its status line as a div, so text spacing for paragraphs never pads the list
+Tests  1 failed | 50 passed (51)
+$ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js -g "open list stays|chip labels keep whole words|chip combo screen"
+exit 1
+1) [desktop-light] › tests/e2e/chip-combo.spec.js:202:13 › at 390 px › an open list stays in the viewport and next to its input, near the bottom too 
+2) [desktop-light] › tests/e2e/chip-combo.spec.js:202:13 › at 1280 px › an open list stays in the viewport and next to its input, near the bottom too, at 200% text 
++   "gap": -155,
++   "gap": -314,
+-   "gap": 4,
++   "gap": -404,
+-   "gap": 8,
++   "inside": false,
+-   "inside": true,
++   "src/main/cobol/copy-books-from-the-old-mainframe: buttons 18 px off the first text line",
+[... further failures omitted ...]
+44 failed
+4 passed (24.8s)
+```
+
+After fixing F6, the split rows of F2 showed at 320 px:
+
+```text
+$ npx playwright test tests/e2e/chip-combo.spec.js -g "chip labels keep whole words" --project desktop-light
+exit 1
++   "claude: buttons split over 2 rows",
++   "codex: buttons split over 2 rows",
+1 failed
+2 passed (2.8s)
+```
+
+After the fixes:
+
+```text
+$ npx vitest run tests/unit/chip-combo.test.js
+exit 0
+Tests  51 passed (51)
+$ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/word-wrap.spec.js
+exit 0
+282 passed (1.3m)
+```
+
+At 320 px with 200% text, the three buttons share one row at 79 by 88 px each.
+
+Full check before the rebase onto T0388, then the related specs after it:
+
+```text
+$ python scripts/devops.py check
+exit 0
+All 29 markdown files passed linting.
+Tests  2841 passed (2841)
+1514 passed (8.3m)
+$ npx vitest run tests/unit
+exit 0
+Tests  2843 passed (2843)
+$ npx playwright test tests/e2e/chip-combo.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/word-wrap.spec.js tests/e2e/button-alignment.spec.js
+exit 0
+318 passed (1.5m)
+```

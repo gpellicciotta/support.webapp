@@ -1,5 +1,5 @@
 // Captures the gallery #chip-combo section and the #wf-chip-combo wireframe at 200% text, before (HEAD) and after (working tree).
-// Usage: node screenshots.mjs {{worktree}} {{output-dir}}
+// Usage: BEFORE_REF=main node screenshots.mjs {{worktree}} {{output-dir}}; BEFORE_REF defaults to HEAD.
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -14,7 +14,7 @@ const server = createServer(async (request, response) => {
     const path = join(root, decodeURIComponent(request.url.split('?')[0]));
     try {
         const body = mode === 'before'
-            ? execFileSync('git', ['-C', root, 'show', `HEAD:${relative(root, path)}`], { stdio: ['ignore', 'pipe', 'ignore'] })
+            ? execFileSync('git', ['-C', root, 'show', `${process.env.BEFORE_REF ?? 'HEAD'}:${relative(root, path)}`], { stdio: ['ignore', 'pipe', 'ignore'] })
             : await readFile(path);
         response.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body);
     }
