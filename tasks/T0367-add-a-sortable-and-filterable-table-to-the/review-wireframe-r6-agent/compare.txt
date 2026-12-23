@@ -1,0 +1,144 @@
+==== 1280-light
+  toolbar: 1136x72 → 1134x72 
+  field: 274x72 → 274x72 
+  field label: 274x24 → 274x24 
+  search input: 274x44 → 274x44 border-top-color: rgb(100, 116, 139) → rgb(59, 105, 202)
+  select: 214x44 → 192x44 
+  toolbar button: 122x44 → 122x44 
+  table frame: 1136x246 → 0x0 display: block → none
+  table: 1134x244 → 0x0 
+  caption: missing gallery=false wireframe=true
+  header cell: 74x33 → 0x0 background-color: rgba(0, 0, 0, 0) → rgb(241, 245, 249) | padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px | white-space: nowrap → normal | position: static → sticky | text-align: end → start
+  body cell: 74x53 → 140x51 padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px | white-space: nowrap → normal | text-align: end → start
+  row header: 233x53 → 212x51 padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px
+  numeric cell: 74x53 → 188x51 padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px
+  badge: 47x21 → 65x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  badge success: 85x21 → 85x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  badge danger: 54x21 → 54x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  badge warning: 71x21 → 61x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  icon button: 44x44 → 44x44 display: grid → inline-grid | min-height: auto → 0px | min-width: auto → 0px
+  top-bar icon button: 44x44 → 44x44 display: inline-grid → grid | min-height: 0px → auto | min-width: 0px → auto
+  account button: 44x44 → 44x44 
+  avatar: 40x40 → 40x40 
+  view title: 320x33 → 1134x33 
+  empty title: 141x20 → 149x20 
+  empty text: 1104x24 → 1102x24 
+  empty state: 1136x188 → 1134x192 
+  pager: 1136x44 → 1134x44 min-height: auto → 0px | min-width: auto → 0px
+  pager text: 181x21 → 216x21 min-width: auto → 0px | overflow-wrap: normal → break-word
+  pager buttons: 325x44 → 325x44 min-width: auto → 0px | max-width: none → 100%
+  pager button: 66x44 → 66x44 
+  link: 63x20 → 90x48 display: inline → inline-block | font-weight: 400 → 600 | padding-top: 0px → 12px | overflow-wrap: break-word → normal
+  menu: 400x186 → 192x63 min-height: auto → 0px | position: static → fixed
+  menu item: 382x44 → 174x53 font-weight: 600 → 400 | color: rgb(2, 6, 23) → rgb(148, 163, 184) | border-top-color: rgb(2, 6, 23) → rgb(148, 163, 184) | gap: 8px → 0px 8px
+  menu hint: 138x21 → 143x21 
+  menu separator: missing gallery=true wireframe=false
+  tooltip: 0x0 → 170x39 display: none → block
+==== 1280-dark
+  toolbar: 1136x72 → 1134x72 
+  field: 274x72 → 274x72 
+  field label: 274x24 → 274x24 
+  search input: 274x44 → 274x44 border-top-color: rgb(100, 116, 139) → rgb(117, 146, 209)
+  select: 214x44 → 192x44 
+  toolbar button: 122x44 → 122x44 color: rgb(226, 228, 231) → rgb(248, 250, 252) | background-color: rgb(37, 44, 61) → rgb(15, 23, 42)
+  table frame: 1136x246 → 0x0 display: block → none
+  table: 1134x244 → 0x0 
+  caption: missing gallery=false wireframe=true
+  header cell: 74x33 → 0x0 background-color: rgba(0, 0, 0, 0) → rgb(23, 32, 51) | padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px | white-space: nowrap → normal | position: static → sticky | text-align: end → start
+  body cell: 74x53 → 140x51 padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px | white-space: nowrap → normal | text-align: end → start
+  row header: 233x53 → 212x51 padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px
+  numeric cell: 74x53 → 188x51 padding-top: 4px → 12px | padding-left: 8px → 16px | padding-right: 8px → 16px
+  badge: 47x21 → 65x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  badge success: 85x21 → 85x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  badge danger: 54x21 → 54x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  badge warning: 71x21 → 61x21 display: flex → inline-flex | min-height: auto → 0px | min-width: auto → 0px | white-space: normal → nowrap
+  icon button: 44x44 → 44x44 display: grid → inline-grid | color: rgb(141, 156, 177) → rgb(148, 163, 184) | min-height: auto → 0px | min-width: auto → 0px
+  top-bar icon button: 44x44 → 44x44 display: inline-grid → grid | color: rgb(141, 156, 177) → rgb(148, 163, 184) | min-height: 0px → auto | min-width: 0px → auto
+  account button: 44x44 → 44x44 
+  avatar: 40x40 → 40x40 
+  view title: 320x33 → 1134x33 
+  empty title: 141x20 → 149x20 
+  empty text: 1104x24 → 1102x24 
+  empty state: 1136x188 → 1134x192 
+  pager: 1136x44 → 1134x44 min-height: auto → 0px | min-width: auto → 0px
+  pager text: 181x21 → 216x21 min-width: auto → 0px | overflow-wrap: normal → break-word
+  pager buttons: 325x44 → 325x44 min-width: auto → 0px | max-width: none → 100%
+  pager button: 66x44 → 66x44 color: rgb(78, 92, 112) → rgb(71, 85, 105) | background-color: rgb(43, 51, 69) → rgb(23, 32, 51) | border-top-color: rgb(48, 58, 75) → rgb(30, 41, 59)
+  link: 63x20 → 90x48 display: inline → inline-block | font-weight: 400 → 600 | padding-top: 0px → 12px | overflow-wrap: break-word → normal
+  menu: 400x186 → 192x63 min-height: auto → 0px | position: static → fixed
+  menu item: 382x44 → 174x53 font-weight: 600 → 400 | color: rgb(248, 250, 252) → rgb(71, 85, 105) | border-top-color: rgb(248, 250, 252) → rgb(71, 85, 105) | gap: 8px → 0px 8px
+  menu hint: 138x21 → 143x21 
+  menu separator: missing gallery=true wireframe=false
+  tooltip: 0x0 → 170x39 display: none → block
+==== 390-light
+  toolbar: 358x240 → 341x296 
+  field: 274x72 → 341x72 
+  field label: 274x24 → 341x24 
+  search input: 274x44 → 341x44 border-top-color: rgb(100, 116, 139) → rgb(59, 105, 202)
+  select: 358x44 → 341x44 display: block → flex | gap: normal → 8px | align-items: center → normal | min-width: auto → calc-size(auto, max(size, 24px)) | white-space: pre → normal | appearance: none → base-select
+  toolbar button: 122x44 → 122x44 
+  table frame: 358x298 → 0x0 display: block → none
+  table: 399x296 → 0x0 display: table → block
+  caption: missing gallery=false wireframe=true
+  header cell: 38x33 → 0x0 display: table-cell → flex | background-color: rgba(0, 0, 0, 0) → rgb(241, 245, 249) | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → baseline | white-space: nowrap → normal | overflow-wrap: normal → break-word | position: static → sticky | flex-wrap: nowrap → wrap | justify-content: normal → space-between
+  body cell: 38x66 → 316x24 display: table-cell → flex | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → baseline | min-height: 0px → auto | white-space: nowrap → normal | overflow-wrap: normal → break-word | flex-wrap: nowrap → wrap | justify-content: normal → space-between
+  row header: 84x66 → 260x44 display: table-cell → flex | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → center | min-height: 0px → auto | overflow-wrap: normal → break-word | flex-wrap: nowrap → wrap | justify-content: normal → flow-start
+  numeric cell: 38x66 → 316x24 display: table-cell → flex | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → baseline | min-height: 0px → auto | overflow-wrap: normal → break-word | flex-wrap: nowrap → wrap | justify-content: normal → space-between
+  badge: 47x21 → 65x21 text-align: start → end
+  badge success: 85x21 → 85x21 text-align: start → end
+  badge danger: 54x21 → 54x21 text-align: start → end
+  badge warning: 71x21 → 61x21 text-align: start → end
+  icon button: 44x44 → 44x44 overflow-wrap: normal → break-word
+  top-bar icon button: 44x44 → 44x44 display: inline-grid → grid | min-height: 0px → auto | min-width: 0px → auto
+  account button: 44x44 → 44x44 
+  avatar: 40x40 → 40x40 
+  view title: 310x33 → 341x33 
+  empty title: 141x20 → 149x20 
+  empty text: 326x24 → 309x24 
+  empty state: 358x188 → 341x192 
+  pager: 358x77 → 341x77 min-height: auto → 0px | min-width: auto → 0px
+  pager text: 181x21 → 216x21 min-width: auto → 0px | overflow-wrap: normal → break-word
+  pager buttons: 325x44 → 325x44 min-width: auto → 0px | max-width: none → 100%
+  pager button: 66x44 → 66x44 
+  link: 63x20 → 90x44 display: inline → flex | font-weight: 400 → 600 | align-items: normal → center | min-height: 0px → 44px | max-width: none → 100%
+  menu: 358x186 → 192x63 min-height: auto → 0px | position: static → fixed
+  menu item: 340x44 → 174x53 font-weight: 600 → 400 | color: rgb(2, 6, 23) → rgb(148, 163, 184) | border-top-color: rgb(2, 6, 23) → rgb(148, 163, 184) | gap: 8px → 0px 8px
+  menu hint: 138x21 → 143x21 
+  menu separator: missing gallery=true wireframe=false
+  tooltip: 0x0 → 170x39 display: none → block
+==== 390-dark
+  toolbar: 358x240 → 341x296 
+  field: 274x72 → 341x72 
+  field label: 274x24 → 341x24 
+  search input: 274x44 → 341x44 border-top-color: rgb(100, 116, 139) → rgb(117, 146, 209)
+  select: 358x44 → 341x44 display: block → flex | gap: normal → 8px | align-items: center → normal | min-width: auto → calc-size(auto, max(size, 24px)) | white-space: pre → normal | appearance: none → base-select
+  toolbar button: 122x44 → 122x44 color: rgb(226, 228, 231) → rgb(248, 250, 252) | background-color: rgb(37, 44, 61) → rgb(15, 23, 42)
+  table frame: 358x298 → 0x0 display: block → none
+  table: 399x296 → 0x0 display: table → block
+  caption: missing gallery=false wireframe=true
+  header cell: 38x33 → 0x0 display: table-cell → flex | background-color: rgba(0, 0, 0, 0) → rgb(23, 32, 51) | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → baseline | white-space: nowrap → normal | overflow-wrap: normal → break-word | position: static → sticky | flex-wrap: nowrap → wrap | justify-content: normal → space-between
+  body cell: 38x66 → 316x24 display: table-cell → flex | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → baseline | min-height: 0px → auto | white-space: nowrap → normal | overflow-wrap: normal → break-word | flex-wrap: nowrap → wrap | justify-content: normal → space-between
+  row header: 84x66 → 260x44 display: table-cell → flex | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → center | min-height: 0px → auto | overflow-wrap: normal → break-word | flex-wrap: nowrap → wrap | justify-content: normal → flow-start
+  numeric cell: 38x66 → 316x24 display: table-cell → flex | padding-top: 4px → 0px | padding-left: 8px → 0px | padding-right: 8px → 0px | gap: normal → 4px 12px | align-items: normal → baseline | min-height: 0px → auto | overflow-wrap: normal → break-word | flex-wrap: nowrap → wrap | justify-content: normal → space-between
+  badge: 47x21 → 65x21 text-align: start → end
+  badge success: 85x21 → 85x21 text-align: start → end
+  badge danger: 54x21 → 54x21 text-align: start → end
+  badge warning: 71x21 → 61x21 text-align: start → end
+  icon button: 44x44 → 44x44 color: rgb(141, 156, 177) → rgb(148, 163, 184) | overflow-wrap: normal → break-word
+  top-bar icon button: 44x44 → 44x44 display: inline-grid → grid | color: rgb(141, 156, 177) → rgb(148, 163, 184) | min-height: 0px → auto | min-width: 0px → auto
+  account button: 44x44 → 44x44 
+  avatar: 40x40 → 40x40 
+  view title: 310x33 → 341x33 
+  empty title: 141x20 → 149x20 
+  empty text: 326x24 → 309x24 
+  empty state: 358x188 → 341x192 
+  pager: 358x77 → 341x77 min-height: auto → 0px | min-width: auto → 0px
+  pager text: 181x21 → 216x21 min-width: auto → 0px | overflow-wrap: normal → break-word
+  pager buttons: 325x44 → 325x44 min-width: auto → 0px | max-width: none → 100%
+  pager button: 66x44 → 66x44 color: rgb(78, 92, 112) → rgb(71, 85, 105) | background-color: rgb(43, 51, 69) → rgb(23, 32, 51) | border-top-color: rgb(48, 58, 75) → rgb(30, 41, 59)
+  link: 63x20 → 90x44 display: inline → flex | font-weight: 400 → 600 | align-items: normal → center | min-height: 0px → 44px | max-width: none → 100%
+  menu: 358x186 → 192x63 min-height: auto → 0px | position: static → fixed
+  menu item: 340x44 → 174x53 font-weight: 600 → 400 | color: rgb(248, 250, 252) → rgb(71, 85, 105) | border-top-color: rgb(248, 250, 252) → rgb(71, 85, 105) | gap: 8px → 0px 8px
+  menu hint: 138x21 → 143x21 
+  menu separator: missing gallery=true wireframe=false
+  tooltip: 0x0 → 170x39 display: none → block

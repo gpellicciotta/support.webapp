@@ -1,0 +1,1077 @@
+{
+ "1280-100": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 1115,
+    "r": 1159,
+    "t": 585,
+    "b": 629,
+    "cx": 1137
+   },
+   "tip": {
+    "l": 1085,
+    "r": 1159,
+    "t": 633,
+    "b": 664,
+    "cx": 1122
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 1167,
+    "r": 1211,
+    "t": 585,
+    "b": 629,
+    "cx": 1189
+   },
+   "tip": {
+    "l": 1116,
+    "r": 1211,
+    "t": 633,
+    "b": 664,
+    "cx": 1164
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 1075,
+    "r": 1119,
+    "t": 400,
+    "b": 444,
+    "cx": 1097
+   },
+   "tip": {
+    "l": 953,
+    "r": 1119,
+    "t": 448,
+    "b": 479,
+    "cx": 1036
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    527,
+    754,
+    778,
+    828
+   ],
+   "region": [
+    16,
+    1264
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    527,
+    754,
+    778,
+    828
+   ],
+   "region": [
+    16,
+    1264
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "1280-200": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 1031,
+    "r": 1119,
+    "t": 378,
+    "b": 466,
+    "cx": 1075
+   },
+   "tip": {
+    "l": 978,
+    "r": 1119,
+    "t": 470,
+    "b": 530,
+    "cx": 1049
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 1135,
+    "r": 1223,
+    "t": 378,
+    "b": 466,
+    "cx": 1179
+   },
+   "tip": {
+    "l": 1043,
+    "r": 1223,
+    "t": 470,
+    "b": 530,
+    "cx": 1133
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 1094,
+    "r": 1182,
+    "t": 378,
+    "b": 466,
+    "cx": 1138
+   },
+   "tip": {
+    "l": 869,
+    "r": 1182,
+    "t": 470,
+    "b": 530,
+    "cx": 1026
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    424,
+    856,
+    714,
+    812
+   ],
+   "region": [
+    32,
+    1248
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    424,
+    856,
+    714,
+    812
+   ],
+   "region": [
+    32,
+    1248
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "1280-200s": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 1031,
+    "r": 1119,
+    "t": 378,
+    "b": 466,
+    "cx": 1075
+   },
+   "tip": {
+    "l": 954,
+    "r": 1119,
+    "t": 470,
+    "b": 530,
+    "cx": 1037
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 1135,
+    "r": 1223,
+    "t": 378,
+    "b": 466,
+    "cx": 1179
+   },
+   "tip": {
+    "l": 1005,
+    "r": 1223,
+    "t": 470,
+    "b": 530,
+    "cx": 1114
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 1094,
+    "r": 1182,
+    "t": 378,
+    "b": 466,
+    "cx": 1138
+   },
+   "tip": {
+    "l": 798,
+    "r": 1182,
+    "t": 470,
+    "b": 530,
+    "cx": 990
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": true
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    375,
+    905,
+    650,
+    812
+   ],
+   "region": [
+    32,
+    1248
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    375,
+    905,
+    650,
+    812
+   ],
+   "region": [
+    32,
+    1248
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "390-100": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 269,
+    "r": 313,
+    "t": 400,
+    "b": 444,
+    "cx": 291
+   },
+   "tip": {
+    "l": 239,
+    "r": 313,
+    "t": 448,
+    "b": 479,
+    "cx": 276
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 321,
+    "r": 365,
+    "t": 400,
+    "b": 444,
+    "cx": 343
+   },
+   "tip": {
+    "l": 270,
+    "r": 365,
+    "t": 448,
+    "b": 479,
+    "cx": 318
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 309,
+    "r": 353,
+    "t": 400,
+    "b": 444,
+    "cx": 331
+   },
+   "tip": {
+    "l": 187,
+    "r": 353,
+    "t": 448,
+    "b": 479,
+    "cx": 270
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    82,
+    309,
+    778,
+    828
+   ],
+   "region": [
+    16,
+    374
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    82,
+    309,
+    778,
+    828
+   ],
+   "region": [
+    16,
+    374
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "390-200": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 161,
+    "r": 249,
+    "t": 378,
+    "b": 466,
+    "cx": 205
+   },
+   "tip": {
+    "l": 127,
+    "r": 249,
+    "t": 470,
+    "b": 530,
+    "cx": 188
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 265,
+    "r": 353,
+    "t": 378,
+    "b": 466,
+    "cx": 309
+   },
+   "tip": {
+    "l": 192,
+    "r": 353,
+    "t": 470,
+    "b": 530,
+    "cx": 273
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 265,
+    "r": 353,
+    "t": 378,
+    "b": 466,
+    "cx": 309
+   },
+   "tip": {
+    "l": 59,
+    "r": 353,
+    "t": 470,
+    "b": 530,
+    "cx": 206
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    358,
+    666,
+    812
+   ],
+   "region": [
+    32,
+    358
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    358,
+    666,
+    812
+   ],
+   "region": [
+    32,
+    358
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "390-200s": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 161,
+    "r": 249,
+    "t": 378,
+    "b": 466,
+    "cx": 205
+   },
+   "tip": {
+    "l": 104,
+    "r": 249,
+    "t": 470,
+    "b": 530,
+    "cx": 176
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 265,
+    "r": 353,
+    "t": 378,
+    "b": 466,
+    "cx": 309
+   },
+   "tip": {
+    "l": 154,
+    "r": 353,
+    "t": 470,
+    "b": 530,
+    "cx": 254
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 265,
+    "r": 353,
+    "t": 378,
+    "b": 466,
+    "cx": 309
+   },
+   "tip": {
+    "l": 4,
+    "r": 362,
+    "t": 470,
+    "b": 530,
+    "cx": 183
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": true
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    358,
+    602,
+    812
+   ],
+   "region": [
+    32,
+    358
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    358,
+    602,
+    812
+   ],
+   "region": [
+    32,
+    358
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "320-100": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 201,
+    "r": 245,
+    "t": 400,
+    "b": 444,
+    "cx": 223
+   },
+   "tip": {
+    "l": 171,
+    "r": 245,
+    "t": 448,
+    "b": 479,
+    "cx": 208
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 253,
+    "r": 297,
+    "t": 400,
+    "b": 444,
+    "cx": 275
+   },
+   "tip": {
+    "l": 202,
+    "r": 297,
+    "t": 448,
+    "b": 479,
+    "cx": 250
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 245,
+    "r": 289,
+    "t": 400,
+    "b": 444,
+    "cx": 267
+   },
+   "tip": {
+    "l": 123,
+    "r": 289,
+    "t": 448,
+    "b": 479,
+    "cx": 206
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    47,
+    274,
+    778,
+    828
+   ],
+   "region": [
+    16,
+    304
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    47,
+    274,
+    778,
+    828
+   ],
+   "region": [
+    16,
+    304
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "320-200": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 93,
+    "r": 181,
+    "t": 378,
+    "b": 466,
+    "cx": 137
+   },
+   "tip": {
+    "l": 64,
+    "r": 181,
+    "t": 470,
+    "b": 530,
+    "cx": 123
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 197,
+    "r": 285,
+    "t": 378,
+    "b": 466,
+    "cx": 241
+   },
+   "tip": {
+    "l": 129,
+    "r": 285,
+    "t": 470,
+    "b": 530,
+    "cx": 207
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 201,
+    "r": 289,
+    "t": 378,
+    "b": 466,
+    "cx": 245
+   },
+   "tip": {
+    "l": 4,
+    "r": 292,
+    "t": 470,
+    "b": 530,
+    "cx": 148
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    288,
+    666,
+    812
+   ],
+   "region": [
+    32,
+    288
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    288,
+    666,
+    812
+   ],
+   "region": [
+    32,
+    288
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "320-200s": {
+  "errors": [],
+  "screen": {
+   "shown": true,
+   "text": "Actions",
+   "control": {
+    "l": 93,
+    "r": 181,
+    "t": 378,
+    "b": 466,
+    "cx": 137
+   },
+   "tip": {
+    "l": 41,
+    "r": 181,
+    "t": 470,
+    "b": 530,
+    "cx": 111
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "account": {
+   "shown": true,
+   "text": "Alex North",
+   "control": {
+    "l": 197,
+    "r": 285,
+    "t": 378,
+    "b": 466,
+    "cx": 241
+   },
+   "tip": {
+    "l": 91,
+    "r": 285,
+    "t": 470,
+    "b": 530,
+    "cx": 188
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": false
+  },
+  "row": {
+   "shown": true,
+   "text": "Actions for iris-comet",
+   "control": {
+    "l": 201,
+    "r": 289,
+    "t": 378,
+    "b": 466,
+    "cx": 245
+   },
+   "tip": {
+    "l": 4,
+    "r": 292,
+    "t": 470,
+    "b": 530,
+    "cx": 148
+   },
+   "role": null,
+   "title": null,
+   "white": "nowrap",
+   "overflow": true
+  },
+  "focusLabel": {
+   "shown": true,
+   "text": "Alex North"
+  },
+  "download-all": {
+   "progress": "Downloaded sessions.csv.",
+   "busy": null,
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    301,
+    602,
+    812
+   ],
+   "region": [
+    32,
+    288
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 1,
+   "vh": 844
+  },
+  "download-server": {
+   "progress": "Preparing sessions.csv, page 2 of 3…",
+   "busy": {
+    "disabled": "true",
+    "hint": "Preparing the file…"
+   },
+   "final": "Downloaded sessions.csv.",
+   "file": "sessions.csv",
+   "toast": [
+    32,
+    301,
+    602,
+    812
+   ],
+   "region": [
+    32,
+    288
+   ],
+   "inside": true,
+   "esc": 0,
+   "label": "Table notifications",
+   "count": 2,
+   "vh": 844
+  }
+ },
+ "sticky": {
+  "thTop": 0,
+  "bg": "rgb(241, 245, 249)"
+ },
+ "stickyMenu": [
+  545,
+  652
+ ],
+ "retry": {
+  "rows": 12,
+  "toolbar": true,
+  "focus": "body#"
+ }
+}

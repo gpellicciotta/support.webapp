@@ -1,0 +1,128 @@
+tab-1280 48 stops
+select#wf-table-paging|Paging
+                    
+                        All rows
+                        Client pages
+                        Server pages|ring
+  select#wf-table-cards|Cards below
+                    
+                        40rem
+                        48rem (default)
+                        64rem|ring
+  button#wf-table-screen-actions|Actions|ring
+  button|Alex North|ring
+  input#wf-table-filter|Filter sessions|ring
+  select#wf-table-status|Status|ring
+  button|Session|ring
+  button|Status|ring
+  button|Started|ring
+  button|Log size|ring
+  button|Task|ring
+  a|iris-comet|ring
+  time|2026-12-22 04:05|ring
+  button|Actions for iris-comet|ring
+  a|birch-lantern|ring
+  time|2026-12-22 03:40|ring
+  button|Actions for birch-lantern|ring
+  a|ember-quartz|ring
+  time|2026-12-22 02:55|ring
+  button|Actions for ember-quartz|ring
+  a|granite-owl|ring
+  time|2026-12-21 14:45|ring
+  button|Actions for granite-owl|ring
+  a|amber-falcon|ring
+  time|2026-12-21 04:15|ring
+  button|Actions for amber-falcon|ring
+  a|cobalt-river|ring
+  time|2026-12-20 12:05|ring
+  button|Actions for cobalt-river|ring
+  a|kelp-meadow|ring
+  time|2026-12-20 03:25|ring
+  button|Actions for kelp-meadow|ring
+  a|dune-sparrow|ring
+  time|2026-12-19 06:30|ring
+  button|Actions for dune-sparrow|ring
+  a|fjord-maple|ring
+  time|2026-12-18 10:20|ring
+  button|Actions for fjord-maple|ring
+  a|harbor-lynx|ring
+  time|2026-12-17 05:10|ring
+  button|Actions for harbor-lynx|ring
+  a|juniper-wolf|ring
+  time|2026-12-16 08:00|ring
+  button|Actions for juniper-wolf|ring
+  a|lumen-badger|ring
+  time|2026-12-15 11:45|ring
+  button|Actions for lumen-badger|ring
+  input|Sessions|ring
+shiftTab-1280 {"tag":"button","name":"Alex North","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("}
+filter-1280 {"count":"2 of 12 sessions","clearVisible":true,"hash":"#wf-table?q=fail"}
+afterFilterTabs-1280 {"tag":"button#wf-table-clear","name":"Clear filters","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("}
+clear-1280 {"focus":{"tag":"input#wf-table-filter","name":"Filter sessions","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("},"count":"12 sessions","clearHidden":true}
+statusArrow-1280 {"value":"running","open":false}
+headerSort ["Sorted by Log size, largest first.","Sorted by Log size, smallest first.","Sorted by Started, newest first (default).",true]
+rowMenu-1280 {"m1":{"tag":"button","name":"Open log","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"m2":{"tag":"button","name":"Stop session","inScreen":true,"ring":true,"shadow":"rgb(178, 59, 11) 0px 0px 0px 2px inset, "},"m3":{"tag":"button","name":"Open log","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"m4":{"tag":"button","name":"Actions for iris-comet","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("},"m5":{"tag":"button","name":"Stop session","inScreen":true,"ring":true,"shadow":"rgb(178, 59, 11) 0px 0px 0px 2px inset, "},"m6":{"tag":"a","name":"birch-lantern","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("},"openMenus":0}
+screenMenu-1280 {"s1":{"tag":"button","name":"Download CSVNo matching sessio","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"s2":{"tag":"button","name":"Download CSVNo matching sessio","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"hint":"No matching sessions","stillOpen":true,"focus":{"tag":"button#wf-table-screen-actions","name":"Actions","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("}}
+errors-1280 []
+tab-390 44 stops
+select#wf-table-paging|Paging
+                    
+                        All rows
+                        Client pages
+                        Server pages|ring
+  select#wf-table-cards|Cards below
+                    
+                        40rem
+                        48rem (default)
+                        64rem|ring
+  button#wf-table-screen-actions|Actions|ring
+  button|Alex North|ring
+  input#wf-table-filter|Filter sessions|ring
+  select#wf-table-status|Status|ring
+  select#wf-table-sort|Sort by|ring
+  a|iris-comet|ring
+  time|2026-12-22 04:05|ring
+  button|Actions for iris-comet|ring
+  a|birch-lantern|ring
+  time|2026-12-22 03:40|ring
+  button|Actions for birch-lantern|ring
+  a|ember-quartz|ring
+  time|2026-12-22 02:55|ring
+  button|Actions for ember-quartz|ring
+  a|granite-owl|ring
+  time|2026-12-21 14:45|ring
+  button|Actions for granite-owl|ring
+  a|amber-falcon|ring
+  time|2026-12-21 04:15|ring
+  button|Actions for amber-falcon|ring
+  a|cobalt-river|ring
+  time|2026-12-20 12:05|ring
+  button|Actions for cobalt-river|ring
+  a|kelp-meadow|ring
+  time|2026-12-20 03:25|ring
+  button|Actions for kelp-meadow|ring
+  a|dune-sparrow|ring
+  time|2026-12-19 06:30|ring
+  button|Actions for dune-sparrow|ring
+  a|fjord-maple|ring
+  time|2026-12-18 10:20|ring
+  button|Actions for fjord-maple|ring
+  a|harbor-lynx|ring
+  time|2026-12-17 05:10|ring
+  button|Actions for harbor-lynx|ring
+  a|juniper-wolf|ring
+  time|2026-12-16 08:00|ring
+  button|Actions for juniper-wolf|ring
+  a|lumen-badger|ring
+  time|2026-12-15 11:45|ring
+  button|Actions for lumen-badger|ring
+  input|Sessions|ring
+shiftTab-390 {"tag":"button","name":"Alex North","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("}
+filter-390 {"count":"2 of 12 sessions","clearVisible":true,"hash":"#wf-table?q=fail"}
+afterFilterTabs-390 {"tag":"select#wf-table-sort","name":"Sort by","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("}
+clear-390 {"focus":{"tag":"input#wf-table-filter","name":"Filter sessions","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("},"count":"12 sessions","clearHidden":true}
+statusArrow-390 {"value":"","open":true}
+sortSelectKeys {"value":"session","status":"Sorted by Session, A to Z.","focus":{"tag":"select#wf-table-sort","name":"Sort by","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("}}
+rowMenu-390 {"m1":{"tag":"button","name":"Open log","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"m2":{"tag":"button","name":"Delete session","inScreen":true,"ring":true,"shadow":"rgb(178, 59, 11) 0px 0px 0px 2px inset, "},"m3":{"tag":"button","name":"Open log","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"m4":{"tag":"button","name":"Actions for amber-falcon","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("},"m5":{"tag":"button","name":"Delete session","inScreen":true,"ring":true,"shadow":"rgb(178, 59, 11) 0px 0px 0px 2px inset, "},"m6":{"tag":"a","name":"birch-lantern","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("},"openMenus":0}
+screenMenu-390 {"s1":{"tag":"button","name":"Download CSVNo matching sessio","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"s2":{"tag":"button","name":"Download CSVNo matching sessio","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px inset, "},"hint":"No matching sessions","stillOpen":true,"focus":{"tag":"button#wf-table-screen-actions","name":"Actions","inScreen":true,"ring":true,"shadow":"rgb(37, 99, 235) 0px 0px 0px 2px, color("}}
+errors-390 []
