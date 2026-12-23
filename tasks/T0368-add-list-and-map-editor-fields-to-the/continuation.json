@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "completed": [
+    {
+      "item": "Wireframe round 11 fixes for AF1 to AF4 (role=list, card and table help placement, read-only map value labels, whole version numbers)",
+      "evidence": "commit 9e7bb6b"
+    },
+    {
+      "item": "Full devops check (lint, pytest 68/68, vitest 2892/2892, Playwright 1910/1910, integration 7/7) and preview.cjs 12/12",
+      "evidence": "supervised run 20261223T192012-331925-ccae1e exit 0; preview.cjs 12/12"
+    },
+    {
+      "item": "Round 11 review page (AG1 to AG5) beside wireframe-r10.html and follow-up T0393 for chip-combo.js",
+      "evidence": "review.html HTTP 200 with 0 errors; T0393 created in Backlog"
+    }
+  ],
+  "remaining": [
+    "Human approval of wireframe round 11 in review.html (entries AG1 to AG5)",
+    "Implement list-field and map-field components, gallery, docs, contract, and unit and E2E tests after wireframe approval"
+  ],
+  "next_action": "Human approves round 11 in review.html before implementation changes the app",
+  "blocker": {
+    "code": "awaiting-wireframe-approval",
+    "actor": "human",
+    "item": "Get human approval of the latest wireframe round in the companion review.html",
+    "unblock": "Human approves round 11 (entries AG1 to AG5) in review.html"
+  },
+  "scope": null
+}
