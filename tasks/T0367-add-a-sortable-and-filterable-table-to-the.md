@@ -125,6 +125,12 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   From T0369 R5-05: the phone Sort by select clips its option at 320 px with 200% text. T0369's wireframe proposes appearance: base-select so the chosen option wraps; other browsers still clip.
 
+- [2026-12-23] **[Implement]**
+  Rebased onto aca9e92 and resolved round 4 findings Y1–Y10, Human Q6, T0369 R5-05, and T0382 at commit 7283c7c.
+  - Top-bar Actions menu before account menu with verbatim T0369 place/attach behavior.
+  - Shared Q6 time tooltip, wrapping base-select controls, and non-overlapping cards at 320 px.
+  - Size note: review rework pushed ui-wireframes.html to 1,092 changed lines.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
