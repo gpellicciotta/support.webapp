@@ -177,3 +177,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Errors start at control text, and flow as text below 16rem.
   - Map Escape restores row state, form data, and shown errors.
 
+- [2026-12-23] **[Verify]**
+  Ten new Z1 to Z5 page tests failed first, then passed; the wireframe spec passed 176 of 176, and preview.cjs passed all runs. See validation-proof.md.
+
