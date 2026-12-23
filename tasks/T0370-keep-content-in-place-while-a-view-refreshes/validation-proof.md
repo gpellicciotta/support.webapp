@@ -605,3 +605,77 @@ Command: `node {{companion-dir}}/before.cjs` captured the admin console demo at 
 1280 dark samples after a failing reload: error banner, content gone
 exit code: 0
 ```
+
+
+### Phase 2 TDD Red phase
+Command: `npx vitest run tests/unit/dom-patch.test.js tests/unit/auto-refresh.test.js tests/unit/data-loader.test.js` (exit code: 1)
+
+```text
+ ❯ tests/unit/auto-refresh.test.js (11 tests | 2 failed) 22ms
+ ❯ tests/unit/dom-patch.test.js (0 test)
+ ❯ tests/unit/data-loader.test.js (13 tests | 9 failed) 66ms
+ FAIL  tests/unit/dom-patch.test.js
+Error: Failed to resolve import "../../src/js/dom-patch.js"
+[... 102 lines omitted ...]
+ Test Files  3 failed (3)
+      Tests  11 failed | 13 passed (24)
+```
+
+Command: `npx playwright test tests/e2e/data-loader.spec.js --reporter=line` (exit code: 1)
+
+```text
+Running 8 tests using 2 workers
+[... 54 lines omitted ...]
+  6 failed
+    [desktop-light] › tests/e2e/data-loader.spec.js:5:1
+    [desktop-light] › tests/e2e/data-loader.spec.js:71:1
+    [desktop-dark] › tests/e2e/data-loader.spec.js:5:1
+    [desktop-dark] › tests/e2e/data-loader.spec.js:71:1
+    [mobile-light] › tests/e2e/data-loader.spec.js:71:1
+    [mobile-dark] › tests/e2e/data-loader.spec.js:71:1
+  2 skipped
+```
+
+### Phase 2 Green phase (commit `c6c7506b`)
+Command: `python scripts/devops.py lint` (exit code: 0)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+```
+
+Command: `npx vitest run` (exit code: 0)
+
+```text
+ RUN  v5.1.0 /mnt/dev-volume/Dev-Projects/support.webapp/.plan/work/T0370-keep-content-in-place-while-a-view-refreshes
+
+ Test Files  71 passed (71)
+      Tests  2905 passed (2905)
+   Start at  21:58:54
+   Duration  3.33s
+```
+
+Command: `npx playwright test tests/e2e/data-loader.spec.js tests/e2e/admin-overview.spec.js tests/e2e/admin-logs.spec.js tests/e2e/admin-changelog.spec.js tests/e2e/admin-system-events.spec.js tests/e2e/admin-users.spec.js tests/e2e/admin-sessions.spec.js tests/e2e/admin-broadcasts.spec.js --project=desktop-light --reporter=line` (exit code: 0)
+
+```text
+Running 31 tests using 2 workers
+[... 29 lines omitted ...]
+  31 passed (21.7s)
+```
+
+Command: `npx playwright test tests/e2e/data-loader.spec.js --reporter=line` (exit code: 0)
+
+```text
+Running 8 tests using 2 workers
+  2 skipped
+  6 passed (12.0s)
+```
+
+### Phase 2 Visual comparison (1280 and 390 px, light and dark)
+Captured the running admin console Overview screen before and after refresh failure with the `<time>` UTC tooltip and account menu opened at 1280 px and 390 px in light and dark themes (0 console errors, 0 failed requests, 0 overflow, all overlays inside viewport):
+- Before refresh failure: [before-refresh-failed-1280-light.png](before-refresh-failed-1280-light.png), [before-refresh-failed-1280-dark.png](before-refresh-failed-1280-dark.png)
+- After loaded: [after-loaded-1280-light.png](after-loaded-1280-light.png), [after-loaded-1280-dark.png](after-loaded-1280-dark.png), [after-loaded-390-light.png](after-loaded-390-light.png), [after-loaded-390-dark.png](after-loaded-390-dark.png)
+- After refresh failure (content kept + inline warning + UTC tooltip): [after-refresh-failed-1280-light.png](after-refresh-failed-1280-light.png), [after-refresh-failed-1280-dark.png](after-refresh-failed-1280-dark.png), [after-refresh-failed-390-light.png](after-refresh-failed-390-light.png), [after-refresh-failed-390-dark.png](after-refresh-failed-390-dark.png)
