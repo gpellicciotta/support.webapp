@@ -25,7 +25,7 @@ T0384 reworks `#wf-chip-combo` so buttons wrap below labels; this task verifies 
 - Remove `wf-chip-combo` from the wireframe escape exclusion if T0388 has not already done so.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Add the button containment assertion and record its first run.
+- [x] **[Implement]** Add the button containment assertion and record its first run.
 - [ ] **[Implement]** Fix any leftover overflow in the wireframe section.
 - [ ] **[Verify]**    Run the wireframe spec, then the full devops check.
 - [ ] **[Doc]**       Update CHANGELOG.md.
