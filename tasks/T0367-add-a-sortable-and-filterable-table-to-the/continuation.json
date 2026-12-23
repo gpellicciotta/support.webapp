@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "completed": [
+    {
+      "item": "Wireframe round 6 (#wf-table) fixing Z1-Z15 and decisions Z4 and Y8",
+      "evidence": "commit a4a16196; 14 unit tests, 152 Playwright wireframe checks, 180 sweep renders, and 2963 fast tests passed"
+    },
+    {
+      "item": "Side-by-side wireframe review page with live round 5 vs round 6 and fresh gallery captures",
+      "evidence": "review.html and review-wireframe-r6/ verified with 23 decision rows, 0 missing links, and 0 errors"
+    }
+  ],
+  "remaining": [
+    "Obtain wireframe round 6 approval before changing the app",
+    "Implement sortable and filterable table in src/ and extend table-state.js",
+    "Document component in visual-style-gallery.html and visual-style-guide.md",
+    "Rebase on main (7b84626e), add unit and Playwright gallery tests, and pass T0382 escape checks"
+  ],
+  "next_action": "Await wireframe round 6 approval in review.html before starting app implementation.",
+  "blocker": {
+    "code": "wireframe-approval-required",
+    "actor": "human",
+    "item": "Update the wireframe first and get it approved before changing the app",
+    "unblock": "Approve wireframe round 6 at commit a4a16196 (review.html) or return rework findings"
+  },
+  "scope": null
+}
