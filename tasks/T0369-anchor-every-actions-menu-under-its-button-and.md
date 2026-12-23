@@ -1,7 +1,7 @@
 ---
 id: T0369
 owner: "@gemini"
-session: claude-20261223-95c71b
+session: antigravity-20261223-09a63e
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
