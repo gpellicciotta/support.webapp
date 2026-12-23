@@ -1,0 +1,10 @@
+import { chromium, open, sleep } from './common.mjs';
+const browser = await chromium.launch();
+const { context, page } = await open(browser, { width: 1280, query: 'start=readonly' });
+await page.click('#wf-steady-refresh [popovertarget="wf-steady-refresh-actions"]'); await sleep(150);
+const cdp = await context.newCDPSession(page);
+const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+console.log(nodes.filter(n => n.role?.value === 'menuitem').map(n => `${n.name?.value} | desc: ${n.description?.value ?? ''}`));
+const acc = nodes.find(n => n.role?.value === 'button' && /Not signed|Alex/.test(n.name?.value ?? ''));
+console.log('account', acc?.name?.value, acc?.description?.value);
+await browser.close();

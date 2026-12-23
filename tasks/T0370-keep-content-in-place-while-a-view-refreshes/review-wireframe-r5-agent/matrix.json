@@ -1,0 +1,2756 @@
+[
+ {
+  "name": "add-log-401",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-add-log-401-1280-100-dark.png"
+ },
+ {
+  "name": "add-log-401",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-add-log-401-1280-100-light.png"
+ },
+ {
+  "name": "add-log-401",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-add-log-401-320-200sp-dark.png"
+ },
+ {
+  "name": "add-log-401",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-add-log-401-320-200sp-light.png"
+ },
+ {
+  "name": "add-log-401",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-add-log-401-390-200-dark.png"
+ },
+ {
+  "name": "add-log-401",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "add-log-401",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-add-log-401-390-200-light.png"
+ },
+ {
+  "name": "add-log-401",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-first-failed-1280-100-dark.png"
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-first-failed-1280-100-light.png"
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-first-failed-320-200sp-dark.png"
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-first-failed-320-200sp-light.png"
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-first-failed-390-200-dark.png"
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-first-failed-390-200-light.png"
+ },
+ {
+  "name": "agent-logs-first-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-1280-100-dark.png"
+ },
+ {
+  "name": "agent-logs",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-1280-100-light.png"
+ },
+ {
+  "name": "agent-logs",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-320-200sp-dark.png"
+ },
+ {
+  "name": "agent-logs",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-320-200sp-light.png"
+ },
+ {
+  "name": "agent-logs",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-390-200-dark.png"
+ },
+ {
+  "name": "agent-logs",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "agent-logs",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-agent-logs-390-200-light.png"
+ },
+ {
+  "name": "agent-logs",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-agent-logs-1280-100-dark.png"
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-agent-logs-1280-100-light.png"
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-agent-logs-320-200sp-dark.png"
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-agent-logs-320-200sp-light.png"
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-agent-logs-390-200-dark.png"
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-agent-logs-390-200-light.png"
+ },
+ {
+  "name": "empty-agent-logs",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-1280-100-dark.png"
+ },
+ {
+  "name": "empty",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-1280-100-light.png"
+ },
+ {
+  "name": "empty",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-320-200sp-dark.png"
+ },
+ {
+  "name": "empty",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-320-200sp-light.png"
+ },
+ {
+  "name": "empty",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-390-200-dark.png"
+ },
+ {
+  "name": "empty",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "empty",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-empty-390-200-light.png"
+ },
+ {
+  "name": "empty",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-error-1280-100-dark.png"
+ },
+ {
+  "name": "error",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-error-1280-100-light.png"
+ },
+ {
+  "name": "error",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-error-320-200sp-dark.png"
+ },
+ {
+  "name": "error",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-error-320-200sp-light.png"
+ },
+ {
+  "name": "error",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-error-390-200-dark.png"
+ },
+ {
+  "name": "error",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "error",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-error-390-200-light.png"
+ },
+ {
+  "name": "error",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-filled-1280-100-dark.png"
+ },
+ {
+  "name": "filled",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-filled-1280-100-light.png"
+ },
+ {
+  "name": "filled",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-filled-320-200sp-dark.png"
+ },
+ {
+  "name": "filled",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-filled-320-200sp-light.png"
+ },
+ {
+  "name": "filled",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-filled-390-200-dark.png"
+ },
+ {
+  "name": "filled",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "filled",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-filled-390-200-light.png"
+ },
+ {
+  "name": "filled",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-loading-1280-100-dark.png"
+ },
+ {
+  "name": "loading",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-loading-1280-100-light.png"
+ },
+ {
+  "name": "loading",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-loading-320-200sp-dark.png"
+ },
+ {
+  "name": "loading",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-loading-320-200sp-light.png"
+ },
+ {
+  "name": "loading",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-loading-390-200-dark.png"
+ },
+ {
+  "name": "loading",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "loading",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-loading-390-200-light.png"
+ },
+ {
+  "name": "loading",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-log-nested-failed-1280-100-dark.png"
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-log-nested-failed-1280-100-light.png"
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-log-nested-failed-320-200sp-dark.png"
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-log-nested-failed-320-200sp-light.png"
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-log-nested-failed-390-200-dark.png"
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-log-nested-failed-390-200-light.png"
+ },
+ {
+  "name": "log-nested-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-overview-1280-100-dark.png"
+ },
+ {
+  "name": "overview",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-overview-1280-100-light.png"
+ },
+ {
+  "name": "overview",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-overview-320-200sp-dark.png"
+ },
+ {
+  "name": "overview",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-overview-320-200sp-light.png"
+ },
+ {
+  "name": "overview",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-overview-390-200-dark.png"
+ },
+ {
+  "name": "overview",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "overview",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-overview-390-200-light.png"
+ },
+ {
+  "name": "overview",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-overview-1280-100-dark.png"
+ },
+ {
+  "name": "readonly-overview",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-overview-1280-100-light.png"
+ },
+ {
+  "name": "readonly-overview",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-overview-320-200sp-dark.png"
+ },
+ {
+  "name": "readonly-overview",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-overview-320-200sp-light.png"
+ },
+ {
+  "name": "readonly-overview",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-overview-390-200-dark.png"
+ },
+ {
+  "name": "readonly-overview",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly-overview",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-overview-390-200-light.png"
+ },
+ {
+  "name": "readonly-overview",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-1280-100-dark.png"
+ },
+ {
+  "name": "readonly",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-1280-100-light.png"
+ },
+ {
+  "name": "readonly",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-320-200sp-dark.png"
+ },
+ {
+  "name": "readonly",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-320-200sp-light.png"
+ },
+ {
+  "name": "readonly",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-390-200-dark.png"
+ },
+ {
+  "name": "readonly",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "readonly",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-readonly-390-200-light.png"
+ },
+ {
+  "name": "readonly",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-refresh-failed-1280-100-dark.png"
+ },
+ {
+  "name": "refresh-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-refresh-failed-1280-100-light.png"
+ },
+ {
+  "name": "refresh-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-refresh-failed-320-200sp-dark.png"
+ },
+ {
+  "name": "refresh-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-refresh-failed-320-200sp-light.png"
+ },
+ {
+  "name": "refresh-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-refresh-failed-390-200-dark.png"
+ },
+ {
+  "name": "refresh-failed",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "refresh-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-refresh-failed-390-200-light.png"
+ },
+ {
+  "name": "refresh-failed",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-invalid-1280-100-dark.png"
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-invalid-1280-100-light.png"
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-invalid-320-200sp-dark.png"
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-invalid-320-200sp-light.png"
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-invalid-390-200-dark.png"
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-invalid-390-200-light.png"
+ },
+ {
+  "name": "sign-in-invalid",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-1280-100-dark.png"
+ },
+ {
+  "name": "sign-in",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-1280-100-light.png"
+ },
+ {
+  "name": "sign-in",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-320-200sp-dark.png"
+ },
+ {
+  "name": "sign-in",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-320-200sp-light.png"
+ },
+ {
+  "name": "sign-in",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-390-200-dark.png"
+ },
+ {
+  "name": "sign-in",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "sign-in",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-sign-in-390-200-light.png"
+ },
+ {
+  "name": "sign-in",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-signed-out-1280-100-dark.png"
+ },
+ {
+  "name": "signed-out",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-signed-out-1280-100-light.png"
+ },
+ {
+  "name": "signed-out",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-signed-out-320-200sp-dark.png"
+ },
+ {
+  "name": "signed-out",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-signed-out-320-200sp-light.png"
+ },
+ {
+  "name": "signed-out",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-signed-out-390-200-dark.png"
+ },
+ {
+  "name": "signed-out",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "signed-out",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-signed-out-390-200-light.png"
+ },
+ {
+  "name": "signed-out",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 1280,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-step-401-1280-100-dark.png"
+ },
+ {
+  "name": "step-401",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 1280,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 1280,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-step-401-1280-100-light.png"
+ },
+ {
+  "name": "step-401",
+  "width": 1280,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 1280,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 320,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 320,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 320,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-step-401-320-200sp-dark.png"
+ },
+ {
+  "name": "step-401",
+  "width": 320,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 320,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 320,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-step-401-320-200sp-light.png"
+ },
+ {
+  "name": "step-401",
+  "width": 390,
+  "theme": "dark",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 390,
+  "theme": "dark",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-step-401-390-200-dark.png"
+ },
+ {
+  "name": "step-401",
+  "width": 390,
+  "theme": "dark",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 390,
+  "theme": "light",
+  "text": "100",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ },
+ {
+  "name": "step-401",
+  "width": 390,
+  "theme": "light",
+  "text": "200",
+  "problems": [],
+  "strictOnly": [],
+  "shot": "matrix-step-401-390-200-light.png"
+ },
+ {
+  "name": "step-401",
+  "width": 390,
+  "theme": "light",
+  "text": "200sp",
+  "problems": [],
+  "strictOnly": [],
+  "shot": null
+ }
+]
