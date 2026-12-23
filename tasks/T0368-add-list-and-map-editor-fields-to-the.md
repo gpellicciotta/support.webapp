@@ -130,3 +130,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Narrow list rows and cards keep words whole at 200% text.
   - T0384 already queues the chip combo fix.
 
+- [2026-12-23] **[Verify]**
+  Main's escape probes failed first on wf-list-map, then passed; a new label test failed first, then passed. Full devops check passed; see validation-proof.md.
+
