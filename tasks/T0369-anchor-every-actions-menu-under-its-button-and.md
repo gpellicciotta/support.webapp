@@ -151,6 +151,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Doc]**
   Round 6 wireframe at cabb626 keeps every action in the Actions menu, puts Delete task last, end-aligns bar buttons, and keeps dates and Sort by whole at 320 px.
 
+- [2026-12-23] **[Implement]**
+  Rebased on main 6f3b062 with T0382 escape probes and T0386 menu fixes; main's wireframe probes pass for this screen, and the companion preview runs them in every place and menu.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - The action stays in the menu too, as recorded in full in modernize.server#T0093 on 2026-12-22.
