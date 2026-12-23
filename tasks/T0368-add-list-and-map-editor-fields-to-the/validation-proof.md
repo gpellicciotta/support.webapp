@@ -106,3 +106,62 @@ All checks passed!
       Tests  7 passed (7)
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
+
+## Round 8: findings Z1 to Z6
+
+### Red phase
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "opened card help|map row error words|Escape restores|error lines where|no row border" --reporter=list`, before the fix.
+Exit code: 1. Output filtered to result lines.
+
+```text
+  ✘   1 [desktop-light] › tests/e2e/ui-wireframes.spec.js:309:1 › keeps a map row error and the form data in step when Escape restores a value (1.7s)
+  ✘   2 [desktop-light] › tests/e2e/ui-wireframes.spec.js:258:5 › starts opened card help rows where their setting name starts at 390 px with normal text (2.8s)
+  ✘   3 [desktop-light] › tests/e2e/ui-wireframes.spec.js:340:5 › starts list and map error lines where their control text starts at 1280 px with normal text (1.8s)
+  ✘   4 [desktop-light] › tests/e2e/ui-wireframes.spec.js:258:5 › starts opened card help rows where their setting name starts at 600 px with normal text (2.4s)
+  ✘   5 [desktop-light] › tests/e2e/ui-wireframes.spec.js:340:5 › starts list and map error lines where their control text starts at 320 px with 200% text (1.9s)
+  ✘   6 [desktop-light] › tests/e2e/ui-wireframes.spec.js:258:5 › starts opened card help rows where their setting name starts at 1280 px with 200% text (2.2s)
+  ✘   7 [desktop-light] › tests/e2e/ui-wireframes.spec.js:365:5 › draws no row border above the table frame's own edge with help closed at 1280 px (1.3s)
+  ✘   8 [desktop-light] › tests/e2e/ui-wireframes.spec.js:365:5 › draws no row border above the table frame's own edge with help closed at 390 px (1.5s)
+  ✘   9 [desktop-light] › tests/e2e/ui-wireframes.spec.js:284:5 › keeps map row error words whole in the form and the cards at 320 px with 200% text (1.8s)
+  ✘  10 [desktop-light] › tests/e2e/ui-wireframes.spec.js:284:5 › keeps map row error words whole in the form and the cards at 320 px with 200% text and text spacing (1.8s)
+    - Expected  - 1
+    - Array []
+    - Expected  - 1
+    - Array []
+    - Expected  - 1
+    - Array []
+  10 failed
+```
+
+### Green phase
+Command: `npx playwright test tests/e2e/ui-wireframes.spec.js --reporter=line`, at `1ae7b5e`, all four projects.
+Exit code: 0.
+
+```text
+[... 175 progress lines omitted ...]
+  176 passed (2.1m)
+```
+
+Command: `node {{companion-dir}}/preview.cjs`, at `1ae7b5e`.
+Exit code: 0.
+
+```text
+file 390 light passed
+table sweep passed
+390 light 200% text passed
+390 dark 200% text passed
+320 light 200% text passed
+320 dark 200% text passed
+1280 light passed
+1280 dark passed
+390 light passed
+390 dark passed
+320 light passed
+320 dark passed
+```
+
+### Screenshots
+After: [help open at 390 px](r8-table-help-open-390-light-100.png), [help open at 1280 px dark, 200% text](r8-table-help-open-1280-dark-200.png), [card map error at 320 px, 200% text and spacing](r8-card-map-error-320-dark-200-spacing.png), [form map error at 320 px, 200% text](r8-form-map-error-320-light-200.png), [list error at 1280 px](r8-list-error-align-1280-light.png), [table at 1280 px](r8-table-1280-light.png).
+Before: [review-wireframe-r7-agent/](review-wireframe-r7-agent/), such as [table-help-open-390-100.png](review-wireframe-r7-agent/table-help-open-390-100.png) and [card-map-error-320-200+spacing.png](review-wireframe-r7-agent/card-map-error-320-200+spacing.png).
+The capture script logged no console errors, page errors, or HTTP responses of 400 or more.
+A probe measured 197 px of error text width in a 320 px card with 200% text; review.html showed 6 entries without errors.

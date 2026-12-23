@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="en">
+<!--
+    UI wireframes of the screens the design system proposes, shown for design approval.
+    The page is static: open it as a file or over http, with classic inline scripts only.
+
+    Adding a screen:
+    - Each screen is one <section id="wf-{{name}}" class="wireframe-screen">, listed in the screen index.
+    - Prefix every id and class the screen adds with its section name, such as #wf-table-filter or .wf-table-row.
+      Design system classes, such as .table or .button, keep their own names.
+    - Put the screen's styles in its <style data-screen="wf-{{name}}"> block, starting each selector with #wf-{{name}}.
+    - Put the screen's script in the one classic <script> at the end of its section.
+      The script runs in its own scope, an arrow function called at once, and declares no top-level name.
+      It reaches its markup only through wireframe.screen('wf-{{name}}'), never through document queries.
+    - Put screen-only controls in a .wireframe-controls bar inside the screen, with prefixed ids.
+    - Show the filled state for a start state the screen does not have.
+    - Mark invented data as examples, and never use real user data.
+
+    Shared helpers on window.wireframe, defined once by the page script:
+    - wireframe.theme: the shown theme, light or dark.
+    - wireframe.start: the chosen start state: filled, empty, loading, error, or readonly.
+    - wireframe.params: a fresh copy of the page's query parameters.
+    - wireframe.onTheme(listener): calls listener(theme) after each theme change.
+    - wireframe.screen(id): returns { root, $, $$, say } for one screen; say(text) sets its status line.
+    - wireframe.element(tag, props, ...children): builds an element; props may hold dataset and attributes.
+-->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UI wireframes · support.webapp</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../work/T0368-add-list-and-map-editor-fields-to-the/src/looks/neutral/index.css">
+    <style>
+        /* Wireframe chrome: dashed and sunken, so it stays apart from the previewed screens. */
+        body { margin: 0; }
+        .wireframe-header {
+            padding: var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            background-color: var(--color-surface-sunken);
+        }
+        .wireframe-header > h1 { margin: 0; }
+        .wireframe-header > p {
+            margin: var(--space-2) 0 0;
+            color: var(--color-text-muted);
+        }
+        .wireframe-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2) var(--space-4);
+            margin-block-start: var(--space-3);
+            font-size: var(--text-sm);
+        }
+        .wireframe-controls > label {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .wireframe-controls select {
+            min-block-size: 44px;
+            font: inherit;
+        }
+        .wireframe-index {
+            padding: var(--space-3) var(--space-4);
+            border-block-end: var(--border-width) dashed var(--color-border-strong);
+            font-size: var(--text-sm);
+        }
+        .wireframe-index > ol {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2) var(--space-4);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .wireframe-index a {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+        }
+        .wireframe-screen {
+            max-inline-size: var(--width-content);
+            margin-inline: auto;
+            padding: var(--space-6) var(--space-4);
+        }
+        .wireframe-screen + .wireframe-screen { border-block-start: var(--border-width) dashed var(--color-border-strong); }
+        .wireframe-screen > h2 { margin-block-start: 0; }
+        .wireframe-placeholder {
+            padding: var(--space-4);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            color: var(--color-text-muted);
+        }
+        .wireframe-log {
+            margin: var(--space-3) 0 0;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        .wireframe-log:empty { display: none; }
+    </style>
+    <style data-screen="wf-table">
+        /* Screen styles of #wf-table. */
+    </style>
+
+    <style data-screen="wf-list-map">
+        /* Screen styles of #wf-list-map. */
+        #wf-list-map .wf-list-map-sprite { display: none; }
+        #wf-list-map > .form,
+        #wf-list-map > .table__frame { margin-block: var(--space-4); }
+        #wf-list-map .wf-list-map-value {
+            margin: 0;
+            padding: var(--space-3);
+            border: var(--border-width) dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+        }
+
+        /* Plan's settings table cell rules, copied so the editors are shown where plan puts them; help rows wrap, as plan's .app__row-help does. */
+        #wf-list-map .wf-list-map-table th,
+        #wf-list-map .wf-list-map-table td {
+            white-space: nowrap;
+            vertical-align: baseline;
+        }
+        #wf-list-map .wf-list-map-table tbody th { font-weight: var(--weight-regular); }
+        #wf-list-map .wf-list-map-table .wf-list-map-help-row > td { white-space: normal; }
+        /* In a table cell the editors need a minimum width, since their text breaks inside long paths; the Context select keeps its own width. */
+        #wf-list-map .wf-list-map-table .wf-list-map-value-cell { inline-size: 100%; }
+        #wf-list-map .wf-list-map-table .wf-list-map-value-cell > .list-field,
+        #wf-list-map .wf-list-map-table .wf-list-map-value-cell > .map-field { min-inline-size: var(--width-text-min); }
+        #wf-list-map .wf-list-map-table td[data-label='Context'] > .field__control { inline-size: auto; }
+        /*
+         * Cards, T0367's pattern at a7003b6: below 40rem of frame width, or when the table would overflow, each row is a card.
+         * The name and Help share the first line; Value and Context follow, each captioned by its data-label.
+         * The Value caption takes its own line, so the editor gets the full card width.
+         */
+        #wf-list-map .wf-list-map-table--cards .table,
+        #wf-list-map .wf-list-map-table--cards .table tbody { display: block; }
+        #wf-list-map .wf-list-map-table--cards .table thead { display: none; }
+        #wf-list-map .wf-list-map-table--cards .table tbody > tr:not([hidden]) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: var(--space-2) var(--space-3);
+            padding: var(--space-3) min(var(--space-4), 5vw);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-list-map .wf-list-map-table--cards .table tbody > tr:last-child { border-block-end: 0; }
+        #wf-list-map .wf-list-map-table--cards .table tbody > tr:has(+ .wf-list-map-help-row:not([hidden])) { border-block-end: 0; padding-block-end: 0; }
+        #wf-list-map .wf-list-map-table--cards .table th,
+        #wf-list-map .wf-list-map-table--cards .table td {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--space-1) var(--space-3);
+            grid-column: 1 / -1;
+            block-size: auto;
+            min-inline-size: 0;
+            padding: 0;
+            border: 0;
+            white-space: normal;
+            text-align: end;
+            overflow-wrap: break-word;
+        }
+        #wf-list-map .wf-list-map-table--cards .table th[scope='row'] {
+            grid-column: 1;
+            grid-row: 1;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: start;
+        }
+        #wf-list-map .wf-list-map-table--cards .table td:last-child {
+            grid-column: 2;
+            grid-row: 1;
+            align-items: center;
+        }
+        /* Below 10em of card width, as on a 320 px phone with 200% text, Help takes its own line below the name, so name parts stay whole. */
+        #wf-list-map .wf-list-map-table--cards .table tbody > tr { container-type: inline-size; }
+        @container (inline-size < 10em) {
+            #wf-list-map .wf-list-map-table--cards .table th[scope='row'] { grid-column: 1 / -1; }
+            #wf-list-map .wf-list-map-table--cards .table td:last-child { grid-column: 1 / -1; grid-row: 2; justify-content: flex-end; }
+        }
+        #wf-list-map .wf-list-map-table--cards .table td[data-label]::before {
+            content: attr(data-label);
+            color: var(--color-text-muted);
+            font-weight: var(--weight-medium);
+            text-align: start;
+        }
+        #wf-list-map .wf-list-map-table--cards .table .wf-list-map-value-cell { display: grid; grid-template-columns: minmax(0, 1fr); text-align: start; }
+        #wf-list-map .wf-list-map-table--cards .table .wf-list-map-value-cell > .list-field,
+        #wf-list-map .wf-list-map-table--cards .table .wf-list-map-value-cell > .map-field { min-inline-size: 0; }
+        #wf-list-map .wf-list-map-table--cards .table .wf-list-map-help-row > td { display: block; text-align: start; }
+
+        /* Plan's New Task and Edit Task pickers keep the normal stacked field styles. */
+        #wf-list-map .wf-list-map-pickers-note {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        #wf-list-map .wf-list-map-pickers-note:empty { display: none; }
+        #wf-list-map .chip-combo__popup.wf-list-map-drawn-popup { position: static; }
+
+        /*
+         * Proposed list field: one row per item in the order added, then an add row ending in Add.
+         * Item text breaks between path parts, and inside a part only when it is wider than the row, so it never widens the page.
+         * Rows start their text where a control's text starts, so a column label stays level with the first row.
+         */
+        #wf-list-map .list-field,
+        #wf-list-map .map-field {
+            container-type: inline-size;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-2);
+            min-inline-size: 0;
+            white-space: normal;
+        }
+        /* The message text is its own flex item beside the alert icon, so it can shrink and wrap inside the error line. */
+        #wf-list-map .field__error > .field__error-text { min-inline-size: 0; }
+        #wf-list-map .list-field__items {
+            display: grid;
+            gap: var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-list-map .list-field__items:empty { display: none; }
+        #wf-list-map .list-field__item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-1);
+            min-inline-size: 0;
+            min-block-size: var(--target-min);
+            padding-inline: var(--field-text-inset);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+        }
+        #wf-list-map .list-field__item:has(> .icon-button) { padding-inline-end: 0; }
+        /* The row is sunken, so hover raises the remove button to the surface, as the removable chip does. */
+        #wf-list-map .list-field__item > .icon-button:hover,
+        #wf-list-map .list-field__item > .icon-button.is-hover { background-color: var(--color-surface); }
+        #wf-list-map .list-field__item > .icon-button:active,
+        #wf-list-map .list-field__item > .icon-button.is-active { background-color: var(--color-surface-active); }
+        /* The remove button ends its row, so its focus glow stays inside the row. */
+        #wf-list-map .list-field__item > .icon-button:focus-visible,
+        #wf-list-map .list-field__item > .icon-button.is-focus {
+            outline-offset: calc(0px - var(--focus-ring-width));
+            box-shadow: var(--focus-glow-inset);
+        }
+        #wf-list-map .list-field__text,
+        #wf-list-map .map-field__key-text {
+            flex: 1;
+            min-inline-size: 0;
+            padding-block: calc(var(--space-2) + var(--border-width));
+            overflow-wrap: break-word;
+        }
+        #wf-list-map .list-field__empty,
+        #wf-list-map .map-field__empty {
+            margin: 0;
+            padding-block: calc(var(--space-2) + var(--border-width));
+            padding-inline: var(--field-text-inset);
+            color: var(--color-text-muted);
+        }
+        #wf-list-map .list-field__add {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+        }
+        #wf-list-map .list-field__add > .field__control { flex: 1; min-inline-size: 0; }
+        /* Below 14em of field width, as on a phone with 200% text, remove takes its own line below the item, so the text gets the full row. */
+        @container (inline-size < 14em) {
+            #wf-list-map .list-field__item { flex-wrap: wrap; }
+            #wf-list-map .list-field__item > .list-field__text { flex-basis: 100%; }
+            #wf-list-map .list-field__item:has(> .icon-button) > .list-field__text { padding-inline-end: var(--field-text-inset); }
+            #wf-list-map .list-field__item > .icon-button { margin-inline-start: auto; }
+        }
+        @container (inline-size < 20rem) {
+            #wf-list-map .list-field__add { flex-direction: column; align-items: flex-end; }
+            #wf-list-map .list-field__add > .field__control { align-self: stretch; }
+        }
+
+        /*
+         * Proposed map field: one row per key, with a key select, a value input, a remove button, and note and error lines.
+         * Rows share their column widths; below 30rem of field width, the key and remove share a line and the value takes the next.
+         * Notes and errors follow the value in the markup, and remove ends the row, so the narrowest layout keeps that order.
+         */
+        #wf-list-map .map-field { gap: var(--space-3); }
+        #wf-list-map .map-field__rows {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr) auto;
+            gap: var(--space-3) var(--space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-list-map .map-field--read-only .map-field__rows { grid-template-columns: max-content minmax(0, 1fr); }
+        #wf-list-map .map-field__rows:empty { display: none; }
+        #wf-list-map .map-field__row {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: subgrid;
+            row-gap: var(--space-1);
+            align-items: start;
+        }
+        #wf-list-map .map-field__row > .map-field__key { grid-column: 1; grid-row: 1; }
+        #wf-list-map .map-field__row > .map-field__value { grid-column: 2; grid-row: 1; }
+        #wf-list-map .map-field__row > .icon-button { grid-column: 3; grid-row: 1; }
+        #wf-list-map .map-field__row > .field__hint,
+        #wf-list-map .map-field__row > .field__error { grid-column: 1 / -1; padding-inline: var(--field-text-inset); }
+        #wf-list-map .map-field__key-text { padding-inline: var(--field-text-inset); }
+        #wf-list-map .map-field > .button,
+        #wf-list-map .list-field__add > .button { justify-self: end; }
+        @container (inline-size < 30rem) {
+            #wf-list-map .map-field__rows { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-4); }
+            #wf-list-map .map-field--read-only .map-field__rows { grid-template-columns: minmax(0, 1fr); }
+            #wf-list-map .map-field__row { row-gap: var(--space-2); }
+            #wf-list-map .map-field__row > .icon-button { grid-column: 2; grid-row: 1; }
+            #wf-list-map .map-field__row > .map-field__value { grid-column: 1 / -1; grid-row: 2; }
+        }
+        /* Below 16rem, a key such as claude-code no longer fits beside remove, so every part takes its own line. */
+        @container (inline-size < 16rem) {
+            #wf-list-map .map-field__rows,
+            #wf-list-map .map-field--read-only .map-field__rows { grid-template-columns: minmax(0, 1fr); }
+            #wf-list-map .map-field__row > * { grid-column: 1; }
+            #wf-list-map .map-field__row > .map-field__key,
+            #wf-list-map .map-field__row > .map-field__value,
+            #wf-list-map .map-field__row > .icon-button { grid-row: auto; }
+            #wf-list-map .map-field__row > .icon-button { justify-self: end; }
+            #wf-list-map .map-field__rows { row-gap: var(--space-3); }
+            #wf-list-map .map-field__row + .map-field__row {
+                padding-block-start: var(--space-3);
+                border-block-start: var(--border-width) solid var(--color-border);
+            }
+        }
+
+        /*
+         * The label column holds the new editors in its control column, as it does for field groups.
+         * Below 16em of form width, and in fields fitColumnLabels stacks, the label stays above the editor.
+         */
+        @container form (inline-size >= 16em) {
+            #wf-list-map .form--columns .field:not(.field--stacked) > .list-field,
+            #wf-list-map .form--columns .field:not(.field--stacked) > .map-field { grid-row: 1; }
+        }
+    </style>
+
+    <style data-screen="wf-actions-menu">
+        /* Screen styles of #wf-actions-menu. */
+    </style>
+
+    <style data-screen="wf-steady-refresh">
+        /* Screen styles of #wf-steady-refresh. */
+    </style>
+
+    <style data-screen="wf-chip-combo">
+        /* Screen styles of #wf-chip-combo: the four example uses side by side, and a drawn popup in the flow. */
+        #wf-chip-combo .wf-chip-combo-uses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+            gap: var(--space-6);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-chip-combo .wf-chip-combo-use > h3 { margin-block: 0 var(--space-1); }
+        #wf-chip-combo .wf-chip-combo-use > p {
+            margin-block: 0 var(--space-3);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        /* The drawing keeps the open popup in the flow under its input; the component opens it in the top layer. */
+        #wf-chip-combo .chip-combo__popup { position: static; }
+    </style>
+</head>
+<body>
+    <header class="wireframe-header">
+        <h1>UI wireframes</h1>
+        <p>Wireframe · example data only</p>
+        <div class="wireframe-controls" role="group" aria-label="Wireframe controls">
+            <label>Theme
+                <select id="wireframe-theme"><option value="light">light</option><option value="dark">dark</option></select>
+            </label>
+            <label>Start state
+                <select id="wireframe-start">
+                    <option value="filled">filled</option>
+                    <option value="empty">empty</option>
+                    <option value="loading">loading</option>
+                    <option value="error">error</option>
+                    <option value="readonly">read-only</option>
+                </select>
+            </label>
+        </div>
+    </header>
+
+    <nav class="wireframe-index" aria-label="Screens">
+        <ol>
+            <li><a href="#wf-table">Sortable and filterable table</a></li>
+            <li><a href="#wf-list-map">List and map editor fields</a></li>
+            <li><a href="#wf-actions-menu">Anchored Actions menu</a></li>
+            <li><a href="#wf-steady-refresh">View that refreshes in place</a></li>
+            <li><a href="#wf-chip-combo">Chip combo box</a></li>
+        </ol>
+    </nav>
+
+    <script>
+        // Page script: the shared theme and start-state controls, and the helpers every screen script uses.
+        (() => {
+            const root = document.documentElement;
+            const themeControl = document.querySelector('#wireframe-theme');
+            const startControl = document.querySelector('#wireframe-start');
+            const query = new URLSearchParams(location.search);
+            const starts = [...startControl.options].map(option => option.value);
+            const themeListeners = [];
+
+            const asked = query.get('theme');
+            const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            let theme = ['light', 'dark'].includes(asked) ? asked : system;
+            const start = starts.includes(query.get('start')) ? query.get('start') : 'filled';
+
+            root.dataset.theme = theme;
+            root.dataset.wireframeStart = start;
+            themeControl.value = theme;
+            startControl.value = start;
+
+            // A theme change applies in place and stays in the address, so a shared link shows the same theme.
+            themeControl.addEventListener('change', () => {
+                theme = themeControl.value;
+                root.dataset.theme = theme;
+                const url = new URL(location.href);
+                url.searchParams.set('theme', theme);
+                history.replaceState(history.state, '', url);
+                for (const listener of themeListeners) {
+                    listener(theme);
+                }
+            });
+
+            // A start state applies on load, so every screen starts from it; the reload keeps the screen anchor.
+            startControl.addEventListener('change', () => {
+                const url = new URL(location.href);
+                url.searchParams.set('start', startControl.value);
+                location.assign(url);
+            });
+
+            function element(tag, props = {}, ...children) {
+                const node = document.createElement(tag);
+                const { dataset = {}, attributes = {}, ...rest } = props;
+                Object.assign(node, rest);
+                Object.assign(node.dataset, dataset);
+                for (const [name, value] of Object.entries(attributes)) {
+                    node.setAttribute(name, value);
+                }
+                node.append(...children);
+                return node;
+            }
+
+            function screen(id) {
+                const section = document.getElementById(id);
+                if (!section || !section.classList.contains('wireframe-screen')) {
+                    throw new Error(`No wireframe screen #${id}.`);
+                }
+                const log = section.querySelector('.wireframe-log');
+                return Object.freeze({
+                    root: section,
+                    $: selector => section.querySelector(selector),
+                    $$: selector => [...section.querySelectorAll(selector)],
+                    say: text => {
+                        log.textContent = text;
+                    }
+                });
+            }
+
+            window.wireframe = Object.freeze({
+                get theme() {
+                    return theme;
+                },
+                start,
+                get params() {
+                    return new URLSearchParams(location.search);
+                },
+                onTheme: listener => {
+                    themeListeners.push(listener);
+                },
+                screen,
+                element
+            });
+        })();
+    </script>
+
+    <main>
+        <section id="wf-table" class="wireframe-screen" aria-labelledby="wf-table-title">
+            <h2 id="wf-table-title">Sortable and filterable table</h2>
+            <p class="wireframe-placeholder">Screen to come: a table with text filtering and three-state sorting.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-table, in its own scope.
+                (() => {
+                    wireframe.screen('wf-table');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-list-map" class="wireframe-screen" aria-labelledby="wf-list-map-title">
+            <h2 id="wf-list-map-title">List and map editor fields</h2>
+            <p>List and map editor fields, promoted from the modernize.<wbr>server profile view, commit <code>ba7a8ae9</code>.
+                The settings, agent names and aliases follow plan's configuration; paths, origins, programs and <code>old-agent</code> are examples.</p>
+            <svg class="wf-list-map-sprite" aria-hidden="true" focusable="false">
+                <symbol id="wf-list-map-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+                <symbol id="wf-list-map-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+                <symbol id="wf-list-map-icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></symbol>
+                <symbol id="wf-list-map-icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+                <symbol id="wf-list-map-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            </svg>
+            <div class="wireframe-controls" role="group" aria-label="List and map harness">
+                <span>Harness, standing in for the app's Actions menu:</span>
+                <button class="button button--secondary" type="reset" form="wf-list-map-form">Discard</button>
+                <button class="button button--secondary" type="submit" form="wf-list-map-form">Save</button>
+                <button class="button button--secondary" type="button" id="wf-list-map-server-error">Server rejects codex</button>
+                <button class="button button--secondary" type="button" id="wf-list-map-server-banner">Server error without a row</button>
+            </div>
+
+            <h3 id="wf-list-map-form-title">In plan's settings, as a label-column form</h3>
+            <div class="banner banner--danger" id="wf-list-map-form-banner" role="alert" tabindex="-1" hidden>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-list-map-icon-alert"/></svg>
+                <p class="banner__text"></p>
+            </div>
+            <form class="form form--columns" id="wf-list-map-form" aria-labelledby="wf-list-map-form-title" novalidate></form>
+
+            <h3 id="wf-list-map-pickers-title">In plan's New Task and Edit Task pickers</h3>
+            <p>The Needs, Agents, and Agent models pickers of plan#T0926, composed from the chip combo box of <code>src/js/chip-combo.js</code>.
+                Needs candidates load as you type, labeled with each task's title; this example edits <code>plan#T0104</code>.
+                Agents chips set the preference order. Agent models emit one map, one model per agent, like a map field.</p>
+            <form class="form" id="wf-list-map-pickers" aria-labelledby="wf-list-map-pickers-title" novalidate>
+                <p class="wf-list-map-pickers-note"></p>
+            </form>
+
+            <h3 id="wf-list-map-table-title">In plan's settings table</h3>
+            <div class="table__frame wf-list-map-table" role="region" aria-labelledby="wf-list-map-table-title" tabindex="0">
+                <table class="table" aria-labelledby="wf-list-map-table-title">
+                    <thead>
+                        <tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Context</th><th scope="col">Help</th></tr>
+                    </thead>
+                    <tbody id="wf-list-map-table-body"></tbody>
+                </table>
+            </div>
+
+            <h3 id="wf-list-map-modernize-title">In the modernize.server profile form</h3>
+            <form class="form" id="wf-list-map-modernize-form" aria-labelledby="wf-list-map-modernize-title" novalidate></form>
+
+            <h3>Emitted values</h3>
+            <pre class="wf-list-map-value" id="wf-list-map-value" aria-live="polite"></pre>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-list-map, in its own scope.
+                (() => {
+                    const screen = wireframe.screen('wf-list-map');
+                    // Loading and error starts show the filled state; only the Needs lookup draws them.
+                    const readOnly = wireframe.start === 'readonly';
+                    const empty = wireframe.start === 'empty';
+
+                    function icon(name) {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'icon');
+                        svg.setAttribute('aria-hidden', 'true');
+                        svg.setAttribute('focusable', 'false');
+                        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                        use.setAttribute('href', '#wf-list-map-icon-' + name);
+                        svg.append(use);
+                        return svg;
+                    }
+
+                    // Builds an element through the shared helper: true sets an empty attribute, false and null leave it out.
+                    function el(tag, attributes, ...children) {
+                        const kept = Object.entries(attributes || {})
+                            .filter(([, value]) => value !== false && value !== null && value !== undefined)
+                            .map(([name, value]) => [name, value === true ? '' : String(value)]);
+                        return wireframe.element(tag, { attributes: Object.fromEntries(kept) }, ...children.flat(Infinity));
+                    }
+
+                    function showError(line, control, message) {
+                        line.replaceChildren(...(message ? [icon('alert'), el('span', { class: 'field__error-text' }, breakable(message))] : []));
+                        line.hidden = !message;
+                        if (!control) {
+                            return;
+                        }
+                        if (message) {
+                            control.setAttribute('aria-invalid', 'true');
+                        }
+                        else {
+                            control.removeAttribute('aria-invalid');
+                        }
+                    }
+
+                    // Escape restores the value a text control had when it took focus, as the forms rule asks.
+                    function restoreOnEscape(input, onRestore) {
+                        let onFocus = input.value;
+                        input.addEventListener('focus', () => {
+                            onFocus = input.value;
+                        });
+                        input.addEventListener('keydown', event => {
+                            if (event.key === 'Escape' && input.value !== onFocus) {
+                                event.preventDefault();
+                                input.value = onFocus;
+                                onRestore();
+                            }
+                        });
+                        return () => {
+                            onFocus = input.value;
+                        };
+                    }
+
+                    // The editor reports one change per edit: inner add-row and key-select events stop at the editor.
+                    function contain(node, ...controls) {
+                        for (const type of ['input', 'change']) {
+                            node.addEventListener(type, event => {
+                                if (controls.some(control => control === event.target || control.contains?.(event.target))) {
+                                    event.stopPropagation();
+                                }
+                            });
+                        }
+                    }
+
+                    // Item text offers a break chance after each / . : and -, so paths and origins break between parts first.
+                    function breakable(text) {
+                        return text.split(/(?<=[/.:-])/).flatMap((part, at, parts) => (at < parts.length - 1 ? [part, el('wbr', {})] : [part]));
+                    }
+
+                    function addButton(label) {
+                        return el('button', { class: 'button button--secondary', type: 'button', 'aria-label': label }, icon('plus'), 'Add');
+                    }
+
+                    function editorShell(className, options, ...children) {
+                        const hidden = options.name ? el('input', { type: 'hidden', name: options.name }) : null;
+                        const node = el('div', {
+                            class: className, role: 'group', 'aria-labelledby': options.labelledBy, 'aria-describedby': options.describedBy
+                        }, ...children, hidden ? [hidden] : []);
+                        return { node, hidden };
+                    }
+
+                    /*
+                     * Prototype of createListField: returns { node, get, set, report }.
+                     * get() returns { value: string[] }, plus error only while the add input holds text.
+                     * keyOf(item) decides duplicates; the default compares exactly. choices swaps the input for a select.
+                     */
+                    function createListField(options) {
+                        const id = options.id;
+                        const keyOf = options.keyOf || (item => item);
+                        let items = [];
+                        const known = [...(options.choices || [])];
+                        const list = el('ul', { class: 'list-field__items', 'aria-label': options.itemsLabel });
+                        const emptyLine = el('p', { class: 'list-field__empty' }, options.empty);
+                        const input = options.choices
+                            ? el('select', { class: 'field__control', id: id + '-add', 'aria-label': 'New ' + options.itemName, 'aria-describedby': id + '-add-error' })
+                            : el('input', {
+                                class: 'field__control', id: id + '-add', autocomplete: 'off', spellcheck: 'false',
+                                placeholder: options.placeholder, 'aria-label': 'New ' + options.itemName, 'aria-describedby': id + '-add-error'
+                            });
+                        const add = addButton('Add ' + options.itemName);
+                        const addError = el('p', { class: 'field__error', id: id + '-add-error', hidden: true });
+                        const addRow = el('div', { class: 'list-field__add' }, input, add);
+                        const { node, hidden } = editorShell('list-field', options, list, emptyLine, readOnly ? [] : [addRow, addError]);
+                        contain(node, addRow);
+                        const pending = () => input.value.trim();
+                        let rebase = () => {};
+
+                        function render(focusIndex) {
+                            list.replaceChildren(...items.map((item, index) => {
+                                const remove = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Remove ' + item }, icon('close'));
+                                remove.onclick = () => {
+                                    items = items.filter((_, at) => at !== index);
+                                    render(Math.min(index, items.length - 1));
+                                    changed();
+                                };
+                                return el('li', { class: 'list-field__item' }, el('span', { class: 'list-field__text' }, breakable(item)), readOnly ? [] : remove);
+                            }));
+                            emptyLine.hidden = items.length > 0;
+                            if (options.choices) {
+                                const free = known.filter(choice => !items.some(item => keyOf(item) === keyOf(choice)));
+                                input.replaceChildren(new Option(options.placeholder, ''), ...free.map(choice => new Option(choice, choice)));
+                                input.disabled = !free.length;
+                            }
+                            add.disabled = !pending();
+                            if (hidden) {
+                                hidden.value = JSON.stringify(items);
+                            }
+                            if (focusIndex !== undefined) {
+                                (list.querySelectorAll('.icon-button')[focusIndex] || input).focus();
+                            }
+                        }
+
+                        function changed() {
+                            node.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+
+                        function addItem() {
+                            const item = pending();
+                            if (!item) {
+                                return;
+                            }
+                            const problem = items.some(other => keyOf(other) === keyOf(item)) ? '“' + item + '” is already in the list.'
+                                : options.validate ? options.validate(item) : '';
+                            showError(addError, input, problem);
+                            if (problem) {
+                                return;
+                            }
+                            items = [...items, item];
+                            input.value = '';
+                            rebase();
+                            render();
+                            input.focus();
+                            changed();
+                        }
+
+                        input.addEventListener(options.choices ? 'change' : 'input', () => {
+                            add.disabled = !pending();
+                            showError(addError, input, '');
+                        });
+                        if (!options.choices) {
+                            input.addEventListener('keydown', event => {
+                                if (event.key === 'Enter') {
+                                    event.preventDefault();
+                                    addItem();
+                                }
+                            });
+                            rebase = restoreOnEscape(input, () => {
+                                add.disabled = !pending();
+                                showError(addError, input, '');
+                            });
+                        }
+                        add.onclick = addItem;
+                        const pendingError = () => 'Add or clear the new ' + options.itemName + '.';
+
+                        return {
+                            node,
+                            get: () => (pending() ? { value: [...items], error: pendingError() } : { value: [...items] }),
+                            set: value => {
+                                items = Array.isArray(value) ? value.map(String) : [];
+                                for (const item of items) {
+                                    if (!known.some(choice => keyOf(choice) === keyOf(item))) {
+                                        known.push(item);
+                                    }
+                                }
+                                render();
+                            },
+                            report: () => {
+                                showError(addError, input, pending() ? pendingError() : '');
+                                return pending() ? input : null;
+                            }
+                        };
+                    }
+
+                    /*
+                     * Prototype of createMapField: returns { node, get, set, report, setError }.
+                     * get() returns { value: object }, plus error only while a row is invalid.
+                     * keyOf(key) names the key a stored spelling means; rows keep their stored spelling until their key changes.
+                     * Rows the user has not touched are not validated in the browser; setError(key, message) shows a server error.
+                     */
+                    function createMapField(options) {
+                        const id = options.id;
+                        const keyOf = options.keyOf || (key => key);
+                        let rows = [];
+                        let storedOrder = [];
+                        const list = el('ul', { class: 'map-field__rows', 'aria-label': options.rowsLabel });
+                        const emptyLine = el('p', { class: 'map-field__empty' }, options.empty);
+                        const add = addButton('Add ' + options.keyName);
+                        const { node, hidden } = editorShell('map-field' + (readOnly ? ' map-field--read-only' : ''), options,
+                            list, emptyLine, readOnly ? [] : add);
+
+                        function problem(row) {
+                            const canonical = keyOf(row.key);
+                            if (rows.some(other => other !== row && rows.indexOf(other) < rows.indexOf(row) && keyOf(other.key) === canonical)) {
+                                return 'Another row already sets ' + canonical + '.';
+                            }
+                            if (row.touched) {
+                                if (!row.value.trim()) {
+                                    return 'Enter ' + options.valueName + ' for ' + canonical + '.';
+                                }
+                                const refused = options.validate ? options.validate(row.value.trim()) : '';
+                                if (refused) {
+                                    return refused;
+                                }
+                            }
+                            return row.serverError || '';
+                        }
+
+                        function note(row) {
+                            const canonical = keyOf(row.key);
+                            if (!options.keys.includes(canonical)) {
+                                return options.unknownNote(row.key, readOnly);
+                            }
+                            if (canonical === row.key) {
+                                return '';
+                            }
+                            return canonical.toLowerCase() === row.key.toLowerCase() ? 'Stored as ' + row.key + '.' : 'Stored as ' + row.key + ', a name of ' + canonical + '.';
+                        }
+
+                        function changed() {
+                            if (hidden) {
+                                hidden.value = JSON.stringify(read().value);
+                            }
+                            node.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+
+                        function render(focus) {
+                            list.replaceChildren(...rows.map((row, index) => {
+                                const errorId = id + '-row-' + index + '-error';
+                                const noteId = id + '-row-' + index + '-note';
+                                const canonical = keyOf(row.key);
+                                const error = el('p', { class: 'field__error', id: errorId, hidden: true });
+                                const noteText = note(row);
+                                const noteLine = noteText ? el('p', { class: 'field__hint', id: noteId }, noteText) : [];
+                                let key;
+                                if (readOnly) {
+                                    key = el('span', { class: 'map-field__key map-field__key-text' }, canonical);
+                                }
+                                else {
+                                    key = el('select', { class: 'field__control map-field__key', 'aria-label': options.keyLabel + ' ' + (index + 1) });
+                                    const taken = rows.filter(other => other !== row).map(other => keyOf(other.key));
+                                    const choices = options.keys.filter(choice => choice === canonical || !taken.includes(choice));
+                                    if (!options.keys.includes(canonical)) {
+                                        choices.unshift(row.key);
+                                    }
+                                    for (const choice of choices) {
+                                        key.append(new Option(choice, choice, false, choice === canonical || choice === row.key));
+                                    }
+                                    contain(key, key);
+                                    key.addEventListener('change', () => {
+                                        row.key = key.value;
+                                        row.serverError = '';
+                                        render({ index, part: '.map-field__key' });
+                                        changed();
+                                    });
+                                }
+                                const value = el('input', {
+                                    class: 'field__control map-field__value', autocomplete: 'off', spellcheck: 'false', readonly: readOnly,
+                                    placeholder: options.placeholder, 'aria-label': options.valueLabel + ' for ' + canonical,
+                                    'aria-describedby': noteText ? noteId + ' ' + errorId : errorId
+                                });
+                                value.value = row.value;
+                                if (row.committed === undefined) {
+                                    row.committed = row.value;
+                                }
+                                const suggestions = options.suggest && !readOnly ? options.suggest(canonical) : [];
+                                let datalist = [];
+                                if (suggestions.length) {
+                                    const listId = id + '-row-' + index + '-suggestions';
+                                    datalist = el('datalist', { id: listId }, suggestions.map(text => el('option', { value: text })));
+                                    value.setAttribute('list', listId);
+                                }
+                                value.addEventListener('input', () => {
+                                    row.value = value.value;
+                                    row.touched = true;
+                                    row.serverError = '';
+                                    if (!error.hidden) {
+                                        showError(error, value, problem(row));
+                                    }
+                                    if (hidden) {
+                                        hidden.value = JSON.stringify(read().value);
+                                    }
+                                });
+                                value.addEventListener('change', () => {
+                                    row.committed = row.value;
+                                    row.shown = true;
+                                    showError(error, value, problem(row));
+                                });
+                                restoreOnEscape(value, () => {
+                                    row.value = value.value;
+                                    row.shown = false;
+                                    showError(error, value, '');
+                                    if (row.value !== row.committed) {
+                                        row.committed = row.value;
+                                        changed();
+                                    }
+                                });
+                                if (row.shown || row.serverError || problem(row).startsWith('Another row')) {
+                                    showError(error, value, problem(row));
+                                }
+                                const remove = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Remove ' + canonical }, icon('close'));
+                                remove.onclick = () => {
+                                    rows = rows.filter(other => other !== row);
+                                    render(rows.length ? { index: Math.min(index, rows.length - 1), part: '.icon-button' } : { add: true });
+                                    changed();
+                                };
+                                return el('li', { class: 'map-field__row' }, key, value, datalist, noteLine, error, readOnly ? [] : remove);
+                            }));
+                            emptyLine.hidden = rows.length > 0;
+                            const used = rows.map(row => keyOf(row.key));
+                            add.disabled = options.keys.every(key => used.includes(key));
+                            if (hidden) {
+                                hidden.value = JSON.stringify(read().value);
+                            }
+                            if (focus) {
+                                const target = focus.add ? add : list.children[focus.index]?.querySelector(focus.part);
+                                target?.focus();
+                            }
+                        }
+
+                        function read() {
+                            const position = row => {
+                                const at = storedOrder.indexOf(keyOf(row.key));
+                                return at < 0 ? Infinity : at;
+                            };
+                            const ordered = [...rows].sort((a, b) => position(a) - position(b) || rows.indexOf(a) - rows.indexOf(b));
+                            const invalid = rows.find(row => problem(row));
+                            const value = Object.fromEntries(ordered.map(row => [row.key, row.value.trim()]));
+                            return invalid ? { value, error: problem(invalid) } : { value };
+                        }
+
+                        add.onclick = () => {
+                            const used = rows.map(row => keyOf(row.key));
+                            const free = options.keys.find(key => !used.includes(key));
+                            if (free) {
+                                rows = [...rows, { key: free, value: options.defaultValue ? options.defaultValue(free) : '', touched: true }];
+                                render({ index: rows.length - 1, part: '.map-field__key' });
+                                changed();
+                            }
+                        };
+
+                        return {
+                            node,
+                            get: read,
+                            set: value => {
+                                const entries = Object.entries(value && typeof value === 'object' ? value : {});
+                                storedOrder = entries.map(([key]) => keyOf(key));
+                                rows = entries.map(([key, text]) => ({ key, value: String(text), touched: false }));
+                                render();
+                            },
+                            report: () => {
+                                rows.forEach(row => {
+                                    row.shown = true;
+                                });
+                                render();
+                                return list.querySelector('[aria-invalid="true"]');
+                            },
+                            setError: (key, message) => {
+                                const index = rows.findIndex(other => keyOf(other.key) === keyOf(key));
+                                if (index < 0) {
+                                    return null;
+                                }
+                                rows[index].serverError = message;
+                                render();
+                                return list.children[index].querySelector('.map-field__value');
+                            }
+                        };
+                    }
+
+                    // Plan's agents, as /api/agents lists them, and the aliases plan resolves in any case.
+                    // /api/agents returns no aliases today, so plan's adapter needs them added before it can pass keyOf.
+                    const AGENTS = ['claude-code', 'antigravity', 'codex', 'copilot', 'dummy'];
+                    const AGENT_ALIASES = {
+                        claude: 'claude-code', 'claude-code': 'claude-code', antigravity: 'antigravity', agy: 'antigravity', gemini: 'antigravity',
+                        codex: 'codex', copilot: 'copilot', dummy: 'dummy', test: 'dummy'
+                    };
+                    // Example model lists, standing in for the models each agent reports in /api/agents.
+                    const AGENT_MODELS = {
+                        'claude-code': ['claude-sonnet-4-5', 'claude-opus-4-1'], antigravity: ['gemini-2.5-pro', 'gemini-2.5-flash'],
+                        codex: ['gpt-5', 'gpt-5-codex'], copilot: [], dummy: []
+                    };
+                    const agentOf = name => AGENT_ALIASES[name.trim().toLowerCase()] || name;
+
+                    // The browser copy of plan's parse_quota_limits: bare percents or <window>=<percent> items, separated by commas.
+                    const WINDOW_ALIASES = { block: '5h', week: '7d', weekly: '7d', day: '1d', daily: '1d' };
+                    const UNIT_MINUTES = { m: 1, h: 60, d: 1440, w: 10080 };
+                    function percentProblem(raw, window) {
+                        const text = raw.trim();
+                        const where = window ? ' for window ' + window : '';
+                        if (!text) {
+                            return 'Enter a percent' + where + '.';
+                        }
+                        const number = text.endsWith('%') ? text.slice(0, -1).trim() : text;
+                        if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(number) || Number(number) < 0 || Number(number) > 100) {
+                            return 'Use a percent from 0 to 100' + where + ', such as 80% or 0.8.';
+                        }
+                        return '';
+                    }
+                    // Python's round() rounds halves to even, so 0.5m is 0 minutes in plan and here.
+                    function roundHalfEven(number) {
+                        const floor = Math.floor(number);
+                        const rest = number - floor;
+                        if (rest !== 0.5) {
+                            return Math.round(number);
+                        }
+                        return floor % 2 === 0 ? floor : floor + 1;
+                    }
+                    function limitProblem(spec) {
+                        const windows = new Set();
+                        let bare = false;
+                        for (const item of spec.split(',')) {
+                            const at = item.indexOf('=');
+                            if (at < 0) {
+                                if (bare) {
+                                    return 'Give at most one percent without a window.';
+                                }
+                                bare = true;
+                                const refused = percentProblem(item, '');
+                                if (refused) {
+                                    return refused;
+                                }
+                                continue;
+                            }
+                            const key = item.slice(0, at).trim();
+                            if (!key) {
+                                return 'Name a window before “=”, such as 5h or week.';
+                            }
+                            const text = key.toLowerCase();
+                            const match = /^(\d+(?:\.\d+)?)([mhdw])$/.exec(WINDOW_ALIASES[text] || text);
+                            const minutes = match ? roundHalfEven(Number(match[1]) * UNIT_MINUTES[match[2]]) : 0;
+                            if (minutes <= 0) {
+                                return 'Unknown window ' + key + '; use 5h, 7d, block or week.';
+                            }
+                            if (windows.has(minutes)) {
+                                return 'Window ' + key + ' is repeated.';
+                            }
+                            windows.add(minutes);
+                            const refused = percentProblem(item.slice(at + 1), key);
+                            if (refused) {
+                                return refused;
+                            }
+                        }
+                        return '';
+                    }
+
+                    function defaultJavaName(cobolName) {
+                        if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(cobolName)) {
+                            return cobolName;
+                        }
+                        const parts = cobolName.split(/[^A-Za-z0-9_$]+/).filter(Boolean);
+                        return parts.map(part => part[0].toUpperCase() + part.slice(1).toLowerCase()).join('') || 'Name';
+                    }
+
+                    const PLAN_SETTINGS = [
+                        {
+                            key: 'server-project-roots', kind: 'list', label: 'Project roots', itemName: 'project root', placeholder: 'Add a directory…',
+                            empty: 'No roots; any directory is accepted.', help: 'Directories under which new projects may be registered.',
+                            hint: 'Paths compare exactly, so Test-Data and test-data are two roots.',
+                            value: ['/srv/example-team/repositories/modernization-reference-software-options/checkouts', '/srv/example-team/tools']
+                        },
+                        {
+                            key: 'server-embed-origins', kind: 'list', label: 'Embed origins', itemName: 'origin', placeholder: 'https://example.com',
+                            keyOf: item => item.toLowerCase(), empty: 'No origins may embed the pages.', help: 'Origins allowed to show plan pages in a frame.',
+                            hint: 'Origins compare without case.',
+                            validate: item => (/^https?:\/\/[^/?#\s]+$/i.test(item) ? '' : 'Enter an origin such as https://example.com, without a path.'),
+                            value: ['https://intranet.example.com:8443']
+                        },
+                        {
+                            key: 'work-agent-max-usage', kind: 'map', label: 'Agent usage limits', keyName: 'agent', keyLabel: 'Agent', valueLabel: 'Usage limit',
+                            valueName: 'a usage limit', placeholder: '80% or 5h=90%,week=80%', empty: 'No agent limits; work-max-usage applies.',
+                            help: 'Quota usage limits per agent that override work-max-usage.',
+                            hint: 'A percent, windows such as 5h=90%,week=80%, or both.',
+                            validate: limitProblem,
+                            value: { antigravity: 'week=80%', codex: '100%', 'old-agent': '90%' }
+                        },
+                        {
+                            key: 'work-agent-default-models', kind: 'map', label: 'Agent default models', keyName: 'agent', keyLabel: 'Agent', valueLabel: 'Model',
+                            valueName: 'a model', placeholder: 'Model identifier', empty: 'No default models; each agent picks its own.',
+                            help: 'Default model identifiers per agent.', hint: 'One model per agent; the list suggests the models each agent reports. Names and aliases match without case.',
+                            suggest: agent => AGENT_MODELS[agent] || [],
+                            value: { 'claude-code': 'claude-sonnet-4-5', gemini: 'gemini-2.5-pro', Codex: 'gpt-5' }
+                        }
+                    ];
+                    const MODERNIZE_SETTINGS = [
+                        {
+                            key: 'source-copybook-libraries', kind: 'list', label: 'Copybook libraries', itemName: 'copybook library', placeholder: 'Choose a folder…',
+                            choices: ['copybooks', 'copybooks/shared', 'legacy/copy'], empty: 'None', help: 'Folders searched for copybooks, in order.',
+                            hint: 'Folders found by the analysis, and stored folders it no longer finds.', value: ['copybooks', 'old/removed-folder']
+                        },
+                        {
+                            key: 'naming-programs', kind: 'map', label: 'Program names', keyName: 'program', keyLabel: 'Program', valueLabel: 'Java name',
+                            valueName: 'a Java name', placeholder: 'JavaName', empty: 'None', keys: ['CUST-MAINT', 'PAYROLL-RUN', 'ORDER-ENTRY'],
+                            defaultValue: defaultJavaName, help: 'Java class names for COBOL programs.',
+                            hint: 'Add fills in a Java name from the program name.',
+                            validate: text => (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(text) ? '' : 'Use a Java name: letters, digits, _ or $, not starting with a digit.'),
+                            value: { 'CUST-MAINT': 'CustMaint' }
+                        }
+                    ];
+
+                    function build(setting, labelledBy, describedBy, prefix) {
+                        const common = {
+                            id: prefix + setting.key, name: setting.key, labelledBy, describedBy, empty: setting.empty,
+                            placeholder: setting.placeholder, validate: setting.validate
+                        };
+                        const field = setting.kind === 'list'
+                            ? createListField({ ...common, itemName: setting.itemName, itemsLabel: setting.label, keyOf: setting.keyOf, choices: setting.choices })
+                            : createMapField({
+                                ...common, keys: setting.keys || AGENTS, keyOf: setting.keys ? undefined : agentOf, keyName: setting.keyName,
+                                keyLabel: setting.keyLabel, valueLabel: setting.valueLabel, valueName: setting.valueName, rowsLabel: setting.label,
+                                defaultValue: setting.defaultValue, suggest: setting.suggest,
+                                unknownNote: (key, locked) => key + ' is not a configured agent; plan keeps its value' + (locked ? '.' : ' until you remove it.')
+                            });
+                        field.set(empty ? (setting.kind === 'list' ? [] : {}) : setting.value);
+                        return field;
+                    }
+
+                    const fields = [];
+                    let formChanges = 0;
+                    function fillForm(form, settings, group) {
+                        form.addEventListener('change', () => {
+                            formChanges += 1;
+                            showValue();
+                        });
+                        for (const setting of settings) {
+                            const prefix = 'wf-list-map-' + group + '-';
+                            const labelId = prefix + setting.key + '-label';
+                            const helpId = prefix + setting.key + '-help';
+                            const hintId = prefix + setting.key + '-hint';
+                            const editor = build(setting, labelId, hintId + ' ' + helpId, prefix);
+                            const toggle = el('button', { class: 'field__help-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': helpId, 'aria-label': 'Help for ' + setting.label }, icon('help'));
+                            const help = el('p', { class: 'field__help', id: helpId, hidden: true }, setting.help);
+                            toggle.onclick = () => {
+                                help.hidden = !help.hidden;
+                                toggle.setAttribute('aria-expanded', String(!help.hidden));
+                            };
+                            form.append(el('div', { class: 'field' },
+                                el('span', { class: 'field__label', id: labelId }, setting.label), toggle, help, editor.node,
+                                el('p', { class: 'field__hint', id: hintId }, setting.hint)));
+                            fields.push({ group, setting, editor, initial: JSON.stringify(editor.get().value) });
+                        }
+                    }
+                    const form = screen.$('#wf-list-map-form');
+                    fillForm(form, PLAN_SETTINGS, 'form');
+                    fillForm(screen.$('#wf-list-map-modernize-form'), MODERNIZE_SETTINGS, 'modernize');
+                    for (const button of screen.$$('[form="wf-list-map-form"]')) {
+                        button.disabled = readOnly;
+                    }
+                    form.addEventListener('submit', event => {
+                        event.preventDefault();
+                        const invalid = fields.filter(field => field.group === 'form').map(({ editor }) => editor.report()).find(Boolean);
+                        invalid?.focus();
+                        screen.say(invalid ? 'Save stopped at the first invalid field.' : 'Save would send the form data below.');
+                        showValue();
+                    });
+                    form.addEventListener('reset', event => {
+                        event.preventDefault();
+                        location.reload();
+                    });
+                    const serverError = screen.$('#wf-list-map-server-error');
+                    serverError.disabled = readOnly;
+                    const banner = screen.$('#wf-list-map-form-banner');
+                    // Plan's adapter puts a server error on its row when setError finds one, and in the view banner otherwise.
+                    function serverRejects(settingKey, key, message) {
+                        const editor = fields.find(field => field.group === 'form' && field.setting.key === settingKey).editor;
+                        const control = key ? editor.setError(key, message) : null;
+                        banner.hidden = Boolean(control);
+                        banner.querySelector('.banner__text').textContent = control ? '' : message;
+                        (control || banner).focus?.();
+                        screen.say(control ? 'The server error shows on its row.' : 'The server error has no row, so the banner shows it.');
+                        showValue();
+                    }
+                    serverError.onclick = () => serverRejects('work-agent-max-usage', 'codex', 'The server refused this limit for codex.');
+                    const serverBanner = screen.$('#wf-list-map-server-banner');
+                    serverBanner.disabled = readOnly;
+                    serverBanner.onclick = () => serverRejects('work-agent-max-usage', 'copilot',
+                        "Invalid work_agent_max_usage entry for 'copilot': empty quota limit");
+
+                    /*
+                     * Plan#T0926's pickers, composed from createChipCombo: over http the real module loads, so typing, async lookups,
+                     * moves and announcements are live. Opened as a file, a module cannot load, so the same data is drawn instead.
+                     */
+                    // Example tasks across projects, standing in for GET /api/projects/{{project-id}}/tasks; plan#T0104 is the task edited here.
+                    const SELF = 'T0104';
+                    const PICKER_TASKS = [
+                        ['T0101', 'Add a task type'], ['T0102', 'Draw the review queue'], ['T0103', 'Record each turn’s model'],
+                        [SELF, 'Let a task choose its agents and models'], ['T0105', 'Refuse nan quota limits'],
+                        ['support.webapp#T0367', 'Add a sortable and filterable table'], ['support.webapp#T0368', 'Add list and map editor fields'],
+                        ['support.webapp#T0369', 'Anchor every Actions menu'], ['modernize.server#T0201', 'Promote the profile view pickers']
+                    ].map(([value, title]) => ({ value, label: value + ' ' + title }));
+                    // Each agent's models as /api/agents reports them; the pair value agent=model splits into the emitted map.
+                    const PAIRS = Object.entries(AGENT_MODELS).flatMap(([agent, list]) => list.map(model => ({ value: agent + '=' + model, label: agent + ' ' + model })));
+                    const pairMap = values => Object.fromEntries(values.map(value => value.split('=')));
+                    const pickerValue = {
+                        needs: empty ? [] : ['support.webapp#T0367'],
+                        agents: empty ? [] : ['claude-code', 'codex'],
+                        models: empty ? [] : ['claude-code=claude-opus-4-1']
+                    };
+                    const PICKER_MESSAGES = {
+                        loading: 'Loading tasks…', error: 'Could not load tasks. Type again to retry.', empty: 'No matching tasks.',
+                        moved: (label, position, total) => label + ' moved to ' + position + ' of ' + total
+                    };
+                    function lookupTasks(query, { signal }) {
+                        return new Promise((resolve, reject) => {
+                            let timer = 0;
+                            signal.addEventListener('abort', () => {
+                                clearTimeout(timer);
+                                reject(signal.reason);
+                            });
+                            if (wireframe.start === 'loading') {
+                                return;
+                            }
+                            const text = query.trim().toLowerCase();
+                            timer = setTimeout(() => (wireframe.start === 'error' ? reject(new Error('The task lookup failed.'))
+                                : resolve(PICKER_TASKS.filter(task => task.value !== SELF && task.label.toLowerCase().includes(text)))), 400);
+                        });
+                    }
+                    const pickers = [];
+                    const pickerForm = screen.$('#wf-list-map-pickers');
+                    const pickerNote = pickerForm.querySelector('.wf-list-map-pickers-note');
+                    const strayAgent = (models, agents) => models.map(value => value.split('=')[0]).find(agent => agents.length && !agents.includes(agent));
+                    const strayMessage = agent => agent + ' is not in Agents: add it there or remove its model.';
+
+                    async function livePickers() {
+                        const [{ createChipCombo }, { setSpriteUrl }] = await Promise.all([import('../../work/T0368-add-list-and-map-editor-fields-to-the/src/js/chip-combo.js'), import('../../work/T0368-add-list-and-map-editor-fields-to-the/src/js/icon.js')]);
+                        setSpriteUrl('../../work/T0368-add-list-and-map-editor-fields-to-the/src/looks/neutral/icons.svg');
+                        const common = { readOnly, messages: PICKER_MESSAGES };
+                        const needs = createChipCombo(document, {
+                            ...common, id: 'wf-list-map-pickers-needs', label: 'Needs', name: 'needs', value: pickerValue.needs,
+                            placeholder: 'Add a task by ID or title…', choices: lookupTasks,
+                            labelOf: value => PICKER_TASKS.find(task => task.value === value)?.label,
+                            hint: 'Tasks that must finish first; other projects’ tasks read project#Txxxx.'
+                        });
+                        let models = null;
+                        const agents = createChipCombo(document, {
+                            ...common, id: 'wf-list-map-pickers-agents', label: 'Agents', name: 'agents', value: pickerValue.agents, reorderable: true,
+                            placeholder: 'Add an agent…', choices: AGENTS, hint: 'In order of preference; none means the loop’s agent order.'
+                        });
+                        models = createChipCombo(document, {
+                            ...common, id: 'wf-list-map-pickers-models', label: 'Agent models', name: 'models', value: pickerValue.models,
+                            placeholder: 'Add an agent and model…', choices: PAIRS,
+                            labelOf: value => value.replace('=', ' '),
+                            // Each agent takes one model, and only agents in Agents offer pairs once Agents is set.
+                            exclude: value => {
+                                const agent = value.split('=')[0];
+                                const chosen = agents.get().value;
+                                return models.get().value.some(other => other.split('=')[0] === agent) || (chosen.length > 0 && !chosen.includes(agent));
+                            },
+                            validate: values => {
+                                const stray = strayAgent(values, agents.get().value);
+                                return stray ? strayMessage(stray) : null;
+                            },
+                            hint: 'One model per agent; an agent without a model runs with its own.'
+                        });
+                        // A changed Agents list can leave a model without its agent, so the models field checks again.
+                        agents.element.addEventListener('change', () => models.validate());
+                        pickerForm.append(needs.element, agents.element, models.element);
+                        pickers.push({ key: 'needs', get: () => needs.get() }, { key: 'agents', get: () => agents.get() }, {
+                            key: 'models', get: () => {
+                                const read = models.get();
+                                return read.error ? { value: pairMap(read.value), error: read.error } : { value: pairMap(read.value) };
+                            }
+                        });
+                    }
+
+                    // Drawn copies of the chip combo markup, for a page opened as a file.
+                    function drawnPickers() {
+                        pickerNote.textContent = 'Opened as a file, the pickers are drawn: serve the page over http to type in them.';
+                        const specs = [
+                            { key: 'needs', label: 'Needs', placeholder: 'Add a task by ID or title…', labelOf: value => PICKER_TASKS.find(task => task.value === value).label, open: true },
+                            { key: 'agents', label: 'Agents', placeholder: 'Add an agent…', labelOf: value => value, reorderable: true },
+                            { key: 'models', label: 'Agent models', placeholder: 'Add an agent and model…', labelOf: value => value.replace('=', ' ') }
+                        ];
+                        for (const spec of specs) {
+                            const id = 'wf-list-map-pickers-' + spec.key;
+                            const values = pickerValue[spec.key];
+                            const open = spec.open && !readOnly;
+                            const chips = values.map((value, index) => {
+                                const text = spec.labelOf(value);
+                                const buttons = readOnly ? [] : [
+                                    spec.reorderable ? [
+                                        el('button', { class: 'chip-combo__move', type: 'button', 'aria-label': 'Move ' + text + ' earlier', 'data-chip-combo-move': 'earlier', disabled: index === 0 }, icon('chevron-down')),
+                                        el('button', { class: 'chip-combo__move', type: 'button', 'aria-label': 'Move ' + text + ' later', 'data-chip-combo-move': 'later', disabled: index === values.length - 1 }, icon('chevron-down'))
+                                    ] : [],
+                                    el('button', { class: 'chip__remove', type: 'button', 'aria-label': 'Remove ' + text }, icon('close'))
+                                ];
+                                return el('li', { class: readOnly ? 'chip chip-combo__chip' : 'chip chip--removable chip-combo__chip' }, el('span', { class: 'chip-combo__chip-label' }, text), buttons);
+                            });
+                            const options = PICKER_TASKS.filter(task => task.value !== SELF && task.value.startsWith('T01')).slice(0, 3);
+                            const popup = open ? el('div', { class: 'chip-combo__popup wf-list-map-drawn-popup' },
+                                el('ul', { class: 'chip-combo__listbox', id: id + '-listbox', role: 'listbox', 'aria-labelledby': id + '-label' },
+                                    options.map((task, index) => el('li', { class: 'chip-combo__option', role: 'option', id: id + '-option-' + index, 'aria-selected': String(index === 0) },
+                                        el('span', { class: 'chip-combo__option-label' }, task.label), el('span', { class: 'chip-combo__option-value' }, task.value)))),
+                                el('p', { class: 'chip-combo__message' }, 'And 1 more. Type more to narrow the list.')) : [];
+                            const input = readOnly ? [] : el('input', {
+                                class: 'field__control chip-combo__input', id, type: 'text', placeholder: spec.placeholder, autocomplete: 'off', spellcheck: 'false',
+                                role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': String(Boolean(open)), 'aria-controls': id + '-listbox',
+                                'aria-activedescendant': open ? id + '-option-0' : null, value: open ? 'T01' : null
+                            });
+                            pickerForm.append(el('div', { class: 'field chip-combo', 'data-chip-combo': '' },
+                                el('label', { class: 'field__label', id: id + '-label', for: id }, spec.label), input, popup,
+                                chips.length ? el('ul', { class: 'chip-combo__chips', 'aria-label': spec.label + ' chosen' }, chips) : [],
+                                readOnly && !chips.length ? el('p', { class: 'chip-combo__none' }, 'None') : []));
+                            pickers.push({ key: spec.key, get: () => ({ value: spec.key === 'models' ? pairMap(values) : [...values] }) });
+                        }
+                        pickerForm.addEventListener('click', event => {
+                            const button = event.target.closest('button');
+                            if (button) {
+                                screen.say(button.getAttribute('aria-label') + ': over http, the chip combo updates the chips and announces the change.');
+                            }
+                        });
+                    }
+
+                    const body = screen.$('#wf-list-map-table-body');
+                    const tableFields = [];
+                    for (const setting of PLAN_SETTINGS) {
+                        const nameId = 'wf-list-map-table-' + setting.key + '-name';
+                        const helpRowId = 'wf-list-map-table-' + setting.key + '-help';
+                        const editor = build(setting, nameId, helpRowId, 'wf-list-map-table-');
+                        const helpButton = el('button', { class: 'icon-button', type: 'button', 'aria-label': 'Help for ' + setting.key, 'aria-expanded': 'false', 'aria-controls': helpRowId }, icon('help'));
+                        const helpRow = el('tr', { id: helpRowId, class: 'wf-list-map-help-row', hidden: true }, el('td', { colspan: 4 }, setting.help + ' ' + setting.hint));
+                        helpButton.onclick = () => {
+                            helpRow.hidden = !helpRow.hidden;
+                            helpButton.setAttribute('aria-expanded', String(!helpRow.hidden));
+                        };
+                        const context = el('select', { class: 'field__control', 'aria-label': setting.key + ' context', disabled: readOnly },
+                            ['project', 'user', 'default'].map(scope => el('option', {}, scope)));
+                        body.append(el('tr', {},
+                            el('th', { scope: 'row' }, el('code', { id: nameId }, setting.key)),
+                            el('td', { class: 'wf-list-map-value-cell', 'data-label': 'Value' }, editor.node),
+                            el('td', { 'data-label': 'Context' }, context),
+                            el('td', {}, helpButton)), helpRow);
+                        tableFields.push({ setting, editor });
+                    }
+                    // Cards below 40rem of frame width, as T0367 measures them, and also whenever the table would overflow its frame.
+                    const frame = screen.$('.wf-list-map-table');
+                    function syncLayout() {
+                        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+                        frame.classList.remove('wf-list-map-table--cards');
+                        frame.classList.toggle('wf-list-map-table--cards', frame.clientWidth < 40 * rem || frame.scrollWidth > frame.clientWidth);
+                    }
+                    const layoutObserver = new ResizeObserver(syncLayout);
+                    layoutObserver.observe(frame);
+                    layoutObserver.observe(frame.querySelector('table'));
+                    syncLayout();
+                    // The harness panel listens in the capture phase, so it also sees events the editors keep from the form.
+                    screen.root.addEventListener('input', () => setTimeout(showValue), true);
+                    screen.root.addEventListener('change', () => setTimeout(showValue), true);
+
+                    function showValue() {
+                        const lines = ['form change events: ' + formChanges];
+                        for (const { group, setting, editor, initial } of fields) {
+                            const read = editor.get();
+                            lines.push(group + ' ' + setting.key + ': ' + JSON.stringify({ ...read, edited: JSON.stringify(read.value) !== initial }));
+                        }
+                        for (const { setting, editor } of tableFields) {
+                            lines.push('table ' + setting.key + ': ' + JSON.stringify(editor.get()));
+                        }
+                        for (const picker of pickers) {
+                            lines.push('pickers ' + picker.key + ': ' + JSON.stringify(picker.get()));
+                        }
+                        lines.push('form data: ' + JSON.stringify(Object.fromEntries(new FormData(form))));
+                        screen.$('#wf-list-map-value').textContent = lines.join('\n');
+                    }
+                    /*
+                     * Opened as a file, fitColumnLabels cannot load, so this draws its result: a field whose label has a word
+                     * wider than the label column stacks its label above the editor. It measures again when the form width changes.
+                     */
+                    function drawnLabelFit(target) {
+                        const labelFits = label => {
+                            const style = getComputedStyle(label);
+                            const box = label.getBoundingClientRect();
+                            const start = box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+                            const end = box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+                            const range = document.createRange();
+                            range.selectNodeContents(label);
+                            return [...range.getClientRects()].every(rect => rect.width === 0 || (rect.left >= start - 0.5 && rect.right <= end + 0.5));
+                        };
+                        const fit = () => {
+                            const fields = [...target.querySelectorAll(':scope > .field')];
+                            for (const field of fields) {
+                                field.classList.remove('field--stacked');
+                            }
+                            for (const field of fields.filter(field => !labelFits(field.querySelector(':scope > .field__label')))) {
+                                field.classList.add('field--stacked');
+                            }
+                        };
+                        let width = null;
+                        new ResizeObserver(([entry]) => {
+                            if (entry.contentRect.width !== width) {
+                                width = entry.contentRect.width;
+                                fit();
+                            }
+                        }).observe(target);
+                        target.setAttribute('data-label-fit', '');
+                        fit();
+                    }
+
+                    showValue();
+                    if (location.protocol === 'file:') {
+                        drawnLabelFit(form);
+                        drawnPickers();
+                        showValue();
+                    }
+                    else {
+                        import('../../work/T0368-add-list-and-map-editor-fields-to-the/src/js/form.js').then(({ fitColumnLabels }) => fitColumnLabels(form), error => {
+                            screen.say('The label fit could not load: ' + error.message);
+                        });
+                        livePickers().then(showValue, error => {
+                            pickerNote.textContent = 'The pickers could not load: ' + error.message;
+                        });
+                    }
+                })();
+            </script>
+        </section>
+
+        <section id="wf-actions-menu" class="wireframe-screen" aria-labelledby="wf-actions-menu-title">
+            <h2 id="wf-actions-menu-title">Anchored Actions menu</h2>
+            <p class="wireframe-placeholder">Screen to come: Actions menus anchored under their buttons, with Download actions.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-actions-menu, in its own scope.
+                (() => {
+                    wireframe.screen('wf-actions-menu');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-steady-refresh" class="wireframe-screen" aria-labelledby="wf-steady-refresh-title">
+            <h2 id="wf-steady-refresh-title">View that refreshes in place</h2>
+            <p class="wireframe-placeholder">Screen to come: a task detail that keeps its content in place while it refreshes.</p>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-steady-refresh, in its own scope.
+                (() => {
+                    wireframe.screen('wf-steady-refresh');
+                })();
+            </script>
+        </section>
+
+        <section id="wf-chip-combo" class="wireframe-screen" aria-labelledby="wf-chip-combo-title">
+            <h2 id="wf-chip-combo-title">Chip combo box</h2>
+            <p>
+                Chosen values show as chips under the input; typing narrows the candidates, and Enter or a click adds one.
+                Down and Up move through the list, Escape closes it, and Backspace in an empty input removes the last chip.
+            </p>
+            <!-- Inline copies of the neutral sprite's glyphs, so the page also works when opened as a file. -->
+            <svg hidden>
+                <symbol id="wf-chip-combo-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+                <symbol id="wf-chip-combo-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+            </svg>
+            <ol class="wf-chip-combo-uses"></ol>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-chip-combo, in its own scope: draws each use in the page's start state.
+                (() => {
+                    const screen = wireframe.screen('wf-chip-combo');
+                    const el = wireframe.element;
+                    const start = wireframe.start;
+                    const readOnly = start === 'readonly';
+                    const glyph = (name) => {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('class', 'icon');
+                        svg.setAttribute('aria-hidden', 'true');
+                        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                        use.setAttribute('href', '#wf-chip-combo-icon-' + name);
+                        svg.append(use);
+                        return svg;
+                    };
+
+                    // Example data only: invented tasks, agents, models, and folders.
+                    const uses = [
+                        {
+                            id: 'needs', title: 'Needs', source: 'plan New Task and Edit Task',
+                            note: 'Async candidates from every project; the label adds the task title to the project#Txxxx value.',
+                            placeholder: 'Add a task by ID or title…', query: 'T03', popup: true,
+                            chips: [['support.webapp#T0367', 'support.webapp#T0367 Sortable table']],
+                            options: [
+                                ['support.webapp#T0368', 'T0368 Add list and map editor fields'],
+                                ['support.webapp#T0369', 'T0369 Anchor every Actions menu'],
+                                ['plan#T0312', 'T0312 Show the review queue']
+                            ],
+                            more: 'And 9 more. Type more to narrow the list.'
+                        },
+                        {
+                            id: 'agents', title: 'Agents', source: 'plan New Task and Edit Task', reorderable: true,
+                            note: 'Order is preference, so chips move with the back and forward buttons or a mouse drag.',
+                            placeholder: 'Add an agent…',
+                            chips: [['claude', 'claude'], ['codex', 'codex'], ['gemini', 'gemini']]
+                        },
+                        {
+                            id: 'models', title: 'Agent models', source: 'plan New Task and Edit Task',
+                            note: 'Each value pairs an agent with a model; an agent with a model leaves the list through exclude.',
+                            placeholder: 'Add an agent and model…',
+                            chips: [['claude=opus', 'claude · opus'], ['codex=gpt-5', 'codex · gpt-5']]
+                        },
+                        {
+                            id: 'folders', title: 'Copybook libraries', source: 'modernize.server profile view',
+                            note: 'Suggested folders, plus allowNew for any typed folder.',
+                            placeholder: 'Add a folder…',
+                            chips: [['copylib', 'copylib'], ['src/main/cobol/copy-books-from-the-old-mainframe', 'src/main/cobol/copy-books-from-the-old-mainframe']]
+                        }
+                    ];
+
+                    function chip(use, [value, label], index, count) {
+                        const parts = [el('span', { className: 'chip-combo__chip-label' }, label)];
+                        if (!readOnly && use.reorderable) {
+                            parts.push(
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === 0,
+                                    attributes: { 'aria-label': 'Move ' + label + ' earlier', 'data-chip-combo-move': 'earlier' } }, glyph('chevron-down')),
+                                el('button', { className: 'chip-combo__move', type: 'button', disabled: index === count - 1,
+                                    attributes: { 'aria-label': 'Move ' + label + ' later', 'data-chip-combo-move': 'later' } }, glyph('chevron-down')));
+                        }
+                        if (!readOnly) {
+                            parts.push(el('button', { className: 'chip__remove', type: 'button', attributes: { 'aria-label': 'Remove ' + label } }, glyph('close')));
+                        }
+                        return el('li', { className: readOnly ? 'chip chip-combo__chip' : 'chip chip--removable chip-combo__chip', dataset: { value } }, ...parts);
+                    }
+
+                    function popup(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const listbox = el('ul', { className: 'chip-combo__listbox', id: id + '-listbox', attributes: { role: 'listbox', 'aria-labelledby': id + '-label' } });
+                        const message = el('p', { className: 'chip-combo__message' });
+                        if (start === 'loading') {
+                            message.textContent = 'Loading tasks…';
+                        }
+                        else if (start === 'error') {
+                            message.textContent = 'Could not load tasks. Type again to retry.';
+                        }
+                        else if (start === 'empty') {
+                            message.textContent = 'No matching tasks.';
+                        }
+                        else {
+                            listbox.append(...use.options.map(([value, label], index) => el('li', {
+                                className: 'chip-combo__option', id: id + '-option-' + index,
+                                attributes: { role: 'option', 'aria-selected': String(index === 0) }
+                            }, el('span', { className: 'chip-combo__option-label' }, label), el('span', { className: 'chip-combo__option-value' }, value))));
+                            message.textContent = use.more;
+                        }
+                        return el('div', { className: 'chip-combo__popup', id: id + '-popup' }, listbox, message);
+                    }
+
+                    function field(use) {
+                        const id = 'wf-chip-combo-' + use.id;
+                        const chips = start === 'empty' ? [] : use.chips;
+                        const open = use.popup && !readOnly;
+                        const input = el('input', {
+                            className: 'field__control chip-combo__input', id, placeholder: use.placeholder, autocomplete: 'off', spellcheck: false,
+                            value: open && start !== 'empty' ? use.query : open ? 'T9' : '',
+                            attributes: { role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': String(open), 'aria-controls': id + '-listbox' }
+                        });
+                        if (open && !['loading', 'error', 'empty'].includes(start)) {
+                            input.setAttribute('aria-activedescendant', id + '-option-0');
+                        }
+                        const list = el('ul', { className: 'chip-combo__chips', attributes: { 'aria-label': 'Chosen ' + use.title.toLowerCase() } },
+                            ...chips.map((pair, index) => chip(use, pair, index, chips.length)));
+                        return el('div', { className: 'field chip-combo', dataset: { chipCombo: '' } },
+                            el('label', { className: 'field__label', id: id + '-label', htmlFor: id }, use.title),
+                            ...(readOnly ? [] : [input]),
+                            ...(open ? [popup(use)] : []),
+                            ...(chips.length ? [list] : []),
+                            ...(readOnly && !chips.length ? [el('p', { className: 'chip-combo__none' }, 'None')] : []));
+                    }
+
+                    screen.$('.wf-chip-combo-uses').append(...uses.map(use => el('li', { className: 'wf-chip-combo-use' },
+                        el('h3', {}, use.source), el('p', {}, use.note), field(use))));
+
+                    // Buttons only report what the component does, so the drawing stays static.
+                    screen.root.addEventListener('click', event => {
+                        const button = event.target.closest('button');
+                        if (button) {
+                            screen.say(button.getAttribute('aria-label') + ': the component updates the chips and announces the change.');
+                        }
+                    });
+                })();
+            </script>
+        </section>
+    </main>
+</body>
+</html>

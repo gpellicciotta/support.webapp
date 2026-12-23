@@ -2,8 +2,8 @@
 This spec covers the list and map editor fields, promoted from modernize.server commit `ba7a8ae9`.
 The source is `chipPicker` in `src/modernize_server/webapp/views/profile.js`.
 The wireframe is [ui-wireframes.html](../../work/T0368-add-list-and-map-editor-fields-to-the/docs/design/ui-wireframes.html#wf-list-map), screen `#wf-list-map` of the shared page from T0376.
-Rounds 1 to 6 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), and [round 6](review-findings-wireframe-r6-agent.md).
-The round 7 decisions awaiting approval are in [review.html](review.html), entries Y1 to Y7.
+Rounds 1 to 7 were rejected; see [round 1](review-findings-wireframe-r1.md), [round 2](review-findings-wireframe-r2.md), [round 3](review-findings-wireframe-r3.md), [round 4](review-findings-wireframe-r4.md), [round 5](review-findings-wireframe-r5.md), [round 6](review-findings-wireframe-r6-agent.md), and [round 7](review-findings-wireframe-r7-agent.md).
+The round 8 decisions awaiting approval are in [review.html](review.html), entries AA1 to AA6.
 The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize.server `views/profile.js`.
 
 ### Pickers for Plan's Task Pages
@@ -48,6 +48,8 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Map field: `setError(key, message)` shows a server error on that key's row and returns that row's value input.
 - Map field: `setError` returns `null` without a row, even while another row is invalid.
 - Both fields: an error line wraps its message in a span beside the alert icon, so long paths wrap inside it.
+- Both fields: error lines start where their control's text starts; a map row error follows the row's key select.
+- Both fields: below 16rem, an error line flows as text after the icon, with no end inset, so words stay whole.
 - Map field: `suggest(key)` offers value suggestions in a datalist, such as each agent's reported models.
 - Map field: below 30rem of field width, key and remove share a line and the value takes the next.
 - Map field: below 16rem, key, value, notes, errors, and remove each take a line, remove at the end.
@@ -56,6 +58,8 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - Both fields show an app-worded muted empty line, aligned with control text, while empty.
 - Escape restores a value input or add input to its value on focus; an add resets that value.
 - Escape dispatches `change` only when the restored value differs from the last committed value.
+- Otherwise Escape refreshes the form data and dispatches `input` from the editor.
+- Escape on a map value restores the row's error state from focus, so a restored invalid value keeps its error.
 - A remove button at a sunken row's end uses `--focus-glow-inset`, so its glow stays inside the row.
 - `get()` returns `{ value }` when valid and `{ value, error }` only while invalid, as modernize's controls expect.
 - `report()` shows every row error and returns the first invalid control.
@@ -73,6 +77,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - The Value caption takes its own line, and the editor below it spans the card width.
 - The cards reset the `.table` cell `block-size`, which a block cell would otherwise keep as a fixed height.
 - Help rows set `white-space: normal`, as plan's `.app__row-help td` does, so long help wraps in table and cards.
+- An opened help row spans the card, starting where its setting name starts; a closed last help row leaves no border.
 - The view's danger banner has `tabindex="-1"`, so focus can move to it.
 - The editors take their help toggle, with its desktop hover tooltip, from `field.js` in the app phase.
 - Plan's adapter sends `get().value`, refuses Save while `error` is set, and compares JSON text.
