@@ -15,10 +15,20 @@ protocol: standard
 # T0391: Draw the Actions menu wireframe's more icon as vertical dots, matching icon-more and the style guide
 
 ## Goals
-Draw the Actions menu wireframe's more icon as vertical dots, matching icon-more and the style guide.
+Draw the `#wf-actions-menu` wireframe's more icon as vertical dots, as `icon-more` and the visual style guide require.
+The inline symbol `wf-actions-menu-icon-more` in `docs/design/ui-wireframes.html` draws three horizontal dots; the running shell portal draws vertical ones.
+Found in Claude's final check of T0369 against its approved wireframe.
+Add a page test asserting the symbol's dots share one x and differ in y, so the wireframe matches the library sprite.
+Completion check: `npx playwright test tests/e2e/ui-wireframes.spec.js`.
+
+### Declared Files
+- docs/design/ui-wireframes.html
+- tests/e2e/ui-wireframes.spec.js
+
+Size estimate: 2 files, 20 lines
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0391.
+- [x] **[Implement]** Implement required changes for T0391.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
