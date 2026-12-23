@@ -1,6 +1,7 @@
 ---
 id: T0394
 owner: "@gemini"
+session: antigravity-20261223-b84110
 needs: []
 branch: task/T0394-remove-refresh-from-the-actions-menu-wireframe-s
 worktree: .plan/work/T0394-remove-refresh-from-the-actions-menu-wireframe-s
