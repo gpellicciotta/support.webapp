@@ -5,9 +5,9 @@ session: claude-20261223-35f82c
 needs: []
 branch: task/T0367-add-a-sortable-and-filterable-table-to-the
 worktree: .plan/work/T0367-add-a-sortable-and-filterable-table-to-the
-status: active
+status: completed
 started_at: "2026-12-23T16:56:56Z"
-ended_at: —
+ended_at: "2026-12-23T22:47:31Z"
 review: agent
 preview: none
 protocol: standard
@@ -21,6 +21,7 @@ contributors: "@gemini"
 review_requested_at: "2026-12-23T22:18:21Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-043fa6
+completion-commit: 25d4c1afd9c2e0e026f9110d2c0d04cb90e48e39
 ---
 # T0367: Add a sortable and filterable table to the design system, promoted from modernize.server
 
@@ -258,6 +259,9 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Review]**
   Round 5 approved by @claude: Approved.
   - Findings: [review-findings-5.md](T0367-add-a-sortable-and-filterable-table-to-the/review-findings-5.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
