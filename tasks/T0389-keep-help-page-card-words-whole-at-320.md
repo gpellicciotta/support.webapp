@@ -14,10 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1069.8, input: 332347, output: 95178, cache_read: 13847806}
   review: {turns: 1, duration_s: 224.3, input: 34, output: 10335, cache_read: 752726, cache_write: 48624}
-review_status: rejected
-review_round: 1
-review_requested_at: "2026-12-23T13:56:53Z"
-reviewed_by: "@claude"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-23T14:04:16Z"
 review_session: claude-20261223-41e320
 work_duration: 1095.8
 ---
@@ -76,4 +75,7 @@ Size estimate: 3 files, 60 lines
   - Files touched: 8.
   - Lines touched: 114.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 2 requested (mode: different-agent).
 
