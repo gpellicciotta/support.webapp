@@ -24,7 +24,7 @@ Completion check: `npx vitest run tests/unit/chip-combo.test.js` and `npx playwr
 
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0398.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
+- [x] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
