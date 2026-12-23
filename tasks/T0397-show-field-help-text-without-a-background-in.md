@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1242.9, input: 391503, output: 88290, cache_read: 14991154}
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-23T22:21:18Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-a5e40e
 ---
 # T0397: Show field help text without a background, in the hint color, through its own help-text token
 
@@ -57,4 +59,8 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 rejected by @claude: The four goals are met.
+  - Findings: [review-findings-1.md](T0397-show-field-help-text-without-a-background-in/review-findings-1.md).
 

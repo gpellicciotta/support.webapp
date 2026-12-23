@@ -4,10 +4,13 @@ round: 1
 verdict: rejected
 blocking: 1
 reviewer: "@claude"
-reviewed_at: 2026-12-23T22:21:19Z
+reviewed_at: 2026-12-23T22:24:47Z
 reviewed_commit: "970cb7be"
 base_commit: "fe9bd9f"
 branch: task/T0397-show-field-help-text-without-a-background-in
+session: claude-20261223-a5e40e
+session_agent: claude-code
+session_created_at: 2026-12-23T22:21:19Z
 ---
 # Review Findings: Task T0397 (Round 1)
 
