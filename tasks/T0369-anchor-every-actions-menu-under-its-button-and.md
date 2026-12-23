@@ -1,12 +1,11 @@
 ---
 id: T0369
 owner: "@claude"
-session: claude-20261223-c22133
 needs: []
 branch: task/T0369-anchor-every-actions-menu-under-its-button-and
 worktree: .plan/work/T0369-anchor-every-actions-menu-under-its-button-and
-status: active
-started_at: "2026-12-23T08:05:14Z"
+status: ready
+started_at: —
 ended_at: —
 review: agent
 preview: none
