@@ -1,5 +1,80 @@
 ## Walkthrough & Validation
 
+### Wireframe Round 8 (2026-12-23)
+The branch was rebased onto `main` (`1da3ec4e`, T0395) and committed at `e5b2bb14`. The `#wf-table` screen applies round 7 decision R7-01, resolves findings R7-02–R7-05, leaves R7-06 untouched as a library `field.css` follow-up, and updates read-only rows to show a single `Open log` button per T0395 (`1da3ec4e`).
+Screenshots: [review-wireframe-r8/](review-wireframe-r8/). Review page: [review.html](review.html) (live round 7 at `ec1bdaea` beside live round 8 at `e5b2bb14`, plus fresh gallery captures at `1da3ec4e`).
+The app, gallery, guide and `table-state.js` stay unchanged until the wireframe is approved.
+
+#### Failing Checks First (Red Phase)
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js --project desktop-light --reporter=line --timeout=5000`
+Exit code: 1, against round 7 (`ec1bdaea`). All 3 failures are the new/updated R7-02, R7-03, and R7-05 checks.
+
+```text
+  3 failed
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:467:1 › shows a load error with Retry that announces loading while visible and keeps keyboard focus off body 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:789:1 › keeps Started aligned with the row text in table mode below 48rem 
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:832:1 › shows icon-button names in centered label tooltips with role=tooltip and steps account title aside while open 
+  38 passed (18.6s)
+```
+
+Command: `npx playwright test tests/e2e/ui-wireframes-table.spec.js --project desktop-light -g "read-only" --reporter=line --timeout=5000`
+Exit code: 1, after rebasing onto `main` (`1da3ec4e`) before updating read-only rows to a single button.
+
+```text
+  1 failed
+    [desktop-light] › tests/e2e/ui-wireframes-table.spec.js:512:1 › shows Open log as one row button instead of a menu in the read-only state 
+```
+
+#### Passing Wireframe, Escape, Lint, and Fast Suite Checks
+Command: `npx vitest run tests/unit/ui-wireframes.test.js && npx playwright test tests/e2e/ui-wireframes.spec.js tests/e2e/ui-wireframes-table.spec.js --reporter=line`
+Exit code: 0.
+
+```text
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+[... 238 lines omitted ...]
+[238/240] …n's text only between words at 390 px with 200% text and text spacing
+[239/240] …n's text only between words at 320 px with 200% text and text spacing
+[240/240] …› keeps every screen's text inside its boxes at 390 px with 200% text
+  82 skipped
+  158 passed (1.1m)
+```
+
+Command: `python3 scripts/devops.py versions && python3 scripts/devops.py lint && python3 scripts/devops.py tests`
+Exit code: 0.
+
+```text
+Version file: 0.7.0-pre
+CHANGELOG.md: 0.7.0-pre
+Versions agree.
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 0.83s ==============================
+ Test Files  70 passed (70)
+      Tests  2896 passed (2896)
+```
+
+#### Screenshot, Sweep, and Review Page Pass
+All 29 wireframe views, 8 fresh gallery captures, and 190 sweep renders (5 start states × 3 widths × 3 text modes × 2 themes, client/server paging, 40/48/64rem card thresholds across 640–1440 px in All 6 and Compact 4, Compact 4 across widths/themes/text modes, and expanded filter help across widths/themes/text modes) passed with zero overflow, escaped text, mid-word breaks, select clipping, or console errors.
+
+```text
+SWEEP_TOTAL 190 FAILURES 0
+gallery-1280-light errors 0
+gallery-1280-dark errors 0
+gallery-390-light errors 0
+gallery-390-dark errors 0
+ALL_OK
+```
+
+Review page verification (live round 7 at `ec1bdaea` beside live round 8 at `e5b2bb14`, fresh gallery captures at `1da3ec4e`, keyboard persistence, all evidence links):
+
+```text
+{"progress":"1 of 17 decided","rows":17,"prevRows":12,"nextRows":12,"prevHasColumns":0,"nextHasColumns":1,"prevAccountTitle":null,"nextAccountTitle":"Alex North","imgWidths":[1136,1136],"missing":[],"errors":[]}
+```
+
 ### Wireframe Round 7 (2026-12-23)
 The branch was rebased onto `main` (`22462ddd`) and committed at `ec1bdaea`. The `#wf-table` screen applies round 6 decision R6-03 and resolves findings R6-01–R6-11 and Z5 across all widths, themes, paging modes, and text modes.
 Screenshots: [review-wireframe-r7/](review-wireframe-r7/). Review page: [review.html](review.html) (live round 6 at `88486a6` beside live round 7 at `ec1bdaea`, plus fresh gallery captures at `22462ddd`).
