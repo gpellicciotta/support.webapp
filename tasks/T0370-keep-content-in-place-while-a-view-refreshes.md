@@ -44,7 +44,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test that samples a refreshing view every 100 ms and never sees the loading state after the first load.
 
 ## Task Execution Steps
-- [ ] **[Decide]**    Obtain human approval of the round 8 wireframe review entries before changing the library.
+- [ ] **[Decide]**    Obtain human approval of the round 9 wireframe review entries before changing the library.
 - [ ] **[Implement]** Author unit and browser tests for the approved entries and prove they fail.
 - [ ] **[Implement]** Implement required changes for T0370.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
@@ -181,4 +181,7 @@ Claude decided this in the user's name, under the user's delegation of final rev
 
 - [2026-12-23] **[Review]**
   Round 8 wireframe rejected by @gpellicciotta only for R8-02, the turn badge maximum; R8-01 and R8-03 moved to plan#T0981 by the round 8 Human Decision.
+
+- [2026-12-23] **[Doc]**
+  Finished round 9 at d60b079 on main (22462dd), fixing R8-02 by drawing the turn badge without a maximum. Updated review.html with 205 screenshots; lint, 2964 fast tests, 76 wireframe tests, and 126 strict probes passed.
 
