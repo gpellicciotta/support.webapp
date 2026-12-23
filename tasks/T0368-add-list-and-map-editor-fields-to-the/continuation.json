@@ -1,0 +1,22 @@
+{"schema": 1,
+ "completed": [
+  {"item": "Round 12 failing tests written first", "evidence": "uncommitted tests/e2e/ui-wireframes.spec.js; red run 72 of 116 failed, then 3 of 3 for in-cell table help, then 8 tooltip clipping failures"},
+  {"item": "List add row first, beside the label", "evidence": "uncommitted wireframe; test 'puts every list field's add row above its items' passes"},
+  {"item": "Pickers open with all options; file:// Needs drawn open with 7 options", "evidence": "tests 'opens every live picker with all its options', 'draws the file:// Needs picker open' pass"},
+  {"item": "Help without background in hint color via --color-text-help fallback", "evidence": "test 'shows opened list and map help without a background' passes"},
+  {"item": "Phone label headings below 40rem", "evidence": "test 'shows label-column form labels as headings above' at 390 and 320 px passes"},
+  {"item": "Agents chips stacked with Move up and Move down (T0398)", "evidence": "test 'stacks Agents chips one per row' passes over file and http"},
+  {"item": "Table drops Help column; help button after name, tooltip first, opens under the name", "evidence": "tests 'right after its setting name', 'inline right under the setting name', 'tooltip on hover' pass"},
+  {"item": "Reorderable list option used by Project roots", "evidence": "tests 'moves Project roots items up and down', 'no move buttons on read-only lists' pass"},
+  {"item": "Lint and fast suite", "evidence": "devops lint exit 0; devops tests 2896/2896 passed"},
+  {"item": "Companion preview checks", "evidence": "preview.cjs all 12 runs passed after updating for up/down and in-cell help"}
+ ],
+ "remaining": [
+  "Rerun full ui-wireframes.spec.js after the expect.poll fix (last full run 439/440; the 1 failure was a value-panel timing race now fixed but not rerun)",
+  "Commit the wireframe and spec changes locally",
+  "Update review.html for round 13 entries beside wireframe-r12.html, and validation-proof.md, technical-spec.md, CHANGELOG.md, Execution Log",
+  "Human approval of the round 13 wireframe ([Decide] step)"
+ ],
+ "next_action": "Rerun npx playwright test tests/e2e/ui-wireframes.spec.js, commit, then write round 13 review.html entries and docs",
+ "blocker": null,
+ "scope": null}
