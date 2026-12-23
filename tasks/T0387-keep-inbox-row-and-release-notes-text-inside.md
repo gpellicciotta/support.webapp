@@ -5,9 +5,9 @@ session: antigravity-20261223-743f11
 needs: []
 branch: task/T0387-keep-inbox-row-and-release-notes-text-inside
 worktree: .plan/work/T0387-keep-inbox-row-and-release-notes-text-inside
-status: active
+status: completed
 started_at: "2026-12-23T11:48:18Z"
-ended_at: —
+ended_at: "2026-12-23T13:42:24Z"
 review: different-agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-23T13:01:23Z"
 reviewed_by: "@claude"
 review_session: claude-20261223-d6a2cf
+completion-commit: f4274fc811ab917cc273a5175c84c83576a7a04b
 ---
 # T0387: Keep inbox row and release notes text inside its boxes on phones with 200% text
 
@@ -85,4 +86,7 @@ Most of this predates T0382; T0382 excluded these sections from its page-wide ch
 - [2026-12-23] **[Review]**
   Round 1 approved by @claude: Approved: inbox and release-notes text now stays inside its boxes at 320 and 390 px with 200% text.
   - Findings: [review-findings-1.md](T0387-keep-inbox-row-and-release-notes-text-inside/review-findings-1.md).
+
+- [2026-12-23] **[Complete]**
+  Task completed successfully.
 
