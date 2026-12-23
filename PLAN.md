@@ -8,7 +8,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [~] T0387 [owner: @gemini] Keep inbox row and release notes text inside its boxes on phones with 200% text.
 - [~] T0386 [owner: @gemini] Keep menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes on phones with 200% text.
 - [~] T0385 [owner: @gemini] Keep form field, field group, segmented control, and switch text inside its boxes at 320 px with 200% text.
-- [~] T0384 [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
+- [!] T0384 [reason: awaiting human review] [owner: @claude] Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options.
 - [x] T0383 Make the generated-app integration tests pass on main and in task worktrees.
 - [x] T0382 Stop the library card's overflow-wrap: anywhere breaking words mid-word at 320 px with 200% text.
 - [ ] T0379 [needs: T0367] Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table.

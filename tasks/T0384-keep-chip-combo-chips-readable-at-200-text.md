@@ -5,7 +5,7 @@ session: claude-20261223-e3206d
 needs: []
 branch: task/T0384-keep-chip-combo-chips-readable-at-200-text
 worktree: .plan/work/T0384-keep-chip-combo-chips-readable-at-200-text
-status: active
+status: suspended
 started_at: "2026-12-23T09:08:50Z"
 ended_at: —
 review: human
@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1800.2, input: 4, output: 8}
 work_duration: 1808.6
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-23T12:33:57Z"
 ---
 # T0384: Keep chip combo chips readable at 200% text, show why a choice is refused, and drop duplicate task IDs in options
 
@@ -39,7 +42,7 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
 - [x] **[Implement]** Implement the button group, refusal reasons, and value line rule.
 - [x] **[Verify]**    Run the related specs and the full devops check.
 - [x] **[Doc]**       Update the components spec, style guide, and CHANGELOG.md.
-- [ ] **[Review]**    Obtain agent review, then human approval of the finished work.
+- [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
@@ -63,4 +66,7 @@ Agent review of support.webapp#T0368 wireframe round 5 (2026-12-23): V3 found Ag
   - Files touched: 12.
   - Lines touched: 580.
   - Reopenings: 0.
+
+- [2026-12-23] **[Review]**
+  Round 1 requested (mode: human).
 
