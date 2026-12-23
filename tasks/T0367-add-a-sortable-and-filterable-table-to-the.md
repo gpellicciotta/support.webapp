@@ -263,6 +263,9 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Complete]**
   Task completed successfully.
 
+- [2026-12-23] **[Review]**
+  Final check by @gpellicciotta on main: 2910 unit and 356 related browser tests pass; the gallery table matches the approved wireframe at 1280 and 390 px, with no console errors.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
