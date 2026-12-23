@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 411.1, input: 150694, output: 22361, cache_read: 2660422}
 work_duration: 385.7
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-23T20:37:33Z"
+reviewed_by: "@claude"
+review_session: claude-20261223-66e925
 ---
 # T0393: Add role=list to the chip combo's markerless chosen-chip list in src/js/chip-combo.js
 
@@ -43,7 +45,7 @@ Size estimate: 6 files, 40 lines
 - [x] **[Implement]** Set role list in chip-combo.js and in the static chip lists.
 - [x] **[Verify]**    Run the chip combo and wireframe tests and record the evidence.
 - [x] **[Doc]**       Update the component spec and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-23] **[Doc]**
@@ -73,4 +75,8 @@ Size estimate: 6 files, 40 lines
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-23] **[Review]**
+  Round 1 approved by @claude: Approved (0 blocking defects).** Commit `a84e03c6` gives every chosen-chip `ul.chip-combo__chips` `role="list"`, as the goals require.
+  - Findings: [review-findings-1.md](T0393-add-role-list-to-the-chip-combo-s/review-findings-1.md).
 
