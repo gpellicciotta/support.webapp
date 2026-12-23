@@ -33,7 +33,7 @@ Size estimate: 6 files, 40 lines
 
 ## Task Execution Steps
 - [x] **[Implement]** Add a unit test that the chosen-chip list has role list.
-- [ ] **[Verify]**    Run the unit test and confirm it fails.
+- [x] **[Verify]**    Run the unit test and confirm it fails.
 - [ ] **[Implement]** Set role list in chip-combo.js and in the static chip lists.
 - [ ] **[Verify]**    Run the chip combo and wireframe tests and record the evidence.
 - [ ] **[Doc]**       Update the component spec and CHANGELOG.md.
