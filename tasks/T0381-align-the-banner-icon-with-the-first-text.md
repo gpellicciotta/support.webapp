@@ -1,6 +1,7 @@
 ---
 id: T0381
 owner: "@gemini"
+session: antigravity-20261223-9023cc
 needs: []
 branch: task/T0381-align-the-banner-icon-with-the-first-text
 worktree: .plan/work/T0381-align-the-banner-icon-with-the-first-text
