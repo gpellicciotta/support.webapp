@@ -237,6 +237,10 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-23] **[Doc]**
   Updated visual style gallery, visual-style-guide.md, components.md, and CHANGELOG.md citing modernize.server e1f28122.
 
+- [2026-12-23] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF017.
+
 ## Human Decisions (2026-12-22)
 - On phones the table becomes cards, with a "Sort by" select replacing the hidden header buttons.
 - Numeric columns sort descending on the first click, as in modernize.server; other columns start ascending.
