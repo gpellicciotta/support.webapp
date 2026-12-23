@@ -118,3 +118,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Size]**
   Size approved by @gpellicciotta for 13 files, 1700 lines.
 
+- [2026-12-23] **[Decide]**
+  Size approval arrived, but review.html round 4 entries W1 to W17 have no human verdict yet. Suspended until approved; the library stays unchanged.
+
