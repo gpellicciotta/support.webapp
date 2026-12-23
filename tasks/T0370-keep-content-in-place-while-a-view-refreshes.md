@@ -1,11 +1,11 @@
 ---
 id: T0370
-owner: "@claude"
+owner: "@gemini"
 session: claude-20261223-6cf1c9
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: suspended
+status: active
 started_at: "2026-12-23T14:55:03Z"
 ended_at: —
 review: agent
@@ -22,6 +22,7 @@ size_estimate: 13 files, 1700 lines
 size_approved: 13 files, 1700 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T14:55:01Z"
+contributors: "@claude"
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
@@ -130,4 +131,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   Resumed: finish the turn's own Still-to-do list first (wireframe spec, ESLint, R4-12 renumbering, round 5 review page, evidence); then request approval.
   - The error banners' unavailable must also break only between words.
+
+- [2026-12-23] **[Decided]**
+  Work loop handed the task from @claude, removed from the loop agents, to @gemini in a new session.
 
