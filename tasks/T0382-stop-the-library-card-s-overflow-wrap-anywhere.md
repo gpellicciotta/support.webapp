@@ -105,3 +105,8 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 - [2026-12-23] **[Decide]**
   Human chose to fix the round 2 agent regressions, then approve; the review page is removed.
 
+- [2026-12-23] **[Implement]**
+  Fixed help steps clipping, chip-combo buttons dropping at 100% text, and hidden entry-list chips showing; probed the help page too.
+  - Help 320 px mid-word breaks and two top-bar escapes go to T0388.
+  - Merged-branch wireframe escapes, agent N3, stay with their tasks.
+
