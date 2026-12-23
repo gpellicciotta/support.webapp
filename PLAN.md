@@ -2,7 +2,7 @@
 An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
-- [~] T0398 [owner: @claude] Stack a reorderable chip combo's chips one per row, with up and down move buttons.
+- [~] T0398 [process: pid=2108342, started=2026-12-23T23:24:56, timeout=1h] [owner: @claude] Stack a reorderable chip combo's chips one per row, with up and down move buttons.
 - [~] T0397 [owner: @claude] Show field help text without a background, in the hint color, through its own help-text token.
 - [x] T0396 Put Load earlier and Load more below the list they page, out of the Actions menu, in the guide and wireframe.
 - [x] T0395 Limit the Actions menu rule to view-global actions, and show a row's single action as a button.
