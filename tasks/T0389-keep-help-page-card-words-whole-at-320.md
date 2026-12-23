@@ -71,3 +71,9 @@ Size estimate: 3 files, 60 lines
   Aligned drawer nav item inset with --gutter at 200% text, updated JSDoc, and documented card containment.
   - Additional undeclared files: src/css/shell.css, tests/e2e/shell.spec.js.
 
+- [2026-12-23] **[Verify]**
+  Re-verified drawer alignment, completion check, shell/card/help-page/word-wrap specs, fast suite, and linters.
+  - Files touched: 8.
+  - Lines touched: 114.
+  - Reopenings: 0.
+
