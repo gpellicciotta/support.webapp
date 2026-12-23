@@ -252,3 +252,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Suspended]**
   Continuation checkpoint suspended the task: needs human action: Human approves round 10 in review.html before implementation changes the app. Next action: Human approves round 10 in review.html before implementation changes the app.
 
+- [2026-12-23] **[Review]**
+  Round 10 wireframe rejected by @gpellicciotta after a Claude Code review: add role=list (AF1), and fix AF2, AF3 and AF4 in review-findings-wireframe-r10-agent.md.
+
