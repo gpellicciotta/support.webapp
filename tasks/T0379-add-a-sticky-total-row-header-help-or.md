@@ -48,3 +48,6 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
   - After: [sticky scrolled](T0379-add-a-sticky-total-row-header-help-or/after/totals-sticky-scrolled-desktop-light.png), [help open](T0379-add-a-sticky-total-row-header-help-or/after/totals-help-open-desktop-light.png).
   - After: [last page](T0379-add-a-sticky-total-row-header-help-or/after/totals-last-page-mobile-light.png), [320 px 200%](T0379-add-a-sticky-total-row-header-help-or/after/totals-320-text200-mobile-light.png).
 
+- [2026-12-23] **[Doc]**
+  Documented the options in components.md and visual-style-guide.md with decisions, and added a CHANGELOG entry. The #wf-table wireframe stays unchanged pending reviewer feedback.
+
