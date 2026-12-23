@@ -1,7 +1,7 @@
 ---
 id: T0380
-owner: ~
-needs: []
+owner: "@claude"
+needs: ['T0384']
 branch: —
 worktree: —
 status: ready
