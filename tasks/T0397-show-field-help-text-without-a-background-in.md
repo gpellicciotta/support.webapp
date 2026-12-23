@@ -70,3 +70,8 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-23] **[Decide]**
   Human decided the token is --color-text-help, matching --color-text and --color-text-muted; rename --color-help-text everywhere before review.
 
+- [2026-12-23] **[Verify]**
+  Ran the regression test red then green, and passed the full devops check with Markdown lint, Ruff, ESLint, pytest, Vitest, Playwright, and package dry-run.
+  - Evidence: [validation-proof.md](T0397-show-field-help-text-without-a-background-in/validation-proof.md), Round 2 Rework section.
+  - Before: [mobile](T0397-show-field-help-text-without-a-background-in/before-counter-mobile-light.png); after: [mobile](T0397-show-field-help-text-without-a-background-in/after-counter-mobile-light.png).
+
