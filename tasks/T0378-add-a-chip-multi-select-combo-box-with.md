@@ -90,3 +90,9 @@ Human decisions of 2026-12-22 for plan#T0926 (Needs, Agents and agent-model pick
 - [2026-12-23] **[Verify]**
   Regression test failed first, then passed; full devops check passed at ff9c3ca; see validation-proof.md.
 
+- [2026-12-23] **[Verify]**
+  Recorded task outcomes after round 1 rework.
+  - Files touched: 10.
+  - Lines touched: 356.
+  - Reopenings: 0.
+
