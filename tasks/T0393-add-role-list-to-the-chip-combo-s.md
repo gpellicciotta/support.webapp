@@ -1,6 +1,7 @@
 ---
 id: T0393
 owner: "@gemini"
+session: antigravity-20261223-d1f9ca
 needs: []
 branch: task/T0393-add-role-list-to-the-chip-combo-s
 worktree: .plan/work/T0393-add-role-list-to-the-chip-combo-s
