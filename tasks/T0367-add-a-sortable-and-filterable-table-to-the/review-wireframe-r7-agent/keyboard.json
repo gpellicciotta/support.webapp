@@ -1,0 +1,891 @@
+{
+ "tab-1280": [
+  {
+   "tag": "select#wf-table-paging",
+   "name": "Paging\n                    \n                        All rows\n                        Client pages\n                        Server pages",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "select#wf-table-cards",
+   "name": "Cards below (default 48rem)\n                    \n                        40rem\n                        48rem\n                        64rem",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button#wf-table-screen-actions",
+   "name": "Actions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Alex North",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button#wf-table-filter-help-toggle",
+   "name": "Help for Filter sessions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "input#wf-table-filter",
+   "name": "Filter sessions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "select#wf-table-status",
+   "name": "Status",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Session",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  {
+   "tag": "button",
+   "name": "Status",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  {
+   "tag": "button",
+   "name": "Started",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  {
+   "tag": "button",
+   "name": "Log size",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  {
+   "tag": "button",
+   "name": "Task",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  {
+   "tag": "a",
+   "name": "iris-comet",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-22 04:05",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for iris-comet",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "birch-lantern",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-22 03:40",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for birch-lantern",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "ember-quartz",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-22 02:55",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for ember-quartz",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "granite-owl",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-21 14:45",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for granite-owl",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "amber-falcon",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-21 04:15",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for amber-falcon",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "cobalt-river",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-20 12:05",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for cobalt-river",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "kelp-meadow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-20 03:25",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for kelp-meadow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "dune-sparrow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-19 06:30",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for dune-sparrow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "fjord-maple",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-18 10:20",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for fjord-maple",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "harbor-lynx",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-17 05:10",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for harbor-lynx",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "juniper-wolf",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-16 08:00",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for juniper-wolf",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "lumen-badger",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-15 11:45",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for lumen-badger",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "input",
+   "name": "Sessions",
+   "inScreen": false,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  }
+ ],
+ "shiftTab-1280": {
+  "tag": "button#wf-table-filter-help-toggle",
+  "name": "Help for Filter sessions",
+  "inScreen": true,
+  "ring": true,
+  "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+ },
+ "filter-1280": {
+  "count": "2 of 12 sessions",
+  "clearVisible": true,
+  "hash": "#wf-table?q=fail"
+ },
+ "afterFilterTabs-1280": {
+  "tag": "button#wf-table-clear",
+  "name": "Clear filters",
+  "inScreen": true,
+  "ring": true,
+  "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+ },
+ "clear-1280": {
+  "focus": {
+   "tag": "input#wf-table-filter",
+   "name": "Filter sessions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  "count": "12 sessions",
+  "clearHidden": true
+ },
+ "statusArrow-1280": {
+  "value": "running",
+  "open": false
+ },
+ "headerSort": [
+  "Sorted by Log size, largest first.",
+  "Sorted by Log size, smallest first.",
+  "Sorted by Started, newest first (default).",
+  true
+ ],
+ "rowMenu-1280": {
+  "m1": {
+   "tag": "button",
+   "name": "Open log",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "m2": {
+   "tag": "button",
+   "name": "Stop session",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(178, 59, 11) 0px 0px 0px 2px inset, "
+  },
+  "m3": {
+   "tag": "button",
+   "name": "Open log",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "m4": {
+   "tag": "button",
+   "name": "Actions for iris-comet",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  "m5": {
+   "tag": "button",
+   "name": "Stop session",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(178, 59, 11) 0px 0px 0px 2px inset, "
+  },
+  "m6": {
+   "tag": "a",
+   "name": "birch-lantern",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  "openMenus": 0
+ },
+ "screenMenu-1280": {
+  "s1": {
+   "tag": "button",
+   "name": "Clear filters",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "s2": {
+   "tag": "button",
+   "name": "Download CSVNo matching sessio",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "hint": "No matching sessions",
+  "stillOpen": true,
+  "focus": {
+   "tag": "button#wf-table-screen-actions",
+   "name": "Actions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  }
+ },
+ "errors-1280": [],
+ "tab-390": [
+  {
+   "tag": "select#wf-table-paging",
+   "name": "Paging\n                    \n                        All rows\n                        Client pages\n                        Server pages",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "select#wf-table-cards",
+   "name": "Cards below (default 48rem)\n                    \n                        40rem\n                        48rem\n                        64rem",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button#wf-table-screen-actions",
+   "name": "Actions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Alex North",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button#wf-table-filter-help-toggle",
+   "name": "Help for Filter sessions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "input#wf-table-filter",
+   "name": "Filter sessions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "select#wf-table-status",
+   "name": "Status",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "select#wf-table-sort",
+   "name": "Sort by",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "iris-comet",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-22 04:05",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for iris-comet",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "birch-lantern",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-22 03:40",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for birch-lantern",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "ember-quartz",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-22 02:55",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for ember-quartz",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "granite-owl",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-21 14:45",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for granite-owl",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "amber-falcon",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-21 04:15",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for amber-falcon",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "cobalt-river",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-20 12:05",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for cobalt-river",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "kelp-meadow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-20 03:25",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for kelp-meadow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "dune-sparrow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-19 06:30",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for dune-sparrow",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "fjord-maple",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-18 10:20",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for fjord-maple",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "harbor-lynx",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-17 05:10",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for harbor-lynx",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "juniper-wolf",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-16 08:00",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for juniper-wolf",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "a",
+   "name": "lumen-badger",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "time",
+   "name": "2026-12-15 11:45",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "button",
+   "name": "Actions for lumen-badger",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  {
+   "tag": "input",
+   "name": "Sessions",
+   "inScreen": false,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  }
+ ],
+ "shiftTab-390": {
+  "tag": "button#wf-table-filter-help-toggle",
+  "name": "Help for Filter sessions",
+  "inScreen": true,
+  "ring": true,
+  "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+ },
+ "filter-390": {
+  "count": "2 of 12 sessions",
+  "clearVisible": true,
+  "hash": "#wf-table?q=fail"
+ },
+ "afterFilterTabs-390": {
+  "tag": "select#wf-table-sort",
+  "name": "Sort by",
+  "inScreen": true,
+  "ring": true,
+  "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+ },
+ "clear-390": {
+  "focus": {
+   "tag": "input#wf-table-filter",
+   "name": "Filter sessions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  "count": "12 sessions",
+  "clearHidden": true
+ },
+ "statusArrow-390": {
+  "value": "",
+  "open": true
+ },
+ "sortSelectKeys": {
+  "value": "session",
+  "status": "Sorted by Session, A to Z.",
+  "focus": {
+   "tag": "select#wf-table-sort",
+   "name": "Sort by",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  }
+ },
+ "rowMenu-390": {
+  "m1": {
+   "tag": "button",
+   "name": "Open log",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "m2": {
+   "tag": "button",
+   "name": "Delete session",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(178, 59, 11) 0px 0px 0px 2px inset, "
+  },
+  "m3": {
+   "tag": "button",
+   "name": "Open log",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "m4": {
+   "tag": "button",
+   "name": "Actions for amber-falcon",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  "m5": {
+   "tag": "button",
+   "name": "Delete session",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(178, 59, 11) 0px 0px 0px 2px inset, "
+  },
+  "m6": {
+   "tag": "a",
+   "name": "birch-lantern",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  },
+  "openMenus": 0
+ },
+ "screenMenu-390": {
+  "s1": {
+   "tag": "button",
+   "name": "Clear filters",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "s2": {
+   "tag": "button",
+   "name": "Download CSVNo matching sessio",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px inset, "
+  },
+  "hint": "No matching sessions",
+  "stillOpen": true,
+  "focus": {
+   "tag": "button#wf-table-screen-actions",
+   "name": "Actions",
+   "inScreen": true,
+   "ring": true,
+   "shadow": "rgb(37, 99, 235) 0px 0px 0px 2px, color("
+  }
+ },
+ "errors-390": []
+}

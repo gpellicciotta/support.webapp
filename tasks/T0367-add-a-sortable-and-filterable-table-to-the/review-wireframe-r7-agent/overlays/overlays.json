@@ -1,0 +1,3588 @@
+[
+ {
+  "tag": "1280-light-100",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 1115,
+    "t": 633,
+    "r": 1159,
+    "b": 677
+   },
+   "overlay": {
+    "l": 967,
+    "t": 681,
+    "r": 1159,
+    "b": 735
+   },
+   "gapBelow": 4,
+   "gapAbove": -102,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 1167,
+    "t": 633,
+    "r": 1211,
+    "b": 677
+   },
+   "overlay": {
+    "l": 1019,
+    "t": 681,
+    "r": 1211,
+    "b": 832
+   },
+   "gapBelow": 4,
+   "gapAbove": -199,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 1075,
+    "t": 428,
+    "r": 1119,
+    "b": 472
+   },
+   "overlay": {
+    "l": 927,
+    "t": 476,
+    "r": 1119,
+    "b": 583
+   },
+   "gapBelow": 4,
+   "gapAbove": -155,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 1075,
+    "t": 848,
+    "r": 1119,
+    "b": 892
+   },
+   "overlay": {
+    "l": 927,
+    "t": 737,
+    "r": 1119,
+    "b": 844
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 1075,
+    "t": 968,
+    "r": 1119,
+    "b": 1012
+   },
+   "overlay": {
+    "l": 927,
+    "t": 857,
+    "r": 1119,
+    "b": 964
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 504,
+    "t": 421,
+    "r": 637,
+    "b": 441
+   },
+   "overlay": {
+    "l": 504,
+    "t": 445,
+    "r": 681,
+    "b": 484
+   },
+   "gapBelow": 4,
+   "gapAbove": -63,
+   "inside": true,
+   "endDelta": 44,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 504,
+    "t": 440,
+    "r": 630,
+    "b": 460
+   },
+   "overlay": {
+    "l": 504,
+    "t": 464,
+    "r": 674,
+    "b": 503
+   },
+   "gapBelow": 4,
+   "gapAbove": -63,
+   "inside": true,
+   "endDelta": 44,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "none",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 192,
+   "h": 44,
+   "open": true
+  }
+ },
+ {
+  "tag": "1280-light-200",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 1031,
+    "t": 406,
+    "r": 1119,
+    "b": 494
+   },
+   "overlay": {
+    "l": 735,
+    "t": 498,
+    "r": 1119,
+    "b": 604
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 1135,
+    "t": 406,
+    "r": 1223,
+    "b": 494
+   },
+   "overlay": {
+    "l": 839,
+    "t": 498,
+    "r": 1223,
+    "b": 797
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 798,
+    "t": 498,
+    "r": 1182,
+    "b": 709
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 804,
+    "r": 1182,
+    "b": 892
+   },
+   "overlay": {
+    "l": 798,
+    "t": 589,
+    "r": 1182,
+    "b": 800
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 1094,
+    "t": 924,
+    "r": 1182,
+    "b": 1012
+   },
+   "overlay": {
+    "l": 798,
+    "t": 709,
+    "r": 1182,
+    "b": 920
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 929,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 929,
+    "t": 498,
+    "r": 1272,
+    "b": 574
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 90,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 946,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 943,
+    "t": 498,
+    "r": 1276,
+    "b": 574
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 94,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  }
+ },
+ {
+  "tag": "1280-light-200s",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 1031,
+    "t": 406,
+    "r": 1119,
+    "b": 494
+   },
+   "overlay": {
+    "l": 735,
+    "t": 498,
+    "r": 1119,
+    "b": 604
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 1135,
+    "t": 406,
+    "r": 1223,
+    "b": 494
+   },
+   "overlay": {
+    "l": 839,
+    "t": 498,
+    "r": 1223,
+    "b": 797
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 798,
+    "t": 498,
+    "r": 1182,
+    "b": 709
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 804,
+    "r": 1182,
+    "b": 892
+   },
+   "overlay": {
+    "l": 798,
+    "t": 589,
+    "r": 1182,
+    "b": 800
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 1094,
+    "t": 924,
+    "r": 1182,
+    "b": 1012
+   },
+   "overlay": {
+    "l": 798,
+    "t": 709,
+    "r": 1182,
+    "b": 920
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 862,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 862,
+    "t": 498,
+    "r": 1246,
+    "b": 616
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 64,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 879,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 879,
+    "t": 498,
+    "r": 1263,
+    "b": 616
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 81,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  }
+ },
+ {
+  "tag": "1280-dark-100",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 1115,
+    "t": 633,
+    "r": 1159,
+    "b": 677
+   },
+   "overlay": {
+    "l": 967,
+    "t": 681,
+    "r": 1159,
+    "b": 735
+   },
+   "gapBelow": 4,
+   "gapAbove": -102,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 1167,
+    "t": 633,
+    "r": 1211,
+    "b": 677
+   },
+   "overlay": {
+    "l": 1019,
+    "t": 681,
+    "r": 1211,
+    "b": 832
+   },
+   "gapBelow": 4,
+   "gapAbove": -199,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 1075,
+    "t": 428,
+    "r": 1119,
+    "b": 472
+   },
+   "overlay": {
+    "l": 927,
+    "t": 476,
+    "r": 1119,
+    "b": 583
+   },
+   "gapBelow": 4,
+   "gapAbove": -155,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 1075,
+    "t": 848,
+    "r": 1119,
+    "b": 892
+   },
+   "overlay": {
+    "l": 927,
+    "t": 737,
+    "r": 1119,
+    "b": 844
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 1075,
+    "t": 968,
+    "r": 1119,
+    "b": 1012
+   },
+   "overlay": {
+    "l": 927,
+    "t": 857,
+    "r": 1119,
+    "b": 964
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 504,
+    "t": 421,
+    "r": 637,
+    "b": 441
+   },
+   "overlay": {
+    "l": 504,
+    "t": 445,
+    "r": 681,
+    "b": 484
+   },
+   "gapBelow": 4,
+   "gapAbove": -63,
+   "inside": true,
+   "endDelta": 44,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 504,
+    "t": 440,
+    "r": 630,
+    "b": 460
+   },
+   "overlay": {
+    "l": 504,
+    "t": 464,
+    "r": 674,
+    "b": 503
+   },
+   "gapBelow": 4,
+   "gapAbove": -63,
+   "inside": true,
+   "endDelta": 44,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "none",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 192,
+   "h": 44,
+   "open": true
+  }
+ },
+ {
+  "tag": "1280-dark-200",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 1031,
+    "t": 406,
+    "r": 1119,
+    "b": 494
+   },
+   "overlay": {
+    "l": 735,
+    "t": 498,
+    "r": 1119,
+    "b": 604
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 1135,
+    "t": 406,
+    "r": 1223,
+    "b": 494
+   },
+   "overlay": {
+    "l": 839,
+    "t": 498,
+    "r": 1223,
+    "b": 797
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 798,
+    "t": 498,
+    "r": 1182,
+    "b": 709
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 804,
+    "r": 1182,
+    "b": 892
+   },
+   "overlay": {
+    "l": 798,
+    "t": 589,
+    "r": 1182,
+    "b": 800
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 1094,
+    "t": 924,
+    "r": 1182,
+    "b": 1012
+   },
+   "overlay": {
+    "l": 798,
+    "t": 709,
+    "r": 1182,
+    "b": 920
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 929,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 929,
+    "t": 498,
+    "r": 1272,
+    "b": 574
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 90,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 946,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 943,
+    "t": 498,
+    "r": 1276,
+    "b": 574
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 94,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  }
+ },
+ {
+  "tag": "1280-dark-200s",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 1031,
+    "t": 406,
+    "r": 1119,
+    "b": 494
+   },
+   "overlay": {
+    "l": 735,
+    "t": 498,
+    "r": 1119,
+    "b": 604
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 1135,
+    "t": 406,
+    "r": 1223,
+    "b": 494
+   },
+   "overlay": {
+    "l": 839,
+    "t": 498,
+    "r": 1223,
+    "b": 797
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 798,
+    "t": 498,
+    "r": 1182,
+    "b": 709
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 1094,
+    "t": 804,
+    "r": 1182,
+    "b": 892
+   },
+   "overlay": {
+    "l": 798,
+    "t": 589,
+    "r": 1182,
+    "b": 800
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 1094,
+    "t": 924,
+    "r": 1182,
+    "b": 1012
+   },
+   "overlay": {
+    "l": 798,
+    "t": 709,
+    "r": 1182,
+    "b": 920
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -296,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 862,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 862,
+    "t": 498,
+    "r": 1246,
+    "b": 616
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 64,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 879,
+    "t": 406,
+    "r": 1182,
+    "b": 494
+   },
+   "overlay": {
+    "l": 879,
+    "t": 498,
+    "r": 1263,
+    "b": 616
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 81,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 1280,
+   "vh": 900,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 1150,
+   "h": 88,
+   "open": true
+  }
+ },
+ {
+  "tag": "390-light-100",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 269,
+    "t": 400,
+    "r": 313,
+    "b": 444
+   },
+   "overlay": {
+    "l": 121,
+    "t": 448,
+    "r": 313,
+    "b": 502
+   },
+   "gapBelow": 4,
+   "gapAbove": -102,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 321,
+    "t": 400,
+    "r": 365,
+    "b": 444
+   },
+   "overlay": {
+    "l": 173,
+    "t": 448,
+    "r": 365,
+    "b": 599
+   },
+   "gapBelow": 4,
+   "gapAbove": -199,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 309,
+    "t": 400,
+    "r": 353,
+    "b": 444
+   },
+   "overlay": {
+    "l": 161,
+    "t": 448,
+    "r": 353,
+    "b": 555
+   },
+   "gapBelow": 4,
+   "gapAbove": -155,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 309,
+    "t": 792,
+    "r": 353,
+    "b": 836
+   },
+   "overlay": {
+    "l": 161,
+    "t": 681,
+    "r": 353,
+    "b": 788
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 309,
+    "t": 912,
+    "r": 353,
+    "b": 956
+   },
+   "overlay": {
+    "l": 161,
+    "t": 801,
+    "r": 353,
+    "b": 908
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 220,
+    "t": 400,
+    "r": 353,
+    "b": 444
+   },
+   "overlay": {
+    "l": 209,
+    "t": 448,
+    "r": 386,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 33,
+   "startDelta": -11,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 227,
+    "t": 400,
+    "r": 353,
+    "b": 444
+   },
+   "overlay": {
+    "l": 216,
+    "t": 448,
+    "r": 386,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 33,
+   "startDelta": -11,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 341,
+   "h": 44,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 341,
+   "h": 44,
+   "open": true
+  }
+ },
+ {
+  "tag": "390-light-200",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 161,
+    "t": 378,
+    "r": 249,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 576
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 113,
+   "startDelta": -157,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 748,
+    "r": 353,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 533,
+    "r": 362,
+    "b": 744
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 265,
+    "t": 868,
+    "r": 353,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 653,
+    "r": 362,
+    "b": 864
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 37,
+    "t": 378,
+    "r": 290,
+    "b": 466
+   },
+   "overlay": {
+    "l": 37,
+    "t": 470,
+    "r": 361,
+    "b": 546
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 71,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 37,
+    "t": 378,
+    "r": 273,
+    "b": 466
+   },
+   "overlay": {
+    "l": 37,
+    "t": 470,
+    "r": 351,
+    "b": 546
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 78,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 130,
+   "open": true
+  }
+ },
+ {
+  "tag": "390-light-200s",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 161,
+    "t": 378,
+    "r": 249,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 576
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 113,
+   "startDelta": -157,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 748,
+    "r": 353,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 533,
+    "r": 362,
+    "b": 744
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 265,
+    "t": 868,
+    "r": 353,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 653,
+    "r": 362,
+    "b": 864
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 37,
+    "t": 374,
+    "r": 353,
+    "b": 470
+   },
+   "overlay": {
+    "l": 28,
+    "t": 474,
+    "r": 386,
+    "b": 592
+   },
+   "gapBelow": 4,
+   "gapAbove": -218,
+   "inside": true,
+   "endDelta": 33,
+   "startDelta": -9,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 37,
+    "t": 378,
+    "r": 340,
+    "b": 466
+   },
+   "overlay": {
+    "l": 28,
+    "t": 470,
+    "r": 386,
+    "b": 588
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 46,
+   "startDelta": -9,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 178,
+   "open": true
+  }
+ },
+ {
+  "tag": "390-dark-100",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 269,
+    "t": 400,
+    "r": 313,
+    "b": 444
+   },
+   "overlay": {
+    "l": 121,
+    "t": 448,
+    "r": 313,
+    "b": 502
+   },
+   "gapBelow": 4,
+   "gapAbove": -102,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 321,
+    "t": 400,
+    "r": 365,
+    "b": 444
+   },
+   "overlay": {
+    "l": 173,
+    "t": 448,
+    "r": 365,
+    "b": 599
+   },
+   "gapBelow": 4,
+   "gapAbove": -199,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 309,
+    "t": 400,
+    "r": 353,
+    "b": 444
+   },
+   "overlay": {
+    "l": 161,
+    "t": 448,
+    "r": 353,
+    "b": 555
+   },
+   "gapBelow": 4,
+   "gapAbove": -155,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 309,
+    "t": 792,
+    "r": 353,
+    "b": 836
+   },
+   "overlay": {
+    "l": 161,
+    "t": 681,
+    "r": 353,
+    "b": 788
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 309,
+    "t": 912,
+    "r": 353,
+    "b": 956
+   },
+   "overlay": {
+    "l": 161,
+    "t": 801,
+    "r": 353,
+    "b": 908
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 220,
+    "t": 400,
+    "r": 353,
+    "b": 444
+   },
+   "overlay": {
+    "l": 209,
+    "t": 448,
+    "r": 386,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 33,
+   "startDelta": -11,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 227,
+    "t": 400,
+    "r": 353,
+    "b": 444
+   },
+   "overlay": {
+    "l": 216,
+    "t": 448,
+    "r": 386,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 33,
+   "startDelta": -11,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 341,
+   "h": 44,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 341,
+   "h": 44,
+   "open": true
+  }
+ },
+ {
+  "tag": "390-dark-200",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 161,
+    "t": 378,
+    "r": 249,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 576
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 113,
+   "startDelta": -157,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 748,
+    "r": 353,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 533,
+    "r": 362,
+    "b": 744
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 265,
+    "t": 868,
+    "r": 353,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 653,
+    "r": 362,
+    "b": 864
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 37,
+    "t": 378,
+    "r": 290,
+    "b": 466
+   },
+   "overlay": {
+    "l": 37,
+    "t": 470,
+    "r": 361,
+    "b": 546
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 71,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 37,
+    "t": 378,
+    "r": 273,
+    "b": 466
+   },
+   "overlay": {
+    "l": 37,
+    "t": 470,
+    "r": 351,
+    "b": 546
+   },
+   "gapBelow": 4,
+   "gapAbove": -168,
+   "inside": true,
+   "endDelta": 78,
+   "startDelta": 0,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 130,
+   "open": true
+  }
+ },
+ {
+  "tag": "390-dark-200s",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 161,
+    "t": 378,
+    "r": 249,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 576
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 113,
+   "startDelta": -157,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 378,
+    "r": 353,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 362,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 265,
+    "t": 748,
+    "r": 353,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 533,
+    "r": 362,
+    "b": 744
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 265,
+    "t": 868,
+    "r": 353,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 653,
+    "r": 362,
+    "b": 864
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 9,
+   "startDelta": -261,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 37,
+    "t": 374,
+    "r": 353,
+    "b": 470
+   },
+   "overlay": {
+    "l": 28,
+    "t": 474,
+    "r": 386,
+    "b": 592
+   },
+   "gapBelow": 4,
+   "gapAbove": -218,
+   "inside": true,
+   "endDelta": 33,
+   "startDelta": -9,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 37,
+    "t": 378,
+    "r": 340,
+    "b": 466
+   },
+   "overlay": {
+    "l": 28,
+    "t": 470,
+    "r": 386,
+    "b": 588
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 46,
+   "startDelta": -9,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 390,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 341,
+   "h": 178,
+   "open": true
+  }
+ },
+ {
+  "tag": "320-light-100",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 400,
+    "r": 245,
+    "b": 444
+   },
+   "overlay": {
+    "l": 53,
+    "t": 448,
+    "r": 245,
+    "b": 502
+   },
+   "gapBelow": 4,
+   "gapAbove": -102,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 253,
+    "t": 400,
+    "r": 297,
+    "b": 444
+   },
+   "overlay": {
+    "l": 105,
+    "t": 448,
+    "r": 297,
+    "b": 599
+   },
+   "gapBelow": 4,
+   "gapAbove": -199,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 245,
+    "t": 400,
+    "r": 289,
+    "b": 444
+   },
+   "overlay": {
+    "l": 97,
+    "t": 448,
+    "r": 289,
+    "b": 555
+   },
+   "gapBelow": 4,
+   "gapAbove": -155,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 245,
+    "t": 792,
+    "r": 289,
+    "b": 836
+   },
+   "overlay": {
+    "l": 97,
+    "t": 681,
+    "r": 289,
+    "b": 788
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 245,
+    "t": 912,
+    "r": 289,
+    "b": 956
+   },
+   "overlay": {
+    "l": 97,
+    "t": 801,
+    "r": 289,
+    "b": 908
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 156,
+    "t": 400,
+    "r": 289,
+    "b": 444
+   },
+   "overlay": {
+    "l": 139,
+    "t": 448,
+    "r": 316,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -17,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 163,
+    "t": 400,
+    "r": 289,
+    "b": 444
+   },
+   "overlay": {
+    "l": 146,
+    "t": 448,
+    "r": 316,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -17,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 280,
+   "h": 44,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 280,
+   "h": 44,
+   "open": true
+  }
+ },
+ {
+  "tag": "320-light-200",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 93,
+    "t": 378,
+    "r": 181,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 576
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 111,
+   "startDelta": -89,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 197,
+    "t": 378,
+    "r": 285,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 7,
+   "startDelta": -193,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 378,
+    "r": 289,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 748,
+    "r": 289,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 533,
+    "r": 292,
+    "b": 744
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 201,
+    "t": 868,
+    "r": 289,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 653,
+    "r": 292,
+    "b": 864
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 31,
+    "t": 378,
+    "r": 284,
+    "b": 466
+   },
+   "overlay": {
+    "l": 28,
+    "t": 470,
+    "r": 316,
+    "b": 588
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 32,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 31,
+    "t": 378,
+    "r": 267,
+    "b": 466
+   },
+   "overlay": {
+    "l": 28,
+    "t": 470,
+    "r": 316,
+    "b": 588
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 49,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 178,
+   "open": true
+  }
+ },
+ {
+  "tag": "320-light-200s",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 93,
+    "t": 378,
+    "r": 181,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 600
+   },
+   "gapBelow": 4,
+   "gapAbove": -222,
+   "inside": true,
+   "endDelta": 111,
+   "startDelta": -89,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 197,
+    "t": 378,
+    "r": 285,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 7,
+   "startDelta": -193,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 378,
+    "r": 289,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 748,
+    "r": 289,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 509,
+    "r": 292,
+    "b": 744
+   },
+   "gapBelow": -327,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 201,
+    "t": 868,
+    "r": 289,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 629,
+    "r": 292,
+    "b": 864
+   },
+   "gapBelow": -327,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 31,
+    "t": 374,
+    "r": 289,
+    "b": 470
+   },
+   "overlay": {
+    "l": 28,
+    "t": 474,
+    "r": 316,
+    "b": 592
+   },
+   "gapBelow": 4,
+   "gapAbove": -218,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 31,
+    "t": 374,
+    "r": 289,
+    "b": 470
+   },
+   "overlay": {
+    "l": 28,
+    "t": 474,
+    "r": 316,
+    "b": 592
+   },
+   "gapBelow": 4,
+   "gapAbove": -218,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 130,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 226,
+   "open": true
+  }
+ },
+ {
+  "tag": "320-dark-100",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 400,
+    "r": 245,
+    "b": 444
+   },
+   "overlay": {
+    "l": 53,
+    "t": 448,
+    "r": 245,
+    "b": 502
+   },
+   "gapBelow": 4,
+   "gapAbove": -102,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 253,
+    "t": 400,
+    "r": 297,
+    "b": 444
+   },
+   "overlay": {
+    "l": 105,
+    "t": 448,
+    "r": 297,
+    "b": 599
+   },
+   "gapBelow": 4,
+   "gapAbove": -199,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 245,
+    "t": 400,
+    "r": 289,
+    "b": 444
+   },
+   "overlay": {
+    "l": 97,
+    "t": 448,
+    "r": 289,
+    "b": 555
+   },
+   "gapBelow": 4,
+   "gapAbove": -155,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 245,
+    "t": 792,
+    "r": 289,
+    "b": 836
+   },
+   "overlay": {
+    "l": 97,
+    "t": 681,
+    "r": 289,
+    "b": 788
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 245,
+    "t": 912,
+    "r": 289,
+    "b": 956
+   },
+   "overlay": {
+    "l": 97,
+    "t": 801,
+    "r": 289,
+    "b": 908
+   },
+   "gapBelow": -155,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 0,
+   "startDelta": -148,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 156,
+    "t": 400,
+    "r": 289,
+    "b": 444
+   },
+   "overlay": {
+    "l": 139,
+    "t": 448,
+    "r": 316,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -17,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 163,
+    "t": 400,
+    "r": 289,
+    "b": 444
+   },
+   "overlay": {
+    "l": 146,
+    "t": 448,
+    "r": 316,
+    "b": 487
+   },
+   "gapBelow": 4,
+   "gapAbove": -87,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -17,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 280,
+   "h": 44,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 0.833333p",
+   "w": 280,
+   "h": 44,
+   "open": true
+  }
+ },
+ {
+  "tag": "320-dark-200",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 93,
+    "t": 378,
+    "r": 181,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 576
+   },
+   "gapBelow": 4,
+   "gapAbove": -198,
+   "inside": true,
+   "endDelta": 111,
+   "startDelta": -89,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 197,
+    "t": 378,
+    "r": 285,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 7,
+   "startDelta": -193,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 378,
+    "r": 289,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 748,
+    "r": 289,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 533,
+    "r": 292,
+    "b": 744
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 201,
+    "t": 868,
+    "r": 289,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 653,
+    "r": 292,
+    "b": 864
+   },
+   "gapBelow": -303,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 31,
+    "t": 378,
+    "r": 284,
+    "b": 466
+   },
+   "overlay": {
+    "l": 28,
+    "t": 470,
+    "r": 316,
+    "b": 588
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 32,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 31,
+    "t": 378,
+    "r": 267,
+    "b": 466
+   },
+   "overlay": {
+    "l": 28,
+    "t": 470,
+    "r": 316,
+    "b": 588
+   },
+   "gapBelow": 4,
+   "gapAbove": -210,
+   "inside": true,
+   "endDelta": 49,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 88,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 178,
+   "open": true
+  }
+ },
+ {
+  "tag": "320-dark-200s",
+  "errors": [],
+  "screenMenu": {
+   "trigger": {
+    "l": 93,
+    "t": 378,
+    "r": 181,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 600
+   },
+   "gapBelow": 4,
+   "gapAbove": -222,
+   "inside": true,
+   "endDelta": 111,
+   "startDelta": -89,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Download CSV"
+  },
+  "screenMenuFocus": "Download CSV",
+  "screenMenuMid": [],
+  "accountMenu": {
+   "trigger": {
+    "l": 197,
+    "t": 378,
+    "r": 285,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 769
+   },
+   "gapBelow": 4,
+   "gapAbove": -391,
+   "inside": true,
+   "endDelta": 7,
+   "startDelta": -193,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Settings Help Sign out"
+  },
+  "firstRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 378,
+    "r": 289,
+    "b": 466
+   },
+   "overlay": {
+    "l": 4,
+    "t": 470,
+    "r": 292,
+    "b": 681
+   },
+   "gapBelow": 4,
+   "gapAbove": -303,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logStop session"
+  },
+  "firstRowMid": [],
+  "lastRowMenu": {
+   "trigger": {
+    "l": 201,
+    "t": 748,
+    "r": 289,
+    "b": 836
+   },
+   "overlay": {
+    "l": 4,
+    "t": 509,
+    "r": 292,
+    "b": 744
+   },
+   "gapBelow": -327,
+   "gapAbove": 4,
+   "inside": true,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "lastRowMenuScrolled": {
+   "trigger": {
+    "l": 201,
+    "t": 868,
+    "r": 289,
+    "b": 956
+   },
+   "overlay": {
+    "l": 4,
+    "t": 629,
+    "r": 292,
+    "b": 864
+   },
+   "gapBelow": -327,
+   "gapAbove": 4,
+   "inside": false,
+   "endDelta": 3,
+   "startDelta": -197,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "Open logDelete session"
+  },
+  "tipHover": {
+   "trigger": {
+    "l": 31,
+    "t": 374,
+    "r": 289,
+    "b": 470
+   },
+   "overlay": {
+    "l": 28,
+    "t": 474,
+    "r": 316,
+    "b": 592
+   },
+   "gapBelow": 4,
+   "gapAbove": -218,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-22 09:05 UTC"
+  },
+  "tipHoverOpen": true,
+  "tipFocus": {
+   "trigger": {
+    "l": 31,
+    "t": 374,
+    "r": 289,
+    "b": 470
+   },
+   "overlay": {
+    "l": 28,
+    "t": 474,
+    "r": 316,
+    "b": 592
+   },
+   "gapBelow": 4,
+   "gapAbove": -218,
+   "inside": true,
+   "endDelta": 27,
+   "startDelta": -3,
+   "escaping": [],
+   "clipped": "",
+   "scroll": false,
+   "vw": 320,
+   "vh": 844,
+   "text": "2026-12-15 16:45 UTC"
+  },
+  "openTips": 1,
+  "tipAfterEscape": 0,
+  "focusAfterEscape": "time",
+  "wf-table-status": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 130,
+   "open": true
+  },
+  "wf-table-sort": {
+   "appearance": "base-select",
+   "bg": "linear-gradient(45deg, rgba(0, 0, 0, 0) calc(50% - 1.66667px",
+   "w": 280,
+   "h": 226,
+   "open": true
+  }
+ }
+]
