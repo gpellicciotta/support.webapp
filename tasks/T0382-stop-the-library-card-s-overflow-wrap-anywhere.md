@@ -4,8 +4,8 @@ owner: "@claude"
 needs: []
 branch: task/T0382-stop-the-library-card-s-overflow-wrap-anywhere
 worktree: .plan/work/T0382-stop-the-library-card-s-overflow-wrap-anywhere
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-23T09:30:00Z"
 ended_at: —
 review: human
 preview: none
@@ -75,4 +75,7 @@ Agent wireframe review of support.webapp#T0370 round 3 (S2, S10), 2026-12-23: at
 
 - [2026-12-23] **[Review]**
   Round 1 rejected by @gpellicciotta: Selection rows now overflow their row and fieldset at 320 px with 200% text. Entry-list chips still clip long tokens without ellipsis or tooltip. Tighten the probe to catch overflow.
+
+- [2026-12-23] **[Decide]**
+  Human chose follow-up tasks for overflow outside the review findings: T0385 to T0388 own the excluded gallery sections.
 
