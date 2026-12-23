@@ -1,6 +1,6 @@
 ## Walkthrough & Validation
-- Added `role="list"` to the chosen-chip `ul.chip-combo__chips` in [chip-combo.js](../../../src/js/chip-combo.js), [visual-style-gallery.html](../../../src/demo/visual-style-gallery.html), [ui-wireframes.html](../../../docs/design/ui-wireframes.html), and [components.md](../../../docs/specs/components.md).
-- Added unit and Playwright browser tests verifying `role="list"` and list semantics in the accessibility tree, and recorded the change in [CHANGELOG.md](../../../CHANGELOG.md).
+- Added `role="list"` to the chosen-chip `ul.chip-combo__chips` in [chip-combo.js](../../../../src/js/chip-combo.js), [visual-style-gallery.html](../../../../src/demo/visual-style-gallery.html), [ui-wireframes.html](../../../../docs/design/ui-wireframes.html), and [components.md](../../../../docs/specs/components.md).
+- Added unit and Playwright browser tests verifying `role="list"` and list semantics in the accessibility tree, and recorded the change in [CHANGELOG.md](../../../../CHANGELOG.md).
 
 ### Red Phase: Failing Unit Test
 Command: `npx vitest run tests/unit/chip-combo.test.js`

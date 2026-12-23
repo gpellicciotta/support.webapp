@@ -1,5 +1,5 @@
 ## Walkthrough & Validation
-Updated the `#### Actions menu` section in [visual-style-guide.md](../../../docs/specs/visual-style-guide.md) to limit the Actions menu rule to view-global actions and view options, keep part-of-screen controls where they act, and show a row or card with one action as one button (and two or more as a `⋯` menu). Added the matching entry to [CHANGELOG.md](../../../CHANGELOG.md).
+Updated the `#### Actions menu` section in [visual-style-guide.md](../../../../docs/specs/visual-style-guide.md) to limit the Actions menu rule to view-global actions and view options, keep part-of-screen controls where they act, and show a row or card with one action as one button (and two or more as a `⋯` menu). Added the matching entry to [CHANGELOG.md](../../../../CHANGELOG.md).
 
 Command: `PATH="/mnt/dev-volume/Dev-Projects/support.webapp/node_modules/.bin:$PATH" /mnt/dev-volume/Dev-Projects/support.python/.venv/bin/python scripts/devops.py tests`
 Exit code: `0`
