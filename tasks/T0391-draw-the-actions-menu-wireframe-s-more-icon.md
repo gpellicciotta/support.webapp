@@ -46,3 +46,9 @@ Size estimate: 2 files, 20 lines
 - [2026-12-23] **[Implement]**
   Updated wf-actions-menu-icon-more to three vertical dots matching icon-more and added a Playwright assertion.
 
+- [2026-12-23] **[Doc]**
+  Added a CHANGELOG.md entry under v0.7.0-pre and recorded task outcomes.
+  - Files touched: 2.
+  - Lines touched: 26.
+  - Reopenings: 0.
+
