@@ -133,3 +133,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Verify]**
   Main's escape probes failed first on wf-list-map, then passed; a new label test failed first, then passed. Full devops check passed; see validation-proof.md.
 
+- [2026-12-23] **[Doc]**
+  Size note: the counted diff is 2 files, 1149 lines, past the large line; the shared wireframe page holds the whole screen, so it cannot split.
+
