@@ -125,6 +125,9 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Review]**
   Round 4 rejected by @gpellicciotta: At 320 px with 200% text, keep menus and toasts inside the viewport, and stop mid-word breaks. Draw the action bar, and drop the fallback that shows every action.
 
+- [2026-12-23] **[Decide]**
+  Human Q6: each time is one tab stop. Use one shared pattern across T0367, T0369 and T0370: time element with datetime plus the library tooltip, one open at a time, wrapping, 44 px tap area on phones.
+
 ## Human Decision (2026-12-22)
 - Every action of a screen goes in its Actions menu; a visible button only where it adds a lot of value, never by default.
 - Document this rule in the visual style guide with the menu component.
