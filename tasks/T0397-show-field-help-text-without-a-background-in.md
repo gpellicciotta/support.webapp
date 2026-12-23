@@ -29,7 +29,7 @@ Make field help consistent, as the human decided on 2026-12-23 in T0368's round 
 - The help button always sits beside the label or name it describes, never in a column of its own.
 - Hovering or focusing the help button shows the help as a tooltip first.
 - Clicking it shows the help inline, directly right of or under that label or name.
-- Opened help text has no background and the hint's color, through `.field__help` and a new `--color-help-text` token.
+- Opened help text has no background and the hint's color, through `.field__help` and a new `--color-text-help` token.
 Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wireframes.spec.js` and the CSS contract unit tests.
 
 ## Task Execution Steps
@@ -43,7 +43,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   Companion task file scaffolded at task creation.
 
 - [2026-12-23] **[Implement]**
-  Added `--color-help-text` to contract and all looks, placed column-form help buttons beside labels, enabled focus preview, and styled `.field__help` without background.
+  Added `--color-text-help` to contract and all looks, placed column-form help buttons beside labels, enabled focus preview, and styled `.field__help` without background.
   - Size note: 17 files needed for atomic contract, look, field/form, gallery, doc, and test parity.
 
 - [2026-12-23] **[Verify]**
@@ -52,7 +52,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   - After: [field](T0397-show-field-help-text-without-a-background-in/after-field-desktop-light.png), [form](T0397-show-field-help-text-without-a-background-in/after-form-desktop-light.png).
 
 - [2026-12-23] **[Doc]**
-  Updated visual-style-guide.md, components.md, gallery token specimen, and CHANGELOG.md for `--color-help-text`, focus preview, and help button placement.
+  Updated visual-style-guide.md, components.md, gallery token specimen, and CHANGELOG.md for `--color-text-help`, focus preview, and help button placement.
 
 - [2026-12-23] **[Verify]**
   Recorded task outcomes.
@@ -66,4 +66,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-23] **[Review]**
   Round 1 rejected by @claude: The four goals are met.
   - Findings: [review-findings-1.md](T0397-show-field-help-text-without-a-background-in/review-findings-1.md).
+
+- [2026-12-23] **[Decide]**
+  Human decided the token is --color-text-help, matching --color-text and --color-text-muted; rename --color-help-text everywhere before review.
 
