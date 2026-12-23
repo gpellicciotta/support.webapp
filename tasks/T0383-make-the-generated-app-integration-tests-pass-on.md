@@ -41,3 +41,6 @@ Agent review of support.webapp#T0382 (2026-12-23): `tests/integration/generate-a
 - [2026-12-23] **[Decide]**
   Root causes: the test spawned PATH python3, which lacks support_python, and symlinked the worktree's cache-only node_modules instead of the main checkout's.
 
+- [2026-12-23] **[Decide]**
+  [Decided] Resolve Python from SUPPORT_WEBAPP_PYTHON, then this checkout's .venv, then the main checkout's .venv, and fail with setup guidance otherwise. [Why] Global interpreters lack support.python and break hermeticity.
+
