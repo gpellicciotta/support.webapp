@@ -31,7 +31,7 @@ Make the shared chip combo usable on phones, where there are no arrow keys.
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0392.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
