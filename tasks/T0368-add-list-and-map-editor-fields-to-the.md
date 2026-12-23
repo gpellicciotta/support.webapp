@@ -154,3 +154,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   X6 still reproduces on main cde3ce8, from field.css; queued T0390 and exempted only the Copybook label in the new tests.
 
+- [2026-12-23] **[Doc]**
+  Size note: the counted diff is 2 files, 1251 lines, past the large line; the whole screen lives in the shared wireframe page.
+
