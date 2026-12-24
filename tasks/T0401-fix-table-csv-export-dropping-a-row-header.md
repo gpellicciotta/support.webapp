@@ -1,11 +1,11 @@
 ---
 id: T0401
-owner: ~
+owner: "@gemini"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0401-fix-table-csv-export-dropping-a-row-header
+worktree: .plan/work/T0401-fix-table-csv-export-dropping-a-row-header
+status: active
+started_at: "2026-12-24T12:07:53Z"
 ended_at: —
 review: agent
 preview: none
