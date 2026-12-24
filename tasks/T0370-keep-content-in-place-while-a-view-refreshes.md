@@ -5,9 +5,9 @@ session: antigravity-20261223-d06eee
 needs: []
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
 worktree: .plan/work/T0370-keep-content-in-place-while-a-view-refreshes
-status: active
+status: completed
 started_at: "2026-12-23T14:55:03Z"
-ended_at: —
+ended_at: "2026-12-24T01:04:24Z"
 review: agent
 preview: none
 protocol: standard
@@ -26,6 +26,7 @@ contributors: "@claude"
 review_requested_at: "2026-12-24T00:57:41Z"
 review_session: claude-20261224-061ae8
 reviewed_by: "@claude"
+completion-commit: f94ce9dc06e6c2e29e13dd4bc5a1f779d0acd0a3
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
@@ -234,4 +235,7 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-24] **[Review]**
   Round 5 approved by @claude: Approved: round 4 Required Rework items 1 to 4 are done, and the rework adds no defects.
   - Findings: [review-findings-5.md](T0370-keep-content-in-place-while-a-view-refreshes/review-findings-5.md).
+
+- [2026-12-24] **[Complete]**
+  Task completed successfully.
 
