@@ -38,3 +38,6 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
   - T0379 remains on branch task/T0379-add-a-sticky-total-row-header-help-or at 2cce262b.
   - Added T0379 to needs; rebase or recreate T0401 branch after T0379 merges.
 
+- [2026-12-24] **[Decide]**
+  T0379 merged as 1dff7359; fast-forwarded the unchanged T0401 branch onto main so work starts on the merged table.js.
+
