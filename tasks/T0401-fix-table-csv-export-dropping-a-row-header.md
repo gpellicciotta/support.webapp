@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 2, duration_s: 435.0, input: 274215, output: 37607, cache_read: 4432568}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-24T12:43:34Z"
 ---
 # T0401: Fix table CSV export dropping a row-header column and shifting array-row values after omitted columns
 
@@ -50,4 +53,7 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
   - Files touched: 4.
   - Lines touched: 171.
   - Reopenings: 0.
+
+- [2026-12-24] **[Review]**
+  Round 1 requested (mode: agent).
 
