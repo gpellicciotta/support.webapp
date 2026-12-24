@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1800.2, input: 2, output: 16}
 ---
 # T0399: Keep the gallery's Look and Theme controls inside a 320 px viewport at 200% text
 
