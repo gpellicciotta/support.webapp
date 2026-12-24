@@ -1,11 +1,11 @@
 ---
 id: T0372
-owner: ~
-needs: ['T0379', 'T0401']
+owner: "@claude"
+needs: []
 branch: —
 worktree: —
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-24T15:13:16Z"
 ended_at: —
 review: agent
 preview: none
@@ -28,7 +28,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - The release checks pass and the gallery shows every new component.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0372.
+- [x] **[Implement]** Implement required changes for T0372.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Verify]**    Fetch origin and confirm main contains origin/main before releasing version 0.7.0.
