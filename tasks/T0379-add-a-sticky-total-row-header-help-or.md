@@ -196,3 +196,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - Decided: the column 0 label sits on its own line above the title.
   - Size note: rework brings the task to 10 files, 1869 lines.
 
+- [2026-12-24] **[Verify]**
+  Three unit tests and the new browser test failed first, at 16 px and 165 px; then 25 unit and 176 table browser tests passed.
+  - Evidence in validation-proof.md, Review round 4 rework.
+
