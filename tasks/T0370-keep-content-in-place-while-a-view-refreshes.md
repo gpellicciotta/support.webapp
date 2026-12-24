@@ -14,8 +14,8 @@ protocol: standard
 usage:
   worker: {turns: 29, duration_s: 12328.4, input: 1725760, output: 633171, cache_read: 93759172, cache_write: 801958}
   review: {turns: 1, duration_s: 544.6, input: 92, output: 22607, cache_read: 4238633, cache_write: 121332}
-review_status: rejected
-review_round: 4
+review_status: pending
+review_round: 5
 work_duration: 39100.8
 size_status: approved
 size_estimate: 13 files, 1700 lines
@@ -23,8 +23,7 @@ size_approved: 13 files, 1700 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T14:55:01Z"
 contributors: "@claude"
-review_requested_at: "2026-12-24T00:20:50Z"
-reviewed_by: "@claude"
+review_requested_at: "2026-12-24T00:57:41Z"
 review_session: claude-20261224-67c734
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
@@ -227,4 +226,7 @@ Claude decided this in the user's name, under the user's delegation of final rev
   - Files touched: 20.
   - Lines touched: 3671.
   - Reopenings: 0.
+
+- [2026-12-24] **[Review]**
+  Round 5 requested (mode: agent).
 
