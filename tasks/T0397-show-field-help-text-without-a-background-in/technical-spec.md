@@ -29,3 +29,7 @@ Size note: Adding one required look token (`--color-text-help`) and unifying fie
 - Opened help always appears right under its label, starting at the label's text start.
 - In a side label column (`form--columns`), it wraps inside that column, never beside the field.
 - Integration check: at 1280 px in a column form, the opened help's top is below the label row and its left edge matches the label's text start.
+- Layout: open help leaves the control column, so the control's hint, counter, and error stay right under the control.
+  A label taller than its control still pushes those messages below it while help is open.
+- Integration: `form.spec.js` "column form opens help right under its label" checks the Title, a long help, Project roots, and a textarea at 390, 800, and 1440 px.
+- Integration: `field-polish.spec.js` keeps the control-text alignment check for stacked help only.

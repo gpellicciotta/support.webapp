@@ -173,3 +173,56 @@ exit=0
 - After the rename, `npx vitest run` passed 70 files and 2946 tests, and `npx eslint .` passed.
 - An unsupervised rerun of the full check was cut off when the session ended, at 2055 log lines with no failures.
 - The post-rename full check runs on commit `7404e380` through `plan tasks supervise`, and the work loop consumes its result.
+
+### Round 13 Rework: Help Under Its Label
+Red phase, before the CSS change: open help sat in the control column.
+
+Command: `npx playwright test tests/e2e/form.spec.js --project=desktop-light -g "help right under its label"`
+Exit code: `1`
+```text
+Running 1 test using 1 worker
+  ✘  1 [desktop-light] › tests/e2e/form.spec.js:321:1 › column form opens help right under its label, wrapping inside the label column (1.3s)
+  1) [desktop-light] › tests/e2e/form.spec.js:321:1 › column form opens help right under its label, wrapping inside the label column 
+    Error: 390 px, title: help text starts with the label text
+    expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 1
+    Received:    179
+      390 |             expect(metrics.help.top - metrics.headBottom, `${where}: help sits right under the label row`).toBeLessThanOrEqual(step + 0.5);
+      391 |             if (!metrics.stacked) {
+    > 392 |                 expect(Math.abs(metrics.helpText.left - metrics.labelLeft), `${where}: help text starts with the label text`).toBeLessThanOrEqual(1);
+          |                                                                                                                               ^
+      393 |                 expect(metrics.help.right, `${where}: help wraps inside the label column`).toBeLessThanOrEqual(metrics.control.left + 0.5);
+      394 |                 expect(metrics.helpText.right, `${where}: help text ends before the control`).toBeLessThan(metrics.control.left);
+      395 |                 expect(Math.abs(metrics.control.left - metrics.otherLeft), `${where}: control keeps the shared start column`).toBeLessThanOrEqual(1);
+        at /mnt/dev-volume/Dev-Projects/support.webapp/.plan/work/T0397-show-field-help-text-without-a-background-in/tests/e2e/form.spec.js:392:127
+    Error Context: test-results/form-column-form-opens-hel-1066f-ing-inside-the-label-column-desktop-light/error-context.md
+  1 failed
+    [desktop-light] › tests/e2e/form.spec.js:321:1 › column form opens help right under its label, wrapping inside the label column 
+```
+
+Green phase, the completion check plus the field specs, after the CSS change:
+
+Command: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/field.spec.js tests/e2e/field-polish.spec.js`
+Exit code: `0`
+```text
+[... 216 test lines omitted ...]
+  216 passed (1.9m)
+```
+
+Command: `npx vitest run`
+Exit code: `0`
+```text
+ Test Files  70 passed (70)
+      Tests  2946 passed (2946)
+```
+
+Command: `npx eslint .`
+Exit code: `0`
+```text
+```
+
+Screenshots, column form with Title and Project roots help open:
+- Before: [desktop light](before-help-under-label-desktop-light.png), [desktop dark](before-help-under-label-desktop-dark.png), [mobile light](before-help-under-label-mobile-light.png).
+- After: [desktop light](after-help-under-label-desktop-light.png), [desktop dark](after-help-under-label-desktop-dark.png), [mobile light](after-help-under-label-mobile-light.png).
+- Each capture returned HTTP 200 with no console errors, page errors, or failed requests.
+
