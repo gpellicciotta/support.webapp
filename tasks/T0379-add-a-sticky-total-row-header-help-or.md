@@ -174,3 +174,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - After: after-r3/cards-390-help-open-mobile-light.png.
   - Before: review-r3-human/cards-390-no-help.png.
 
+- [2026-12-24] **[Verify]**
+  Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 588090, run 20261224T092456-587997-b0323c.
+
