@@ -770,3 +770,26 @@ Side-by-side wireframe-left, app-right pairs (`America/New_York`, 0 console/page
 - ![Pair: refresh failed 1280 dark](pair-refresh-failed-1280-dark.png)
 - ![Pair: refresh failed 390 light](pair-refresh-failed-390-light.png)
 - ![Pair: refresh failed 390 dark](pair-refresh-failed-390-dark.png)
+
+
+### Round 4 final full verification (commit `64f749a1` on `main` `cf08728d`)
+Command: `python scripts/devops.py check` (exit code: 0, supervised verification `20261224T003444-2857299-3955ba`)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 0.65s ==============================
+ Test Files  71 passed (71)
+      Tests  2977 passed (2977)
+[... 2201 lines omitted ...]
+  144 skipped
+  1832 passed (21.1m)
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+npm notice filename: gpellicciotta-support.webapp-0.7.0-pre.tgz
+npm notice total files: 148
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
