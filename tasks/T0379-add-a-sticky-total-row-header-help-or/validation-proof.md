@@ -196,3 +196,38 @@ Process ID: 3115197
  Test Files  3 passed (3)
       Tests  7 passed (7)
 ```
+
+### Review round 2 rework
+R2-01 adds `justify-content: flex-end` to numeric header label links.
+R2-02 end-aligns inline help in numeric headers.
+The new synthetic test covers short numeric links `ID`, `#`, and `%`.
+
+Red phase on round 2 sources:
+
+`npx playwright test tests/e2e/table.spec.js -g "short numeric|end edge, after the label" --project desktop-light --reporter=line` (exit 1)
+
+```text
+  1) [desktop-light] › tests/e2e/table.spec.js:428:1 › short numeric header label links end where their column numbers end, and numeric inline help ends there too
+    Error: ID label end
+    expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 1
+    Received:    8
+  2) [desktop-light] › tests/e2e/table.spec.js:330:1 › gallery totals table puts header help on the end edge, after the label, and opens it under the label
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 1
+    Received:    41.71875
+  2 failed
+```
+
+Green phase after the CSS fix:
+
+`npx playwright test tests/e2e/table.spec.js tests/e2e/table-state.spec.js tests/e2e/ui-wireframes-table.spec.js --reporter=line` (exit 0)
+
+```text
+[... 210 lines omitted ...]
+  88 skipped
+  124 passed (57.8s)
+```
+
+Screenshots in [after-r2](after-r2/): [short numeric links](after-r2/short-numeric-desktop-light.png), [help open dark](after-r2/totals-help-open-desktop-dark.png).
+Before: [short links](review-r2-agent/short-numeric-href-misaligned-1280-light.png), [help open](review-r2-agent/help-inline-open-1280-light.png).
