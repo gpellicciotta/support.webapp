@@ -487,3 +487,6 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
   - Command: python scripts/devops.py check.
   - Run 20261224T023918-3702158-43a89c.
 
+- [2026-12-24] **[Verify]**
+  Supervised full check passed at f954f4a: exit 0, Playwright 2312 passed, 148 skipped, 0 failed; fast suite 3018/3018. See validation-proof.md.
+
