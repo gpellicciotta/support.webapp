@@ -5,7 +5,7 @@ session: claude-20261224-88d78c
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: suspended
+status: active
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -14,9 +14,10 @@ protocol: standard
 usage:
   worker: {turns: 8, duration_s: 3081.4, input: 278, output: 81297, cache_read: 24523587, cache_write: 271468}
 work_duration: 6404.4
-review_status: pending
+review_status: rejected
 review_round: 2
 review_requested_at: "2026-12-24T01:02:25Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -117,4 +118,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 
 - [2026-12-24] **[Review]**
   Round 2 requested (mode: human).
+
+- [2026-12-24] **[Review]**
+  Round 2 rejected by @gpellicciotta: Round 2 rejected: fix R2-01 (end-justify short numeric header links) and R2-02 (end-align inline help in numeric headers) per review-findings-2-agent.md, with tests.
+  - Findings: [review-findings-2.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-2.md).
 
