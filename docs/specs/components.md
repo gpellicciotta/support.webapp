@@ -748,7 +748,10 @@ Data table ([table.css](../../src/css/components/table.css), [table.js](../../sr
 - Text columns start ascending; numbers, byte sizes, and dates start descending; missing values sort last in both directions; the default column toggles two states only while others cycle first, opposite, then default.
 - Below `data-table-cards-below` (`48rem` by default) or on frame overflow, `.table__view[data-table-cards]` renders rows as labeled cards (`data-label`) and shows the synchronized `.table__sort-field` `<select>` (`populateSortSelect` groups options per column above six sortable columns).
 - Use `createTimeCell` and `attachTimeTooltips` for local timestamps (`<time class="table__time" tabindex="0">`) with one wrapping UTC tooltip open at a time and a 44 px tap target on phones.
-- Use `formatTableCsv(columns, rows)` for RFC 4180 CSV export omitting only Actions columns, so non-sortable data columns stay.
+- Use `formatTableCsv(columns, rows)` for RFC 4180 CSV export, omitting only Actions columns so non-sortable data columns stay.
+  - Column 0 stays in CSV as a row header unless `rowHeader: false`; `csvLabel` also marks a column as data.
+  - Set `csv: false` to omit any column, `csv: true` to keep Actions, or a `csv` function to format values.
+  - Array rows read each kept column at its original index, so omitted columns never shift later values.
 - A non-sortable column with `type`, `numeric`, `help`, `helpHref`, or `href` holds data: its cells keep `data-label` and card help.
   - Any other non-sortable column is an Actions column: its cells take `.table__actions` and the card's action slot.
 - Sticky `thead th` headers live in [shell.css](../../src/css/shell.css) so only the shell stylesheet sets sticky positioning.

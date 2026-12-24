@@ -259,19 +259,29 @@ function csvField(value) {
 
 /**
  * Serialize table columns and rows to RFC 4180 UTF-8 CSV text with CRLF line endings.
- * Excludes Actions columns (see `isActionsColumn`) unless `column.csv === true` or a `column.csv` function is given.
+ * Excludes Actions columns (see `isActionsColumn`) unless the column is a row-header column 0,
+ * declares `csvLabel`, sets `column.csv === true`, or supplies a `column.csv` function.
  * Keeps non-sortable data columns; `column.csv === false` excludes any column.
+ * Array rows read each kept column by its original column index so omitted columns never shift values.
  * @param {Array<object>} columns column descriptors
  * @param {Array<object|Array>} rows rows in their current displayed order
  * @returns {string} RFC 4180 CSV text
  */
 export function formatTableCsv(columns, rows) {
-    const dataCols = (columns ?? []).filter((col) => col && col.csv !== false && (!isActionsColumn(col) || col.csv === true || typeof col.csv === 'function'));
-    const header = dataCols.map((col) => csvField(col.csvLabel ?? col.label ?? col.key)).join(',');
-    const lines = (rows ?? []).map((row) => dataCols.map((col, idx) => {
+    const dataCols = (columns ?? [])
+        .map((col, colIndex) => ({ col, colIndex }))
+        .filter(({ col, colIndex }) => {
+            if (!col || col.csv === false) {
+                return false;
+            }
+            const isRowHeader = colIndex === 0 && col.rowHeader !== false;
+            return isRowHeader || !isActionsColumn(col) || Boolean(col.csvLabel) || col.csv === true || typeof col.csv === 'function';
+        });
+    const header = dataCols.map(({ col }) => csvField(col.csvLabel ?? col.label ?? col.key)).join(',');
+    const lines = (rows ?? []).map((row) => dataCols.map(({ col, colIndex }) => {
         const raw = typeof col.csv === 'function'
-            ? col.csv(row, idx)
-            : (Array.isArray(row) ? row[idx] : row?.[col.key]);
+            ? col.csv(row, colIndex)
+            : (Array.isArray(row) ? row[colIndex] : row?.[col.key]);
         if (raw === null || raw === undefined || raw === false || raw === '—' || raw === '–') {
             return '';
         }

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { openGallery, selectGalleryLook, ring, expectRing, tokenColor, tokenLength, expectAnchored, smallTargets, styles, TEXT_200, TEXT_SPACING, escapingText } from './gallery-helpers.js';
 
@@ -688,5 +689,72 @@ test('short numeric header label links end where their column numbers end, and n
     const inline = turns.locator('.table__head-help');
     await expect(inline).toBeVisible();
     expect(Math.abs((await textBox(inline)).right - (cell.x + cell.width - space4))).toBeLessThanOrEqual(1);
+    expect(problems).toEqual([]);
+});
+
+test('downloads the gallery sortable table CSV matching visible column labels with Actions excluded, row-header column 0 kept, and array rows unshifted', async ({ page }) => {
+    const problems = await openGallery(page);
+    const view = page.locator('#table [data-gallery-sortable-table]');
+    await expect(view).toBeVisible();
+
+    const headerDescriptors = await view.locator('thead th').evaluateAll((headers) => headers.map((th) => ({
+        key: th.getAttribute('data-table-state-sort-col') ?? th.textContent.trim().toLowerCase(),
+        label: th.textContent.trim(),
+        sortable: th.hasAttribute('data-table-state-sort-col')
+    })));
+    const visibleDataLabels = headerDescriptors
+        .filter((col) => col.label !== 'Actions')
+        .map((col) => col.label);
+
+    const galleryDownload = page.waitForEvent('download');
+    await page.evaluate(async (cols) => {
+        const [{ formatTableCsv }, { downloadBlob }] = await Promise.all([
+            import(new URL('../js/table.js', location.href).href),
+            import(new URL('../js/file-download.js', location.href).href)
+        ]);
+        const viewEl = document.querySelector('#table [data-gallery-sortable-table]');
+        const rows = [...viewEl.querySelectorAll('tbody tr')].map((tr) => [...tr.children].map((cell) => {
+            const time = cell.querySelector('time[datetime]');
+            return time ? time.getAttribute('datetime') : cell.textContent.trim();
+        }));
+        const csv = formatTableCsv(cols, rows);
+        downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'gallery-sessions.csv');
+    }, headerDescriptors);
+    const galleryFile = await galleryDownload;
+    expect(galleryFile.suggestedFilename()).toBe('gallery-sessions.csv');
+    const galleryLines = (await readFile(await galleryFile.path(), 'utf8')).trim().split(/\r?\n/);
+    expect(galleryLines[0]).toBe(visibleDataLabels.join(','));
+    expect(galleryLines).toHaveLength(13);
+    expect(galleryLines[1]).not.toContain('Open log');
+
+    // A non-sortable row-header column 0 stays in CSV and omitting a middle Actions column does not shift array rows.
+    const regressionDownload = page.waitForEvent('download');
+    await page.evaluate(async () => {
+        const [{ createTable, formatTableCsv }, { downloadBlob }] = await Promise.all([
+            import(new URL('../js/table.js', location.href).href),
+            import(new URL('../js/file-download.js', location.href).href)
+        ]);
+        const cols = [
+            { key: 'col0', label: 'Col0', sortable: false },
+            { key: 'act', label: 'Actions', sortable: false },
+            { key: 'b', label: 'B', type: 'text' }
+        ];
+        const table = createTable(document, {
+            idPrefix: 'csv-regression',
+            caption: 'CSV regression table',
+            urlState: false,
+            columns: cols,
+            rows: [{ col0: 'valA', act: 'Stop', b: 'valB' }]
+        });
+        table.element.setAttribute('data-csv-regression-table', '');
+        document.querySelector('#table').append(table.element);
+        const csv = `${table.toCsv()}---\r\n${formatTableCsv(cols, [['valA', 'Stop', 'valB']])}`;
+        downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'regression.csv');
+    });
+    const regressionFile = await regressionDownload;
+    await expect(page.locator('[data-csv-regression-table] tbody tr th[scope="row"]')).toHaveText('valA');
+    const [objectCsv, arrayCsv] = (await readFile(await regressionFile.path(), 'utf8')).split('---\r\n');
+    expect(objectCsv).toBe('Col0,B\r\nvalA,valB\r\n');
+    expect(arrayCsv).toBe('Col0,B\r\nvalA,valB\r\n');
     expect(problems).toEqual([]);
 });

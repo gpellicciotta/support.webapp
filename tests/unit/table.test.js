@@ -148,6 +148,82 @@ describe('table module (sortable, filterable, cards, time tooltips, CSV)', () =>
         expect(csv).toBe('#,Name,Note\r\n1,iris,"first, best"\r\n2,birch,\r\n');
     });
 
+    it('keeps a non-sortable row-header column 0 in CSV matching its th[scope="row"] rendering', async () => {
+        const win = new Window({ url: 'https://example.test/#row-header-csv' });
+        cleanups.push(() => win.happyDOM.close());
+        const doc = win.document;
+
+        const rowHeaderCols = [
+            { key: 'col0', label: 'Col0', sortable: false },
+            { key: 'val', label: 'Value', type: 'text' },
+            { key: 'actions', label: 'Actions', sortable: false }
+        ];
+        const rowHeaderRows = [{ col0: 'Alpha', val: 'ok', actions: 'Stop' }];
+
+        const table = createTable(doc, {
+            window: win,
+            urlState: false,
+            caption: 'Row header CSV test',
+            columns: rowHeaderCols,
+            rows: rowHeaderRows
+        });
+        doc.body.append(table.element);
+        cleanups.push(() => table.destroy());
+
+        const firstCell = table.element.querySelector('tbody tr').firstElementChild;
+        expect(firstCell.tagName).toBe('TH');
+        expect(firstCell.getAttribute('scope')).toBe('row');
+        expect(firstCell.textContent).toBe('Alpha');
+        expect(table.toCsv()).toBe('Col0,Value\r\nAlpha,ok\r\n');
+
+        // Column 0 with rowHeader: false and no data traits is an Actions column and is omitted.
+        const noRowHeaderCols = [
+            { key: 'act0', label: 'Actions', sortable: false, rowHeader: false },
+            { key: 'val', label: 'Value', type: 'text' }
+        ];
+        expect(formatTableCsv(noRowHeaderCols, [{ act0: 'Stop', val: 'ok' }])).toBe('Value\r\nok\r\n');
+    });
+
+    it('reads array rows by original column index when earlier columns are omitted', () => {
+        const csv = formatTableCsv(
+            [
+                { key: 'a', label: 'A', type: 'text' },
+                { key: 'act', label: 'Actions', sortable: false },
+                { key: 'b', label: 'B', type: 'text' }
+            ],
+            [['valA', 'Stop', 'valB']]
+        );
+        expect(csv).toBe('A,B\r\nvalA,valB\r\n');
+    });
+
+    it('keeps help-, helpHref-, href-, and csvLabel-only non-sortable columns and honors csv overrides', () => {
+        const traitCols = [
+            { key: 'id', label: 'ID', type: 'text' },
+            { key: 'helpOnly', label: 'HelpOnly', sortable: false, help: 'Explains the field.' },
+            { key: 'helpHrefOnly', label: 'HelpHrefOnly', sortable: false, helpHref: '#help' },
+            { key: 'hrefOnly', label: 'HrefOnly', sortable: false, href: '#ref' },
+            { key: 'csvLabelOnly', label: 'Label', csvLabel: 'Exported Label', sortable: false },
+            { key: 'dropped', label: 'Dropped', type: 'text', csv: false },
+            { key: 'droppedHeader', label: 'DroppedLabel', sortable: false, csvLabel: 'Should Drop', csv: false },
+            { key: 'keptActions', label: 'KeptActions', sortable: false, csv: true },
+            { key: 'computed', label: 'Computed', sortable: false, csv: (row, colIndex) => `${row[0]}@${colIndex}` }
+        ];
+        const csv = formatTableCsv(traitCols, [
+            ['r1', 'h1', 'hh1', 'hr1', 'cl1', 'skip1', 'skip2', 'act1', 'raw']
+        ]);
+        expect(csv).toBe(
+            'ID,HelpOnly,HelpHrefOnly,HrefOnly,Exported Label,KeptActions,Computed\r\n'
+            + 'r1,h1,hh1,hr1,cl1,act1,r1@8\r\n'
+        );
+
+        // csv: false also drops a row-header column 0.
+        const dropCol0 = [
+            { key: 'col0', label: 'Col0', sortable: false, csv: false },
+            { key: 'b', label: 'B', type: 'text' }
+        ];
+        expect(formatTableCsv(dropCol0, [['skip', 'valB']])).toBe('B\r\nvalB\r\n');
+    });
+
     it('creates a sortable and filterable table with live announcements, URL hash state, and empty states', async () => {
         const win = new Window({ url: 'https://example.test/app/#sessions' });
         cleanups.push(() => win.happyDOM.close());
