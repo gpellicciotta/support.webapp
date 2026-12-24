@@ -231,3 +231,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Two unit and two browser tests failed first, at 32 px and a missing # link; then 2928 fast and 178 table browser tests passed.
   - Evidence in validation-proof.md, Review round 5 rework.
 
+- [2026-12-24] **[Visual]**
+  Captured column 0 help and non-sortable data cards at 390 px, light and dark.
+  - After: after-r5/card-col0-open-390-mobile-light.png.
+  - Before: review-r5-agent/r5-card-col0-open-390-light.png.
+
