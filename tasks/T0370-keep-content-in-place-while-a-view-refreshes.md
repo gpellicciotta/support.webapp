@@ -239,3 +239,6 @@ Claude decided this in the user's name, under the user's delegation of final rev
 - [2026-12-24] **[Complete]**
   Task completed successfully.
 
+- [2026-12-24] **[Review]**
+  Final check by @gpellicciotta on main: 2977 unit and 158 admin and data-loader browser tests pass; the admin demo's failed-refresh banner matches the approved wireframe: kept content, dotted time, Retry.
+
