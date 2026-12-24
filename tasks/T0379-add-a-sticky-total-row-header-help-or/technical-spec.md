@@ -24,7 +24,9 @@ The sources are modernize.server `dom.js` `table()` (`total`, `table__sort--besi
   Label links keep a 44 px target and an inset focus glow; icon-only header controls get label tooltips.
 - A header with either feature wraps its content in `.table__head`, a flex row; numeric headers end-align it.
 - `aria-sort` stays on the `<th>`; the indicator rules use descendant selectors.
-- Card mode hides the header; the guide says header help must stay supplementary.
+- Card mode hides the header, so the first card showing a field carries its column help (review round 3, H3-01).
+  The label becomes `[data-table-card-label]`: a help button opens `p.table__card-help` under it, tooltip first.
+  A help or label link becomes the label's link; a field the total leaves empty takes its help to the first data card.
 
 ### Load more paging
 - `options.onLoadMore` (async, returns `{ rows, hasMore }`) with `options.hasMore` enables Load more.
@@ -57,6 +59,8 @@ The sources are modernize.server `dom.js` `table()` (`total`, `table__sort--besi
 - Unit: `onLoadMore` appends rows, updates status text and announcements, and marks the button `aria-disabled` with the last-page hint.
 - Unit: a rejected `onLoadMore` announces the failure and keeps the button usable.
 - Unit: table.css sticks `.table__total` cells below `--_table-head-block-size` and makes them static in cards.
+- Unit: the first card showing each field carries its help button or link beside the label; later cards stay plain.
+- Integration: at 390 px, `Help for Turns` in the Total card previews a tooltip, then opens inline under the `Turns` label.
 - Integration: a Playwright gallery test scrolls the totals table and asserts the total row stays below the sticky header; it opens a header help tooltip, follows Load more to the last page, and checks cards at 390 px.
 
 Completion check: `python scripts/devops.py check`

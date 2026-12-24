@@ -251,3 +251,57 @@ Fresh runs at 24a96aa9, unchanged sources:
   86 skipped
   170 passed (1.5m)
 ```
+
+## Review round 3 rework
+
+H3-01 adds column help to the first card holding each field; R3-01 centers icon-only numeric sort arrows.
+
+### Red phase
+
+`npx vitest run tests/unit/table.test.js` (exit 1)
+
+```text
+     × puts each column help and help link beside its field label in the first card holding that field only 13ms
+     × puts column help in the first data card when the table has no total 7ms
+     × keeps icon-only numeric sort buttons centered in their target 1ms
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected undefined to be 'Help for Turns' // Object.is equality
+AssertionError: expected '\n.table__view {\n  min-inline-size: …' to match /\.table__numeric \.table__sort:not\(\…/
+[... 650 lines omitted ...]
+      Tests  3 failed | 19 passed (22)
+```
+
+`npx playwright test tests/e2e/table.spec.js -g "first card only"` (exit 1)
+
+```text
+  -  1 [desktop-light] › tests/e2e/table.spec.js:428:1 › gallery totals cards show column help beside its label in the first card only, opening under the label
+  -  2 [desktop-dark] › tests/e2e/table.spec.js:428:1 › gallery totals cards show column help beside its label in the first card only, opening under the label
+  ✘  3 [mobile-light] › tests/e2e/table.spec.js:428:1 › gallery totals cards show column help beside its label in the first card only, opening under the label (6.0s)
+  ✘  4 [mobile-dark] › tests/e2e/table.spec.js:428:1 › gallery totals cards show column help beside its label in the first card only, opening under the label (6.0s)
+    Error: expect(locator).toBeVisible() failed
+    Error: element(s) not found
+[... 53 lines omitted ...]
+  2 failed
+    [mobile-light] › tests/e2e/table.spec.js:428:1 › gallery totals cards show column help beside its label in the first card only, opening under the label 
+    [mobile-dark] › tests/e2e/table.spec.js:428:1 › gallery totals cards show column help beside its label in the first card only, opening under the label 
+  2 skipped
+```
+
+### Green phase
+
+`npx vitest run tests/unit/table.test.js` (exit 0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+```
+
+`npx playwright test tests/e2e/table.spec.js tests/e2e/table-state.spec.js tests/e2e/ui-wireframes-table.spec.js tests/e2e/menu.spec.js` (exit 0)
+
+```text
+  90 skipped
+  174 passed (1.6m)
+```
+
+Screenshots: [390 help open](after-r3/cards-390-help-open-mobile-light.png), [320 px 200% dark](after-r3/cards-320-text200-help-open-mobile-dark.png), [numeric sort focus](after-r3/numeric-sort-beside-focus-desktop-light.png).
+Before: [cards-390-no-help.png](review-r3-human/cards-390-no-help.png) and [sort-beside-numeric-vs-text-1280-light.png](review-r3-agent/sort-beside-numeric-vs-text-1280-light.png).
