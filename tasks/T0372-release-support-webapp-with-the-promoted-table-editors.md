@@ -4,9 +4,9 @@ owner: "@claude"
 needs: []
 branch: —
 worktree: —
-status: active
+status: completed
 started_at: "2026-12-24T15:13:16Z"
-ended_at: —
+ended_at: "2026-12-24T15:14:48Z"
 review: agent
 preview: none
 protocol: standard
@@ -14,6 +14,7 @@ review_status: approved
 review_round: 1
 review_requested_at: "2026-12-24T15:14:41Z"
 reviewed_by: "@gpellicciotta"
+completion-commit: e3280c0e7a55f898ee17883eca1ae971fc8e7ad8
 ---
 # T0372: Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels
 
@@ -70,4 +71,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 - [2026-12-24] **[Review]**
   Round 1 approved by @gpellicciotta.
+
+- [2026-12-24] **[Complete]**
+  Task completed successfully.
 
