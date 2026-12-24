@@ -1,7 +1,7 @@
 ---
 id: T0379
 owner: "@claude"
-session: claude-20261224-128171
+session: claude-20261224-74cfea
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
