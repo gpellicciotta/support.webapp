@@ -442,3 +442,8 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - [2026-12-24] **[Verify]**
   Supervised full check passed at e2e9194: exit 0, Playwright 2300 passed, 148 skipped, 0 failed. See validation-proof.md.
 
+- [2026-12-24] **[Verify]**
+  Completion validation found 2 errors; pending fix turn 1 of 2.
+  - TF017.
+  - TF019.
+
