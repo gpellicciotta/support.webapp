@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1800.2, input: 2, output: 3}
 ---
 # T0400: Stop table-state.spec.js:5 failing when a reload aborts an in-flight icons.svg request
 
