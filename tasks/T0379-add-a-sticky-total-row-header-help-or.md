@@ -5,7 +5,7 @@ session: claude-20261224-31b732
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: active
+status: suspended
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -142,4 +142,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Verify]**
   Supervised check failed only table-state.spec.js:5 desktop-light: icons.svg request aborted by page.reload; 1807 tests passed.
   - Ten repeats per project reproduced it once in 20; T0379 never touches that test.
+
+- [2026-12-24] **[Suspended]**
+  Continuation checkpoint suspended the task: scope decision needed: split proposal for 1 independent deliverables. Next action: Decide the split proposal recorded in the continuation record, then resume the task.
 
