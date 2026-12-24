@@ -38,3 +38,6 @@ Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ver
   - Undeclared files: src/css/components/avatar.css, docs/specs/visual-style-guide.md.
   - Screenshots and proof linked in validation-proof.md.
 
+- [2026-12-24] **[Verify]**
+  New 320 px test failed first with selects ending at x=400; completion check passed 302 tests.
+
