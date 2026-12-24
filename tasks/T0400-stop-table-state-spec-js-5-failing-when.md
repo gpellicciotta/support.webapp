@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 3, duration_s: 2030.3, input: 28, output: 4306, cache_read: 1564540, cache_write: 18103}
-work_duration: 2045.8
+work_duration: 2052.3
 ---
 # T0400: Stop table-state.spec.js:5 failing when a reload aborts an in-flight icons.svg request
 
