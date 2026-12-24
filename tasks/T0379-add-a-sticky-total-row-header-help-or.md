@@ -222,3 +222,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Round 5 rejected by @gpellicciotta: Round 5 rejected: fix R5-01 (column 0 card help right under its label) and R5-02 (non-sortable data columns keep data-label and card help, no action-slot overlap), with tests.
   - Findings: [review-findings-5.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-5.md).
 
+- [2026-12-24] **[Implement]**
+  Fixed R5-01 and R5-02 at 01a4d6a6: column 0 card help opens under its label, and non-sortable data columns keep card labels and help.
+  - Decided: non-sortable columns with type, numeric, help, or links hold data.
+  - Size note: rework brings the task to 10 files, 2019 lines.
+
