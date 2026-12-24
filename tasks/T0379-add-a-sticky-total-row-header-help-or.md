@@ -81,3 +81,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Round 1 rejected by @gpellicciotta: Round 1 rejected: fix R1-01 to R1-09 per review-findings-1-agent.md, with R1-02 changed by the Human Decision (help at the header cell's end edge, after the label in Tab order).
   - Findings: [review-findings-1.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-1.md).
 
+- [2026-12-24] **[Implement]**
+  Fixed R1-01 to R1-09 at b13bbf0e: end-edge header help opening inline under the label, label link targets and focus, label tooltips, loading announcement, gallery list, and sticky dividers.
+  - Size note: rework brings the task to 9 files, 1276 lines.
+  - Splitting now would separate fixes from the features they repair.
+
