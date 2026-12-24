@@ -45,7 +45,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - A Playwright test of both fields in the gallery at 1280 and 390 px.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0368.
+- [x] **[Implement]** Implement required changes for T0368.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [x] **[Decide]**    Get human approval of the latest wireframe round in the companion review.html.
