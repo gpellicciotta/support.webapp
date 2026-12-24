@@ -80,3 +80,31 @@ Dark theme: [before](before-320-text200-dark.png), [after](after-320-text200-dar
 At 390 px: [before](before-390-light.png), [after](after-390-light.png); at 1440 px: [before](before-1440-light.png), [after](after-1440-light.png).
 Avatar stack at 320 px with 200% text: [before](before-avatar-stack-320-text200-dark.png), [after](after-avatar-stack-320-text200-dark.png).
 The screenshot runs reported no console errors or failed requests through `openGallery`.
+
+### Full check
+Command: `plan tasks supervise T0399 --timeout 1h -- python scripts/devops.py check` (verification 20261224T003147-2835619-d277f7, PID 2835718)
+Exit code: 0 (supervisor record: `"exit_code": 0`, `"timed_out": false`)
+
+```text
+Command: {{worktree}}/.venv/bin/lint-markdown check --offline
+All 29 markdown files passed linting.
+Command: {{worktree}}/.venv/bin/python -m ruff check scripts tests
+All checks passed!
+Command: {{worktree}}/.venv/bin/python -m ruff format --check scripts tests
+10 files already formatted
+Command: npm run lint
+Command: {{worktree}}/.venv/bin/python -m pytest
+============================== 68 passed in 1.29s ==============================
+Command: npm test
+ Test Files  70 passed (70)
+      Tests  2916 passed (2916)
+Command: npm run test:slow
+  1824 passed (20.7m)
+Command: npm run test:integration
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+Command: npm pack --dry-run
+[... 2392 lines omitted ...]
+```
+
+The block keeps each command line and summary line of the 2410-line log; the omitted lines are per-test progress and npm pack notices.
