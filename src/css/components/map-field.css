@@ -1,0 +1,175 @@
+/*
+ * Map field: edits a per-key setting as rows, built by `createMapField` in `map-field.js`.
+ * Parts: `__rows` with one `__row` per key, holding a `__key` select, a `__value` input, an optional `__note`
+ * (a `.field__hint`), an `__error` line with its `__error-text`, and the `__remove` icon button last;
+ * then `__empty` and the `__add` button at the field end.
+ * Variants: `--read-only` draws `__key-text` and `__value-text` boxes and drops the remove column.
+ * Rows share their column widths; below 30rem of field width, the key and remove share a line and the value takes the next.
+ * Notes and errors follow the value in the markup, and remove ends the row, so the narrowest layout keeps that order.
+ */
+.map-field {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-inline-size: 0;
+  white-space: normal;
+}
+
+/* The message text is its own flex item beside the alert icon, so it can shrink and wrap inside the error line. */
+.map-field__error-text {
+  min-inline-size: 0;
+}
+
+.map-field__rows {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  gap: var(--space-3) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-field--read-only .map-field__rows {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.map-field__rows:empty {
+  display: none;
+}
+
+.map-field__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--space-1);
+  align-items: start;
+}
+
+.map-field__row > .map-field__key {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.map-field__row > .map-field__value {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.map-field__row > .map-field__remove {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.map-field__row > :is(.map-field__note, .map-field__error) {
+  grid-column: 1 / -1;
+  padding-inline: var(--field-text-inset);
+}
+
+.map-field__key-text,
+.map-field__value-text {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: calc(var(--space-2) + var(--border-width));
+  padding-inline: var(--field-text-inset);
+  overflow-wrap: break-word;
+}
+
+.map-field__value-text {
+  position: relative;
+  min-block-size: var(--target-min);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-sunken);
+}
+
+.map-field__empty {
+  margin: 0;
+  padding-block: calc(var(--space-2) + var(--border-width));
+  padding-inline: var(--field-text-inset);
+  color: var(--color-text-muted);
+}
+
+.map-field__add {
+  justify-self: end;
+}
+
+@container (inline-size < 30rem) {
+  .map-field__rows {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--space-4);
+  }
+
+  .map-field--read-only .map-field__rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-field__row {
+    row-gap: var(--space-2);
+  }
+
+  .map-field__row > .map-field__remove {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .map-field__row > .map-field__value {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/*
+ * Below 16rem, a key such as claude-code no longer fits beside remove, so every part takes its own line, remove last.
+ * A divider and one spacing step separate rows, so remove ends inside its own row.
+ * Error lines flow as text after the icon, and notes and read-only keys give up their end inset, so words stay whole.
+ */
+@container (inline-size < 16rem) {
+  .map-field__rows,
+  .map-field--read-only .map-field__rows {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+  }
+
+  .map-field__row > * {
+    grid-column: 1;
+  }
+
+  .map-field__row > :is(.map-field__key, .map-field__value, .map-field__remove) {
+    grid-row: auto;
+  }
+
+  .map-field__row > .map-field__remove {
+    justify-self: end;
+  }
+
+  .map-field__row + .map-field__row {
+    padding-block-start: var(--space-3);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .map-field__error:not([hidden]) {
+    display: block;
+    padding-inline-end: 0;
+  }
+
+  .map-field__row > :is(.map-field__note, .map-field__key-text) {
+    padding-inline-end: 0;
+  }
+
+  .map-field__error > .icon {
+    margin-inline-end: var(--space-1);
+    vertical-align: text-bottom;
+  }
+}
+
+/* In a label-column form, the editor sits in the control column, as list-field.css explains. */
+@container form (inline-size >= 16em) {
+  .form--columns .field:not(.field--stacked) > .map-field {
+    grid-row: 1;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])) > .map-field {
+    grid-row: 1 / span 2;
+    margin-block-start: 0;
+  }
+}

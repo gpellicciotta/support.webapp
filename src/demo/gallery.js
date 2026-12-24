@@ -2,6 +2,8 @@
 
 import { attachField } from '../js/field.js';
 import { createChipCombo } from '../js/chip-combo.js';
+import { createListField } from '../js/list-field.js';
+import { createMapField } from '../js/map-field.js';
 import { attachForm, fitColumnLabels } from '../js/form.js';
 import { createIcon, setSpriteUrl } from '../js/icon.js';
 import { createTable, createTimeCell } from '../js/table.js';
@@ -167,6 +169,140 @@ export function initChipCombos(doc, view) {
     }
 }
 
+// Example data only: invented folders, origins, agents, aliases, models, and programs for the list and map field specimens.
+const GALLERY_MAP_AGENTS = ['claude-code', 'antigravity', 'codex', 'copilot'];
+const GALLERY_AGENT_ALIASES = { claude: 'claude-code', gemini: 'antigravity', agy: 'antigravity' };
+const GALLERY_AGENT_MODELS = { 'claude-code': ['claude-sonnet-4-5', 'claude-opus-4-1'], antigravity: ['gemini-2.5-pro'], codex: ['gpt-5', 'gpt-5-codex'] };
+const galleryAgentOf = (name) => {
+    const text = name.trim().toLowerCase();
+    return GALLERY_AGENT_ALIASES[text] ?? (GALLERY_MAP_AGENTS.includes(text) ? text : name);
+};
+const javaName = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+
+/**
+ * Turn a COBOL program name into a Java class name, such as CUST-MAINT into CustMaint.
+ * @param {string} name the program name
+ * @returns {string} the Java name
+ */
+function galleryJavaName(name) {
+    return javaName.test(name) ? name : name.split(/[^A-Za-z0-9_$]+/).filter(Boolean)
+        .map((part) => part[0].toUpperCase() + part.slice(1).toLowerCase()).join('');
+}
+
+/**
+ * Build the live list and map field specimens in their column forms and settings table, and show each sent value.
+ * @param {Document} doc gallery document
+ * @param {Window} view window whose events the specimens dispatch
+ */
+export function initListMapFields(doc, view) {
+    const listSpecimens = {
+        roots: {
+            label: 'Project roots', name: 'project-roots', itemName: 'project root', placeholder: 'Add a directory…', reorderable: true,
+            empty: 'No roots; any directory is accepted.', help: 'Directories under which new projects may be registered.',
+            hint: 'Paths compare exactly, so Test-Data and test-data are two roots.',
+            value: ['/srv/example-team/repositories/modernization-reference-software-options/checkouts', '/srv/example-team/tools']
+        },
+        origins: {
+            label: 'Embed origins', name: 'embed-origins', itemName: 'origin', placeholder: 'https://example.com', keyOf: (item) => item.toLowerCase(),
+            empty: 'No origins may embed the pages.', hint: 'Origins compare without case.', value: ['https://intranet.example.com:8443'],
+            validate: (item) => (/^https?:\/\/[^/?#\s]+$/i.test(item) ? '' : 'Enter an origin such as https://example.com, without a path.')
+        },
+        libraries: {
+            label: 'Copybook libraries', name: 'copybook-libraries', itemName: 'copybook library', placeholder: 'Choose a folder…', reorderable: true,
+            choices: ['copybooks', 'copybooks/shared', 'legacy/copy'], value: ['copybooks', 'old/removed-folder'],
+            hint: 'Folders found by the analysis, and stored folders it no longer finds.'
+        },
+        empty: { label: 'Allowed hosts', itemName: 'host', placeholder: 'Add a host…', empty: 'No hosts; every host is allowed.' },
+        invalid: { label: 'Mirrors', itemName: 'mirror', placeholder: 'Add a mirror…', value: ['/srv/mirror-a'] },
+        readonly: { label: 'Read-only', itemName: 'root', readOnly: true, value: ['/srv/example-team/tools', '/srv/archive'] },
+        table: { labelledBy: 'list-map-table-roots', itemName: 'project root', placeholder: 'Add a directory…', value: ['/srv/example-team/tools'] }
+    };
+    const mapCommon = { keys: GALLERY_MAP_AGENTS, keyOf: galleryAgentOf, keyName: 'agent', keyLabel: 'Agent' };
+    const mapSpecimens = {
+        models: {
+            ...mapCommon, label: 'Agent default models', name: 'agent-default-models', valueLabel: 'Model', valueName: 'a model',
+            placeholder: 'Model identifier', empty: 'No default models; each agent picks its own.', help: 'Default model identifiers per agent.',
+            hint: 'The list suggests the models each agent reports. Names and aliases match without case.',
+            suggest: (agent) => GALLERY_AGENT_MODELS[agent] ?? [],
+            value: { 'claude-code': 'claude-sonnet-4-5', gemini: 'gemini-2.5-pro', Codex: 'gpt-5' }
+        },
+        limits: {
+            ...mapCommon, label: 'Agent usage limits', name: 'agent-usage-limits', valueLabel: 'Usage limit', valueName: 'a usage limit',
+            placeholder: '80%', empty: 'No agent limits.', hint: 'A percent from 0 to 100.',
+            validate: (text) => (/^(100|\d{1,2})%$/.test(text) ? '' : 'Use a percent from 0 to 100, such as 80%.'),
+            unknownNote: (key) => `${key} is not a configured agent; its limit is kept until you remove it.`,
+            value: { antigravity: '80%', codex: '100%', 'old-agent': '90%' }
+        },
+        programs: {
+            label: 'Program names', name: 'program-names', keys: ['CUST-MAINT', 'PAYROLL-RUN', 'ORDER-ENTRY'], keyName: 'program',
+            keyLabel: 'Program', valueLabel: 'Java name', valueName: 'a Java name', placeholder: 'JavaName', defaultValue: galleryJavaName,
+            hint: 'Add fills in a Java name from the program name.', value: { 'CUST-MAINT': 'CustMaint' },
+            validate: (text) => (javaName.test(text) ? '' : 'Use a Java name: letters, digits, _ or $, not starting with a digit.')
+        },
+        empty: { ...mapCommon, label: 'Agent timeouts', valueLabel: 'Timeout', placeholder: '30m', empty: 'No timeouts; agents run until done.' },
+        readonly: { ...mapCommon, label: 'Read-only', valueLabel: 'Model', readOnly: true, value: { codex: 'gpt-5', antigravity: 'gemini-2.5-pro/preview' } },
+        table: { ...mapCommon, labelledBy: 'list-map-table-models', valueLabel: 'Model', placeholder: 'Model identifier', value: { codex: 'gpt-5' } }
+    };
+    const fields = [];
+    const build = (kind, specimens, create) => {
+        for (const [name, options] of Object.entries(specimens)) {
+            const slot = doc.querySelector(`[data-gallery-${kind}="${name}"]`);
+            if (!slot) {
+                continue;
+            }
+            const field = create(doc, { ...options, id: `${kind}-${name}` });
+            // A table cell slot keeps its place and holds the editor; other slots give way to the field.
+            if (slot.tagName === 'TD') {
+                slot.append(field.element);
+            }
+            else {
+                slot.replaceWith(field.element);
+            }
+            fields.push({ kind, name, label: options.label ?? name, field });
+        }
+    };
+    build('list-field', listSpecimens, createListField);
+    build('map-field', mapSpecimens, createMapField);
+    const find = (kind, name) => fields.find((entry) => entry.kind === kind && entry.name === name)?.field;
+    const invalid = find('list-field', 'invalid');
+    if (invalid) {
+        invalid.control.value = '/srv/mirror-a';
+        invalid.control.dispatchEvent(new view.Event('input', { bubbles: true }));
+        invalid.editor.querySelector('.list-field__add-button').click();
+    }
+    // Below 40rem of form width, as on phones, a settings form drops its label column, and each label becomes a heading above its editor.
+    for (const form of doc.querySelectorAll('[data-gallery-list-map-form]')) {
+        const sync = () => {
+            const rem = Number.parseFloat(view.getComputedStyle(doc.documentElement).fontSize);
+            const narrow = form.clientWidth < 40 * rem;
+            form.classList.toggle('form--columns', !narrow);
+            form.classList.toggle('list-map-form--headings', narrow);
+        };
+        new view.ResizeObserver(sync).observe(form);
+        sync();
+        fitColumnLabels(form);
+    }
+    for (const [kind, attribute] of [['list-field', 'data-list-field-result'], ['map-field', 'data-map-field-result']]) {
+        const status = doc.querySelector(`[${attribute}]`);
+        const section = doc.getElementById(kind);
+        let changes = 0;
+        section?.addEventListener('change', (event) => {
+            const entry = fields.find((candidate) => candidate.kind === kind && candidate.field.editor.contains(event.target));
+            if (!entry || !status) {
+                return;
+            }
+            changes += 1;
+            const { value, error } = entry.field.get();
+            const text = `Changes: ${changes}. ${entry.label} sends ${JSON.stringify(value)}${error ? `, with the error: ${error}` : '.'}`;
+            // The JSON may wrap after each comma and colon, so a long value never widens the status bar.
+            status.replaceChildren(...text.split(/(?<=[,:])/).flatMap((part, at) => (at > 0 ? [doc.createElement('wbr'), part] : [part])));
+        });
+    }
+    doc.querySelector('[data-gallery-map-server-error]')?.addEventListener('click', () => {
+        find('map-field', 'limits')?.setError('codex', 'The server refused this limit for codex.')?.focus();
+    });
+}
+
 /**
  * Attach the live field, form, and column form field specimens, and set the states that markup cannot express.
  * The form fakes a unique-name check and a slow save, so its pending and busy states stay visible.
@@ -178,6 +314,7 @@ export function initSpecimens(doc, view) {
         input.indeterminate = true;
     }
     initChipCombos(doc, view);
+    initListMapFields(doc, view);
     for (const element of doc.querySelectorAll('#field [data-field]')) {
         attachField(element, { document: doc, messages: { valueMissing: 'Enter a name.' } });
     }

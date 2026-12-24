@@ -94,6 +94,62 @@ function failingConstraint(control) {
 }
 
 /**
+ * Wire a field's help toggle: a click shows or hides the help text, and hover or focus previews closed help in a tooltip.
+ * Uses the field's `.field__help-toggle` and `.field__help` parts, so editors without one `.field__control` share it.
+ * @param {HTMLElement} element the `.field` element
+ * @param {object} [options] help options
+ * @param {Document} [options.document] document to use, the element's own by default
+ * @returns {{destroy: () => void}|null} the controller, or null without a toggle and help text
+ */
+export function attachHelpToggle(element, options = {}) {
+    const doc = options.document ?? element.ownerDocument;
+    const toggle = element.querySelector('.field__help-toggle');
+    const help = element.querySelector('.field__help');
+    if (!toggle || !help) {
+        return null;
+    }
+    const preview = createTooltip(doc, {
+        trigger: toggle,
+        text: help.textContent,
+        getText: () => help.hidden ? help.textContent : '',
+        // 4 px, the --space-1 token, keeps the preview off the button's hover surface.
+        gap: 4
+    });
+    // Expanded help is already on screen, so the button stops naming the preview as its description.
+    const describeToggle = () => {
+        const ids = (toggle.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && id !== preview.element.id);
+        if (toggle.getAttribute('aria-expanded') !== 'true') {
+            ids.push(preview.element.id);
+        }
+        if (ids.length) {
+            toggle.setAttribute('aria-describedby', ids.join(' '));
+        }
+        else {
+            toggle.removeAttribute('aria-describedby');
+        }
+    };
+    const onToggle = () => {
+        preview.close();
+        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(expanded));
+        help.hidden = !expanded;
+        if (expanded) {
+            // A toggle near the bottom edge opens help below the viewport, so bring the help into view.
+            help.scrollIntoView?.({ block: 'nearest' });
+        }
+        describeToggle();
+    };
+    describeToggle();
+    toggle.addEventListener('click', onToggle);
+    return {
+        destroy() {
+            preview.destroy();
+            toggle.removeEventListener('click', onToggle);
+        }
+    };
+}
+
+/**
  * Enhance a `.field` element: wire the help toggle, the counter, the described-by ids, and validation.
  * @param {HTMLElement} element the `.field` element
  * @param {object} [options] field options
@@ -116,7 +172,6 @@ export function attachField(element, options = {}) {
     const control = element.querySelector('.field__control');
     const part = (name) => element.querySelector(`.field__${name}`);
     const parts = Object.fromEntries(PARTS.map((name) => [name, part(name)]));
-    const toggle = part('help-toggle');
     let error = parts.error && !parts.error.hidden ? parts.error.textContent.trim() || null : null;
     // Each check gets a generation; `latest` holds the newest check, or null once an edit makes every check stale.
     let run = 0;
@@ -272,27 +327,6 @@ export function attachField(element, options = {}) {
         return true;
     }
 
-    let preview;
-    // Expanded help is already on screen, so the button stops naming the preview as its description.
-    const describeToggle = () => {
-        const ids = (toggle.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(id => id && id !== preview.element.id);
-        if (toggle.getAttribute('aria-expanded') !== 'true') {
-            ids.push(preview.element.id);
-        }
-        if (ids.length) {
-            toggle.setAttribute('aria-describedby', ids.join(' '));
-        }
-        else {
-            toggle.removeAttribute('aria-describedby');
-        }
-    };
-    const onToggle = () => {
-        preview.close();
-        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(expanded));
-        parts.help.hidden = !expanded;
-        describeToggle();
-    };
     const onInput = () => {
         dropHeld();
         count();
@@ -326,17 +360,7 @@ export function attachField(element, options = {}) {
         }
         validate();
     };
-    if (toggle && parts.help) {
-        preview = createTooltip(doc, {
-            trigger: toggle,
-            text: parts.help.textContent,
-            getText: () => parts.help.hidden ? parts.help.textContent : '',
-            // 4 px, the --space-1 token, keeps the preview off the button's hover surface.
-            gap: 4
-        });
-        describeToggle();
-        toggle.addEventListener('click', onToggle);
-    }
+    const help = attachHelpToggle(element, { document: doc });
     control.addEventListener('input', onInput);
     control.addEventListener('blur', onBlur);
     count();
@@ -355,8 +379,7 @@ export function attachField(element, options = {}) {
             latest = SETTLED_FALSE;
             dropHeld();
             pointer.release();
-            preview?.destroy();
-            toggle?.removeEventListener('click', onToggle);
+            help?.destroy();
             control.removeEventListener('input', onInput);
             control.removeEventListener('blur', onBlur);
         }

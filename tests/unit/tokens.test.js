@@ -348,6 +348,8 @@ describe('component partials', () => {
                     avatar: ['avatar-stack'],
                     field: ['button', 'link-button', 'checkbox', 'radio', 'switch'],
                     form: ['field', 'field-group', 'segmented'],
+                    'list-field': ['form', 'field'],
+                    'map-field': ['form', 'field'],
                     toast: ['toast-region']
                 }[key] ?? [];
                 expect([...blocks].filter((block) => block !== key && !companions.includes(block) && !['is-hover', 'is-focus', 'is-active', 'icon'].includes(block))).toEqual([]);

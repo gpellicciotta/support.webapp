@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 import { contentType, resolveRequest } from '../../scripts/serve.mjs';
-import { TEXT_200, TEXT_SPACING, brokenWords, enlargeText, escapingText, midWordBreaks, squeezedChipButtons } from './gallery-helpers.js';
+import { TEXT_200, TEXT_SPACING, brokenWords, enlargeText, escapingText, expectAnchored, midWordBreaks, squeezedChipButtons } from './gallery-helpers.js';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const pagePath = fileURLToPath(new URL('../../docs/design/ui-wireframes.html', import.meta.url));
@@ -41,7 +41,12 @@ function trackErrors(page) {
         }
     });
     page.on('pageerror', error => errors.push(error.message));
-    page.on('requestfailed', request => errors.push(`failed ${request.url()}`));
+    // A navigation aborts requests still in flight, such as a screen's late icon sprite; that is no page error.
+    page.on('requestfailed', request => {
+        if (request.failure()?.errorText !== 'net::ERR_ABORTED') {
+            errors.push(`failed ${request.url()}`);
+        }
+    });
     page.on('response', response => {
         if (response.status() >= 400) {
             errors.push(`${response.status()} ${response.url()}`);
@@ -178,6 +183,989 @@ for (const width of [390, 320]) {
         });
     }
 }
+
+for (const [origin, url] of Object.entries(origins)) {
+    for (const width of [390, 320]) {
+        for (const [name, styles] of [['normal text', []], ['200% text', [TEXT_200]]]) {
+            test(`keeps list and map form labels whole, beside or above their editors, at ${width} px with ${name} over ${origin}`, async ({ page }) => {
+                const errors = trackErrors(page);
+                await page.setViewportSize({ width, height: 900 });
+                await page.goto(url());
+                await page.waitForLoadState('networkidle');
+                for (const content of styles) {
+                    await page.addStyleTag({ content });
+                }
+                const form = page.locator('#wf-list-map-form');
+                await expect.soft(form).toHaveAttribute('data-label-fit', '');
+                expect.soft(await midWordBreaks(form)).toEqual([]);
+                // Each label sits beside its editor, sharing its top edge, or above it.
+                const misplaced = await form.evaluate(node => [...node.querySelectorAll(':scope > .field')].filter(field => {
+                    const label = field.querySelector(':scope > .field__label').getBoundingClientRect();
+                    const editor = field.querySelector(':scope > :is(.list-field, .map-field)').getBoundingClientRect();
+                    const beside = label.right <= editor.left + 0.5 && Math.abs(label.top - editor.top) <= 2;
+                    return !beside && label.bottom > editor.top + 0.5;
+                }).map(field => field.querySelector(':scope > .field__label').textContent));
+                expect(misplaced).toEqual([]);
+                expect(errors).toEqual([]);
+            });
+        }
+    }
+}
+
+const LONG_ROOT = '/srv/example-team/repositories/modernization-reference-software-options/checkouts';
+
+for (const width of [390, 320]) {
+    for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+        test(`keeps list errors inside their boxes and the page at ${width} px with ${name}`, async ({ page }) => {
+            const errors = trackErrors(page);
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto(origins.http());
+            await page.waitForLoadState('networkidle');
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            await page.locator('#wf-list-map-form-server-embed-origins-add').fill('not-a-url');
+            await page.locator('#wf-list-map-form-server-embed-origins-add').press('Enter');
+            await page.locator('#wf-list-map-form-server-project-roots-add').fill(LONG_ROOT);
+            await page.locator('#wf-list-map-form-server-project-roots-add').press('Enter');
+            await expect(page.locator('#wf-list-map-form-server-embed-origins-add-error')).toBeVisible();
+            await expect(page.locator('#wf-list-map-form-server-project-roots-add-error')).toBeVisible();
+            expect.soft(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+            expect.soft(await escapingText(page.locator('#wf-list-map'))).toEqual([]);
+            expect.soft(await midWordBreaks(page.locator('#wf-list-map-form'))).toEqual([]);
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+for (const start of ['readonly', 'empty']) {
+    for (const width of [390, 320]) {
+        test(`keeps the ${start} list and map screen whole and inside its boxes at ${width} px with 200% text and text spacing`, async ({ page }) => {
+            const errors = trackErrors(page);
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto(`${origins.http()}?start=${start}`);
+            await page.waitForLoadState('networkidle');
+            for (const content of [TEXT_200, TEXT_SPACING]) {
+                await page.addStyleTag({ content });
+            }
+            expect.soft(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+            expect.soft(await escapingText(page.locator('#wf-list-map'))).toEqual([]);
+            expect.soft(await midWordBreaks(page.locator('#wf-list-map'))).toEqual([]);
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+for (const width of [390, 320]) {
+    for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+        test(`wraps every read-only map value without clipping at ${width} px with ${name}`, async ({ page }) => {
+            const errors = trackErrors(page);
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto(`${origins.http()}?start=readonly`);
+            await page.waitForLoadState('networkidle');
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            const values = page.locator('#wf-list-map .map-field__value');
+            expect(await values.count()).toBeGreaterThan(0);
+            const clipped = await values.evaluateAll(nodes => nodes
+                .filter(node => node.tagName === 'INPUT' || node.scrollWidth > node.clientWidth + 1)
+                .map(node => `${node.tagName.toLowerCase()}#${node.closest('[id]')?.id}:${node.value ?? node.textContent.trim()} (${node.scrollWidth}/${node.clientWidth})`));
+            expect(clipped).toEqual([]);
+            expect.soft(await escapingText(page.locator('#wf-list-map'))).toEqual([]);
+            expect.soft(await midWordBreaks(page.locator('#wf-list-map'))).toEqual([]);
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+for (const [origin, url] of Object.entries(origins)) {
+    test(`gives every markerless list on the list and map screen role="list" over ${origin}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        for (const start of ['filled', 'readonly']) {
+            await page.goto(`${url()}?start=${start}`);
+            await page.waitForLoadState('networkidle');
+            const result = await page.locator('#wf-list-map').evaluate(root => {
+                const lists = [...root.querySelectorAll('ul, ol')].filter(node => getComputedStyle(node).listStyleType === 'none'
+                    && node.getAttribute('role') !== 'listbox');
+                const missing = lists.filter(node => node.getAttribute('role') !== 'list')
+                    .map(node => `${node.tagName.toLowerCase()}.${[...node.classList].join('.')} (${node.getAttribute('aria-label') || 'unnamed'})`);
+                return { count: lists.length, missing };
+            });
+            expect(result.count, `${start} list count`).toBeGreaterThanOrEqual(13);
+            expect(result.missing, `${start} missing role="list"`).toEqual([]);
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+test('gives every read-only map value its label in the accessibility tree', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}?start=readonly`);
+    await page.waitForLoadState('networkidle');
+    const values = page.locator('#wf-list-map .map-field__value-text');
+    expect(await values.count()).toBe(13);
+    const missing = await values.evaluateAll(nodes => nodes.flatMap(node => {
+        const prefix = node.querySelector(':scope > .visually-hidden')?.textContent?.trim() ?? '';
+        const expected = /^(Usage limit|Model|Java name):$/u.test(prefix);
+        return expected ? [] : [`${node.closest('[id]')?.id}:${node.textContent.trim()}`];
+    }));
+    expect(missing).toEqual([]);
+    await expect(page.locator('#wf-list-map-form').getByRole('group', { name: 'Agent default models' })).toMatchAriaSnapshot(`
+      - group "Agent default models":
+        - list "Agent default models":
+          - listitem: "claude-code Model: claude-sonnet-4-5"
+          - listitem:
+            - text: "antigravity Model: gemini-2.5-pro"
+            - paragraph: Stored as gemini, a name of antigravity.
+          - listitem:
+            - text: "codex Model: gpt-5"
+            - paragraph: Stored as Codex.
+    `);
+    expect(errors).toEqual([]);
+});
+
+test('keeps version numbers and decimals whole across break chances at 320 px with 200% text and text spacing', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 900 });
+    for (const start of ['readonly', 'filled']) {
+        await page.goto(`${origins.http()}?start=${start}`);
+        await page.waitForLoadState('networkidle');
+        for (const content of [TEXT_200, TEXT_SPACING]) {
+            await page.addStyleTag({ content });
+        }
+        const split = await page.locator('#wf-list-map').evaluate(root => {
+            const broken = [];
+            const items = root.querySelectorAll('.list-field__text, .map-field__key-text, .map-field__value-text');
+            for (const item of items) {
+                if (!item.checkVisibility()) {
+                    continue;
+                }
+                const style = getComputedStyle(item);
+                const lineWidth = item.getBoundingClientRect().width
+                    - Number.parseFloat(style.borderLeftWidth) - Number.parseFloat(style.borderRightWidth)
+                    - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+                const segments = [];
+                let full = '';
+                const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                    if (node.parentElement?.closest('.visually-hidden')) {
+                        continue;
+                    }
+                    const startAt = full.length;
+                    full += node.data;
+                    segments.push({ node, start: startAt, end: full.length });
+                }
+                const locate = offset => {
+                    for (const segment of segments) {
+                        if (offset <= segment.end) {
+                            return [segment.node, offset - segment.start];
+                        }
+                    }
+                    const last = segments[segments.length - 1];
+                    return [last.node, last.end - last.start];
+                };
+                for (const match of full.matchAll(/\d+(?:[.,]\d+)+|[\p{L}\p{N}]+/gu)) {
+                    const [startNode, startOffset] = locate(match.index);
+                    const [endNode, endOffset] = locate(match.index + match[0].length);
+                    const range = document.createRange();
+                    range.setStart(startNode, startOffset);
+                    range.setEnd(endNode, endOffset);
+                    const rects = [...range.getClientRects()].filter(rect => rect.width > 0).sort((a, b) => a.top - b.top);
+                    const lines = rects.filter((rect, at) => at === 0 || rect.top - rects[at - 1].top > rects[at - 1].height / 2).length;
+                    const width = rects.reduce((sum, rect) => sum + rect.width, 0);
+                    if (lines > 1 && width <= lineWidth - 1) {
+                        broken.push({ token: match[0], text: full.trim(), lines, size: `${Math.round(width)} px on ${Math.round(lineWidth)} px` });
+                    }
+                }
+            }
+            return broken;
+        });
+        expect(split, `${start} split tokens`).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+});
+
+for (const [width, height, name, styles] of [
+    [1280, 900, 'normal text', []],
+    [1280, 900, '200% text', [TEXT_200]],
+    [390, 844, 'normal text', []],
+    [390, 844, '200% text', [TEXT_200]],
+    [320, 640, '200% text and text spacing', [TEXT_200, TEXT_SPACING]]
+]) {
+    test(`opens table and card help inside the viewport, and right under the name line in cards, at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        const isCards = await page.locator('#wf-list-map .wf-list-map-table--cards').count() > 0;
+        const toggles = page.locator('#wf-list-map .wf-list-map-table button[aria-expanded]');
+        const count = await toggles.count();
+        expect(count).toBe(4);
+        for (let index = 0; index < count; index += 1) {
+            const toggle = toggles.nth(index);
+            await toggle.scrollIntoViewIfNeeded();
+            await toggle.click();
+            const helpId = await toggle.getAttribute('aria-controls');
+            const controlled = page.locator(`#${helpId}`);
+            const cell = (await controlled.evaluate(node => node.tagName)) === 'TR' ? controlled.locator('td') : controlled;
+            await expect(cell).toBeVisible();
+            const [toggleRect, cellRect, valueRect] = await toggle.evaluate((button, id) => {
+                const target = document.getElementById(id);
+                const helpCell = target.tagName === 'TR' ? target.querySelector('td') : target;
+                const valueCell = button.closest('tr').querySelector('.wf-list-map-value-cell');
+                return [button.getBoundingClientRect(), helpCell.getBoundingClientRect(), valueCell.getBoundingClientRect()].map(rect => ({
+                    top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, width: rect.width, height: rect.height
+                }));
+            }, helpId);
+            expect.soft(cellRect.height, `setting ${index}: help height`).toBeGreaterThan(0);
+            expect.soft(cellRect.top, `setting ${index}: help above viewport`).toBeGreaterThanOrEqual(-0.5);
+            expect.soft(cellRect.top, `setting ${index}: help starts below viewport`).toBeLessThan(height - 0.5);
+            // When the help text itself is taller than the viewport (320×640 at 200% text with spacing), its first line sits at the top.
+            expect.soft(cellRect.bottom, `setting ${index}: help below viewport`).toBeLessThanOrEqual(Math.max(height, cellRect.height) + 0.5);
+            if (isCards) {
+                expect.soft(cellRect.top, `setting ${index}: card help above toggle`).toBeGreaterThanOrEqual(toggleRect.bottom - 0.5);
+                expect.soft(cellRect.top - toggleRect.bottom, `setting ${index}: card help far from toggle`).toBeLessThanOrEqual(40);
+                expect.soft(cellRect.bottom, `setting ${index}: card help below value`).toBeLessThanOrEqual(valueRect.top + 0.5);
+            }
+            await toggle.click();
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const [width, height, name, styles] of [
+    [1280, 900, 'normal text', []],
+    [1280, 900, '200% text', [TEXT_200]],
+    [390, 844, 'normal text', []],
+    [390, 844, '200% text', [TEXT_200]]
+]) {
+    test(`opens form help right under its label, inside a side label column, at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        const fields = page.locator('#wf-list-map-form > .field, #wf-list-map-modernize-form > .field');
+        const count = await fields.count();
+        expect(count).toBeGreaterThan(0);
+        for (let index = 0; index < count; index += 1) {
+            const field = fields.nth(index);
+            const toggle = field.locator(':scope > .field__help-toggle');
+            const label = field.locator(':scope > .field__label');
+            const editor = field.locator(':scope > :is(.list-field, .map-field)');
+            const hint = field.locator(':scope > .field__hint');
+            await toggle.scrollIntoViewIfNeeded();
+            const [editorBefore, hintBefore] = [await editor.boundingBox(), await hint.boundingBox()];
+            await toggle.click();
+            const help = field.locator(':scope > .field__help');
+            await expect(help).toBeVisible();
+            const [toggleBox, helpBox, editorBox, hintBox, labelBox] = await Promise.all([toggle.boundingBox(), help.boundingBox(), editor.boundingBox(), hint.boundingBox(), label.boundingBox()]);
+            const labelText = await label.evaluate(node => {
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                const rects = [...range.getClientRects()].filter(rect => rect.width > 0);
+                return { left: Math.min(...rects.map(rect => rect.left)), bottom: Math.max(...rects.map(rect => rect.bottom)) };
+            });
+            const sideColumn = labelBox.x + labelBox.width <= editorBox.x + 0.5;
+            // Help starts on the line right under the label and its toggle.
+            const lineBottom = Math.max(labelText.bottom, toggleBox.y + toggleBox.height);
+            expect.soft(helpBox.y, `field ${index}: help above the label line`).toBeGreaterThanOrEqual(lineBottom - 0.5);
+            expect.soft(helpBox.y - lineBottom, `field ${index}: help far below the label line`).toBeLessThanOrEqual(12);
+            // T0397: in a label column help starts where the label text does; above the editor it starts with the hint, as field.css insets messages.
+            const helpStart = sideColumn ? labelText.left : await textStart(hint);
+            expect.soft(Math.abs(await textStart(help) - helpStart), `field ${index}: help start`).toBeLessThanOrEqual(1);
+            if (sideColumn) {
+                // In a side label column, help wraps inside that column, label and toggle tracks, and leaves the editor and hint where they were.
+                expect.soft(helpBox.x + helpBox.width, `field ${index}: help past the label column`).toBeLessThanOrEqual(editorBox.x + 0.5);
+                expect.soft(Math.abs(editorBox.y - editorBefore.y), `field ${index}: editor moved`).toBeLessThanOrEqual(0.5);
+                expect.soft(Math.abs(hintBox.y - hintBefore.y), `field ${index}: hint moved`).toBeLessThanOrEqual(0.5);
+            }
+            else {
+                // A label above its editor keeps help between them, never below a tall list or map.
+                expect.soft(helpBox.y + helpBox.height, `field ${index}: help below editor`).toBeLessThanOrEqual(editorBox.y + 0.5);
+            }
+            await toggle.click();
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+test('keeps a side label column on the 1280 px settings form, so its help opens inside that column', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(origins.http());
+    await page.waitForLoadState('networkidle');
+    const sided = await page.locator('#wf-list-map-form > .field').evaluateAll(fields => fields.filter(field => {
+        const label = field.querySelector(':scope > .field__label').getBoundingClientRect();
+        const editor = field.querySelector(':scope > :is(.list-field, .map-field)').getBoundingClientRect();
+        return label.right <= editor.left + 0.5;
+    }).length);
+    expect(sided).toBeGreaterThan(0);
+    expect(errors).toEqual([]);
+});
+
+for (const [width, height, name, styles] of [
+    [1280, 900, '200% text', [TEXT_200]],
+    [320, 640, '200% text and text spacing', [TEXT_200, TEXT_SPACING]]
+]) {
+    test(`scrolls opened form help into view from the bottom edge at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        const toggles = page.locator('#wf-list-map-form .field__help-toggle, #wf-list-map-modernize-form .field__help-toggle');
+        const count = await toggles.count();
+        expect(count).toBe(6);
+        for (let index = 0; index < count; index += 1) {
+            const toggle = toggles.nth(index);
+            await toggle.evaluate(node => node.scrollIntoView({ block: 'end' }));
+            await toggle.click();
+            const helpId = await toggle.getAttribute('aria-controls');
+            const help = page.locator(`#${helpId}`);
+            await expect(help).toBeVisible();
+            const rect = await help.evaluate(node => {
+                const box = node.getBoundingClientRect();
+                return { top: box.top, bottom: box.bottom, height: box.height };
+            });
+            expect.soft(rect.top, `form help ${index}: above viewport`).toBeGreaterThanOrEqual(-0.5);
+            expect.soft(rect.bottom, `form help ${index}: below viewport`).toBeLessThanOrEqual(Math.max(height, rect.height) + 0.5);
+            await toggle.click();
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const width of [390, 320]) {
+    for (const [name, styles] of [['normal text', []], ['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+        test(`keeps file:// drawn picker chips whole with grouped buttons at ${width} px with ${name}`, async ({ page }) => {
+            const errors = trackErrors(page);
+            await page.setViewportSize({ width, height: 900 });
+            await page.goto(origins.file());
+            await page.waitForLoadState('networkidle');
+            for (const content of styles) {
+                await page.addStyleTag({ content });
+            }
+            const pickers = page.locator('#wf-list-map-pickers');
+            await expect(pickers.locator('.chip-combo__chip')).toHaveCount(4);
+            expect.soft(await squeezedChipButtons(pickers.locator('.chip-combo__chip'))).toEqual([]);
+            expect.soft(await brokenWords(pickers.locator('.chip-combo__chip-label, .chip-combo__option-label, .chip-combo__option-value'))).toEqual([]);
+            expect.soft(await escapingText(pickers)).toEqual([]);
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+for (const width of [390, 320]) {
+    test(`keeps hint and help tokens whole without mid-word breaks at ${width} px with 200% text and text spacing`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of [TEXT_200, TEXT_SPACING]) {
+            await page.addStyleTag({ content });
+        }
+        for (const toggle of await page.locator('#wf-list-map-table button[aria-expanded]').all()) {
+            await toggle.click();
+        }
+        const screen = page.locator('#wf-list-map');
+        expect.soft(await brokenWords(screen.locator('.field__hint, .wf-list-map-table .field__help'))).toEqual([]);
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const width of [1280, 390]) {
+    test(`hides table help until its Help button opens it at ${width} px with 200% text`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        await page.addStyleTag({ content: TEXT_200 });
+        await expect(page.locator('#wf-list-map .wf-list-map-table--cards')).toHaveCount(1);
+        const heights = () => page.locator('#wf-list-map-table .field__help').evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect().height));
+        expect(await heights()).toEqual([0, 0, 0, 0]);
+        const toggle = page.locator('#wf-list-map-table button[aria-expanded]').first();
+        await toggle.click();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        const opened = await heights();
+        expect(opened[0]).toBeGreaterThan(0);
+        expect(opened.slice(1)).toEqual([0, 0, 0]);
+        await toggle.click();
+        expect(await heights()).toEqual([0, 0, 0, 0]);
+        expect(errors).toEqual([]);
+    });
+}
+
+test('shows a server error without a row in the banner while another row is invalid', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(origins.http());
+    await page.waitForLoadState('networkidle');
+    const form = page.locator('#wf-list-map-form');
+    // An earlier row turns invalid first, so setError must return the matched row's input, not the first invalid one.
+    const antigravity = form.getByRole('textbox', { name: 'Usage limit for antigravity' });
+    await antigravity.fill('');
+    await antigravity.blur();
+    await expect(antigravity).toHaveAttribute('aria-invalid', 'true');
+    await page.locator('#wf-list-map-server-error').click();
+    await expect(form.getByRole('textbox', { name: 'Usage limit for codex' })).toBeFocused();
+    await expect(antigravity).toHaveAttribute('aria-invalid', 'true');
+    await page.locator('#wf-list-map-server-banner').click();
+    const banner = page.locator('#wf-list-map-form-banner');
+    await expect(banner).toBeVisible();
+    await expect(banner).toBeFocused();
+    await expect(banner).toContainText("Invalid work_agent_max_usage entry for 'copilot'");
+    expect(errors).toEqual([]);
+});
+
+// Left edge of an element's first rendered text line, measured with a text range rather than the element box.
+function textStart(locator) {
+    return locator.evaluate(node => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return [...range.getClientRects()].filter(rect => rect.width > 0)[0].left;
+    });
+}
+
+// Left edge of the text inside a control: its box plus its start border and padding.
+function controlTextStart(locator) {
+    return locator.evaluate(node => {
+        const style = getComputedStyle(node);
+        return node.getBoundingClientRect().left + Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.paddingLeft);
+    });
+}
+
+for (const [width, name, styles] of [[390, 'normal text', []], [600, 'normal text', []], [1280, '200% text', [TEXT_200]]]) {
+    test(`starts opened card help where its setting name starts at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        await expect(page.locator('#wf-list-map .wf-list-map-table--cards')).toHaveCount(1);
+        const toggles = page.locator('#wf-list-map-table button[aria-expanded]');
+        for (const toggle of await toggles.all()) {
+            await toggle.click();
+        }
+        for (const setting of await page.locator('#wf-list-map-table > tbody').all()) {
+            const cell = setting.locator('th[scope="row"] > .field__help');
+            const name = setting.locator('th[scope="row"]');
+            const value = setting.locator('.wf-list-map-value-cell');
+            expect.soft(Math.abs(await textStart(cell) - await textStart(name))).toBeLessThanOrEqual(1);
+            const [cellBox, valueBox] = [await cell.boundingBox(), await value.boundingBox()];
+            expect.soft(Math.abs(cellBox.width - valueBox.width)).toBeLessThanOrEqual(1);
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+    test(`keeps map row error words whole in the form and the cards at 320 px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width: 320, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        for (const scope of ['#wf-list-map-form', '#wf-list-map-table']) {
+            const input = page.locator(scope).getByRole('textbox', { name: 'Usage limit for antigravity' });
+            await input.fill('');
+            await input.blur();
+            await expect(input).toHaveAttribute('aria-invalid', 'true');
+        }
+        const lines = page.locator('#wf-list-map .map-field__row > .field__error:not([hidden])');
+        await expect(lines).toHaveCount(2);
+        for (const line of await lines.all()) {
+            expect.soft(await midWordBreaks(line)).toEqual([]);
+        }
+        expect.soft(await escapingText(page.locator('#wf-list-map'))).toEqual([]);
+        expect.soft(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+        expect(errors).toEqual([]);
+    });
+}
+
+test('keeps a map row error and the form data in step when Escape restores a value', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(origins.http());
+    await page.waitForLoadState('networkidle');
+    const form = page.locator('#wf-list-map-form');
+    const stored = () => form.evaluate(node => JSON.parse(new FormData(node).get('work-agent-max-usage')));
+    // A valid row: Escape brings back its value, the form data, and the harness panel.
+    const codex = form.getByRole('textbox', { name: 'Usage limit for codex' });
+    await codex.fill('50%');
+    expect((await stored()).codex).toBe('50%');
+    await codex.press('Escape');
+    await expect(codex).toHaveValue('100%');
+    expect((await stored()).codex).toBe('100%');
+    await expect(page.locator('#wf-list-map-value')).toContainText('"codex":"100%"');
+    await expect(codex).not.toHaveAttribute('aria-invalid', 'true');
+    // An invalid row stays invalid, with its error shown, when Escape restores its invalid value.
+    const antigravity = form.getByRole('textbox', { name: 'Usage limit for antigravity' });
+    await antigravity.fill('');
+    await antigravity.blur();
+    await expect(antigravity).toHaveAttribute('aria-invalid', 'true');
+    await antigravity.focus();
+    await antigravity.pressSequentially('bad');
+    await antigravity.press('Escape');
+    await expect(antigravity).toHaveValue('');
+    await expect(antigravity).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator(`#${await antigravity.getAttribute('aria-describedby').then(ids => ids.split(' ').pop())}`)).toBeVisible();
+    expect((await stored()).antigravity).toBe('');
+    expect(errors).toEqual([]);
+});
+
+test('keeps a list add error shown when Escape restores the invalid text it had on focus', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(origins.http());
+    await page.waitForLoadState('networkidle');
+    const add = page.locator('#wf-list-map-form-server-embed-origins-add');
+    const line = page.locator('#wf-list-map-form-server-embed-origins-add-error');
+    // A pending item reported on Save stays reported when Escape brings it back.
+    await add.fill('https://new.example.com');
+    await page.locator('#wf-list-map button[type="submit"][form="wf-list-map-form"]').click();
+    await expect(add).toBeFocused();
+    await expect(line).toBeVisible();
+    await add.pressSequentially('/path');
+    await expect(line).toBeHidden();
+    await add.press('Escape');
+    await expect(add).toHaveValue('https://new.example.com');
+    await expect(add).toHaveAttribute('aria-invalid', 'true');
+    await expect(line).toHaveText('Add or clear the new origin.');
+    // A refused item keeps its reason when Escape brings it back after a later focus.
+    await add.fill('not-a-url');
+    await add.press('Enter');
+    const reason = await line.textContent();
+    await expect(line).toBeVisible();
+    await add.blur();
+    await add.focus();
+    await add.pressSequentially('2');
+    await add.press('Escape');
+    await expect(add).toHaveValue('not-a-url');
+    await expect(add).toHaveAttribute('aria-invalid', 'true');
+    await expect(line).toHaveText(reason);
+    // Escape back to an empty input clears the error.
+    await add.fill('');
+    await add.blur();
+    await add.focus();
+    await add.pressSequentially('x');
+    await add.press('Escape');
+    await expect(add).toHaveValue('');
+    await expect(line).toBeHidden();
+    await expect(add).not.toHaveAttribute('aria-invalid', 'true');
+    expect(errors).toEqual([]);
+});
+
+test('clears a list duplicate error once the matching item is removed, and keeps Escape from restoring it', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(origins.http());
+    await page.waitForLoadState('networkidle');
+    const add = page.locator('#wf-list-map-form-server-embed-origins-add');
+    const line = page.locator('#wf-list-map-form-server-embed-origins-add-error');
+    const remove = page.locator('#wf-list-map-form').getByRole('button', { name: 'Remove https://intranet.example.com:8443' });
+    await add.fill('https://intranet.example.com:8443');
+    await add.press('Enter');
+    await expect(line).toBeVisible();
+    await expect(line).toHaveText('“https://intranet.example.com:8443” is already in the list.');
+    await expect(add).toHaveAttribute('aria-invalid', 'true');
+    await remove.click();
+    await expect(line).toBeHidden();
+    await expect(add).not.toHaveAttribute('aria-invalid', 'true');
+    await add.focus();
+    await add.pressSequentially('x');
+    await add.press('Escape');
+    await expect(add).toHaveValue('https://intranet.example.com:8443');
+    await expect(line).toBeHidden();
+    await expect(add).not.toHaveAttribute('aria-invalid', 'true');
+    await add.press('Enter');
+    await expect(add).toHaveValue('');
+    await expect(remove).toBeVisible();
+    // Removing an item does not clear a validation error that is not about duplicates.
+    await add.fill('not-a-url');
+    await add.press('Enter');
+    await expect(line).toBeVisible();
+    await remove.click();
+    await expect(line).toBeVisible();
+    await expect(add).toHaveAttribute('aria-invalid', 'true');
+    expect(errors).toEqual([]);
+});
+
+for (const [width, name, styles] of [[390, 'normal text', []], [320, 'normal text', []], [390, '200% text', [TEXT_200]], [320, '200% text', [TEXT_200]]]) {
+    test(`keeps every hidden list and map part out of the layout at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        const shown = await page.locator('#wf-list-map').evaluate(root => [...root.querySelectorAll('[hidden]')]
+            .filter(node => getComputedStyle(node).display !== 'none')
+            .map(node => `${node.tagName.toLowerCase()}#${node.id}.${node.className}`));
+        expect(shown).toEqual([]);
+        expect(errors).toEqual([]);
+    });
+}
+
+test('ends map row notes where their row ends, as errors do, below 16rem at 320 px with 200% text and text spacing', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(origins.http());
+    await page.waitForLoadState('networkidle');
+    for (const content of [TEXT_200, TEXT_SPACING]) {
+        await page.addStyleTag({ content });
+    }
+    // Below 16rem a map row error has no end inset, so its text ends where the row ends; a row note must match it.
+    const note = page.locator('#wf-list-map-table .map-field__row > .field__hint', { hasText: 'a name of antigravity.' });
+    await expect(note).toBeVisible();
+    const [noteEnd, rowEnd] = await note.evaluate(node => {
+        const style = getComputedStyle(node);
+        const end = node.getBoundingClientRect().right - Number.parseFloat(style.paddingRight) - Number.parseFloat(style.borderRightWidth);
+        return [end, node.parentElement.getBoundingClientRect().right];
+    });
+    expect(Math.abs(noteEnd - rowEnd)).toBeLessThanOrEqual(1);
+    expect(await midWordBreaks(note)).toEqual([]);
+    expect(errors).toEqual([]);
+});
+
+for (const [width, name, styles] of [[1280, 'normal text', []], [320, '200% text', [TEXT_200]]]) {
+    test(`starts list and map error lines where their control text starts at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        const add = page.locator('#wf-list-map-form-server-embed-origins-add');
+        await add.fill('not-a-url');
+        await add.press('Enter');
+        const listIcon = page.locator('#wf-list-map-form-server-embed-origins-add-error > .icon');
+        await expect(listIcon).toBeVisible();
+        expect(Math.abs((await listIcon.boundingBox()).x - await controlTextStart(add))).toBeLessThanOrEqual(1);
+        const limit = page.locator('#wf-list-map-form').getByRole('textbox', { name: 'Usage limit for antigravity' });
+        await limit.fill('');
+        await limit.blur();
+        // A map row error spans its row, so it starts where the row's first control, the key select, starts its text.
+        const invalidRow = page.locator('#wf-list-map-form .map-field__row:has(> .field__error:not([hidden]))');
+        const mapIcon = invalidRow.locator('> .field__error > .icon');
+        await expect(mapIcon).toBeVisible();
+        expect(Math.abs((await mapIcon.boundingBox()).x - await controlTextStart(invalidRow.locator('> .map-field__key')))).toBeLessThanOrEqual(1);
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const width of [1280, 390]) {
+    test(`draws no row border above the table frame's own edge with help closed at ${width} px`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(origins.http());
+        await page.waitForLoadState('networkidle');
+        const last = page.locator('#wf-list-map-table > tbody').last();
+        const borders = await last.evaluate(tbody => {
+            const settingRow = tbody.querySelector('tr');
+            return [tbody, settingRow, ...settingRow.children].map(node => getComputedStyle(node).borderBottomWidth);
+        });
+        expect(borders.every(border => border === '0px')).toBe(true);
+        expect(errors).toEqual([]);
+    });
+}
+
+// Round 12 decisions of 2026-12-23: add row first, full option lists, plain help, phone headings, stacked chips, help by names, reorderable lists.
+async function openListMap(page, origin, { width = 1280, height = 900, styles = [], start } = {}) {
+    await page.setViewportSize({ width, height });
+    const url = origins[origin]();
+    await page.goto(start ? `${url}?start=${start}` : url);
+    await page.waitForLoadState('networkidle');
+    for (const content of styles) {
+        await page.addStyleTag({ content });
+    }
+}
+
+function emitted(page, name) {
+    return page.locator('#wf-list-map-value').evaluate((node, key) => node.textContent.split('\n').find(line => line.startsWith(key + ': ')), name);
+}
+
+for (const origin of Object.keys(origins)) {
+    for (const width of [1280, 390]) {
+        test(`puts every list field's add row above its items at ${width} px over ${origin}`, async ({ page }) => {
+            const errors = trackErrors(page);
+            await openListMap(page, origin, { width });
+            const lists = page.locator('#wf-list-map .list-field');
+            expect(await lists.count()).toBe(5);
+            for (const [index, list] of (await lists.all()).entries()) {
+                const add = await list.locator(':scope > .list-field__add').boundingBox();
+                const items = await list.locator(':scope > .list-field__items').boundingBox();
+                expect.soft(add.y + add.height, `list ${index}: add row below items`).toBeLessThanOrEqual(items.y + 0.5);
+            }
+            expect(errors).toEqual([]);
+        });
+    }
+}
+
+test('keeps each list add input on its label line in the label-column form at 1280 px', async ({ page }) => {
+    const errors = trackErrors(page);
+    await openListMap(page, 'http');
+    const fields = page.locator('#wf-list-map-form > .field:has(> .list-field)');
+    expect(await fields.count()).toBe(2);
+    for (const field of await fields.all()) {
+        const labelTop = await field.locator(':scope > .field__label').evaluate(node => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getClientRects()[0].top;
+        });
+        const inputTop = await field.locator('.list-field__add > .field__control').evaluate(node => {
+            const style = getComputedStyle(node);
+            const lineGap = (node.clientHeight - Number.parseFloat(style.paddingTop) - Number.parseFloat(style.paddingBottom) - Number.parseFloat(style.lineHeight)) / 2;
+            return node.getBoundingClientRect().top + Number.parseFloat(style.borderTopWidth) + Number.parseFloat(style.paddingTop) + lineGap;
+        });
+        expect.soft(Math.abs(labelTop - inputTop)).toBeLessThanOrEqual(3);
+    }
+    expect(errors).toEqual([]);
+});
+
+test('opens every live picker with all its options before any typing', async ({ page }) => {
+    const errors = trackErrors(page);
+    await openListMap(page, 'http');
+    // Needs offers every task but the edited one and the chosen one; Agents its unchosen agents; Agent models the pairs Agents allows.
+    for (const [id, count] of [['wf-list-map-pickers-needs', 7], ['wf-list-map-pickers-agents', 3], ['wf-list-map-pickers-models', 2]]) {
+        const input = page.locator(`#${id}`);
+        await expect(input).toHaveValue('');
+        await input.click();
+        const listbox = page.locator(`#${await input.getAttribute('aria-controls')}`);
+        await expect.soft(listbox.getByRole('option'), id).toHaveCount(count);
+        await expect.soft(input.locator('xpath=..').locator('.chip-combo__message'), id).not.toContainText('Type more');
+        await input.press('Escape');
+    }
+    expect(errors).toEqual([]);
+});
+
+test('draws the file:// Needs picker open with every option and no typed text', async ({ page }) => {
+    const errors = trackErrors(page);
+    await openListMap(page, 'file');
+    const input = page.locator('#wf-list-map-pickers-needs');
+    await expect(input).toHaveValue('');
+    await expect(page.locator('#wf-list-map-pickers-needs-listbox').getByRole('option')).toHaveCount(7);
+    await expect(page.locator('#wf-list-map-pickers')).not.toContainText('Type more');
+    expect(errors).toEqual([]);
+});
+
+for (const origin of Object.keys(origins)) {
+    test(`shows opened list and map help without a background, in the hint color, over ${origin}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await openListMap(page, origin);
+        for (const toggle of await page.locator('#wf-list-map button[aria-label^="Help for"]').all()) {
+            await toggle.click();
+        }
+        const helps = page.locator('#wf-list-map .field__help:not([hidden])');
+        await expect(helps).toHaveCount(10);
+        const hint = await page.locator('#wf-list-map .field__hint').first().evaluate(node => getComputedStyle(node).color);
+        for (const [index, help] of (await helps.all()).entries()) {
+            const style = await help.evaluate(node => ({ background: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color }));
+            expect.soft(style.background, `help ${index}: background`).toBe('rgba(0, 0, 0, 0)');
+            expect.soft(style.color, `help ${index}: color`).toBe(hint);
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const [width, stacked] of [[1280, false], [390, true], [320, true]]) {
+    test(`shows label-column form labels ${stacked ? 'as headings above' : 'beside'} their editors at ${width} px`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await openListMap(page, 'http', { width });
+        const fields = page.locator('#wf-list-map-form > .field');
+        expect(await fields.count()).toBe(4);
+        for (const [index, field] of (await fields.all()).entries()) {
+            const label = field.locator(':scope > .field__label');
+            const labelBox = await label.boundingBox();
+            const editorBox = await field.locator(':scope > :is(.list-field, .map-field)').boundingBox();
+            if (stacked) {
+                expect.soft(labelBox.y + labelBox.height, `field ${index}: label beside editor`).toBeLessThanOrEqual(editorBox.y + 0.5);
+                expect.soft(Math.abs(labelBox.x - editorBox.x), `field ${index}: label start`).toBeLessThanOrEqual(1);
+                expect.soft(Number(await label.evaluate(node => getComputedStyle(node).fontWeight)), `field ${index}: heading weight`).toBeGreaterThanOrEqual(600);
+            }
+            else {
+                expect.soft(labelBox.x + labelBox.width, `field ${index}: label above editor`).toBeLessThanOrEqual(editorBox.x + 0.5);
+            }
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const origin of Object.keys(origins)) {
+    test(`stacks Agents chips one per row with Move up and Move down buttons over ${origin}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await openListMap(page, origin, { width: 390 });
+        const combo = page.locator('#wf-list-map-pickers .chip-combo').filter({ has: page.locator('#wf-list-map-pickers-agents') });
+        const chips = combo.locator('.chip-combo__chip');
+        await expect(chips).toHaveCount(2);
+        const [first, second] = [await chips.nth(0).boundingBox(), await chips.nth(1).boundingBox()];
+        expect.soft(second.y, 'second chip beside the first').toBeGreaterThanOrEqual(first.y + first.height - 0.5);
+        expect.soft(Math.abs(first.x - second.x), 'chip starts').toBeLessThanOrEqual(0.5);
+        expect.soft(Math.abs(first.width - second.width), 'chip widths').toBeLessThanOrEqual(0.5);
+        await expect.soft(combo.getByRole('button', { name: 'Move claude-code up' })).toBeDisabled();
+        await expect.soft(combo.getByRole('button', { name: 'Move claude-code down' })).toBeEnabled();
+        await expect.soft(combo.getByRole('button', { name: 'Move codex up' })).toBeEnabled();
+        await expect.soft(combo.getByRole('button', { name: 'Move codex down' })).toBeDisabled();
+        // As T0398's chip-combo.js draws them, Move up shows a chevron-up glyph and Move down a chevron-down glyph, unrotated.
+        const glyph = selector => combo.locator(selector).first().evaluate(node => ({
+            href: node.querySelector('use')?.getAttribute('href') ?? '',
+            rotate: getComputedStyle(node).rotate
+        }));
+        const [up, down] = [await glyph('[data-chip-combo-move="up"] > .icon'), await glyph('[data-chip-combo-move="down"] > .icon')];
+        expect.soft(up.href, 'up glyph').toMatch(/chevron-up$/);
+        expect.soft(down.href, 'down glyph').toMatch(/chevron-down$/);
+        expect.soft(['none', '0deg']).toContain(up.rotate);
+        expect.soft(['none', '0deg']).toContain(down.rotate);
+        if (origin === 'http') {
+            await combo.getByRole('button', { name: 'Move codex up' }).click();
+            await expect(chips.first()).toHaveAttribute('data-value', 'codex');
+            await expect.poll(() => emitted(page, 'pickers agents')).toBe('pickers agents: {"value":["codex","claude-code"]}');
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+// Round 13 decision of 2026-12-23: table help buttons align on the Name column's end edge; card help buttons follow the name.
+for (const [width, name, styles, layout] of [[1280, 'normal text', [], 'table'], [1280, '200% text', [TEXT_200], 'cards'], [390, 'normal text', [], 'cards']]) {
+    test(`puts each settings table help button in its name cell, with no Help column, at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await openListMap(page, 'http', { width, styles });
+        await expect(page.locator('#wf-list-map-table thead th')).toHaveText(['Name', 'Value', 'Context']);
+        const cards = await page.locator('.wf-list-map-table').evaluate(node => node.classList.contains('wf-list-map-table--cards'));
+        const settings = page.locator('#wf-list-map-table > tbody');
+        expect(await settings.count()).toBe(4);
+        const ends = [];
+        for (const [index, setting] of (await settings.all()).entries()) {
+            const cell = setting.locator('th[scope="row"]');
+            const code = cell.locator('code');
+            const button = cell.locator('button[aria-expanded]');
+            await expect.soft(button, `setting ${index}: help button in the name cell`).toHaveCount(1);
+            const [nameBox, buttonBox] = [await code.boundingBox(), await button.boundingBox()];
+            const gap = buttonBox.x - (nameBox.x + nameBox.width);
+            expect.soft(gap, `setting ${index}: help before name`).toBeGreaterThanOrEqual(-0.5);
+            expect.soft(Math.abs(nameBox.y + nameBox.height / 2 - (buttonBox.y + buttonBox.height / 2)), `setting ${index}: centers`).toBeLessThanOrEqual(2);
+            if (cards) {
+                expect.soft(gap, `setting ${index}: card help far from name`).toBeLessThanOrEqual(16);
+            }
+            else {
+                // The button ends at the end edge of the Name column's content box.
+                const contentEnd = await cell.evaluate(node => node.getBoundingClientRect().right - Number.parseFloat(getComputedStyle(node).paddingRight) - Number.parseFloat(getComputedStyle(node).borderRightWidth));
+                expect.soft(Math.abs(buttonBox.x + buttonBox.width - contentEnd), `setting ${index}: help off the Name column end edge`).toBeLessThanOrEqual(1);
+                ends.push(buttonBox.x + buttonBox.width);
+            }
+        }
+        expect(cards ? 'cards' : 'table', 'cards below 40rem of frame width').toBe(layout);
+        if (!cards) {
+            expect.soft(Math.max(...ends) - Math.min(...ends), 'help buttons on one edge').toBeLessThanOrEqual(1);
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const [width, name, styles] of [[1280, 'normal text', []], [390, 'normal text', []], [320, '200% text', [TEXT_200]]]) {
+    test(`opens settings table help inline right under the setting name, keeping the name column width, at ${width} px with ${name}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await openListMap(page, 'http', { width, styles });
+        for (const [index, setting] of (await page.locator('#wf-list-map-table > tbody').all()).entries()) {
+            const cell = setting.locator('th[scope="row"]');
+            const code = cell.locator('code');
+            const button = cell.locator('button[aria-expanded]');
+            const before = (await cell.boundingBox()).width;
+            await button.click();
+            const help = page.locator(`#${await button.getAttribute('aria-controls')}`);
+            await expect(help).toBeVisible();
+            expect.soft(await help.evaluate(node => node.closest('th[scope="row"]') !== null), `setting ${index}: help outside the name cell`).toBe(true);
+            const [helpBox, nameBox, buttonBox] = [await help.boundingBox(), await code.boundingBox(), await button.boundingBox()];
+            const lineBottom = Math.max(nameBox.y + nameBox.height, buttonBox.y + buttonBox.height);
+            expect.soft(helpBox.y, `setting ${index}: help above the name line`).toBeGreaterThanOrEqual(lineBottom - 0.5);
+            expect.soft(helpBox.y - lineBottom, `setting ${index}: help far below the name line`).toBeLessThanOrEqual(8);
+            expect.soft(Math.abs(await textStart(help) - await textStart(code)), `setting ${index}: help start`).toBeLessThanOrEqual(1);
+            expect.soft(Math.abs((await cell.boundingBox()).width - before), `setting ${index}: name column width`).toBeLessThanOrEqual(1);
+            await button.click();
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const [origin, width, styles] of [['file', 1280, []], ['http', 1280, []], ['http', 390, []], ['http', 320, [TEXT_200]]]) {
+    test(`previews help in a tooltip on hover and focus before opening it inline at ${width} px${styles.length ? ' with 200% text' : ''} over ${origin}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await openListMap(page, origin, { width, styles });
+        const toggles = page.locator('#wf-list-map-form .field__help-toggle, #wf-list-map-table th[scope="row"] button[aria-expanded]');
+        expect(await toggles.count()).toBe(8);
+        for (const [index, toggle] of (await toggles.all()).entries()) {
+            await toggle.evaluate(node => node.scrollIntoView({ block: 'center' }));
+            const help = page.locator(`#${await toggle.getAttribute('aria-controls')}`);
+            const text = (await help.textContent()).trim();
+            await toggle.hover();
+            const tooltip = page.getByRole('tooltip').filter({ visible: true });
+            await expect.soft(tooltip, `toggle ${index}: hover tooltip`).toHaveCount(1);
+            await expect.soft(tooltip, `toggle ${index}: tooltip text`).toHaveText(text);
+            await expectAnchored(page, toggle, tooltip);
+            expect.soft(await tooltip.evaluate(node => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight), `toggle ${index}: tooltip clips its text`).toBe(true);
+            expect.soft(await midWordBreaks(tooltip), `toggle ${index}: tooltip breaks a word`).toEqual([]);
+            await page.mouse.move(0, 0);
+            await expect.soft(tooltip, `toggle ${index}: tooltip after leaving`).toHaveCount(0);
+            await toggle.focus();
+            await expect.soft(tooltip, `toggle ${index}: focus tooltip`).toHaveCount(1);
+            await toggle.click();
+            await expect.soft(help, `toggle ${index}: inline help`).toBeVisible();
+            await expect.soft(tooltip, `toggle ${index}: tooltip with help open`).toHaveCount(0);
+            await toggle.click();
+            await page.mouse.move(0, 0);
+        }
+        expect(errors).toEqual([]);
+    });
+}
+
+for (const origin of Object.keys(origins)) {
+    test(`moves Project roots and Copybook libraries items up and down, and keeps Embed origins unordered, over ${origin}`, async ({ page }) => {
+        const errors = trackErrors(page);
+        await openListMap(page, origin);
+        const roots = page.locator('#wf-list-map-form .list-field').first();
+        const [first, last] = ['/srv/example-team/repositories/modernization-reference-software-options/checkouts', '/srv/example-team/tools'];
+        await expect(roots.getByRole('button', { name: `Move ${first} up` })).toBeDisabled();
+        await expect(roots.getByRole('button', { name: `Move ${first} down` })).toBeEnabled();
+        await expect(roots.getByRole('button', { name: `Move ${last} down` })).toBeDisabled();
+        await roots.getByRole('button', { name: `Move ${last} up` }).click();
+        await expect.poll(() => emitted(page, 'form server-project-roots')).toBe(`form server-project-roots: ${JSON.stringify({ value: [last, first], edited: true })}`);
+        // The pressed button is disabled at the top, so focus moves to the row's other move button.
+        await expect(roots.getByRole('button', { name: `Move ${last} down` })).toBeFocused();
+        await expect(page.locator('#wf-list-map-table .list-field').first().getByRole('button', { name: /^Move .* up$/u })).toHaveCount(2);
+        await expect.soft(page.locator('#wf-list-map-form .list-field').nth(1).getByRole('button', { name: /^Move /u })).toHaveCount(0);
+        // Round 12 decision AJ7: Copybook libraries are searched in order, so that list is reorderable too.
+        const libraries = page.locator('#wf-list-map-modernize-form .list-field');
+        await expect.soft(libraries.getByRole('button', { name: 'Move copybooks up' })).toBeDisabled();
+        await expect.soft(libraries.getByRole('button', { name: 'Move old/removed-folder down' })).toBeDisabled();
+        await libraries.getByRole('button', { name: 'Move old/removed-folder up' }).click();
+        await expect.poll(() => emitted(page, 'modernize source-copybook-libraries'))
+            .toBe(`modernize source-copybook-libraries: ${JSON.stringify({ value: ['old/removed-folder', 'copybooks'], edited: true })}`);
+        expect(errors).toEqual([]);
+    });
+}
+
+test('shows no move buttons on read-only lists', async ({ page }) => {
+    const errors = trackErrors(page);
+    await openListMap(page, 'http', { start: 'readonly' });
+    await expect(page.locator('#wf-list-map .list-field').getByRole('button')).toHaveCount(0);
+    expect(errors).toEqual([]);
+});
+
+test('never lets the list and map screen text break anywhere inside a word', async () => {
+    const page = await readFile(pagePath, 'utf8');
+    const styles = page.match(/<style data-screen="wf-list-map">[\s\S]*?<\/style>/u)[0].replace(/\/\*[\s\S]*?\*\//gu, '');
+    expect(styles).not.toMatch(/overflow-wrap\s*:\s*anywhere|word-break\s*:\s*break-all/u);
+});
 
 test('switches the theme in place and keeps it in the address', async ({ page }) => {
     const errors = trackErrors(page);

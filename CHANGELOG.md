@@ -10,6 +10,9 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Components: Added list and map editor fields, `createListField` and `createMapField`, promoted from modernize.server `ba7a8ae9`.
+- Modules: Exported `attachHelpToggle` from `field.js`, so editors without one control share the field help button.
+- Components: Scrolled opened field help into view, so a help button near the bottom edge never opens help off-screen.
 - DevEx: Made reload specs ignore only requests their own reload aborts, so an in-flight icon sprite no longer fails them.
 - Modules: Added [dom-patch.js](src/js/dom-patch.js) to patch DOM children in place while preserving focus, drafts, checks, scroll, and recorded listeners.
 - Modules: Made [data-loader.js](src/js/data-loader.js) keep content during refreshes, skip unchanged data, delay first-load status 300 ms, and warn inline on failures.
@@ -83,6 +86,21 @@ All notable changes to this project are documented here.
 - Components: Added `downloadAction` to [file-download.js](src/js/file-download.js), with Preparing, Downloaded, Save, and Try again toasts that keep file names whole.
 - Demos: Gave the portal shell demo an Actions menu, a Download summary action, and Publish as its one reasoned bar button.
 - Docs: Added Mode twins to the wireframe's log Actions menu, as the human decided for W6.
+- Docs: Added the list and map editor field screen to [ui-wireframes.html](docs/design/ui-wireframes.html#wf-list-map), promoted from modernize.server commit `ba7a8ae9`.
+- Docs: Drew plan's Needs, Agents, and Agent models pickers in the list and map screen, composed from the chip combo box.
+- Docs: Showed plan's settings table as labeled cards below 40rem, with wrapping help rows.
+- DevEx: Stopped the wireframe page checks from counting requests that a navigation aborts as errors.
+- Docs: Stacked the list and map screen's form labels that do not fit, and kept its words whole with 200% text.
+- Docs: Kept the list and map screen's errors, read-only rows, and card help rows in their boxes, and made `setError` return its row.
+- Docs: Spanned opened card help rows, kept map error words whole at 320 px, and kept map Escape in step with form data.
+- Docs: Kept hidden list and map errors hidden below 16rem, restored list errors on Escape, and kept map row notes whole.
+- Docs: Wrapped read-only map values, placed open column-form help above list and map editors, and cleared stale list duplicate errors on remove.
+- Docs: Added `role="list"` to the list and map wireframe's markerless lists, placed open card help above Value, labeled read-only map values, and kept version numbers whole.
+- Docs: Grouped `file://` picker chip buttons with break chances matching `#wf-chip-combo`, made hint tokens breakable, updated pickers copy for click-to-open, and scrolled opened form help into view.
+- Docs: Applied round 12 to the list and map wireframe: add rows first, reorderable Project roots, full picker lists, plain inline help with tooltips, phone headings, and stacked Agents chips.
+- Docs: Aligned the list and map settings table's help buttons on the Name column's end edge, and opened form help under its label, inside the label column.
+- Docs: Let the list and map screen use field.css and form.css help placement and the chip combo's up and down move buttons, as T0397 and T0398 define them.
+- Docs: Made the list and map screen's Copybook libraries reorderable, as in the gallery, since its folders are searched in order.
 
 ## v0.6.1 [released: 2026-12-11]
 - Shell: Landed hash-linked and `scrollIntoView()` targets clear of the sticky page-scroll top bar, and marked the `:target` with the selected ground.

@@ -1,0 +1,191 @@
+/*
+ * List field: edits a list setting one item at a time, built by `createListField` in `list-field.js`.
+ * Parts: `__add` (the add row: an `__input`, a `.field__control` input or select, and the secondary `__add-button`),
+ * then the `__error` line with its `__error-text`, `__items` with one sunken `__item` per item holding `__text` and
+ * `__actions` (`__move` buttons and `__remove`), and `__empty`.
+ * Variants: `--reorderable` adds Move up and Move down buttons before remove. A read-only list has no add row and no buttons.
+ * Item text breaks between path parts, and inside a part only when it is wider than the row, so it never widens the page.
+ * Rows start their text where a control's text starts, so a column label stays level with the first row.
+ * The editor sets `white-space: normal`, so it wraps inside nowrap table cells too.
+ */
+.list-field {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-inline-size: 0;
+  white-space: normal;
+}
+
+/* The message text is its own flex item beside the alert icon, so it can shrink and wrap inside the error line. */
+.list-field__error-text {
+  min-inline-size: 0;
+}
+
+.list-field__items {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-field__items:empty {
+  display: none;
+}
+
+.list-field__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  min-block-size: var(--target-min);
+  padding-inline: var(--field-text-inset);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-sunken);
+}
+
+.list-field__item:has(> .list-field__actions) {
+  padding-inline-end: 0;
+}
+
+/*
+ * The buttons move as one group, kept at the row end. As in the chip combo, a row too narrow for their full targets,
+ * such as 320 px at 200% text, narrows each button toward the 44 px floor, so they stay on one line.
+ */
+.list-field__actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+}
+
+.list-field__actions > :is(.list-field__move, .list-field__remove) {
+  flex: 1 1 var(--target-floor);
+  min-inline-size: var(--target-floor);
+  max-inline-size: var(--target-min);
+}
+
+/* The row is sunken, so hover raises its buttons to the surface, as the removable chip does. */
+.list-field__actions > :is(.list-field__move, .list-field__remove):not(:disabled):is(:hover, .is-hover) {
+  background-color: var(--color-surface);
+}
+
+.list-field__actions > :is(.list-field__move, .list-field__remove):not(:disabled):is(:active, .is-active) {
+  background-color: var(--color-surface-active);
+}
+
+.list-field__actions > :is(.list-field__move, .list-field__remove):disabled {
+  background-color: transparent;
+}
+
+/* The buttons end their row, so their focus glow stays inside the row. */
+.list-field__actions > :is(.list-field__move, .list-field__remove):is(:focus-visible, .is-focus) {
+  outline-offset: calc(0px - var(--focus-ring-width));
+  box-shadow: var(--focus-glow-inset);
+}
+
+.list-field__text {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: calc(var(--space-2) + var(--border-width));
+  overflow-wrap: break-word;
+}
+
+.list-field__empty {
+  margin: 0;
+  padding-block: calc(var(--space-2) + var(--border-width));
+  padding-inline: var(--field-text-inset);
+  color: var(--color-text-muted);
+}
+
+.list-field__add {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.list-field__input {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* The add error starts where the add input's text starts, as field.css does for a field's own message lines. */
+.list-field__error {
+  padding-inline: var(--field-text-inset);
+}
+
+/*
+ * Below 14em of field width, as on a phone with 200% text, the buttons take their own line below the item, so the text gets the full row.
+ * A reorderable list has three buttons, so its rows give them their own line below 20em.
+ */
+@container (inline-size < 14em) {
+  .list-field__item {
+    flex-wrap: wrap;
+  }
+
+  .list-field__item > .list-field__text {
+    flex-basis: 100%;
+  }
+
+  .list-field__item:has(> .list-field__actions) > .list-field__text {
+    padding-inline-end: var(--field-text-inset);
+  }
+}
+
+@container (inline-size < 20em) {
+  .list-field--reorderable .list-field__item {
+    flex-wrap: wrap;
+  }
+
+  .list-field--reorderable .list-field__item > .list-field__text {
+    flex-basis: 100%;
+    padding-inline-end: var(--field-text-inset);
+  }
+}
+
+@container (inline-size < 20rem) {
+  .list-field__add {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .list-field__input {
+    align-self: stretch;
+  }
+}
+
+/*
+ * Below 16rem of editor width, as in a 320 px card with 200% text, an error line flows as text: the alert icon starts
+ * its first line, and later lines start below the icon, where the control's text starts, so long words keep a full line.
+ * Hidden errors stay hidden.
+ */
+@container (inline-size < 16rem) {
+  .list-field__error:not([hidden]) {
+    display: block;
+    padding-inline-end: 0;
+  }
+
+  .list-field__error > .icon {
+    margin-inline-end: var(--space-1);
+    vertical-align: text-bottom;
+  }
+}
+
+/*
+ * In a label-column form, the editor sits in the control column, starting on the label's row; map-field.css does the same.
+ * Open help sits right under its label and wraps inside the label column, so the editor spans rows 1 and 2, as
+ * form.css does for controls, and the hint moves below it. Fields that fitColumnLabels stacks keep the plain layout.
+ */
+@container form (inline-size >= 16em) {
+  .form--columns .field:not(.field--stacked) > .list-field {
+    grid-row: 1;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])) > .list-field {
+    grid-row: 1 / span 2;
+    margin-block-start: 0;
+  }
+}

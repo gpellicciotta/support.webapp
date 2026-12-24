@@ -49,6 +49,8 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | `error-summary` | Error summary                  | filled by `attachForm`                           | hidden; shown after a failed submit, one link per invalid field                          | focus moves to it; links jump to the fields                                                |
 | `field-group`   | Field group                    | none                                             | checkbox group, radio group, related fields                                              | native fieldset and legend                                                                 |
 | `chip-combo`    | Chip combo box                 | `chip-combo.js`: `createChipCombo`               | array or async choices; reorderable; loading, empty, error; invalid, disabled, read-only | combobox with listbox and `aria-activedescendant`; labeled chip buttons; changes announced |
+| `list-field`    | List field                     | `list-field.js`: `createListField`               | text or choices; reorderable; empty, invalid, read-only                                  | labeled group; labeled add input and row buttons; moves announced                          |
+| `map-field`     | Map field                      | `map-field.js`: `createMapField`                 | aliases, unknown keys, suggestions; empty, invalid, server error, read-only              | labeled group; labeled key selects and value inputs; row errors in `aria-describedby`      |
 | `selection`     | Multi-select with bulk actions | `selection.js`: `attachSelection`                | list or `--table`; none, some, or all selected; bulk bar                                 | native checkboxes; Shift selects a range; count announced                                  |
 
 ### Containers
@@ -176,7 +178,7 @@ The shell fixes it above bottom navigation and action bars, with safe-area spaci
 Field. Every part except the label and the control is optional. The help text stays in `aria-describedby` while collapsed.
 Inline help (`.field__help`) renders without a background in `--color-text-help`, right under its label.
 In a stacked field it aligns with the control text; in a column form it wraps inside the label column.
-Hover or focus the help button to preview collapsed help. Clicking dismisses the tooltip and toggles inline help.
+Hover or focus the help button to preview collapsed help. Clicking dismisses the tooltip and toggles inline help, scrolling opened help into view.
 The preview opens 4 px below the button, which names it in `aria-describedby` only while help is collapsed.
 Hint, status, and error lines (`.field__hint`, `.field__status`, `.field__error`) align with a button, link button, checkbox, radio, or switch.
 Place them directly after the control, or inside a `.field` wrapper.
@@ -311,6 +313,96 @@ While the page scrolls, the list only follows its input.
   <p class="field__status" hidden></p>
   <p class="field__error" hidden></p>
   <input type="hidden" name="agents" value="claude">
+</div>
+```
+
+### list-field
+List field: edits a list setting one item at a time, promoted from modernize.server `ba7a8ae9` (`chipPicker` in `views/profile.js`).
+`createListField(doc, options)` returns `{element, editor, control, get, set, report, destroy}`.
+With a `label`, `element` is a `.field` holding a `span.field__label`, an optional help toggle, the editor, and a hint.
+Without one, `element` is the editor alone, named by `labelledBy` and described by `describedBy`, as in a table cell.
+
+- The editor is a `role="group"` named by the label and described by the hint and help.
+- The add row comes first: a text input, or a select of unused `choices`, and a secondary `Add` button.
+- Enter or `Add` adds the trimmed item; `Add` is disabled while the input is blank.
+- A duplicate, as `keyOf(item)` decides, or an item `validate(item)` refuses, shows an error line and adds nothing.
+- Removing an item rechecks the pending text and clears a stale duplicate error.
+- Items follow in insertion order in a labeled `ul.list-field__items` with `role="list"`; each row ends in a remove button.
+- `reorderable` adds Move up and Move down before remove; a move keeps focus and announces the new position.
+- Stored items outside `choices` join them, so a removed stored item can be added back.
+- Escape restores the add input to its value on focus, with the error shown then.
+- An empty list shows the muted `empty` line; `readOnly` drops the add row and the buttons.
+- `get()` returns `{value}` with a string array, plus `error` while text is left unadded; `report()` shows it.
+- The editor dispatches one bubbling `change` per add, remove, or move; a `name` adds a hidden input holding the JSON value.
+
+```html
+<div class="field">
+  <span class="field__label" id="roots-label">Project roots</span>
+  <div class="list-field list-field--reorderable" role="group" aria-labelledby="roots-label" aria-describedby="roots-hint">
+    <div class="list-field__add">
+      <input class="field__control list-field__input" id="roots-add" type="text" aria-label="New project root"
+        aria-describedby="roots-add-error" placeholder="Add a directory…">
+      <button class="button button--secondary list-field__add-button" type="button" aria-label="Add project root" disabled>
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-plus"/></svg>Add</button>
+    </div>
+    <p class="field__error list-field__error" id="roots-add-error" hidden></p>
+    <ul class="list-field__items" role="list" aria-label="Project roots">
+      <li class="list-field__item">
+        <span class="list-field__text">/srv/<wbr>tools</span>
+        <span class="list-field__actions">
+          <button class="icon-button list-field__move" type="button" data-list-field-move="up" aria-label="Move /srv/tools up" disabled>
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-up"/></svg></button>
+          <button class="icon-button list-field__move" type="button" data-list-field-move="down" aria-label="Move /srv/tools down" disabled>
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-chevron-down"/></svg></button>
+          <button class="icon-button list-field__remove" type="button" data-list-field-remove aria-label="Remove /srv/tools">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-close"/></svg></button>
+        </span>
+      </li>
+    </ul>
+    <p class="list-field__empty" hidden>No roots.</p>
+    <input type="hidden" name="project-roots" value="[&quot;/srv/tools&quot;]">
+  </div>
+  <p class="field__hint" id="roots-hint">Paths compare exactly.</p>
+</div>
+```
+
+### map-field
+Map field: edits a per-key setting as rows of a key select and a value input, promoted from modernize.server `ba7a8ae9`.
+`createMapField(doc, options)` returns `{element, editor, get, set, report, setError, destroy}`, with the same shell as the list field.
+
+- Each row has a key select, a value input, an optional note, an error line, and a remove button last.
+- Each select lists its own key plus the `keys` no other row uses; two stored rows for one key raise a row error.
+- `Add` at the field end appends the first unused key, prefilled by `defaultValue(key)`, and focuses its select; it is disabled when every key has a row.
+- `keyOf(key)` names the key a stored spelling means; the select shows that key, and the row keeps its stored spelling until its key changes.
+- A note says `Stored as gemini, a name of antigravity.` or `Stored as Codex.`; an unknown stored key keeps its own option and `unknownNote`.
+- `suggest(key)` offers value suggestions in a datalist.
+- Rows the user touched are checked with `validate(value)` once committed; untouched stored rows are left to the server.
+- `setError(key, message)` shows a server error on that key's row and returns its value input, or `null` without a row.
+- Escape restores a value input and its error state from focus; it dispatches `change` only when the value differs from the last committed one.
+- `get()` returns `{value}` with an object in stored key order, new keys after it, plus `error` while a row is invalid.
+- `report()` shows every row error and returns the first invalid value input.
+- Below 30rem of field width, the key and remove share a line and the value takes the next; below 16rem every part takes its own line.
+- `readOnly` draws keys and values as text, with a visually hidden value label, and drops `Add` and remove.
+- Key selects stop their own events; the editor dispatches one bubbling `change` per add, remove, or key change.
+- In a `.form--columns` form, both editors sit in the control column and open help wraps under the label.
+- In a nowrap table cell, give the editor `min-inline-size: var(--width-text-min)`; it sets `white-space: normal` itself.
+
+```html
+<div class="map-field" role="group" aria-labelledby="models-name">
+  <ul class="map-field__rows" role="list" aria-label="Agent default models">
+    <li class="map-field__row">
+      <select class="field__control map-field__key" aria-label="Agent 1"><option>antigravity</option><option>codex</option></select>
+      <input class="field__control map-field__value" type="text" aria-label="Model for antigravity"
+        aria-describedby="models-row-0-note models-row-0-error" value="gemini-2.5-pro">
+      <p class="field__hint map-field__note" id="models-row-0-note">Stored as gemini, a name of antigravity.</p>
+      <p class="field__error map-field__error" id="models-row-0-error" hidden></p>
+      <button class="icon-button map-field__remove" type="button" aria-label="Remove antigravity">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-close"/></svg></button>
+    </li>
+  </ul>
+  <p class="map-field__empty" hidden>No default models.</p>
+  <button class="button button--secondary map-field__add" type="button" aria-label="Add agent">
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#icon-plus"/></svg>Add</button>
 </div>
 ```
 

@@ -432,6 +432,8 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 | `radio`         | One choice among options that need a full label each.             | Two to five short options, which are segmented.   | [Radio](../../src/demo/visual-style-gallery.html#radio)                 |
 | `field-group`   | Checkbox groups, radio groups, and related fields under a legend. | A single control, which needs no fieldset.        | [Field group](../../src/demo/visual-style-gallery.html#field-group)     |
 | `chip-combo`    | Several values from a known set, picked from a list or typed.     | One value, which is a select; free text lists.    | [Chip combo box](../../src/demo/visual-style-gallery.html#chip-combo)   |
+| `list-field`    | A list setting edited one item at a time, such as folders.        | Values from a known set, which are a chip combo.  | [List field](../../src/demo/visual-style-gallery.html#list-field)       |
+| `map-field`     | A per-key setting, one value for each key from a known set.       | Free-form keys, which need their own editor.      | [Map field](../../src/demo/visual-style-gallery.html#map-field)         |
 | `form`          | Data the user submits, validated on blur and on submit.           | Filters that apply at once, which need no submit. | [Form](../../src/demo/visual-style-gallery.html#form)                   |
 | `error-summary` | The list of invalid fields after a failed submit.                 | A single field error, which stays on the field.   | [Error summary](../../src/demo/visual-style-gallery.html#error-summary) |
 
@@ -511,6 +513,18 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 
 **[Decided]** with the user on 2026-12-23: a reorderable chip combo stacks its chips one per row.
 **[Why]** The order then runs top to bottom, so Move up and Move down replace back and forward.
+
+- `createListField(doc, options)` and `createMapField(doc, options)` replace raw JSON text for list and per-key settings.
+- Both emit the value shape of a JSON setting, an array or an object, so apps swap them in without API changes.
+- The list add row stays first, so it stays put as the list grows; item rows are sunken and end in remove.
+- Item and value text wraps between path parts, keeping version numbers whole, and never widens the page.
+- Map rows share their columns; below 30rem the value takes its own line, and below 16rem every part does.
+- Use `reorderable` on a list only when order carries meaning, such as search paths.
+- Error lines start where the control text starts, as field messages do.
+- Below 40rem of form width, a settings form should drop `form--columns` and show labels as semibold headings.
+
+**[Decided]** The list and map editors build their field shell and share the field help button through `attachHelpToggle`.
+**[Why]** An editor group has no single `.field__control`, which `attachField` needs, but its help must match other fields.
 
 **[Decided]** Chip combo move buttons use the sprite's `icon-chevron-up` and `icon-chevron-down`, not arrow icons.
 **[Why]** Chevrons match the field's other disclosure glyphs and every look already draws the down chevron.

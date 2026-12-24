@@ -75,6 +75,8 @@
                     <li><a href="#field">Field</a></li>
                     <li><a href="#select">Select</a></li>
                     <li><a href="#chip-combo">Chip combo box</a></li>
+                    <li><a href="#list-field">List field</a></li>
+                    <li><a href="#map-field">Map field</a></li>
                     <li><a href="#checkbox">Checkbox</a></li>
                     <li><a href="#switch">Switch</a></li>
                     <li><a href="#radio">Radio</a></li>
@@ -814,6 +816,53 @@
                     </ul>
                 </div>
             </div>
+        </section>
+        <section id="list-field" class="gallery-section" aria-labelledby="list-field-title">
+            <h2 id="list-field-title">List field</h2>
+            <p>A field for a list setting, edited one item at a time: type an item and press Enter or Add; remove buttons end each row.
+                The add row stays first, so it stays put as the list grows.</p>
+            <p>Project roots and Copybook libraries are reorderable, with Move up and Move down. Embed origins compares without case and refuses paths.
+                Copybook libraries picks from found folders, searched in order, and keeps a stored folder that is no longer found.</p>
+            <h3 id="list-field-form-title">In a column form</h3>
+            <form class="form form--columns" aria-labelledby="list-field-form-title" novalidate data-gallery-list-map-form>
+                <div data-gallery-list-field="roots"></div>
+                <div data-gallery-list-field="origins"></div>
+                <div data-gallery-list-field="libraries"></div>
+                <div data-gallery-list-field="empty"></div>
+                <div data-gallery-list-field="invalid"></div>
+                <div data-gallery-list-field="readonly"></div>
+            </form>
+            <p class="demo-status" data-list-field-result role="status">Changes: 0. Value sent: none yet.</p>
+        </section>
+        <section id="map-field" class="gallery-section" aria-labelledby="map-field-title">
+            <h2 id="map-field-title">Map field</h2>
+            <p>A field for a per-key setting: each row pairs a key select with a value input, and each select offers only keys no other row uses.
+                Add appends the first unused key and focuses its select.</p>
+            <p>Agent default models shows aliases and case variants as their agent, notes the stored name, and keeps an unknown agent.
+                Usage limits checks the values you change. Program names fills in a Java name on Add.</p>
+            <h3 id="map-field-form-title">In a column form</h3>
+            <form class="form form--columns" aria-labelledby="map-field-form-title" novalidate data-gallery-list-map-form>
+                <div data-gallery-map-field="models"></div>
+                <div data-gallery-map-field="limits"></div>
+                <div data-gallery-map-field="programs"></div>
+                <div data-gallery-map-field="empty"></div>
+                <div data-gallery-map-field="readonly"></div>
+            </form>
+            <div class="list-map-actions">
+                <button class="button button--secondary" type="button" data-gallery-map-server-error>Server refuses codex</button>
+            </div>
+            <h3 id="list-map-table-title">In a settings table cell</h3>
+            <p>Table cells keep their text on one line; the editors wrap inside them and keep a minimum width.</p>
+            <div class="table__frame" role="region" aria-labelledby="list-map-table-title" tabindex="0">
+                <table class="table list-map-table">
+                    <thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row" id="list-map-table-roots">project-roots</th><td data-gallery-list-field="table"></td></tr>
+                        <tr><th scope="row" id="list-map-table-models">agent-models</th><td data-gallery-map-field="table"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="demo-status" data-map-field-result role="status">Changes: 0. Value sent: none yet.</p>
         </section>
         <section id="checkbox" class="gallery-section" aria-labelledby="checkbox-title">
             <h2 id="checkbox-title">Checkbox</h2>

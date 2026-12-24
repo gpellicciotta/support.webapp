@@ -995,6 +995,8 @@
     "switch",
     "chip",
     "chip-combo",
+    "list-field",
+    "map-field",
     "segmented",
     "badge",
     "form",
