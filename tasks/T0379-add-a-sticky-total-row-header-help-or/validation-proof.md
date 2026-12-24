@@ -327,3 +327,82 @@ All checks passed!
 [... 169 lines omitted ...]
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
+
+## Review round 4 rework
+Fixes R4-01 to R4-04: short card label links reach `44px`, card labels wrap, column 0 help labels the first data card title, and the stale style guide rule is gone.
+
+### Red phase
+`npx vitest run tests/unit/table.test.js` (exit 1, before the fix; filtered with `grep`)
+
+```text
+     × labels the first data card title with column 0 help, never the total card 15ms
+     × links the first data card title label when column 0 has a label link or help link 7ms
+     × wraps card field labels and gives short card label links a full target 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/table.test.js > table total row, header help or link, and Load more (T0379) > labels the first data card title with column 0 help, never the total card
+AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/unit/table.test.js > table total row, header help or link, and Load more (T0379) > links the first data card title label when column 0 has a label link or help link
+ FAIL  tests/unit/table.test.js > table total row, header help or link, and Load more (T0379) > wraps card field labels and gives short card label links a full target
+AssertionError: expected '\n  display: inline-flex;\n  align-it…' to match /min-inline-size: var\(--target-min\)/
+      Tests  3 failed | 22 passed (25)
+```
+
+`npx playwright test tests/e2e/table.spec.js -g "card labels give short links" --project mobile-light --reporter=line` (exit 1, before the fix)
+
+```text
+    Error: ID card link width
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 44
+    Received:    16
+[... 12 lines omitted ...]
+  1 failed
+```
+
+Same test with the target and column 0 fixes but without the wrap rules (exit 1), reproducing R4-02:
+
+```text
+    Error: expect(received).toEqual(expected) // deep equality
+[... 4 lines omitted ...]
+    +   Object {
+    +     "element": "span.table__card-label-text",
+    +     "escapes": "span.table__card-label-text",
+    +     "overflow": "165 px",
+    +     "section": "table",
+    +     "text": "Response duration",
+    +   },
+    +   Object {
+    +     "element": "a.table__card-label-text",
+    +     "escapes": "a.table__card-label-text",
+    +     "overflow": "21 px",
+    +     "section": "table",
+    +     "text": "Billable minutes",
+    +   },
+```
+
+### Green phase
+`npx vitest run tests/unit/table.test.js` (exit 0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+```
+
+`npx playwright test tests/e2e/table.spec.js -g "card labels give short links" --reporter=line` (exit 0; desktop projects skip card mode)
+
+```text
+  2 skipped
+  2 passed (2.8s)
+```
+
+`npx playwright test tests/e2e/table.spec.js tests/e2e/table-state.spec.js tests/e2e/ui-wireframes-table.spec.js tests/e2e/menu.spec.js --reporter=line` (exit 0), then ESLint on the changed files (exit 0)
+
+```text
+  92 skipped
+  176 passed (1.7m)
+ESLINT_OK
+```
+
+Screenshots: [390 light](after-r4/card-edges-390-light.png), [390 dark](after-r4/card-edges-390-dark.png), [320 px 200% spacing light](after-r4/card-edges-320-200-spacing-light.png), [dark](after-r4/card-edges-320-200-spacing-dark.png).
+Before: [synthetic-card-edges-390-light.png](review-r4-agent/synthetic-card-edges-390-light.png) and [synthetic-card-numeric-wrap-320-200-spacing.png](review-r4-agent/synthetic-card-numeric-wrap-320-200-spacing.png).
