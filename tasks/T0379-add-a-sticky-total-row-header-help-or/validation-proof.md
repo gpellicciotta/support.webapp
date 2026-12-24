@@ -430,3 +430,86 @@ All checks passed!
 [... 168 lines omitted ...]
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
+
+## Review round 5 rework
+R5-01 opens column 0 card help right under its label; R5-02 keeps non-sortable data columns labeled, with card help.
+
+### Red phase
+`npx vitest run tests/unit/table.test.js 2>&1 | grep -E "✓|×|FAIL|Expected|Received|Tests|AssertionError" | head -30` (exit 0 from the pipeline; vitest failed)
+
+```text
+     × labels the first data card title with column 0 help, never the total card 22ms
+     × keeps card labels and help on non-sortable data columns, apart from the Actions column 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/table.test.js > table total row, header help or link, and Load more (T0379) > labels the first data card title with column 0 help, never the total card
+AssertionError: expected undefined to be 'T0001' // Object.is equality
+- Expected:
++ Received:
+ FAIL  tests/unit/table.test.js > table total row, header help or link, and Load more (T0379) > keeps card labels and help on non-sortable data columns, apart from the Actions column
+AssertionError: expected null to be '#' // Object.is equality
+- Expected:
++ Received:
+      Tests  2 failed | 24 passed (26)
+```
+
+`timeout 300 npx playwright test tests/e2e/table.spec.js -g "card labels give short|non-sortable data columns" --project mobile-light --reporter=line 2>&1 | grep -vE "^\s*$" | grep -E "✘|✓|passed|failed|Error|Expected|Received|expect\(|^\s+[-+] " | head -40` (exit 0 from the pipeline; Playwright failed)
+
+```text
+    Error: help gap under the label
+    expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 8
+    Received:    32
+      550 |     expect(order.gap, 'help gap under the label').toBeGreaterThanOrEqual(0);
+    > 551 |     expect(order.gap, 'help gap under the label').toBeLessThanOrEqual(8);
+      552 |     expect(order.titleBelow, 'title below the help').toBeGreaterThanOrEqual(0);
+      553 |     expect(order.sequence).toEqual(['table__card-label', 'table__card-help', 'Alpha']);
+    Error Context: test-results/table-card-labels-give-sho-41a4f-under-200-text-with-spacing-mobile-light/error-context.md
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "#count-help"
+    Error: element(s) not found
+      - Expect "toHaveAttribute" locator('[data-non-sortable-table]').locator('tbody[data-table-body] tr').first().getByRole('link', { name: '#', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-non-sortable-table]').locator('tbody[data-table-body] tr').first().getByRole('link', { name: '#', exact: true })
+    > 618 |     await expect(cards.first().getByRole('link', { name: '#', exact: true })).toHaveAttribute('href', '#count-help');
+      620 |     await expect(noteHelp).toBeVisible();
+    Error Context: test-results/table-non-sortable-data-co-b981a-overlapping-the-row-actions-mobile-light/error-context.md
+  2 failed
+```
+
+### Green phase
+`timeout 600 python scripts/devops.py tests 2>&1 | tail -8` (exit 0)
+
+```text
+> vitest run
+ RUN  v5.1.0 /mnt/dev-volume/Dev-Projects/support.webapp/.plan/work/T0379-add-a-sticky-total-row-header-help-or
+ Test Files  70 passed (70)
+      Tests  2928 passed (2928)
+   Start at  10:39:13
+   Duration  4.24s (environment 37%, tests 33%, import 22%, transform 6%, worker 1%)
+    Isolate  70 workers spawned · ~300ms startup each (spawn + environment, per file)
+             at least ~1.61s faster with isolate: false — reuses workers across files instead of one per file
+```
+
+`timeout 600 npx playwright test tests/e2e/table.spec.js tests/e2e/table-state.spec.js tests/e2e/ui-wireframes-table.spec.js tests/e2e/menu.spec.js --reporter=line 2>&1 | tail -6` (exit 0)
+
+```text
+[269/272] [mobile-dark] › tests/e2e/ui-wireframes-table.spec.js:785:1 › switches to cards whenever the table would overflow its frame, including Cards below 40rem and 1440 px at 200% text
+[270/272] [mobile-dark] › tests/e2e/ui-wireframes-table.spec.js:807:1 › keeps Started aligned with the row text in table mode below 48rem
+[271/272] [mobile-dark] › tests/e2e/ui-wireframes-table.spec.js:850:1 › shows icon-button names in centered label tooltips with role=tooltip and steps account title aside while open
+[272/272] [mobile-dark] › tests/e2e/ui-wireframes-table.spec.js:839:1 › keeps desktop toolbar selects native and enables wrapping selects in card mode
+  94 skipped
+  178 passed (1.6m)
+```
+
+`timeout 300 python scripts/devops.py lint 2>&1 | tail -6` (exit 0)
+
+```text
+Process ID: 1342113
+10 files already formatted
+Command: /home/dev/.local/state/fnm_multishells/3965222_1796990743253/bin/npm run lint
+Process ID: 1342157
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+```
+
+Screenshots: [column 0 help 390 light](after-r5/card-col0-open-390-mobile-light.png), [dark](after-r5/card-col0-open-390-mobile-dark.png), [non-sortable 390 light](after-r5/nonsortable-card-390-mobile-light.png), [dark](after-r5/nonsortable-card-390-mobile-dark.png).
+Before: [r5-card-col0-open-390-light.png](review-r5-agent/r5-card-col0-open-390-light.png) and [r5-nonsortable-card-390-light.png](review-r5-agent/r5-nonsortable-card-390-light.png).

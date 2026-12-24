@@ -27,6 +27,9 @@ The sources are modernize.server `dom.js` `table()` (`total`, `table__sort--besi
 - Card mode hides the header, so the first card showing a field carries its column help (review round 3, H3-01).
   The label becomes `[data-table-card-label]`: a help button opens `p.table__card-help` under it, tooltip first.
   A help or label link becomes the label's link; a field the total leaves empty takes its help to the first data card.
+  A card title's help opens right under its label, above the title, in layout and DOM order (review round 5, R5-01).
+- A non-sortable column declaring `type`, `numeric`, `help`, `helpHref`, or `href` is a data column (review round 5, R5-02).
+  Its cells keep `data-label` and card help; only other non-sortable columns take `.table__actions`.
 
 ### Load more paging
 - `options.onLoadMore` (async, returns `{ rows, hasMore }`) with `options.hasMore` enables Load more.
@@ -60,7 +63,9 @@ The sources are modernize.server `dom.js` `table()` (`total`, `table__sort--besi
 - Unit: a rejected `onLoadMore` announces the failure and keeps the button usable.
 - Unit: table.css sticks `.table__total` cells below `--_table-head-block-size` and makes them static in cards.
 - Unit: the first card showing each field carries its help button or link beside the label; later cards stay plain.
+- Unit: column 0 card help sits right after its label, before the title; non-sortable data columns keep labels and help.
 - Integration: at 390 px, `Help for Turns` in the Total card previews a tooltip, then opens inline under the `Turns` label.
+- Integration: at 390 px, column 0 help opens under `Task` above the title; non-sortable data cells never overlap row actions.
 - Integration: a Playwright gallery test scrolls the totals table and asserts the total row stays below the sticky header; it opens a header help tooltip, follows Load more to the last page, and checks cards at 390 px.
 
 Completion check: `python scripts/devops.py check`
