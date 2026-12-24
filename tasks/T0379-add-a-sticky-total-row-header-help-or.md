@@ -5,7 +5,7 @@ session: claude-20261224-61a51c
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: suspended
+status: active
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -14,9 +14,10 @@ protocol: standard
 usage:
   worker: {turns: 11, duration_s: 3465.1, input: 366, output: 98423, cache_read: 27134940, cache_write: 397760}
 work_duration: 8847.7
-review_status: pending
+review_status: rejected
 review_round: 3
 review_requested_at: "2026-12-24T02:15:27Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -154,4 +155,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 
 - [2026-12-24] **[Review]**
   Round 3 requested (mode: human).
+
+- [2026-12-24] **[Review]**
+  Round 3 rejected by @gpellicciotta: Round 3 rejected: column help is unreachable in phone card mode; show each column's help beside its label in the first card only (H3-01), and fix R3-01.
+  - Findings: [review-findings-3.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-3.md).
 
