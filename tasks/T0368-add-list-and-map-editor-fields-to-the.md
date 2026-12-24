@@ -475,3 +475,7 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
   - Wireframe drops its help override; stacked help follows field.css.
   - attachHelpToggle scrolls opened help into view.
 
+- [2026-12-24] **[Decided]**
+  Stacked help keeps T0397's control-text inset in wireframe and app, instead of changing field.css.
+  - Why: T0397 locks that inset in field.css, its spec, and tests.
+
