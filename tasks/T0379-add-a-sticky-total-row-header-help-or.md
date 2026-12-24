@@ -200,3 +200,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Three unit tests and the new browser test failed first, at 16 px and 165 px; then 25 unit and 176 table browser tests passed.
   - Evidence in validation-proof.md, Review round 4 rework.
 
+- [2026-12-24] **[Visual]**
+  Captured the synthetic card table at 390 px and 320 px with 200% text and spacing, light and dark.
+  - After: after-r4/card-edges-320-200-spacing-dark.png.
+  - Before: review-r4-agent/synthetic-card-edges-390-light.png.
+
