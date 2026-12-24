@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 2072.5, input: 46, output: 7811, cache_read: 2760168, cache_write: 28439}
 work_duration: 2052.3
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-24T02:40:24Z"
 ---
 # T0400: Stop table-state.spec.js:5 failing when a reload aborts an in-flight icons.svg request
 
@@ -56,4 +59,7 @@ Completion check: `npx playwright test tests/e2e/table-state.spec.js:5 --repeat-
   - Files touched: 6.
   - Lines touched: 63.
   - Reopenings: 0.
+
+- [2026-12-24] **[Review]**
+  Round 1 requested (mode: agent).
 
