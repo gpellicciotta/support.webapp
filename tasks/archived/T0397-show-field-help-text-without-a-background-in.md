@@ -131,3 +131,6 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-24] **[Complete]**
   Task completed successfully.
 
+- [2026-12-24] **[Review]**
+  Final check by @gpellicciotta on main: 2966 unit and 296 field browser tests pass; focus shows a tooltip 4 px under a closed help button; open help sits under the label at its text start, hint-colored, no background.
+
