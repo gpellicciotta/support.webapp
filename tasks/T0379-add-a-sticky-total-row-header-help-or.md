@@ -123,3 +123,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Round 2 rejected by @gpellicciotta: Round 2 rejected: fix R2-01 (end-justify short numeric header links) and R2-02 (end-align inline help in numeric headers) per review-findings-2-agent.md, with tests.
   - Findings: [review-findings-2.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-2.md).
 
+- [2026-12-24] **[Implement]**
+  Fixed R2-01 and R2-02 at 24a96aa9: short numeric label links end-justify, and numeric inline help end-aligns.
+  - components.md records both rules; CHANGELOG entry already covers the unreleased feature.
+
