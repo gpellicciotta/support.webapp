@@ -406,3 +406,6 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
   - Undeclared: editor-parts.js, field.js, gallery.css, tokens.test.js.
   - Gallery forms show phone headings below 40rem.
 
+- [2026-12-24] **[Verify]**
+  Unit tests failed first, then 45/45 passed; fast suite 3017/3017; list-field.spec 27 passed; affected specs 820 passed.
+
