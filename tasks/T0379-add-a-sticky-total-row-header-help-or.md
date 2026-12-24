@@ -146,3 +146,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Suspended]**
   Continuation checkpoint suspended the task: scope decision needed: split proposal for 1 independent deliverables. Next action: Decide the split proposal recorded in the continuation record, then resume the task.
 
+- [2026-12-24] **[Decide]**
+  @gpellicciotta accepted the split: the icons.svg reload flake in table-state.spec.js:5 moves to T0400; T0379 keeps 24a96aa9 and resumes for round 3 review.
+
