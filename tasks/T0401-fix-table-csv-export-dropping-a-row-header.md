@@ -2,10 +2,10 @@
 id: T0401
 owner: "@gemini"
 session: antigravity-20261224-fdc78a
-needs: ['T0379']
+needs: []
 branch: task/T0401-fix-table-csv-export-dropping-a-row-header
 worktree: .plan/work/T0401-fix-table-csv-export-dropping-a-row-header
-status: suspended
+status: active
 started_at: "2026-12-24T12:07:53Z"
 ended_at: —
 review: agent
