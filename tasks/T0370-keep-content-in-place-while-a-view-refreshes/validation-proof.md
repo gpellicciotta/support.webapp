@@ -724,3 +724,49 @@ npm notice unpacked size: 2.2 MB
 npm notice total files: 147
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
+
+
+### Round 4 rework (D1, D2, D3, and rebase on `main` `cf08728d`)
+Red phase before fixes:
+Command: `npx vitest run tests/unit/data-loader.test.js tests/unit/admin-overview.test.js` (exit code: 1)
+
+```text
+ ❯ tests/unit/data-loader.test.js (14 tests | 3 failed) 76ms
+ ❯ tests/unit/admin-overview.test.js (16 tests | 1 failed) 502ms
+ Test Files  2 failed (2)
+      Tests  4 failed | 26 passed (30)
+```
+
+Green phase after fixes:
+Command: `python scripts/devops.py lint && npx vitest run` (exit code: 0)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+
+ Test Files  71 passed (71)
+      Tests  2977 passed (2977)
+   Duration  5.01s
+```
+
+Command: `npx playwright test tests/e2e/data-loader.spec.js tests/e2e/admin-overview.spec.js --reporter=line` (exit code: 0)
+
+```text
+Running 28 tests using 2 workers
+[... 26 lines omitted ...]
+  2 skipped
+  26 passed (23.3s)
+```
+
+Side-by-side wireframe-left, app-right pairs (`America/New_York`, 0 console/page errors; `<time>` matches `underline dotted` at `41x20` on 1280 px and `44x44` on 390 px in both wireframe and app):
+- ![Pair: loaded 1280 light](pair-loaded-1280-light.png)
+- ![Pair: loaded 1280 dark](pair-loaded-1280-dark.png)
+- ![Pair: loaded 390 light](pair-loaded-390-light.png)
+- ![Pair: loaded 390 dark](pair-loaded-390-dark.png)
+- ![Pair: refresh failed 1280 light](pair-refresh-failed-1280-light.png)
+- ![Pair: refresh failed 1280 dark](pair-refresh-failed-1280-dark.png)
+- ![Pair: refresh failed 390 light](pair-refresh-failed-390-light.png)
+- ![Pair: refresh failed 390 dark](pair-refresh-failed-390-dark.png)
