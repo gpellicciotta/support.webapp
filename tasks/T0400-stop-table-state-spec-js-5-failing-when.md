@@ -1,11 +1,11 @@
 ---
 id: T0400
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0400-stop-table-state-spec-js-5-failing-when
+worktree: .plan/work/T0400-stop-table-state-spec-js-5-failing-when
+status: active
+started_at: "2026-12-24T01:42:55Z"
 ended_at: —
 review: agent
 preview: none
