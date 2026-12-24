@@ -828,3 +828,48 @@ Overlays and states: [help tooltip 1280](app-list-field-tooltip-1280-light.png),
 Before: the gallery had no list or map sections; the approved wireframe is the reference, [filled 1280 light](wireframe-filled-1280-light.png) and [filled 390 dark](wireframe-filled-390-dark.png).
 Side by side, the app matches the wireframe: add rows first, sunken item rows, map key, value, and remove columns, and phone headings below 40rem.
 Known difference: the gallery's settings table scrolls inside its frame at phone widths; the wireframe's card table belongs to plan's consumer screen.
+
+## Phase 2 Full Check and Wireframe Alignment
+### Supervised full check at `182b2eb`
+Command: `python scripts/devops.py check`, under `plan tasks supervise`, run `20261224T005802-3085990-d83826`.
+Exit code: 1.
+
+```text
+  8 failed
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:446:5 › opens form help right under its label, inside a side label column, at 1280 px with normal text
+    [desktop-light] › tests/e2e/ui-wireframes.spec.js:1003:5 › stacks Agents chips one per row with Move up and Move down buttons over http
+    [... 6 lines omitted: the same two tests in desktop-dark, mobile-light, mobile-dark ...]
+  148 skipped
+  2292 passed (30.8m)
+**[ERROR]** Finished devops check in 1857.0s with status: failed
+```
+
+Cause: main's T0397 `form.css` now places open help itself, and T0398's chip combo names its move buttons `up` and `down`.
+The wireframe kept older copies of both, so the screen drops its help rules and draws chips as the component does.
+
+### Red phase
+Command: the two updated tests on desktop-light, against the wireframe before the fix.
+Exit code: 1.
+
+```text
+  1) [desktop-light] › tests/e2e/ui-wireframes.spec.js:446:5 › opens form help right under its label, inside a side label column, at 1280 px with normal text
+  2) [desktop-light] › tests/e2e/ui-wireframes.spec.js:1003:5 › stacks Agents chips one per row with Move up and Move down buttons over file
+    Error: field 1: hint moved
+    Error: field 2: editor moved
+    Error: field 2: hint moved
+    Error: locator.evaluate: Test timeout of 120000ms exceeded.
+  2 failed
+  4 passed (2.0m)
+```
+
+### Green phase
+Command: `PW_WORKERS=6 npx playwright test tests/e2e/ui-wireframes.spec.js tests/e2e/list-field.spec.js tests/e2e/chip-combo.spec.js --reporter=line`, all four projects.
+Exit code: 0.
+
+```text
+  6 skipped
+  750 passed (3.7m)
+```
+
+Command: `python scripts/devops.py lint`.
+Exit code: 0.
