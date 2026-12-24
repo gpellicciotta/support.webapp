@@ -5,7 +5,7 @@ session: claude-20261224-128171
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: suspended
+status: active
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -14,9 +14,10 @@ protocol: standard
 usage:
   worker: {turns: 13, duration_s: 3974.5, input: 476, output: 133496, cache_read: 32946032, cache_write: 548491}
 work_duration: 37889.2
-review_status: pending
+review_status: rejected
 review_round: 4
 review_requested_at: "2026-12-24T09:47:55Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -185,4 +186,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 
 - [2026-12-24] **[Review]**
   Round 4 requested (mode: human).
+
+- [2026-12-24] **[Review]**
+  Round 4 rejected by @gpellicciotta: Round 4 rejected: fix R4-01 to R4-04 in the card-mode help per review-findings-4-agent.md, keeping H3-01's first-card-only decision.
+  - Findings: [review-findings-4.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-4.md).
 
