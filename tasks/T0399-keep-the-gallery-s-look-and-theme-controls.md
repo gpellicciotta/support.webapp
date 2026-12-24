@@ -32,3 +32,9 @@ Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ver
 ## Execution Log
 - [2026-12-23] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-24] **[Implement]**
+  Capped the gallery selects at their row and wrapped the avatar stack, which caused the remaining 24 px overflow.
+  - Undeclared files: src/css/components/avatar.css, docs/specs/visual-style-guide.md.
+  - Screenshots and proof linked in validation-proof.md.
+
