@@ -68,3 +68,6 @@ Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ver
 - [2026-12-24] **[Complete]**
   Task completed successfully.
 
+- [2026-12-24] **[Review]**
+  Final check by @gpellicciotta on main: 294 browser tests pass; the gallery has no horizontal scroll at 320 px with 200% text and text spacing.
+
