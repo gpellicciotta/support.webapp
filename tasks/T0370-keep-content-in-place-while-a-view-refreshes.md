@@ -202,3 +202,8 @@ Claude decided this in the user's name, under the user's delegation of final rev
   - Lines touched: 3477.
   - Reopenings: 0.
 
+- [2026-12-24] **[Verify]**
+  Completion validation found 2 errors; pending fix turn 1 of 2.
+  - TF017.
+  - TF018.
+
