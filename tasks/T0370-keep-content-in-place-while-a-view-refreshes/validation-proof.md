@@ -230,14 +230,10 @@ Command: `STRICT=1 node round-7/probe.mjs {{worktree}}` (exit code: 0)
   "signIn": {
    "roleBefore": null,
    "roleAfter": null,
-   "liveAnnouncements": [
-    "Invalid token. Check the token file and try again.",
-    "Invalid token. Check the token file and try again."
-   ],
    "focusId": "wf-steady-refresh-token"
   }
  },
-[... 102 lines omitted ...]
+[... 106 lines omitted ...]
  "R6-07": {
   "logRetryFocus": "OL.wf-steady-refresh-entries",
   "agentRetryFocus": "SECTION.card[Agent Logs]",
@@ -568,7 +564,7 @@ probe {"reusedRowCalls":"row B","handAdded":"hand old","sameNode":true,"dirty":"
 exit code: 0
 ```
 
-Screenshots: `round-3/{first-load-slow,log-patched,actions-menu-open,agent-logs,overview,refresh-failed,signed-out,sign-in-invalid}-{1280,390,320}-{light,dark}.png`.
+Screenshots live in `round-3/` across 1280, 390, and 320 px in light and dark themes.
 Examples:
 - [Refresh failed, 1280 light](round-3/refresh-failed-1280-light.png)
 - [Menu open, 320 dark](round-3/actions-menu-open-320-dark.png)
