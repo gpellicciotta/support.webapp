@@ -305,3 +305,25 @@ AssertionError: expected '\n.table__view {\n  min-inline-size: …' to match /\.
 
 Screenshots: [390 help open](after-r3/cards-390-help-open-mobile-light.png), [320 px 200% dark](after-r3/cards-320-text200-help-open-mobile-dark.png), [numeric sort focus](after-r3/numeric-sort-beside-focus-desktop-light.png).
 Before: [cards-390-no-help.png](review-r3-human/cards-390-no-help.png) and [sort-beside-numeric-vs-text-1280-light.png](review-r3-agent/sort-beside-numeric-vs-text-1280-light.png).
+
+### Round 3 supervised full check
+
+`plan tasks supervise T0379 -- python scripts/devops.py check` (exit 0, run 20261224T092456-587997-b0323c, PID 588090)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+======================== 68 passed in 75.90s (0:01:15) =========================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2924 passed (2924)
+[... 2189 lines omitted ...]
+  150 skipped
+  1810 passed (20.5m)
+[... 4 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+[... 169 lines omitted ...]
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
