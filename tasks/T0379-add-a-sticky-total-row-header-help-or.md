@@ -191,3 +191,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Round 4 rejected by @gpellicciotta: Round 4 rejected: fix R4-01 to R4-04 in the card-mode help per review-findings-4-agent.md, keeping H3-01's first-card-only decision.
   - Findings: [review-findings-4.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-4.md).
 
+- [2026-12-24] **[Implement]**
+  Fixed R4-01 to R4-04 at 2cf983a3: short card label links reach 44 px, card labels wrap, column 0 help labels the first data card title, stale rule removed.
+  - Decided: the column 0 label sits on its own line above the title.
+  - Size note: rework brings the task to 10 files, 1869 lines.
+
