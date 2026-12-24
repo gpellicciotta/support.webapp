@@ -265,3 +265,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Verify]**
   Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 1652956, run 20261224T111729-1652915-a3ca17.
 
+- [2026-12-24] **[Verify]**
+  Supervised check failed only admin-system-events mobile-light on an aborted icons.svg request; it passed 10 of 10 repeats alone, and the CSV-only diff cannot reach it.
+
