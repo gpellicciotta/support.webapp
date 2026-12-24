@@ -13,9 +13,8 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 42, duration_s: 18063.8, input: 1000608, output: 638360, cache_read: 123035037, cache_write: 2028612}
-review_status: rejected
-review_round: 5
-reviewed_by: "@gpellicciotta"
+review_status: pending
+review_round: 6
 work_duration: 44912.0
 contributors: "@claude, @gemini"
 size_status: approved
@@ -23,6 +22,7 @@ size_estimate: 11 files, 2836 lines
 size_approved: 11 files, 2836 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-24T01:00:47Z"
+review_requested_at: "2026-12-24T02:14:17Z"
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
@@ -458,4 +458,7 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
 - [2026-12-24] **[Decided]**
   The wireframe uses form.css help placement and chip-combo.js move buttons instead of its own copies.
   - Why: T0397 and T0398 now define both in the library.
+
+- [2026-12-24] **[Review]**
+  Round 6 requested (mode: agent).
 
