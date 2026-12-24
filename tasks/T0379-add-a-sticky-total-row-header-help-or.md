@@ -5,7 +5,7 @@ session: claude-20261224-31b732
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: suspended
+status: active
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
