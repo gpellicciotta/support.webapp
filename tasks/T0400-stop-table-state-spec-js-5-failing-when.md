@@ -5,9 +5,9 @@ session: claude-20261224-55e10e
 needs: []
 branch: task/T0400-stop-table-state-spec-js-5-failing-when
 worktree: .plan/work/T0400-stop-table-state-spec-js-5-failing-when
-status: active
+status: completed
 started_at: "2026-12-24T01:42:55Z"
-ended_at: —
+ended_at: "2026-12-24T02:45:09Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-24T02:40:24Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261224-a8cc22
+completion-commit: a505c8acb8ea4c57ef2735191f8af5df9bec5cdb
 ---
 # T0400: Stop table-state.spec.js:5 failing when a reload aborts an in-flight icons.svg request
 
@@ -69,4 +70,7 @@ Completion check: `npx playwright test tests/e2e/table-state.spec.js:5 --repeat-
 - [2026-12-24] **[Review]**
   Round 1 approved by @gemini: Approved.
   - Findings: [review-findings-1.md](T0400-stop-table-state-spec-js-5-failing-when/review-findings-1.md).
+
+- [2026-12-24] **[Complete]**
+  Task completed successfully.
 
