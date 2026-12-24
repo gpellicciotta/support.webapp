@@ -48,3 +48,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-24] **[Doc]**
   Condensed the v0.7.0-pre changelog from 94 to 33 entries on main; the 200% text and text-spacing fixes are now two bullets.
 
+- [2026-12-24] **[Verify]**
+  Prepared the release on main 9b5558fd: full check passed (3051 unit, 2352 browser, 7 integration, lint, pack) and the release dry run planned v0.7.0 then v0.7.1-pre.
+
