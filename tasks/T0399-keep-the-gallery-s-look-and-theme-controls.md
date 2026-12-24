@@ -41,3 +41,7 @@ Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ver
 - [2026-12-24] **[Verify]**
   New 320 px test failed first with selects ending at x=400; completion check passed 302 tests.
 
+- [2026-12-24] **[Verify]**
+  Started full check under supervisor: plan tasks supervise T0399 --timeout 1h -- python scripts/devops.py check.
+  - Verification 20261224T003147-2835619-d277f7, PID 2835718.
+
