@@ -24,7 +24,7 @@ Found during T0398's final check on main 054978e8.
 Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/verify-ui.spec.js`.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0399.
+- [x] **[Implement]** Implement required changes for T0399.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
