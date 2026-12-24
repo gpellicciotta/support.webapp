@@ -165,3 +165,34 @@ After scoping the locator to the shown tooltip: `npx playwright test tests/e2e/m
 [4/4] [mobile-dark] › tests/e2e/menu.spec.js:282:1 › hides the label tooltip while an icon-button Actions menu is open
   4 passed (5.7s)
 ```
+
+Final supervised check: `plan tasks supervise T0379 -- python scripts/devops.py check`, run `20261224T004015-2905379-294083` at `54a41efa` (exit code 0)
+```text
+Command: {{worktree}}/.venv/bin/lint-markdown check --offline
+Process ID: 2905520
+All 29 markdown files passed linting.
+Command: {{worktree}}/.venv/bin/python -m ruff check scripts tests
+Process ID: 2905560
+All checks passed!
+Command: {{worktree}}/.venv/bin/python -m ruff format --check scripts tests
+Process ID: 2905586
+[... 19 lines omitted ...]
+============================== 68 passed in 0.61s ==============================
+Command: {{npm}} test
+Process ID: 2906266
+> @gpellicciotta/support.webapp@0.7.0-pre test
+> vitest run
+ RUN  v5.1.0 {{worktree}}
+ Test Files  70 passed (70)
+      Tests  2921 passed (2921)
+[... 2179 lines omitted ...]
+  146 skipped
+  1806 passed (20.8m)
+Command: {{npm}} run test:integration
+Process ID: 3115197
+> @gpellicciotta/support.webapp@0.7.0-pre test:integration
+> vitest run --config vitest.integration.config.js
+ RUN  v5.1.0 {{worktree}}
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+```
