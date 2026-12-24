@@ -105,3 +105,8 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-24] **[Doc]**
   Documented label-column help in visual-style-guide.md and components.md, and added a CHANGELOG entry.
 
+- [2026-12-24] **[Verify]**
+  Started the full devops check on 91721d3e under plan tasks supervise, PID 2535791.
+  - Command: .venv/bin/python scripts/devops.py check.
+  - Run 20261224T000009-2535701-55ed8b.
+
