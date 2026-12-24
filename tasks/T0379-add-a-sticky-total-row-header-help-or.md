@@ -93,3 +93,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Unit tests failed 6 times and browser tests 3 times on round 1 sources; then 2921 fast tests, 122 table browser tests, and lint passed.
   - Evidence in validation-proof.md, Review round 1 rework.
 
+- [2026-12-24] **[Visual]**
+  Captured the rework at 1440, 1024, 800, 390 and 320 px, light and dark, 100% and 200% text, with text spacing.
+  - Before: round 1 review screenshots in review-r1-agent/.
+  - After: [help open](T0379-add-a-sticky-total-row-header-help-or/after-r1/help-open-1440-light-100.png), [sticky](T0379-add-a-sticky-total-row-header-help-or/after-r1/help-open-sticky-1440-dark-100.png).
+
