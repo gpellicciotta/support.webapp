@@ -80,6 +80,14 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - **[Decided]** Opened help always appears right under its label or name; in a side label column it wraps inside that column, as in the settings table.
   **[Why]** The help keeps its visual tie to the label, the same everywhere.
 
+## Screenshots
+Before, the gallery had no list or map fields; the approved wireframe is the baseline.
+- [Baseline wireframe, 1280 light](T0368-add-list-and-map-editor-fields-to-the/wireframe-filled-1280-light.png)
+- [Baseline wireframe, 390 dark](T0368-add-list-and-map-editor-fields-to-the/wireframe-filled-390-dark.png)
+- [After: gallery list field, 1280 light](T0368-add-list-and-map-editor-fields-to-the/app-list-field-1280-light.png)
+- [After: gallery list field, 390 dark](T0368-add-list-and-map-editor-fields-to-the/app-list-field-390-dark.png)
+- [After: gallery map field, 1280 light](T0368-add-list-and-map-editor-fields-to-the/app-map-field-1280-light.png)
+
 ## Execution Log
 - [2026-12-22] **[Doc]**
   Companion task file scaffolded at task creation.
@@ -446,4 +454,8 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
   Completion validation found 2 errors; pending fix turn 1 of 2.
   - TF017.
   - TF019.
+
+- [2026-12-24] **[Decided]**
+  The wireframe uses form.css help placement and chip-combo.js move buttons instead of its own copies.
+  - Why: T0397 and T0398 now define both in the library.
 
