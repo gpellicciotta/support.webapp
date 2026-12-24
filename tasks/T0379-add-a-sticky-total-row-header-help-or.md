@@ -136,3 +136,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - After: after-r2/short-numeric-desktop-light.png and after-r2/totals-help-open-desktop-dark.png.
   - Before: review-r2-agent/short-numeric-href-misaligned-1280-light.png and help-inline-open-1280-light.png.
 
+- [2026-12-24] **[Verify]**
+  Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 3216221, run 20261224T012059-3216144-1f40ef.
+
