@@ -10,99 +10,39 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
-- Components: Kept row-header and non-sortable data columns in table CSV export, omitting Actions without shifting array-row values.
-- Components: Added a sticky total row, header help at the column edge and in the first card, header label links beside sort buttons, and Load more paging to data tables.
-- Components: Added list and map editor fields, `createListField` and `createMapField`, promoted from modernize.server `ba7a8ae9`.
-- Modules: Exported `attachHelpToggle` from `field.js`, so editors without one control share the field help button.
-- Components: Scrolled opened field help into view, so a help button near the bottom edge never opens help off-screen.
-- DevEx: Made reload specs ignore only requests their own reload aborts, so an in-flight icon sprite no longer fails them.
-- Modules: Added [dom-patch.js](src/js/dom-patch.js) to patch DOM children in place while preserving focus, drafts, checks, scroll, and recorded listeners.
-- Modules: Made [data-loader.js](src/js/data-loader.js) keep content during refreshes, skip unchanged data, delay first-load status 300 ms, and warn inline on failures.
-- Modules: Made [auto-refresh.js](src/js/auto-refresh.js) wait for each poll promise to settle and added `pause()` and `resume()`.
-- Components: Wrapped an avatar stack onto more rows when large text makes its portraits wider than the container.
-- Docs: Kept the gallery's Look and Accent selects inside a 320 px viewport at 200% text.
-- Tokens: Added `--color-text-help` to every look, defaulting to `--color-text-muted`, for field help text.
-- Components: Kept help buttons beside labels, previewed help on focus too, and styled `.field__help` in `--color-text-help`.
-- Components: Gave a column-form counter its own track beside the hint when the field has a help button, so they never overlap.
-- Components: Opened column-form help right under its label, wrapping inside the label column, so hints stay under the control.
-- Components: Stacked a reorderable chip combo's chips one per row, with Move up and Move down buttons.
-- Looks: Added `icon-chevron-up` to every look's sprite and to the core icon list.
-- Docs: Put Load earlier and Load more below the list they page, out of the Actions menu.
-- Docs: Limited the Actions menu rule to view-global actions, and showed a row's single action as one button.
-- Components: Added `role="list"` to the chip combo's markerless chosen-chip list so screen readers keep list semantics.
-- Docs: Removed the manual Refresh item from the Actions menu wireframe's Sessions place, matching the Refresh pattern.
-- Components: Added sortable, filterable data tables with URL hash state, responsive cards, UTC tooltips, and CSV export.
-- Components: Opened the chip combo's full option list on click or tap, so touch users see choices without typing.
-- Docs: Wrapped long chip labels in the chip combo wireframe status line, preventing 320 px overflow at 200% text.
-- Docs: Drew a task detail in [ui-wireframes.html](docs/design/ui-wireframes.html) that refreshes in place, pauses after a 401, and shows UTC tooltips.
-- Docs: Drew the Actions menu wireframe's more icon as vertical dots, matching `icon-more` and the visual style guide.
-- Components: Stacked field help toggles below their label below 12em so labels stay whole at 200% text.
-- Components: Kept help page and nested card words whole at 320 px with 200% text and text spacing.
-- Components: Kept menu, popover, tooltip, toast, account menu, and detail panel text inside its boxes at 200% text.
-- Components: Kept form, field, field-group, segmented, and switch text inside its boxes at 320 px with 200% text.
-- Components: Kept inbox rows, release notes, and page headings inside their boxes on phones with 200% text.
-- Components: Grouped chip combo buttons so they wrap below the label together, keeping labels whole at 200% text.
-- Components: Made the chip combo show and announce why typed text cannot be chosen, with reasons from `exclude`.
-- Components: Hid a chip combo option's value line when its label already starts with that value.
-- Components: Kept banners, top bars, help steps, headings, inline code, and summary tables inside their boxes at 200% text.
-- Components: Kept the chip combo list inside the viewport and next to its input, placing it again after its options render.
-- Components: Kept chip combo buttons on one row, level with a wrapped label's first line.
-- Tokens: Added `--target-floor`, the 44 CSS px touch target floor a narrowed target never goes below.
-- Components: Aligned banner icons with the first text line instead of centering them beside wrapped text.
-- Components: Made library text and button labels wrap only between words at 200% text, replacing `overflow-wrap: anywhere` with `break-word`.
-- Components: Kept selection rows and entry-list chips inside their boxes at 320 px with 200% text and text spacing.
-- Components: Made chips stop at their container's width and wrap their text between words.
-- DevEx: Added a browser probe that fails on text escaping its box in the gallery, the wireframes, and the help page.
-- Components: Kept chip-combo buttons beside a wrapped label, and help page steps inside their card at 200% text.
-- Components: Made `.form--columns` labels wrap only between words, stacking a label above its control when a word does not fit.
+- Components: Added sortable, filterable data tables with URL hash state, phone cards, UTC tooltips, and CSV export.
+- Components: Added sticky total rows, column header help and links, and Load more paging below data tables.
+- Components: Added list and map editor fields, `createListField` and `createMapField`, with optional reorderable list rows.
+- Components: Added [chip-combo.js](src/js/chip-combo.js), a chip multi-select combo box with type-ahead, full option lists, and stacked reordering.
+- Components: Made the chip combo explain refused text, keep its list beside its input, and keep list semantics.
+- Components: **[breaking]** Moved screen actions into the top bar's Actions menu; only `visible: true` actions with a `visible-reason` stay buttons.
+- Components: Anchored menus 4 px under their button, flipping or scrolling when space runs out, and added `attachMenus`.
+- Components: Kept disabled menu items focusable with a `.menu__hint` reason, and added `.menu__label` and `.menu__group-label`.
+- Components: Added `downloadAction` to [file-download.js](src/js/file-download.js), with Preparing, Downloaded, Save, and Try again toasts.
+- Components: Showed field help as a tooltip on hover or focus first, and inline under its label on click.
 - Components: Added `.form--columns` to align field labels in a start column with each control's first text line.
-- Looks: Drew the bright look `icon-help` with its circle, as the neutral and warm looks do.
-- Docs: Normalized LICENSE.md to the shared MIT text and added THIRD-PARTY-NOTICES.md.
-- Looks: Added the core `icon-app-settings` sliders to every look and the icon gallery.
-- Tokens: Added `--target-glyph-inset`, the gap between an icon button's touch target and its glyph, and made the shell use it.
-- Components: Added `icon-button--edge-start` and `icon-button--edge-end` to align an icon button by its glyph at a container edge.
-- Tokens: Added `--field-text-inset`, the inline inset of text inside field controls, so message lines outside a `.field` wrapper can align with control text.
-- DevEx: Added reusable Playwright helpers for alignment, spacing, and field text positions.
+- Components: Added `icon-button--edge-start` and `icon-button--edge-end` to align icon buttons by their glyph at container edges.
+- Components: Added a `gap` option to `attachTooltip` and `createTooltip`, and hid label tooltips while their menu is open.
+- Components: Made all text and button labels wrap only between words, keeping every component's text inside its box at 200% text.
+- Components: Kept components and the gallery whole at 320 px with text spacing, stacking labels and buttons as needed.
+- Components: Aligned banner icons with the first text line, and wrapped chips and avatar stacks inside their container.
+- Modules: Added [dom-patch.js](src/js/dom-patch.js) to patch DOM children in place, preserving focus, drafts, checks, and scroll.
+- Modules: Made [data-loader.js](src/js/data-loader.js) keep content during refreshes, skip unchanged data, warn inline on failure, and pause after 401.
+- Modules: Made [auto-refresh.js](src/js/auto-refresh.js) wait for each poll to settle, and added `pause()` and `resume()`.
+- Modules: Exported `attachHelpToggle` from `field.js`, so editors without one control share the field help button.
+- Modules: Added a version filter and text search with URL hash state to [admin-changelog.js](src/js/admin-changelog.js).
+- Shell: Added [pane-resizer.js](src/js/pane-resizer.js) drag handles that resize the sidebar and side panel, remembering widths per app.
 - Shell: Added `brandLogo` to show the app icon before the admin console title.
-- Modules: Added a version filter and text search toolbar with URL hash state to [admin-changelog.js](src/js/admin-changelog.js).
-- Components: Hovering a field help button now previews collapsed help. Clicking still toggles inline help.
-- Shell: Added [pane-resizer.js](src/js/pane-resizer.js) drag handles that resize the sidebar and side panel and remember each width per app.
-- Tokens: Added `--width-sidebar-min`, `--width-sidebar-max`, `--width-side-panel-min`, and `--width-side-panel-max` to bound the resizable panes.
-- Docs: Added a shared [ui-wireframes.html](docs/design/ui-wireframes.html) page with one theme and start-state control, a screen index, and scoped screen scripts.
-- DevEx: Fixed the gallery button-alignment checks to cover both the stacked form and the column form.
-- Gallery: Attached the column form Title field, so its help toggle collapses on click and previews its help on hover.
-- Components: Opened the field help preview 4 px below its button, and dropped it from the button description while help is expanded.
-- Components: Added a `gap` option to `attachTooltip` and `createTooltip`.
-- Docs: Drew the chip combo box in [ui-wireframes.html](docs/design/ui-wireframes.html) with plan's Needs, Agents, and agent-model uses.
-- Components: Added [chip-combo.js](src/js/chip-combo.js), a chip multi-select combo box with type-ahead over labeled array or async choices.
-- DevEx: Made the generated-app integration test borrow Python and `node_modules` from the main checkout when a worktree lacks them.
-- Docs: Added an anchored Actions menu wireframe with download states, promoted from modernize.server commit `4bf44532`, for design approval.
-- Docs: Added the Actions-menu rule to the visual style guide: every screen action and view option goes in its Actions menu, while tables keep their sort headers and phone Sort by select.
-- Docs: Drew the screen action bar in the Actions menu wireframe, where actions with a `visible-reason` also show as bar buttons, and kept it whole at 200% text.
-- Docs: Kept every action in the wireframe's Actions menu, put Delete task last, and kept dates and Sort by whole at 320 px.
-- Components: Made [screen-action-bar.js](src/js/screen-action-bar.js) list every screen action in the top bar's Actions menu; only actions with `visible: true` and a `visible-reason` still show as bar buttons, so apps must mark them.
-- Components: Kept the action bar's authored footer, grouped its buttons at the end edge, and hid the ⋯ while a route has no actions.
-- Components: Anchored menus 4 px under their button with `data-menu-align="end"`, scrolling on the roomier side when neither side fits, and added `attachMenus`.
-- Components: Hid label tooltips in [tooltip.js](src/js/tooltip.js) while their trigger's menu or popover is open, so open menus never sit over a button's tooltip.
-- Components: Kept disabled menu items focusable with a `.menu__hint` that says why, and added `.menu__label` and `.menu__group-label`.
-- Components: Added `downloadAction` to [file-download.js](src/js/file-download.js), with Preparing, Downloaded, Save, and Try again toasts that keep file names whole.
-- Demos: Gave the portal shell demo an Actions menu, a Download summary action, and Publish as its one reasoned bar button.
-- Docs: Added Mode twins to the wireframe's log Actions menu, as the human decided for W6.
-- Docs: Added the list and map editor field screen to [ui-wireframes.html](docs/design/ui-wireframes.html#wf-list-map), promoted from modernize.server commit `ba7a8ae9`.
-- Docs: Drew plan's Needs, Agents, and Agent models pickers in the list and map screen, composed from the chip combo box.
-- Docs: Showed plan's settings table as labeled cards below 40rem, with wrapping help rows.
-- DevEx: Stopped the wireframe page checks from counting requests that a navigation aborts as errors.
-- Docs: Stacked the list and map screen's form labels that do not fit, and kept its words whole with 200% text.
-- Docs: Kept the list and map screen's errors, read-only rows, and card help rows in their boxes, and made `setError` return its row.
-- Docs: Spanned opened card help rows, kept map error words whole at 320 px, and kept map Escape in step with form data.
-- Docs: Kept hidden list and map errors hidden below 16rem, restored list errors on Escape, and kept map row notes whole.
-- Docs: Wrapped read-only map values, placed open column-form help above list and map editors, and cleared stale list duplicate errors on remove.
-- Docs: Added `role="list"` to the list and map wireframe's markerless lists, placed open card help above Value, labeled read-only map values, and kept version numbers whole.
-- Docs: Grouped `file://` picker chip buttons with break chances matching `#wf-chip-combo`, made hint tokens breakable, updated pickers copy for click-to-open, and scrolled opened form help into view.
-- Docs: Applied round 12 to the list and map wireframe: add rows first, reorderable Project roots, full picker lists, plain inline help with tooltips, phone headings, and stacked Agents chips.
-- Docs: Aligned the list and map settings table's help buttons on the Name column's end edge, and opened form help under its label, inside the label column.
-- Docs: Let the list and map screen use field.css and form.css help placement and the chip combo's up and down move buttons, as T0397 and T0398 define them.
-- Docs: Made the list and map screen's Copybook libraries reorderable, as in the gallery, since its folders are searched in order.
+- Tokens: Added `--color-text-help`, `--field-text-inset`, `--target-floor`, and `--target-glyph-inset`.
+- Tokens: Added minimum and maximum width tokens for the resizable sidebar and side panel.
+- Looks: Added `icon-chevron-up` and `icon-app-settings` to every look, and drew the bright look's `icon-help` circle.
+- Demos: Gave the portal shell demo an Actions menu with a Download summary action and a reasoned Publish button.
+- Docs: Added [ui-wireframes.html](docs/design/ui-wireframes.html) with table, list and map, chip combo, Actions menu, and steady refresh screens.
+- Docs: Limited the Actions menu rule to view-global actions, with one-action rows as buttons and paging below lists.
+- Docs: Normalized LICENSE.md to the shared MIT text and added THIRD-PARTY-NOTICES.md.
+- DevEx: Added a browser probe that fails on text escaping its box, and shared Playwright alignment and spacing helpers.
+- DevEx: Made reload and wireframe checks ignore only requests that their own navigation aborts.
+- DevEx: Made the generated-app integration test borrow Python and `node_modules` from the main checkout in worktrees.
 
 ## v0.6.1 [released: 2026-12-11]
 - Shell: Landed hash-linked and `scrollIntoView()` targets clear of the sticky page-scroll top bar, and marked the `:target` with the selected ground.
