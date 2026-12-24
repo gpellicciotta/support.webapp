@@ -294,3 +294,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Complete]**
   Task completed successfully.
 
+- [2026-12-24] **[Review]**
+  Final check by @gpellicciotta on main 1dff7359: 3048 unit and 302 table and word-wrap browser tests pass; header help shows at 1280 px and in the first card on phones, no page scroll at 320 px with 200% text.
+
