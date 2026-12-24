@@ -482,3 +482,8 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
 - [2026-12-24] **[Verify]**
   New tests failed first (12 of 15), then passed; affected specs 1212 passed on all projects; fast suite 3018/3018; lint passed.
 
+- [2026-12-24] **[Verify]**
+  Started the full check under plan tasks supervise, PID 3702202.
+  - Command: python scripts/devops.py check.
+  - Run 20261224T023918-3702158-43a89c.
+
