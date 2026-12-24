@@ -101,3 +101,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Verify]**
   Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 2696029, run 20261224T001818-2695984-b649c1.
 
+- [2026-12-24] **[Verify]**
+  Supervised check failed only menu.spec.js:282 in 4 projects: the totals table adds a second gallery label tooltip, breaking a strict locator.
+  - Fixed the locator at the test's shown tooltip; 4 projects pass.
+  - Undeclared file: tests/e2e/menu.spec.js, 2 lines.
+
