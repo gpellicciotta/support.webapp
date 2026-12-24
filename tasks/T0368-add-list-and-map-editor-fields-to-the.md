@@ -423,3 +423,6 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - [2026-12-24] **[Size]**
   Size approved by @gpellicciotta for 11 files, 2836 lines.
 
+- [2026-12-24] **[Review]**
+  Size note: Phase 2 adds the list and map editor modules, styles, gallery and tests to the approved wireframe; @gpellicciotta approved 11 files under standing consent.
+
