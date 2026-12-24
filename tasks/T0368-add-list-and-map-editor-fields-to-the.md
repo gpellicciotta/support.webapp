@@ -412,3 +412,8 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - [2026-12-24] **[Doc]**
   Size note: the counted diff is 11 files, 2796 lines; the components add catalog, gallery, and field.js changes to the wireframe.
 
+- [2026-12-24] **[Verify]**
+  Started the full check under plan tasks supervise, PID 3086082.
+  - Command: python scripts/devops.py check.
+  - Run 20261224T005802-3085990-d83826.
+
