@@ -9,6 +9,8 @@ All notable changes to this project are documented here.
 
 ---
 
+## v1.0.1-pre
+
 ## v1.0.0 [released: 2026-12-24]
 - Components: Added sortable, filterable data tables with URL hash state, phone cards, UTC tooltips, and CSV export.
 - Components: Added sticky total rows, column header help and links, and Load more paging below data tables.
