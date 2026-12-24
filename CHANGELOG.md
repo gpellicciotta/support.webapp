@@ -9,7 +9,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## v0.7.0-pre
+## v1.0.0-pre
 - Components: Added sortable, filterable data tables with URL hash state, phone cards, UTC tooltips, and CSV export.
 - Components: Added sticky total rows, column header help and links, and Load more paging below data tables.
 - Components: Added list and map editor fields, `createListField` and `createMapField`, with optional reorderable list rows.

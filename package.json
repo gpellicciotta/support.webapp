@@ -1,6 +1,6 @@
 {
   "name": "@gpellicciotta/support.webapp",
-  "version": "0.7.0-pre",
+  "version": "1.0.0-pre",
   "license": "MIT",
   "description": "Shared visual design system and app starter",
   "type": "module",
