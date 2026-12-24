@@ -5,7 +5,7 @@ session: claude-20261223-347614
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: suspended
+status: active
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -14,9 +14,10 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 1889.8, input: 38, output: 7396, cache_read: 4388568, cache_write: 27924}
 work_duration: 1868.7
-review_status: pending
+review_status: rejected
 review_round: 1
 review_requested_at: "2026-12-23T23:46:42Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -28,6 +29,15 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
+
+## Human Decision on Review Round 1 (2026-12-23)
+Recorded by Claude as @gpellicciotta under delegation; findings in review-findings-1-agent.md.
+- **[Decided]** Fix R1-01 and R1-03 to R1-09 as proposed.
+  **[Why]** They break the human help rule, WCAG target size, focus visibility, or the spec.
+- **[Decided]** R1-02 changes: a header's help button sits at the header cell's end edge, as in T0368's settings table, and always follows the label or sort button in DOM and Tab order.
+  **[Why]** The human ruled that in tables, help buttons align to the column edge; the column name must still be read before its help.
+- **[Decided]** A clicked header help opens inline under the header label, and the sticky header and total row follow its new height.
+  **[Why]** The human rule is tooltip first, then inline help under the label, everywhere.
 
 ## Execution Log
 - [2026-12-22] **[Doc]**
@@ -66,4 +76,8 @@ Add a sticky total row, header help or link beside sort buttons, and Load more p
 
 - [2026-12-23] **[Review]**
   Round 1 requested (mode: human).
+
+- [2026-12-24] **[Review]**
+  Round 1 rejected by @gpellicciotta: Round 1 rejected: fix R1-01 to R1-09 per review-findings-1-agent.md, with R1-02 changed by the Human Decision (help at the header cell's end edge, after the label in Tab order).
+  - Findings: [review-findings-1.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-1.md).
 
