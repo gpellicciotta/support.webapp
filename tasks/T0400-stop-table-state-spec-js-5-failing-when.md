@@ -51,3 +51,9 @@ Completion check: `npx playwright test tests/e2e/table-state.spec.js:5 --repeat-
   - Changed: gallery-helpers, admin-changelog, admin-logs, admin-system-events, theme-switch specs.
   - Added: tests/e2e/reload-aborts.spec.js.
 
+- [2026-12-24] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 6.
+  - Lines touched: 63.
+  - Reopenings: 0.
+
