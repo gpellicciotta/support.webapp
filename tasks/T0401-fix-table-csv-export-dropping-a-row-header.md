@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 119.2, input: 93395, output: 11470, cache_read: 858055}
 ---
 # T0401: Fix table CSV export dropping a row-header column and shifting array-row values after omitted columns
 
