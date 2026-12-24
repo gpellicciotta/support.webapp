@@ -98,3 +98,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - Before: round 1 review screenshots in review-r1-agent/.
   - After: [help open](T0379-add-a-sticky-total-row-header-help-or/after-r1/help-open-1440-light-100.png), [sticky](T0379-add-a-sticky-total-row-header-help-or/after-r1/help-open-sticky-1440-dark-100.png).
 
+- [2026-12-24] **[Verify]**
+  Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 2696029, run 20261224T001818-2695984-b649c1.
+
