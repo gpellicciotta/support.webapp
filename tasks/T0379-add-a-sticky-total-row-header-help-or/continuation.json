@@ -1,0 +1,11 @@
+{"schema": 1,
+ "completed": [
+  {"item": "R6-01: formatTableCsv keeps non-sortable data columns via isActionsColumn", "evidence": "commit 11850f15"},
+  {"item": "R6-01 unit test with non-sortable data and Actions columns", "evidence": "tests/unit/table.test.js 'keeps non-sortable data columns in CSV and omits only Actions columns', failed before fix, passes after"},
+  {"item": "Fast suite and lint", "evidence": "2929 Vitest passed, ESLint clean at 11850f15"},
+  {"item": "Diagnosed failed supervised check", "evidence": "only admin-system-events.spec.js:25 mobile-light failed on an aborted icons.svg request; passed 10 of 10 with --repeat-each=10; diff touches only CSV filter"}
+ ],
+ "remaining": ["Clean full devops check at 11850f15", "Round 7 human review"],
+ "next_action": "Rerun plan tasks supervise T0379 -- python scripts/devops.py check at 11850f15",
+ "blocker": null,
+ "scope": null}
