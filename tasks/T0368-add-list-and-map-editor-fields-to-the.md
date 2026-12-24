@@ -400,3 +400,9 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
 - [2026-12-24] **[Review]**
   Round 14 wireframe approved by @gpellicciotta in the session: AK1 and AK2 accepted; all list and map wireframe decisions are approved, so Phase 2 may build the components.
 
+- [2026-12-24] **[Implement]**
+  Built createListField and createMapField with styles, gallery sections, and docs at 182b2eb.
+  - Shared parts in editor-parts.js; field.js exports attachHelpToggle.
+  - Undeclared: editor-parts.js, field.js, gallery.css, tokens.test.js.
+  - Gallery forms show phone headings below 40rem.
+
