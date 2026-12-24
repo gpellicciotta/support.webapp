@@ -748,8 +748,39 @@ Data table ([table.css](../../src/css/components/table.css), [table.js](../../sr
 - Text columns start ascending; numbers, byte sizes, and dates start descending; missing values sort last in both directions; the default column toggles two states only while others cycle first, opposite, then default.
 - Below `data-table-cards-below` (`48rem` by default) or on frame overflow, `.table__view[data-table-cards]` renders rows as labeled cards (`data-label`) and shows the synchronized `.table__sort-field` `<select>` (`populateSortSelect` groups options per column above six sortable columns).
 - Use `createTimeCell` and `attachTimeTooltips` for local timestamps (`<time class="table__time" tabindex="0">`) with one wrapping UTC tooltip open at a time and a 44 px tap target on phones.
-- Use `formatTableCsv(columns, rows)` for RFC 4180 CSV export omitting non-sortable Actions columns.
+- Use `formatTableCsv(columns, rows)` for RFC 4180 CSV export omitting only Actions columns, so non-sortable data columns stay.
+- A non-sortable column with `type`, `numeric`, `help`, `helpHref`, or `href` holds data: its cells keep `data-label` and card help.
+  - Any other non-sortable column is an Actions column: its cells take `.table__actions` and the card's action slot.
 - Sticky `thead th` headers live in [shell.css](../../src/css/shell.css) so only the shell stylesheet sets sticky positioning.
+- Pass `total` (a row object, or a function of the filtered rows) for `tr.table__total` in its own `<tbody data-table-total>`.
+  - It sticks below the sticky header in table mode, leads the cards in card mode, and stays out of sorting, filtering, paging and CSV.
+  - Its first cell reads `totalLabel` (`Total`) unless the total names it; empty cells drop out of the total card.
+  - It shows no hover feedback; sticky header and total cells draw their dividers as inset shadows, with z-index one step apart.
+- Give a column `help` (help text) or `helpHref` (help page) for a `.table__help` control named `Help for {{label}}`.
+  - It follows the label or sort button in DOM and Tab order, and its glyph ends where the cell text ends.
+  - Hover and focus preview `help` in a tooltip; a click or tap opens it inline under the label as `p.table__head-help`.
+  - Inline help in a numeric column is end-aligned, like its label and numbers.
+  - The button's `aria-controls` names that paragraph, and `aria-expanded` reports it; a second click closes it.
+  - The sticky total row follows the taller header while the help is open.
+- Give a column `href` to make its label a `.table__head-label` link; `.table__sort--beside` then stands beside it, named `Sort by {{label}}`.
+  - In a numeric column the sort button comes first, so the label still ends where the numbers end.
+  - A short numeric label link keeps its 44 px target and end-justifies its text inside it.
+  - Header help links and sort buttons beside a label show their names in label tooltips on desktop hover and focus.
+- Card mode hides `.table__head`, so the first card showing a field carries that column's help in `[data-table-card-label]`.
+  - That is usually the Total card; a field the total leaves empty takes its help to the first data card.
+  - A `help` button sits right after the label and opens `p.table__card-help` under it, tooltip first.
+  - A help or label link becomes the label's own link; later cards keep plain `data-label` labels.
+  - The row header column labels the first data card's title on a line above it, never the Total card's.
+  - Its help opens right under that label, above the title, in layout and reading order.
+  - Long labels wrap between words, and short label links keep the `44px` target.
+  - Authored headers mark those links with `data-table-help-link` or `data-table-head-link`.
+- Pass `onLoadMore` (async, returning `{ rows, hasMore }`) and `hasMore` for Load more paging below the table, replacing the pager.
+  - `createTable` adds `<div class="table__load-more" data-table-load-more>` holding a `<nav class="pager">`, then the last-page hint.
+  - Loading announces `Loading more tasks…` politely, and success announces `Loaded 6 more tasks.`.
+  - Sorting and filtering apply to the loaded rows; the count reads `3 of 12 loaded tasks` while more rows can load.
+  - On the last page the focusable button gets `aria-disabled="true"`, described by the visible `This is the last page.` hint.
+  - The controller adds `loadMore()`, `appendRows(rows, { hasMore })` and `setHasMore(value)`.
+- Pass `urlState: false` to keep a second table's filters and sort in memory, so they never overwrite the first table's hash query.
 - Use existing loading, banner, and empty-state patterns for request outcomes, keeping caption and headers meaningful.
 
 The [WAI-ARIA table pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/) recommends native tables for tabular content.

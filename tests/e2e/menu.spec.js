@@ -298,7 +298,8 @@ test('hides the label tooltip while an icon-button Actions menu is open', async 
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();
 
-    const galleryTip = page.locator('body > .tooltip--label');
+    // Each label tooltip root owns one tooltip element, and the gallery has several roots, so match the shown one.
+    const galleryTip = page.locator('body > .tooltip--label:not([hidden])');
     await openGallery(page);
     const downloadButton = page.locator('[popovertarget="file-download-actions"]');
     await downloadButton.scrollIntoViewIfNeeded();

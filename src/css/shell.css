@@ -823,13 +823,30 @@ html[data-pull-refresh] {
   gap: var(--space-2);
 }
 
-/* Sticky headers for enhanced table views stick to the scroll container, below the top bar in page-scroll shells. */
+/* Sticky headers for enhanced table views stick to the scroll container, below the top bar in page-scroll shells.
+ * An inset shadow draws the bottom divider: a collapsed border stays behind when its cell sticks, and leaves an
+ * unpainted strip that scrolled rows show through. */
 [data-table-enhanced] thead th {
   position: sticky;
   inset-block-start: var(--_app-table-sticky-offset, 0px);
   z-index: calc(var(--layer-sticky) - 1);
+  border-block-end: 0;
+  box-shadow: inset 0 calc(-1 * var(--border-width)) 0 var(--color-border);
 }
 
 .app--scroll-page [data-table-enhanced] thead th {
   inset-block-start: var(--_app-table-sticky-offset, var(--_app-top-offset));
+}
+
+/* A table's total row sticks directly below its sticky header, whose height table.js measures; cards keep it static.
+ * It layers one step below the header, so the header and its open help always paint over it. */
+[data-table-enhanced] [data-table-total] > tr > :is(th, td) {
+  position: sticky;
+  inset-block-start: calc(var(--_app-table-sticky-offset, 0px) + var(--_app-table-head-block-size, 0px));
+  z-index: calc(var(--layer-sticky) - 2);
+  border-block-end: 0;
+}
+
+.app--scroll-page [data-table-enhanced] [data-table-total] > tr > :is(th, td) {
+  inset-block-start: calc(var(--_app-table-sticky-offset, var(--_app-top-offset)) + var(--_app-table-head-block-size, 0px));
 }

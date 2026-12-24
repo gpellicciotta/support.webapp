@@ -165,6 +165,38 @@ The sortable headers and table sorting pattern are promoted from `modernize.serv
 - Show local times in `<time class="table__time" datetime="{{utc}}" tabindex="0">` with one library UTC tooltip open at a time and a 44 px target on phones.
 - Sticky `thead th` headers live in [shell.css](../../src/css/shell.css) and sit under `--_app-top-offset` in page-scroll shells.
 - A row with one action shows it as a button; a row with two or more uses an anchored ⋯ Actions menu.
+- A total row sums the filtered rows and sticks directly below the sticky header; in cards it leads as the Total card.
+- Header help is a muted help icon at the header cell's end edge, after the column name.
+  Hover and focus preview its sentence in a tooltip; a click opens it under the label. A help page uses a help link instead.
+- A header label that links elsewhere keeps an icon-only sort button beside it, never a link inside a button.
+- In cards, the first card showing a field puts the column help beside its label; later cards stay plain.
+- A non-sortable data column keeps its card label and help; only an Actions column takes the card's action slot.
+- Load more sits below the table with its status text; the last page keeps the button focusable and says why it is disabled.
+
+**[Decided]** The total row and header help come from modernize.server, and Load more from plan's Work Logs.
+**[Why]** Both apps already ship them, so the shared table must offer them before either app adopts it.
+
+**[Decided]** Header help sits at the header cell's end edge and follows the column name in Tab order.
+**[Why]** In tables, help buttons aligned on one edge read as a column of controls, as in T0368's settings table.
+The name must still be read before its help.
+
+**[Decided]** In cards, column help sits beside the field label in the first card showing that field.
+**[Why]** Help stays beside the label it describes, without repeating the same button on every card.
+
+**[Decided]** A field that the Total card leaves out takes its help to the first data card.
+**[Why]** Help must stay reachable on phones, and an empty total line would read as a missing value.
+
+**[Decided]** The row header column labels the first data card's title, on its own line above it.
+**[Why]** The Total card's title is its own label, and a label beside the title would read as part of it.
+
+**[Decided]** A card title's column help opens right under its label, above the title.
+**[Why]** Clicked help opens inline under its label everywhere, and the title must not split the button from its text.
+
+**[Decided]** A numeric column with help ends its label against the help button, not where the numbers end.
+**[Why]** The help button holds the end edge; only one of the two can, and every help button shares that edge.
+
+**[Decided]** Opened header help has no background and uses the muted hint color.
+**[Why]** Help reads like a hint, as T0397 decides for field help.
 
 **[Decided]** Numeric, byte-size, and date columns sort descending on first click, and the default column toggles two states only.
 **[Why]** Readers usually inspect the largest or newest entries first, and a third unsorted state on the default column is redundant.

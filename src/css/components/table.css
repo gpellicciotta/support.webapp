@@ -5,6 +5,9 @@
  * Sortable column headers place a full-cell `.table__sort` button inside `<th scope="col">`, with `aria-sort`
  * styling the active direction indicator. Below `data-table-cards-below` (48rem by default) or when the table
  * would overflow its frame, `.table__view[data-table-cards]` switches rows to cards and reveals `.table__sort-field`.
+ * Variants: `tr.table__total` in its own `<tbody>`, sticky in table mode through shell.css; `.table__head` holds the label
+ * (`.table__sort`, or a `.table__head-label` link or text with `.table__sort--beside`), then `.table__help` at the cell's end edge;
+ * `.table__head-help` is the inline help under the label; `.table__load-more` holds the Load more pager and its last-page hint.
  */
 .table__view {
   min-inline-size: 0;
@@ -121,17 +124,26 @@
   overflow-wrap: normal;
 }
 
-.table__frame > .table tbody tr:last-child :is(th, td) {
+.table__frame > .table tbody tr:last-child:not(.table__total) :is(th, td) {
   border-block-end: 0;
 }
 
-.table__view .table tbody tr:last-child > :first-child {
+.table__view .table tbody tr:last-child:not(.table__total) > :first-child {
   border-end-start-radius: var(--radius-card);
 }
 
-.table__view .table tbody tr:last-child > :last-child {
+.table__view .table tbody tr:last-child:not(.table__total) > :last-child {
   border-end-end-radius: var(--radius-card);
 }
+
+/* Total row: a summary in its own body before the data rows; shell.css sticks it directly below the sticky header.
+ * An inset shadow draws its strong bottom line, since collapsed table borders stay behind when a cell sticks. */
+.table tr.table__total :is(th, td) {
+  background-color: var(--color-surface);
+  font-weight: var(--weight-semibold);
+  box-shadow: inset 0 calc(-1 * var(--border-width-strong)) 0 var(--color-border-strong);
+}
+
 
 .table th {
   font-weight: var(--weight-semibold);
@@ -148,7 +160,8 @@
   background-color: var(--color-surface-sunken);
 }
 
-.table tbody tr:is(:hover, .is-hover) {
+/* The total row is a summary, not a row to act on, so it shows no hover feedback in table or card mode. */
+.table tbody tr:not(.table__total):is(:hover, .is-hover) {
   background-color: var(--color-surface-hover);
 }
 
@@ -172,8 +185,122 @@
 }
 
 /* Sortable column headers fill their header cell with a native button carrying the direction indicator. */
-.table th:has(> .table__sort) {
+.table th:has(> :is(.table__sort, .table__head)) {
   padding: 0;
+}
+
+/* Header row: the label, a sort button beside a label link, then help at the cell's end edge, on one center line. */
+.table__head {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+}
+
+.table__numeric > .table__head {
+  justify-content: flex-end;
+}
+
+/* A sort button carrying the label fills the row, so help lands on the end edge and numeric labels end before it. */
+.table__head > .table__sort:not(.table__sort--beside) {
+  flex: 1 1 auto;
+  inline-size: auto;
+}
+
+.table__head > .table__sort:not(.table__sort--beside):has(+ .table__help) {
+  padding-inline-end: var(--space-1);
+}
+
+/* A label link or plain label text: the same padding as a sort button, so every header label starts on one line. */
+.table__head-label {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  box-sizing: border-box;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4) var(--space-2);
+  white-space: nowrap;
+}
+
+.table__head-label:last-child {
+  padding-inline-end: var(--space-4);
+}
+
+/* After a numeric column's sort button, the label link ends where the cell numbers end. */
+.table__sort--beside + .table__head-label {
+  padding-inline-start: var(--space-1);
+}
+
+a.table__head-label {
+  min-inline-size: var(--target-min);
+}
+
+/* A short numeric label link keeps its 44 px target but ends its text where the cell numbers end. */
+.table__numeric .table__head-label {
+  justify-content: flex-end;
+}
+
+a.table__head-label:is(:focus-visible, .is-focus) {
+  outline: var(--focus-ring-width) solid transparent;
+  outline-offset: calc(-1 * var(--focus-ring-width));
+  box-shadow: var(--focus-glow-inset);
+}
+
+/* Help sits at the header cell's end edge, its glyph ending where cell text ends; numeric help follows its label directly. */
+.table__numeric > .table__head > .table__help {
+  margin-inline-start: 0;
+}
+
+/* Inline help under the header label; zero inline size keeps it from widening the column when it opens. */
+.table__head-help {
+  box-sizing: border-box;
+  inline-size: 0;
+  min-inline-size: 100%;
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Numeric labels end-align, so their inline help ends on the same edge. */
+.table__numeric > .table__head-help {
+  text-align: end;
+}
+
+.table__help {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  margin-block: 0;
+  margin-inline-start: auto;
+  margin-inline-end: calc(var(--space-4) - var(--target-glyph-inset));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-button);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.table__help:is(:hover, .is-hover),
+.table__help[aria-expanded='true'] {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.table__help:is(:focus-visible, .is-focus) {
+  outline: var(--focus-ring-width) solid transparent;
+  outline-offset: calc(-1 * var(--focus-ring-width));
+  box-shadow: var(--focus-glow-inset);
 }
 
 .table__sort {
@@ -213,7 +340,7 @@
 }
 
 /* Numeric headers place the indicator before the label so the label ends where the cell numbers end. */
-.table__numeric > .table__sort {
+.table__numeric .table__sort:not(.table__sort--beside) {
   flex-direction: row-reverse;
   justify-content: flex-start;
   text-align: end;
@@ -226,12 +353,12 @@
   line-height: 1;
 }
 
-.table th[aria-sort='ascending'] > .table__sort::after {
+.table th[aria-sort='ascending'] .table__sort::after {
   content: '▲' / '';
   color: var(--color-primary);
 }
 
-.table th[aria-sort='descending'] > .table__sort::after {
+.table th[aria-sort='descending'] .table__sort::after {
   content: '▼' / '';
   color: var(--color-primary);
 }
@@ -316,8 +443,24 @@
   border-block-end: var(--border-width) solid var(--color-border);
 }
 
-.table__view[data-table-cards]:not([data-table-measure]) .table tbody tr:last-child {
+.table__view[data-table-cards]:not([data-table-measure]) .table tbody tr:last-child:not(.table__total) {
   border-block-end: 0;
+}
+
+/* The total card leads the cards, static, set apart by a strong bottom border. */
+.table__view[data-table-cards]:not([data-table-measure]) .table tr.table__total {
+  border-block-end: var(--border-width-strong) solid var(--color-border-strong);
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table tr.table__total :is(th, td) {
+  position: static;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* A total card lists only the columns it totals. */
+.table__view[data-table-cards]:not([data-table-measure]) .table tr.table__total td:empty {
+  display: none;
 }
 
 .table__view[data-table-cards]:not([data-table-measure]) .table :is(th, td) {
@@ -345,7 +488,8 @@
   white-space: normal;
 }
 
-.table__view[data-table-cards]:not([data-table-measure]) .table .table__nowrap {
+.table__view[data-table-cards]:not([data-table-measure]) .table .table__nowrap,
+.table__view[data-table-cards]:not([data-table-measure]) .table .table__numeric {
   white-space: normal;
 }
 
@@ -391,11 +535,65 @@
   white-space: normal;
 }
 
-.table__view[data-table-cards]:not([data-table-measure]) .table td[data-label]::before {
+.table__view[data-table-cards]:not([data-table-measure]) .table td[data-label]:not([data-table-card-head])::before {
   content: attr(data-label);
   color: var(--color-text-muted);
   font-weight: var(--weight-medium);
   text-align: start;
+}
+
+/* Cards hide the header, so the first card holding each field labels it with the column's help link or button. */
+.table__card-label,
+.table__card-help {
+  display: none;
+}
+
+/* Long labels wrap between words, and the help button wraps after them when the line runs out. */
+.table__view[data-table-cards]:not([data-table-measure]) .table .table__card-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  text-align: start;
+}
+
+/* The first card's title takes its column label on a line of its own, above the title. */
+.table__view[data-table-cards]:not([data-table-measure]) .table th[scope='row'] > .table__card-label {
+  flex: 1 0 100%;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table .table__card-label-text {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table a.table__card-label-text {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table .table__card-label > .table__help {
+  margin-inline: 0;
+}
+
+/* Open help spans the whole card line: below a field's label and value, or right under a card title's label. */
+.table__view[data-table-cards]:not([data-table-measure]) .table .table__card-help:not([hidden]) {
+  display: block;
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .table__view[data-table-cards]:not([data-table-measure]) .table [hidden] {
@@ -428,12 +626,27 @@
   }
 }
 
+/* Load more: the status and end-aligned button below the table, then the last-page hint where the button ends. */
+.table__load-more-buttons {
+  margin-inline-start: auto;
+}
+
+.table__load-more-hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: end;
+  overflow-wrap: break-word;
+}
+
 @media (forced-colors: active) {
   .table tbody tr[aria-selected='true'] > :first-child {
     border-inline-start: max(var(--border-width-strong), var(--focus-ring-width)) solid Highlight;
   }
 
-  .table__sort:is(:focus-visible, .is-focus) {
+  .table__sort:is(:focus-visible, .is-focus),
+  .table__help:is(:focus-visible, .is-focus),
+  a.table__head-label:is(:focus-visible, .is-focus) {
     outline-color: Highlight;
   }
 }

@@ -9,6 +9,10 @@
  * - Switches rows into cards below `data-table-cards-below` (`48rem` by default) or whenever the table overflows its frame,
  *   revealing a synchronized "Sort by" `<select>` whose options state column and direction in words (grouped above 6 columns).
  * - Provides shared UTC time cells (`createTimeCell`, `attachTimeTooltips`) and RFC 4180 CSV serialization (`formatTableCsv`).
+ * - Pins an optional total row below the sticky header, adds header help or a label link beside the sort button,
+ *   and pages server data with Load more below the table, all three promoted from modernize.server and plan.
+ *   Header help previews in a tooltip on hover and focus; a click opens it inline under the column label.
+ *   In cards, the first card showing a field carries its column help beside the label.
  * - Selects elements exclusively through `data-table-*` and `data-table-state-*` hooks and semantic tags, never CSS classes.
  */
 
@@ -23,7 +27,7 @@ import {
     formatSort,
     parseSort
 } from './table-state.js';
-import { createTooltip } from './tooltip.js';
+import { attachLabelTooltips, createTooltip } from './tooltip.js';
 
 const DEFAULT_CARDS_BELOW = '48rem';
 const DEFAULT_NOUN = ['item', 'items'];
@@ -255,13 +259,14 @@ function csvField(value) {
 
 /**
  * Serialize table columns and rows to RFC 4180 UTF-8 CSV text with CRLF line endings.
- * Excludes non-sortable actions columns unless `column.csv === true` or a `column.csv` function is given.
+ * Excludes Actions columns (see `isActionsColumn`) unless `column.csv === true` or a `column.csv` function is given.
+ * Keeps non-sortable data columns; `column.csv === false` excludes any column.
  * @param {Array<object>} columns column descriptors
  * @param {Array<object|Array>} rows rows in their current displayed order
  * @returns {string} RFC 4180 CSV text
  */
 export function formatTableCsv(columns, rows) {
-    const dataCols = (columns ?? []).filter((col) => col && col.csv !== false && (col.sortable !== false || col.csv === true || typeof col.csv === 'function'));
+    const dataCols = (columns ?? []).filter((col) => col && col.csv !== false && (!isActionsColumn(col) || col.csv === true || typeof col.csv === 'function'));
     const header = dataCols.map((col) => csvField(col.csvLabel ?? col.label ?? col.key)).join(',');
     const lines = (rows ?? []).map((row) => dataCols.map((col, idx) => {
         const raw = typeof col.csv === 'function'
@@ -276,6 +281,17 @@ export function formatTableCsv(columns, rows) {
         return csvField(raw);
     }).join(','));
     return `${[header, ...lines].join('\r\n')}\r\n`;
+}
+
+/**
+ * Tell whether a column holds row actions: a non-sortable column with no data traits.
+ * A non-sortable column declaring `type`, `numeric`, `help`, `helpHref`, or `href` holds data, labeled in cards.
+ * @param {object} column column descriptor
+ * @returns {boolean} true for an Actions column
+ */
+function isActionsColumn(column) {
+    return column.sortable === false
+        && !column.type && !column.numeric && !column.help && !column.helpHref && !column.href;
 }
 
 /**
@@ -308,12 +324,151 @@ function readDomRow(tr, columns) {
 }
 
 /**
+ * Build an in-memory location and history pair that `table-state.js` reads and writes instead of the page URL.
+ * @returns {{location: {pathname: string, search: string, hash: string}, history: {state: null, replaceState: Function}}} navigation
+ */
+function createMemoryNavigation() {
+    const location = { pathname: '', search: '', hash: '' };
+    const history = {
+        state: null,
+        replaceState(_state, _title, url) {
+            const at = String(url).indexOf('#');
+            location.hash = at < 0 ? '' : String(url).slice(at);
+        }
+    };
+    return { location, history };
+}
+
+/**
+ * Give a help button its help: hover and focus preview it in a tooltip, and a click or tap opens it inline
+ * under the label, or closes it again. `aria-expanded` and `aria-controls` report the inline help.
+ * @param {HTMLButtonElement} trigger help button
+ * @param {HTMLElement} panel inline help, open unless `hidden`
+ * @param {Document} doc owning document
+ * @param {(open: boolean) => void} [onToggle] called after a click opens or closes the help
+ * @returns {{destroy: () => void}} controller removing the tooltip and listeners
+ */
+function attachInlineHelp(trigger, panel, doc, onToggle) {
+    trigger.setAttribute('aria-controls', panel.id);
+    trigger.setAttribute('aria-expanded', String(!panel.hidden));
+    // Open help is already on screen, so the preview stays closed and stops describing the button.
+    const preview = createTooltip(doc, {
+        trigger,
+        text: panel.textContent,
+        getText: () => (panel.hidden ? panel.textContent : ''),
+        gap: 4
+    });
+    const describe = () => {
+        const ids = (trigger.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((id) => id && id !== preview.element.id);
+        if (panel.hidden) {
+            ids.push(preview.element.id);
+        }
+        if (ids.length > 0) {
+            trigger.setAttribute('aria-describedby', ids.join(' '));
+        }
+        else {
+            trigger.removeAttribute('aria-describedby');
+        }
+    };
+    describe();
+    const onClick = () => {
+        preview.close();
+        panel.hidden = !panel.hidden;
+        trigger.setAttribute('aria-expanded', String(!panel.hidden));
+        describe();
+        onToggle?.(!panel.hidden);
+    };
+    trigger.addEventListener('click', onClick);
+    return {
+        destroy() {
+            trigger.removeEventListener('click', onClick);
+            preview.destroy();
+        }
+    };
+}
+
+/**
+ * Give a header help button its help, previewed in a tooltip and opened inline under the column label.
+ * The help is `[data-table-head-help]` in the same header cell; without one, it is built from `data-table-help`.
+ * @param {HTMLButtonElement} trigger `button[data-table-help]` in a column header
+ * @param {Document} doc owning document
+ * @returns {{destroy: () => void}} controller removing the tooltip, listeners, and any help it built
+ */
+function attachHeaderHelp(trigger, doc) {
+    const cell = trigger.closest('th') ?? trigger.parentElement;
+    const controls = trigger.getAttribute('aria-controls');
+    let panel = [...cell.querySelectorAll('[data-table-head-help]')].find((node) => !controls || node.id === controls) ?? null;
+    const built = !panel;
+    if (built) {
+        panel = doc.createElement('p');
+        panel.className = 'table__head-help';
+        panel.id = nextId('table-help');
+        panel.setAttribute('data-table-head-help', '');
+        panel.textContent = trigger.getAttribute('data-table-help') ?? '';
+        cell.append(panel);
+    }
+    panel.hidden = true;
+    const help = attachInlineHelp(trigger, panel, doc);
+    return {
+        destroy() {
+            help.destroy();
+            if (built) {
+                panel.remove();
+                trigger.removeAttribute('aria-controls');
+            }
+        }
+    };
+}
+
+/**
+ * Read a header cell's column name, leaving out its help button, help link, and help text.
+ * @param {Element} th header cell
+ * @returns {string} the column name
+ */
+function headLabel(th) {
+    const copy = th.cloneNode(true);
+    for (const node of copy.querySelectorAll('[data-table-help], [data-table-help-link], [data-table-head-help]')) {
+        node.remove();
+    }
+    return copy.textContent.trim();
+}
+
+/**
+ * Read each column's help from its header cell, for the card labels that stand in for hidden headers.
+ * @param {Element|null} headRow header `<tr>`
+ * @returns {Array<{key: string, label: string, text: string, panelId: string, href: string, helpHref: string}|null>} help per column
+ */
+function readColumnHelp(headRow) {
+    return [...(headRow?.children ?? [])].map((th, index) => {
+        const button = th.querySelector('button[data-table-help]');
+        const panelId = button?.getAttribute('aria-controls') ?? '';
+        const panel = [...th.querySelectorAll('[data-table-head-help]')].find((node) => node.id === panelId);
+        const text = button ? (panel?.textContent ?? button.getAttribute('data-table-help') ?? '').trim() : '';
+        const labelHref = th.querySelector('a[data-table-head-link]')?.getAttribute('href') ?? '';
+        const helpHref = th.querySelector('a[data-table-help-link]')?.getAttribute('href') ?? '';
+        if (!text && !labelHref && !helpHref) {
+            return null;
+        }
+        // A help link becomes the card label's link; a column with its own label link keeps both.
+        return {
+            key: th.getAttribute('data-table-state-sort-col') ?? String(index),
+            label: headLabel(th),
+            text,
+            panelId,
+            href: labelHref || helpHref,
+            helpHref: labelHref ? helpHref : ''
+        };
+    });
+}
+
+/**
  * Attach sortable, filterable, URL-persisted, and card-responsive behavior to a `.table__view` root.
  * Uses only `data-table-*` and `data-table-state-*` hooks and semantic HTML tags, never CSS classes.
  *
  * @param {HTMLElement} root `.table__view` container element
  * @param {object} [options] table options
- * @param {Array<object>} options.columns column descriptors (`{ key, label, type, numeric, nowrap, sortable, filter, csvLabel, csv, sortValue }`)
+ * @param {Array<object>} options.columns column descriptors (`{ key, label, type, numeric, nowrap, sortable, filter, csvLabel, csv, sortValue }`);
+ *   `createTable` also reads `help` (header help text), `helpHref` (header help link), and `href` (header label link)
  * @param {Array<object>} [options.rows] data rows; when omitted, existing `<tbody>` `<tr>` rows are sorted and filtered in place
  * @param {(row: object, context: {index: number, columns: Array<object>, document: Document}) => HTMLTableRowElement} [options.renderRow] row builder
  * @param {(row: object, column: object, context: {document: Document}) => Node|string|number|null} [options.renderCell] cell builder used when `renderRow` is omitted
@@ -328,6 +483,13 @@ function readDomRow(tr, columns) {
  * @param {(message: string) => void} [options.announce] polite announcement callback (defaults to `createLiveRegion`)
  * @param {(state: object, reason: string) => void} [options.onChange] change callback
  * @param {() => void} [options.onRetry] Retry button handler in error mode
+ * @param {Record<string, unknown>|((rows: Array<object>, state: object) => Record<string, unknown>|null)} [options.total]
+ *   total row values keyed like the data rows, or a function of the filtered rows across every loaded row
+ * @param {string} [options.totalLabel] first total cell text when `total` has no value for the first column, `'Total'` by default
+ * @param {(context: {loaded: number, state: object}) => Promise<{rows: Array<object>, hasMore: boolean}>} [options.onLoadMore]
+ *   loads the next rows for Load more paging, which replaces the page pager
+ * @param {boolean} [options.hasMore] whether more rows can load when the table opens
+ * @param {boolean} [options.urlState] `false` keeps filters and sort in memory, for a second table on one page
  * @param {Document} [options.document] injected document
  * @param {Window} [options.window] injected window
  * @returns {object} table controller
@@ -343,7 +505,10 @@ export function attachTable(root, options = {}) {
     const queryKey = options.queryKey ?? 'q';
     const noun = options.noun ?? DEFAULT_NOUN;
     const pagingMode = options.mode === 'server' ? 'server' : 'client';
-    let pageSize = options.pageSize ? Math.max(1, Number(options.pageSize)) : null;
+    const loadMoreEl = root.querySelector('[data-table-load-more]');
+    const loadMoreMode = typeof options.onLoadMore === 'function' || Boolean(loadMoreEl);
+    // Load more shows every loaded row, so it replaces the page pager.
+    let pageSize = options.pageSize && !loadMoreMode ? Math.max(1, Number(options.pageSize)) : null;
 
     const toolbar = root.querySelector('[data-table-toolbar]');
     const frame = root.querySelector('[data-table-frame]');
@@ -362,6 +527,12 @@ export function attachTable(root, options = {}) {
     const retryBtn = root.querySelector('[data-table-retry]');
     const pagerEl = root.querySelector('[data-table-state-pager]');
     const sortStatusEl = root.querySelector('[data-table-sort-status]');
+    const theadEl = tableEl?.querySelector('thead') ?? null;
+    const totalBody = root.querySelector('[data-table-total]');
+    const loadMoreBtn = root.querySelector('[data-table-load-more-button]');
+    const loadMoreText = root.querySelector('[data-table-load-more-text]');
+    const loadMoreHint = root.querySelector('[data-table-load-more-hint]');
+    const pluralNoun = Array.isArray(noun) ? noun[1] : `${noun}s`;
 
     root.setAttribute('data-table-enhanced', '');
     if (!root.hasAttribute('data-table-cards-below') && !root.hasAttribute('data-cards-below')) {
@@ -373,10 +544,7 @@ export function attachTable(root, options = {}) {
     }
 
     let ownLiveRegion = null;
-    const announceSortMessage = (message) => {
-        if (sortStatusEl) {
-            sortStatusEl.textContent = message;
-        }
+    const announce = (message) => {
         if (typeof options.announce === 'function') {
             options.announce(message);
             return;
@@ -386,6 +554,12 @@ export function attachTable(root, options = {}) {
         }
         ownLiveRegion?.announce(message);
     };
+    const announceSortMessage = (message) => {
+        if (sortStatusEl) {
+            sortStatusEl.textContent = message;
+        }
+        announce(message);
+    };
 
     const fieldControllers = [];
     for (const field of root.querySelectorAll('[data-field]')) {
@@ -394,6 +568,16 @@ export function attachTable(root, options = {}) {
 
     let menuController = null;
     let timeController = attachTimeTooltips(root, { document: doc });
+    const helpControllers = [...root.querySelectorAll('button[data-table-help]')].map((trigger) => attachHeaderHelp(trigger, doc));
+    // Icon-only header links and sort buttons show their names on desktop hover and keyboard focus.
+    const headLabelSelector = 'thead :is(a, button[data-table-state-sort-trigger])[aria-label]';
+    const labelTooltips = root.querySelector(headLabelSelector)
+        ? attachLabelTooltips(root, { selector: `${headLabelSelector}, [data-table-card-label] a[aria-label]` })
+        : null;
+    // Cards hide the header, so the first card holding each field carries that column's help beside its label.
+    const columnHelp = readColumnHelp(theadEl?.querySelector('tr'));
+    const openCardHelp = new Set();
+    const cardHelpParts = { nodes: [], cells: [], controllers: [] };
 
     // Support both data-driven tables (`options.rows`) and pre-rendered DOM tables.
     const isDomBacked = !Array.isArray(options.rows);
@@ -405,11 +589,18 @@ export function attachTable(root, options = {}) {
     let lastVisibleRows = [];
     let lastOverflow = false;
     let destroyed = false;
+    let hasMore = Boolean(options.hasMore);
+    let loadingMore = false;
+    let loadMoreError = '';
 
     const filterDefs = { ...(options.filters ?? {}) };
+    // A second table on a page keeps its state in memory, so its filters never overwrite the first table's hash query.
+    const memoryNavigation = options.urlState === false ? createMemoryNavigation() : null;
     const tableState = attachTableState(root, {
         window: view,
         document: doc,
+        location: memoryNavigation?.location ?? options.location,
+        history: memoryNavigation?.history ?? options.history,
         mode: pagingMode,
         columns,
         defaultSort,
@@ -419,7 +610,7 @@ export function attachTable(root, options = {}) {
         defaultSize: pageSize ?? 20,
         filters: filterDefs,
         debounce: options.debounce ?? 0,
-        syncHashChange: options.syncHashChange,
+        syncHashChange: memoryNavigation ? false : options.syncHashChange,
         onPage: options.onPage,
         onChange: (snapshot, reason) => {
             render();
@@ -466,17 +657,18 @@ export function attachTable(root, options = {}) {
         const tr = doc.createElement('tr');
         columns.forEach((column, colIndex) => {
             const isRowHeader = colIndex === 0 && column.rowHeader !== false;
+            const isActions = !isRowHeader && isActionsColumn(column);
             const cell = doc.createElement(isRowHeader ? 'th' : 'td');
             if (isRowHeader) {
                 cell.setAttribute('scope', 'row');
             }
-            else if (column.label && column.sortable !== false) {
+            else if (column.label && !isActions) {
                 cell.setAttribute('data-label', column.label);
             }
             const classes = [
                 column.numeric ? 'table__numeric' : '',
                 column.nowrap ? 'table__nowrap' : '',
-                column.sortable === false ? 'table__actions' : ''
+                isActions ? 'table__actions' : ''
             ].filter(Boolean);
             if (classes.length > 0) {
                 cell.className = classes.join(' ');
@@ -484,22 +676,261 @@ export function attachTable(root, options = {}) {
             const content = typeof options.renderCell === 'function'
                 ? options.renderCell(row, column, { document: doc, index })
                 : (row[column.key] ?? '—');
-            if (content instanceof view.Node || (content && typeof content === 'object' && 'nodeType' in content)) {
-                cell.append(content);
-            }
-            else if (Array.isArray(content)) {
-                for (const item of content) {
-                    if (item !== null && item !== undefined && item !== false) {
-                        cell.append(typeof item === 'object' && 'nodeType' in item ? item : doc.createTextNode(String(item)));
-                    }
-                }
-            }
-            else if (content !== null && content !== undefined) {
-                cell.textContent = String(content);
-            }
+            appendContent(cell, content);
             tr.append(cell);
         });
         return tr;
+    }
+
+    /**
+     * Append cell content: a node, a list of nodes or values, or plain text; `null` and `undefined` stay empty.
+     * @param {HTMLElement} cell target cell
+     * @param {unknown} content cell content
+     */
+    function appendContent(cell, content) {
+        if (content instanceof view.Node || (content && typeof content === 'object' && 'nodeType' in content)) {
+            cell.append(content);
+        }
+        else if (Array.isArray(content)) {
+            for (const item of content) {
+                if (item !== null && item !== undefined && item !== false) {
+                    cell.append(typeof item === 'object' && 'nodeType' in item ? item : doc.createTextNode(String(item)));
+                }
+            }
+        }
+        else if (content !== null && content !== undefined) {
+            cell.textContent = String(content);
+        }
+    }
+
+    /**
+     * Build the total row from a row object keyed like the data rows.
+     * The first column shows its own value or `totalLabel`, so the row reads as a total in table and card mode.
+     * @param {Record<string, unknown>} total total values
+     * @returns {HTMLTableRowElement} the `tr.table__total` row
+     */
+    function buildTotalRow(total) {
+        const tr = doc.createElement('tr');
+        tr.className = 'table__total';
+        columns.forEach((column, colIndex) => {
+            const isRowHeader = colIndex === 0 && column.rowHeader !== false;
+            const cell = doc.createElement(isRowHeader ? 'th' : 'td');
+            if (isRowHeader) {
+                cell.setAttribute('scope', 'row');
+            }
+            else if (column.label) {
+                cell.setAttribute('data-label', column.label);
+            }
+            const classes = [column.numeric ? 'table__numeric' : '', column.nowrap ? 'table__nowrap' : ''].filter(Boolean);
+            if (classes.length > 0) {
+                cell.className = classes.join(' ');
+            }
+            const value = total[column.key];
+            appendContent(cell, colIndex === 0 ? (value ?? options.totalLabel ?? 'Total') : value);
+            tr.append(cell);
+        });
+        return tr;
+    }
+
+    /**
+     * Render the total row from `options.total`, a row object or a function of the filtered, sorted rows.
+     * Authored total rows stay untouched when `options.total` is absent.
+     * @param {Array<object>} shownRows filtered rows across every loaded row
+     */
+    function renderTotal(shownRows) {
+        if (!totalBody || !('total' in options)) {
+            return;
+        }
+        const total = typeof options.total === 'function'
+            ? options.total([...shownRows], tableState.getState())
+            : options.total;
+        totalBody.replaceChildren(...(total ? [buildTotalRow(total)] : []));
+    }
+
+    /** Remove the card labels and inline help that `renderCardHelp` added. */
+    function clearCardHelp() {
+        for (const controller of cardHelpParts.controllers) {
+            controller.destroy();
+        }
+        for (const node of cardHelpParts.nodes) {
+            node.remove();
+        }
+        for (const cell of cardHelpParts.cells) {
+            cell.removeAttribute('data-table-card-head');
+        }
+        cardHelpParts.controllers.length = 0;
+        cardHelpParts.nodes.length = 0;
+        cardHelpParts.cells.length = 0;
+    }
+
+    /**
+     * Label each column's field in the first card showing it, usually the total card, with the column's help:
+     * a help button opening inline under the label, and a help or label link as the label itself.
+     * An empty total cell hides in cards, so such a field takes its help to the first data card.
+     * The row header column labels the first data card's title instead, since the total card's title is its label.
+     */
+    function renderCardHelp() {
+        if (!columnHelp.some(Boolean)) {
+            return;
+        }
+        const totalRows = [...(totalBody?.querySelectorAll(':scope > tr:not([hidden])') ?? [])];
+        const dataCards = [...(tbody?.querySelectorAll(':scope > tr:not([hidden])') ?? [])];
+        const cards = [...totalRows, ...dataCards];
+        columnHelp.forEach((help, index) => {
+            if (!help) {
+                return;
+            }
+            const title = dataCards[0]?.children[index];
+            const cell = title?.matches('th[scope="row"]')
+                ? title
+                : cards
+                    .map((tr) => tr.children[index])
+                    .find((node) => node?.matches('td[data-label]') && !(totalRows.includes(node.parentElement) && node.childNodes.length === 0));
+            if (!cell) {
+                return;
+            }
+            const name = cell.getAttribute('data-label') ?? help.label;
+            const label = doc.createElement('span');
+            label.className = 'table__card-label';
+            label.setAttribute('data-table-card-label', '');
+            const text = doc.createElement(help.href ? 'a' : 'span');
+            text.className = 'table__card-label-text';
+            text.setAttribute('data-table-card-label-text', '');
+            if (help.href) {
+                text.href = help.href;
+            }
+            text.textContent = name;
+            label.append(text);
+            const helpIcon = (control) => {
+                control.className = 'table__help';
+                control.setAttribute('aria-label', `Help for ${name}`);
+                try {
+                    control.append(createIcon(doc, 'help'));
+                }
+                catch {
+                    control.textContent = '?';
+                }
+                label.append(control);
+            };
+            if (help.helpHref) {
+                const link = doc.createElement('a');
+                link.href = help.helpHref;
+                helpIcon(link);
+            }
+            cell.prepend(label);
+            cell.setAttribute('data-table-card-head', '');
+            cardHelpParts.cells.push(cell);
+            cardHelpParts.nodes.push(label);
+            if (help.text) {
+                const button = doc.createElement('button');
+                button.type = 'button';
+                button.setAttribute('data-table-card-help-trigger', '');
+                helpIcon(button);
+                const panel = doc.createElement('p');
+                panel.className = 'table__card-help';
+                panel.id = help.panelId ? `${help.panelId}-card` : nextId('table-card-help');
+                panel.setAttribute('data-table-card-help', '');
+                panel.textContent = help.text;
+                panel.hidden = !openCardHelp.has(help.key);
+                // A card title's help opens right under its label line, above the title it describes.
+                if (cell.matches('th[scope="row"]')) {
+                    label.after(panel);
+                }
+                else {
+                    cell.append(panel);
+                }
+                cardHelpParts.nodes.push(panel);
+                cardHelpParts.controllers.push(attachInlineHelp(button, panel, doc, (open) => {
+                    if (open) {
+                        openCardHelp.add(help.key);
+                    }
+                    else {
+                        openCardHelp.delete(help.key);
+                    }
+                }));
+            }
+        });
+    }
+
+    /** Count rows with the table noun, such as `1 task` or `All 6 tasks`. */
+    const loadedText = () => (dataRows.length > 1 && !hasMore
+        ? `All ${pluralize(dataRows.length, noun)} loaded`
+        : `${pluralize(dataRows.length, noun)} loaded`);
+
+    /**
+     * Synchronize the Load more row: status text, busy and disabled states, and the last-page hint.
+     * @param {boolean} hidden whether the row hides, such as in empty, loading and error modes
+     */
+    function syncLoadMore(hidden) {
+        if (!loadMoreEl) {
+            return;
+        }
+        loadMoreEl.hidden = hidden;
+        if (loadMoreText) {
+            loadMoreText.textContent = loadingMore
+                ? `Loading more ${pluralNoun}…`
+                : (loadMoreError || loadedText());
+        }
+        const atEnd = !hasMore && !loadingMore;
+        if (loadMoreBtn) {
+            if (loadingMore || !hasMore) {
+                loadMoreBtn.setAttribute('aria-disabled', 'true');
+            }
+            else {
+                loadMoreBtn.removeAttribute('aria-disabled');
+            }
+            if (loadingMore) {
+                loadMoreBtn.setAttribute('aria-busy', 'true');
+            }
+            else {
+                loadMoreBtn.removeAttribute('aria-busy');
+            }
+            if (atEnd && loadMoreHint?.id) {
+                loadMoreBtn.setAttribute('aria-describedby', loadMoreHint.id);
+            }
+            else {
+                loadMoreBtn.removeAttribute('aria-describedby');
+            }
+        }
+        if (loadMoreHint) {
+            loadMoreHint.hidden = !atEnd;
+        }
+    }
+
+    /**
+     * Load the next rows through `options.onLoadMore`, append them, and announce the result.
+     * Does nothing on the last page or while a load runs; a failure keeps the button usable for another try.
+     * @returns {Promise<void>} settles once the rows are appended or the failure is shown
+     */
+    async function loadMore() {
+        if (destroyed || loadingMore || !hasMore || typeof options.onLoadMore !== 'function') {
+            return;
+        }
+        loadingMore = true;
+        loadMoreError = '';
+        syncLoadMore(false);
+        announce(`Loading more ${pluralNoun}…`);
+        try {
+            const result = await options.onLoadMore({ loaded: dataRows.length, state: tableState.getState() });
+            if (destroyed) {
+                return;
+            }
+            const added = Array.isArray(result?.rows) ? result.rows : [];
+            dataRows.push(...added);
+            hasMore = Boolean(result?.hasMore);
+            loadingMore = false;
+            render();
+            announce(`Loaded ${added.length} more ${added.length === 1 ? (Array.isArray(noun) ? noun[0] : noun) : pluralNoun}.`);
+        }
+        catch {
+            if (destroyed) {
+                return;
+            }
+            loadingMore = false;
+            loadMoreError = `Could not load more ${pluralNoun}.`;
+            syncLoadMore(false);
+            announce(loadMoreError);
+        }
     }
 
     /**
@@ -533,6 +964,13 @@ export function attachTable(root, options = {}) {
     function syncLayout() {
         if (destroyed || !tableEl || !frame) {
             return;
+        }
+        // The sticky total row sits directly below the sticky header, whose height depends on wrapping and text zoom.
+        if (totalBody && theadEl) {
+            const headHeight = theadEl.getBoundingClientRect().height;
+            if (headHeight > 0) {
+                root.style.setProperty('--_app-table-head-block-size', `${headHeight}px`);
+            }
         }
         const thresholdRaw = root.getAttribute('data-table-cards-below') ?? root.getAttribute('data-cards-below') ?? DEFAULT_CARDS_BELOW;
         const remPx = Number.parseFloat(view?.getComputedStyle?.(doc.documentElement)?.fontSize) || 16;
@@ -597,6 +1035,7 @@ export function attachTable(root, options = {}) {
             if (pagerEl) {
                 pagerEl.hidden = true;
             }
+            syncLoadMore(true);
             return;
         }
 
@@ -611,10 +1050,13 @@ export function attachTable(root, options = {}) {
             shownRows = cut.rows;
         }
 
+        clearCardHelp();
         if (tbody) {
             const trs = shownRows.map((row, idx) => defaultBuildRow(row, idx));
             tbody.replaceChildren(...trs);
         }
+        renderTotal(sorted);
+        renderCardHelp();
 
         const hasRows = sorted.length > 0;
         if (frame) {
@@ -633,10 +1075,17 @@ export function attachTable(root, options = {}) {
         }
         if (countEl) {
             countEl.hidden = Boolean(pageSize);
-            countEl.textContent = sorted.length === dataRows.length
-                ? pluralize(dataRows.length, noun)
-                : `${sorted.length} of ${pluralize(dataRows.length, noun)}`;
+            if (sorted.length === dataRows.length) {
+                countEl.textContent = pluralize(dataRows.length, noun);
+            }
+            else if (loadMoreMode && hasMore) {
+                countEl.textContent = `${sorted.length} of ${dataRows.length} loaded ${dataRows.length === 1 ? (Array.isArray(noun) ? noun[0] : noun) : pluralNoun}`;
+            }
+            else {
+                countEl.textContent = `${sorted.length} of ${pluralize(dataRows.length, noun)}`;
+            }
         }
+        syncLoadMore(dataRows.length === 0);
         if (pagerEl) {
             if (!pageSize || !hasRows) {
                 pagerEl.hidden = true;
@@ -674,6 +1123,13 @@ export function attachTable(root, options = {}) {
         noMatchClear.addEventListener('click', clearFilters);
         cleanups.push(() => noMatchClear.removeEventListener('click', clearFilters));
     }
+    if (loadMoreBtn) {
+        const onLoadMoreClick = () => {
+            void loadMore();
+        };
+        loadMoreBtn.addEventListener('click', onLoadMoreClick);
+        cleanups.push(() => loadMoreBtn.removeEventListener('click', onLoadMoreClick));
+    }
     if (retryBtn) {
         const onRetryClick = () => retryHandler?.();
         retryBtn.addEventListener('click', onRetryClick);
@@ -686,6 +1142,9 @@ export function attachTable(root, options = {}) {
         resizeObserver.observe(root);
         if (tableEl) {
             resizeObserver.observe(tableEl);
+        }
+        if (totalBody && theadEl) {
+            resizeObserver.observe(theadEl);
         }
     }
 
@@ -719,6 +1178,22 @@ export function attachTable(root, options = {}) {
             }
             render();
         },
+        loadMore,
+        appendRows(nextRows, appendOptions = {}) {
+            dataRows.push(...(Array.isArray(nextRows) ? nextRows : []));
+            if ('hasMore' in appendOptions) {
+                hasMore = Boolean(appendOptions.hasMore);
+            }
+            loadMoreError = '';
+            if (displayMode === 'empty' && dataRows.length > 0) {
+                displayMode = 'filled';
+            }
+            render();
+        },
+        setHasMore(value) {
+            hasMore = Boolean(value);
+            render();
+        },
         setSort: (value, callOptions) => tableState.setSort(value, callOptions),
         toggleSort: (key, callOptions) => tableState.toggleSort(key, callOptions),
         setFilter: (key, value, callOptions) => tableState.setFilter(key, value, callOptions),
@@ -735,6 +1210,11 @@ export function attachTable(root, options = {}) {
             cleanups.length = 0;
             menuController?.destroy();
             timeController.destroy();
+            for (const help of helpControllers) {
+                help.destroy();
+            }
+            clearCardHelp();
+            labelTooltips?.destroy();
             for (const field of fieldControllers) {
                 field.destroy();
             }
@@ -902,22 +1382,95 @@ export function createTable(doc = globalThis.document, options = {}) {
         if (classes.length > 0) {
             th.className = classes.join(' ');
         }
-        if (column.sortable === false) {
-            th.textContent = column.label ?? column.key;
+        const label = column.label ?? column.key;
+        const hasHelp = Boolean(column.help || column.helpHref);
+        // A label link stands beside its sort button, never inside it: a link nested in a button is out of keyboard reach.
+        let labelEl = null;
+        if (column.href) {
+            labelEl = doc.createElement('a');
+            labelEl.className = 'table__head-label';
+            labelEl.href = column.href;
+            labelEl.setAttribute('data-table-head-link', '');
+            labelEl.textContent = label;
+        }
+        else if (column.sortable === false) {
+            if (hasHelp) {
+                labelEl = doc.createElement('span');
+                labelEl.className = 'table__head-label';
+                labelEl.textContent = label;
+            }
+            else {
+                labelEl = doc.createTextNode(label);
+            }
+        }
+        let sortEl = null;
+        if (column.sortable !== false) {
+            th.setAttribute('data-table-state-sort-col', column.key);
+            sortEl = doc.createElement('button');
+            sortEl.className = column.href ? 'table__sort table__sort--beside' : 'table__sort';
+            sortEl.type = 'button';
+            sortEl.setAttribute('data-table-state-sort-trigger', column.key);
+            if (column.href) {
+                sortEl.setAttribute('aria-label', `Sort by ${label}`);
+            }
+            else {
+                sortEl.textContent = label;
+            }
+        }
+        // Numeric labels end where the cell numbers end, so a sort button beside a numeric label link comes first.
+        const parts = (column.numeric && column.href ? [sortEl, labelEl] : [labelEl, sortEl]).filter(Boolean);
+        let helpText = null;
+        if (hasHelp) {
+            // Help always follows the column name, in DOM and Tab order, and sits at the header cell's end edge.
+            const help = doc.createElement(column.help ? 'button' : 'a');
+            help.className = 'table__help';
+            if (column.help) {
+                help.type = 'button';
+                help.setAttribute('data-table-help', '');
+                helpText = doc.createElement('p');
+                helpText.className = 'table__head-help';
+                helpText.id = `${prefix}-${column.key}-help`;
+                helpText.hidden = true;
+                helpText.setAttribute('data-table-head-help', '');
+                helpText.textContent = column.help;
+                help.setAttribute('aria-controls', helpText.id);
+            }
+            else {
+                help.href = column.helpHref;
+                help.setAttribute('data-table-help-link', '');
+            }
+            help.setAttribute('aria-label', `Help for ${label}`);
+            try {
+                help.append(createIcon(doc, 'help'));
+            }
+            catch {
+                help.textContent = '?';
+            }
+            parts.push(help);
+        }
+        if (column.href || hasHelp) {
+            const head = doc.createElement('div');
+            head.className = 'table__head';
+            head.append(...parts);
+            th.append(head);
+            if (helpText) {
+                th.append(helpText);
+            }
         }
         else {
-            th.setAttribute('data-table-state-sort-col', column.key);
-            const btn = doc.createElement('button');
-            btn.className = 'table__sort';
-            btn.type = 'button';
-            btn.setAttribute('data-table-state-sort-trigger', column.key);
-            btn.textContent = column.label ?? column.key;
-            th.append(btn);
+            th.append(...parts);
         }
         headRow.append(th);
     }
     thead.append(headRow);
     tableEl.append(thead);
+
+    // The total row keeps its own body before the data rows, so sorting, filtering and paging never move it.
+    if ('total' in options) {
+        const totalBody = doc.createElement('tbody');
+        totalBody.setAttribute('data-table-total', '');
+        tableEl.append(totalBody);
+    }
 
     const tbody = doc.createElement('tbody');
     tbody.setAttribute('data-table-body', '');
@@ -1010,8 +1563,40 @@ export function createTable(doc = globalThis.document, options = {}) {
     errorPanel.append(errorTitle, errorText, errorActions);
     root.append(errorPanel);
 
+    // Load more below the table, with its last-page hint; it replaces the page pager.
+    const loadMoreMode = typeof options.onLoadMore === 'function';
+    if (loadMoreMode) {
+        const loadMore = doc.createElement('div');
+        loadMore.className = 'table__load-more';
+        loadMore.hidden = true;
+        loadMore.setAttribute('data-table-load-more', '');
+        const nav = doc.createElement('nav');
+        nav.className = 'pager';
+        nav.setAttribute('aria-label', options.loadMoreLabel ?? `More ${pluralNoun}`);
+        const text = doc.createElement('p');
+        text.className = 'pager__text';
+        text.setAttribute('data-table-load-more-text', '');
+        const buttons = doc.createElement('div');
+        buttons.className = 'pager__buttons table__load-more-buttons';
+        const button = doc.createElement('button');
+        button.className = 'button button--secondary';
+        button.type = 'button';
+        button.setAttribute('data-table-load-more-button', '');
+        button.textContent = 'Load more';
+        buttons.append(button);
+        nav.append(text, buttons);
+        const hint = doc.createElement('p');
+        hint.className = 'table__load-more-hint';
+        hint.id = `${prefix}-load-more-hint`;
+        hint.hidden = true;
+        hint.setAttribute('data-table-load-more-hint', '');
+        hint.textContent = options.lastPageText ?? 'This is the last page.';
+        loadMore.append(nav, hint);
+        root.append(loadMore);
+    }
+
     // Optional pager
-    if (options.pageSize || options.mode === 'server') {
+    if ((options.pageSize || options.mode === 'server') && !loadMoreMode) {
         const pager = doc.createElement('nav');
         pager.className = 'pager';
         pager.hidden = true;

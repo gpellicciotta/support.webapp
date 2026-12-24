@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Components: Added a sticky total row, header help at the column edge and in the first card, header label links beside sort buttons, and Load more paging to data tables.
+- Components: Kept non-sortable data columns in table CSV export, omitting only Actions columns.
 - Components: Added list and map editor fields, `createListField` and `createMapField`, promoted from modernize.server `ba7a8ae9`.
 - Modules: Exported `attachHelpToggle` from `field.js`, so editors without one control share the field help button.
 - Components: Scrolled opened field help into view, so a help button near the bottom edge never opens help off-screen.

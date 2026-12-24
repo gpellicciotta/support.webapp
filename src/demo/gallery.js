@@ -568,6 +568,62 @@ if (typeof document !== 'undefined' && document.querySelector('.gallery-main')) 
         sortableTable.element.setAttribute('data-gallery-sortable-table', '');
         sortableHost.replaceWith(sortableTable.element);
     }
+    const totalsHost = document.querySelector('[data-gallery-totals-table-host]');
+    if (totalsHost) {
+        // Generic example work logs, loaded six at a time like plan's Work Logs.
+        const statuses = ['Done', 'Active', 'Done', 'Done', 'Active', 'Done', 'Done'];
+        const logRows = Array.from({ length: 15 }, (_, index) => ({
+            task: `T${String(101 + index).padStart(4, '0')}`,
+            status: statuses[index % statuses.length],
+            turns: 2 + ((index * 7) % 11),
+            minutes: 12 + ((index * 23) % 90),
+            tokens: 1800 + ((index * 3517) % 42000)
+        }));
+        const pageSize = 6;
+        const formatCount = (value) => value.toLocaleString('en');
+        const sumOf = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
+        const totalsTable = createTable(document, {
+            idPrefix: 'gallery-work-logs',
+            caption: 'Example work logs',
+            noun: ['task', 'tasks'],
+            filterLabel: 'Filter tasks',
+            urlState: false,
+            columns: [
+                { key: 'task', label: 'Task', type: 'text', filter: true },
+                { key: 'status', label: 'Status', type: 'text', filter: true, nowrap: true, href: '#table-status-help' },
+                { key: 'turns', label: 'Turns', type: 'number', numeric: true, help: 'Agent turns the task took, across every session.' },
+                { key: 'minutes', label: 'Minutes', type: 'number', numeric: true, href: '#table-minutes-help' },
+                { key: 'tokens', label: 'Tokens', type: 'number', numeric: true, helpHref: '#table-tokens-help' }
+            ],
+            rows: logRows.slice(0, pageSize),
+            defaultSort: 'task',
+            filters: { q: { default: '', trim: true } },
+            total: (rows) => ({
+                turns: formatCount(sumOf(rows, 'turns')),
+                minutes: formatCount(sumOf(rows, 'minutes')),
+                tokens: formatCount(sumOf(rows, 'tokens'))
+            }),
+            renderCell: (row, column) => {
+                if (column.key === 'status') {
+                    const badge = document.createElement('span');
+                    badge.className = row.status === 'Done' ? 'badge badge--success' : 'badge';
+                    badge.textContent = row.status;
+                    return badge;
+                }
+                return typeof row[column.key] === 'number' ? formatCount(row[column.key]) : row[column.key];
+            },
+            hasMore: true,
+            onLoadMore: ({ loaded }) => new Promise((resolve) => {
+                window.setTimeout(() => {
+                    const next = logRows.slice(loaded, loaded + pageSize);
+                    resolve({ rows: next, hasMore: loaded + next.length < logRows.length });
+                }, 400);
+            }),
+            announce: (message) => liveRegion.announce(message)
+        });
+        totalsTable.element.setAttribute('data-gallery-totals-table', '');
+        totalsHost.replaceWith(totalsTable.element);
+    }
     for (const opener of document.querySelectorAll('[data-dialog-open]')) {
         opener.addEventListener('click', async () => {
             const dialog = document.getElementById(opener.dataset.dialogOpen);
