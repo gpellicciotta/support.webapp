@@ -45,3 +45,9 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
   Kept row-header column 0 and csvLabel columns in formatTableCsv and indexed array rows by original column index.
   - Touched undeclared tests/e2e/table.spec.js per spec; 4 counted files, 171 lines.
 
+- [2026-12-24] **[Verify]**
+  Verified TDD red and green phases across unit, Playwright, ESLint, and Markdown lint.
+  - Files touched: 4.
+  - Lines touched: 171.
+  - Reopenings: 0.
+
