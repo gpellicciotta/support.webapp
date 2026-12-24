@@ -217,3 +217,8 @@ Claude decided this in the user's name, under the user's delegation of final rev
   Round 4 rejected by @claude: Rejected for three blocking defects: two behavior bugs and one wireframe deviation.
   - Findings: [review-findings-4.md](T0370-keep-content-in-place-while-a-view-refreshes/review-findings-4.md).
 
+- [2026-12-24] **[Implement]**
+  Rebased on main cf08728d and fixed round 4 defects D1, D2, D3 plus Overview onPoll promise return.
+  - Added banner.css time rules, admin-overview.js clock update, createDataLoader pause/resume.
+  - Updated 3 extra files (banner.css, admin-overview.js, admin-overview.test.js); 20 modified files.
+
