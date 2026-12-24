@@ -537,3 +537,51 @@ All checks passed!
 [... 168 lines omitted ...]
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
+
+## Review round 6 rework
+R6-01 keeps non-sortable data columns in CSV export by reusing `isActionsColumn()` in `formatTableCsv()`.
+
+### Red phase
+`npx vitest run tests/unit/table.test.js -t "non-sortable data columns in CSV" 2>&1 | tail -20` (vitest failed; output tail)
+
+```text
++ iris
++ birch
+ ❯ tests/unit/table.test.js:148:21
+    148|         expect(csv).toBe('#,Name,Note\r\n1,iris,"first, best"\r\n2,bir…
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 skipped (27)
+```
+
+### Green phase
+`npx vitest run tests/unit/table.test.js` passed 27 of 27; `python scripts/devops.py tests` passed 2929 of 2929; ESLint on the two changed files was clean.
+`npx playwright test tests/e2e/ui-wireframes-table.spec.js` passed 82, with 82 skipped.
+
+### Round 6 supervised full checks
+The first run (20261224T111729-1652915-a3ca17, PID 1652956) exited failed on one test only.
+`admin-system-events.spec.js:25` on mobile-light logged an aborted `looks/neutral/icons.svg` request; 1813 passed, 154 skipped.
+`npx playwright test tests/e2e/admin-system-events.spec.js:25 --project=mobile-light --repeat-each=10` passed 10 of 10, so we treat it as a flake.
+
+`plan tasks supervise T0379 -- python scripts/devops.py check` (exit 0, run 20261224T113916-1991107-6dbd08, PID 1991292, at 11850f15)
+
+```text
+[... 2 lines omitted ...]
+All 29 markdown files passed linting.
+[... 2 lines omitted ...]
+All checks passed!
+[... 21 lines omitted ...]
+============================== 68 passed in 0.67s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2929 passed (2929)
+[... 2197 lines omitted ...]
+  154 skipped
+  1814 passed (20.7m)
+[... 5 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+[... 161 lines omitted ...]
+npm notice filename: gpellicciotta-support.webapp-0.7.0-pre.tgz
+[... 6 lines omitted ...]
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
