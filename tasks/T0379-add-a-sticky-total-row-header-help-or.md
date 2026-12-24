@@ -160,3 +160,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Round 3 rejected by @gpellicciotta: Round 3 rejected: column help is unreachable in phone card mode; show each column's help beside its label in the first card only (H3-01), and fix R3-01.
   - Findings: [review-findings-3.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-3.md).
 
+- [2026-12-24] **[Implement]**
+  Fixed H3-01 and R3-01 at ee8e75c4: the first card holding each field carries its column help, and numeric sort arrows center.
+  - Decided: a field the Total card leaves out takes help to the first data card.
+  - Size note: rework brings the task to 10 files, 1701 lines.
+
