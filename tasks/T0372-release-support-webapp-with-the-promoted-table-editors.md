@@ -10,6 +10,9 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-24T15:14:41Z"
 ---
 # T0372: Release support.webapp with the promoted table, editors, anchored menus, steady refresh and resizable panels
 
@@ -60,4 +63,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
   - Files touched: 3.
   - Lines touched: 132.
   - Reopenings: 0.
+
+- [2026-12-24] **[Review]**
+  Round 1 requested (mode: agent).
 
