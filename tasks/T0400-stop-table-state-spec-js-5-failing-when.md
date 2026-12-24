@@ -74,3 +74,6 @@ Completion check: `npx playwright test tests/e2e/table-state.spec.js:5 --repeat-
 - [2026-12-24] **[Complete]**
   Task completed successfully.
 
+- [2026-12-24] **[Review]**
+  Final check by @gpellicciotta on main: table-state.spec.js:5 passed 50 desktop repeats; isReloadAbort excuses only net::ERR_ABORTED during the test's own reload, and reload-aborts.spec.js guards that.
+
