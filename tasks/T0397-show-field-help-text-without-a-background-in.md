@@ -93,3 +93,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-23] **[Decide]**
   Human decided in T0368 round 13: opened help always appears under its label; in a side label column it wraps inside that column.
 
+- [2026-12-24] **[Implement]**
+  Moved opened column-form help under its label, wrapping inside the label column, per the round 13 decision; the control spans rows 1 and 2 so messages stay under it.
+  - Size note: 17 files, 413 lines; label-column help reworks form.css row rules.
+
