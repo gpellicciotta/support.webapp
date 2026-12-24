@@ -26,7 +26,7 @@ Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ver
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0399.
 - [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
