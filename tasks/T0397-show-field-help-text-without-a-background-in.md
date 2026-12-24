@@ -114,3 +114,9 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   Supervised full devops check on 91721d3e exited 0: Markdown lint, Ruff, pytest 68, Vitest 2946, Playwright 1726 passed, integration 7, package dry-run.
   - Evidence: validation-proof.md, Round 13 Rework section.
 
+- [2026-12-24] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 17.
+  - Lines touched: 413.
+  - Reopenings: 0.
+
