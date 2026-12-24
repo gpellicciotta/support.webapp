@@ -231,3 +231,23 @@ Green phase after the CSS fix:
 
 Screenshots in [after-r2](after-r2/): [short numeric links](after-r2/short-numeric-desktop-light.png), [help open dark](after-r2/totals-help-open-desktop-dark.png).
 Before: [short links](review-r2-agent/short-numeric-href-misaligned-1280-light.png), [help open](review-r2-agent/help-inline-open-1280-light.png).
+
+## Round 3 resume after the T0400 split
+
+The 24a96aa9 full check failed only the `table-state.spec.js:5` icons.svg reload flake, now owned by T0400.
+Fresh runs at 24a96aa9, unchanged sources:
+
+`python scripts/devops.py tests` (exit 0)
+
+```text
+ Test Files  70 passed (70)
+      Tests  2921 passed (2921)
+```
+
+`npx playwright test tests/e2e/table.spec.js tests/e2e/ui-wireframes-table.spec.js tests/e2e/menu.spec.js --reporter=line` (exit 0)
+
+```text
+[... 259 lines omitted ...]
+  86 skipped
+  170 passed (1.5m)
+```
