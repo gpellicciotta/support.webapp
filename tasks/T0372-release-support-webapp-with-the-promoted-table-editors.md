@@ -29,7 +29,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0372.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
+- [x] **[Verify]**    Verify implementation with automated test suites.
 - [ ] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Verify]**    Fetch origin and confirm main contains origin/main before releasing version 0.7.0.
 - [x] **[Doc]**       Condense the v0.7.0 changelog; merge the 200% text and text spacing fixes into one or two bullets.
