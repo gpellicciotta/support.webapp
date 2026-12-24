@@ -45,3 +45,6 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-23] **[Decide]**
   The human asked to tidy the v0.7.0 changelog before release: group the many 200% text and layout fixes into one or two readable bullets.
 
+- [2026-12-24] **[Doc]**
+  Condensed the v0.7.0-pre changelog from 94 to 33 entries on main; the 200% text and text-spacing fixes are now two bullets.
+
