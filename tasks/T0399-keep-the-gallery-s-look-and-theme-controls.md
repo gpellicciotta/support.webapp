@@ -1,11 +1,11 @@
 ---
 id: T0399
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0399-keep-the-gallery-s-look-and-theme-controls
+worktree: .plan/work/T0399-keep-the-gallery-s-look-and-theme-controls
+status: active
+started_at: "2026-12-24T00:00:35Z"
 ended_at: —
 review: agent
 preview: none
