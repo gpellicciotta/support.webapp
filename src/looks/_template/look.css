@@ -11,6 +11,7 @@
   --color-surface-active: light-dark(var(--gray-200), var(--gray-700));
   --color-text: light-dark(var(--gray-950), var(--gray-50));
   --color-text-muted: light-dark(var(--gray-600), var(--gray-400));
+  --color-text-help: var(--color-text-muted);
   --color-text-disabled: light-dark(var(--gray-400), var(--gray-600));
   --color-border: light-dark(var(--gray-200), var(--gray-800));
   --color-border-strong: var(--gray-500);

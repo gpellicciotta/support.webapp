@@ -302,6 +302,7 @@
 .token--color-surface-active { --specimen: var(--color-surface-active); }
 .token--color-text { --specimen: var(--color-text); }
 .token--color-text-muted { --specimen: var(--color-text-muted); }
+.token--color-text-help { --specimen: var(--color-text-help); }
 .token--color-text-disabled { --specimen: var(--color-text-disabled); }
 .token--color-link { --specimen: var(--color-link); }
 .token--color-link-hover { --specimen: var(--color-link-hover); }

@@ -8,6 +8,7 @@
   --color-surface-active: var(--color-surface-sunken);
   --color-text: light-dark(var(--navy-900), var(--ivory-150));
   --color-text-muted: light-dark(var(--slate-700), var(--slate-300));
+  --color-text-help: var(--color-text-muted);
   --color-text-disabled: light-dark(var(--slate-400), var(--slate-600));
   --color-border: light-dark(var(--ivory-300), var(--navy-800));
   --color-border-strong: light-dark(var(--slate-600), var(--slate-600));

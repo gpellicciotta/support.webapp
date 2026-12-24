@@ -330,7 +330,6 @@ export function attachField(element, options = {}) {
         preview = createTooltip(doc, {
             trigger: toggle,
             text: parts.help.textContent,
-            showOnFocus: false,
             getText: () => parts.help.hidden ? parts.help.textContent : '',
             // 4 px, the --space-1 token, keeps the preview off the button's hover surface.
             gap: 4

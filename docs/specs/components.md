@@ -174,7 +174,9 @@ The shell fixes it above bottom navigation and action bars, with safe-area spaci
 
 ### field
 Field. Every part except the label and the control is optional. The help text stays in `aria-describedby` while collapsed.
-Hover the help button with a mouse to preview collapsed help. Clicking dismisses the tooltip and toggles inline help.
+Inline help (`.field__help`) renders without a background in `--color-text-help`, right under its label.
+In a stacked field it aligns with the control text; in a column form it wraps inside the label column.
+Hover or focus the help button to preview collapsed help. Clicking dismisses the tooltip and toggles inline help.
 The preview opens 4 px below the button, which names it in `aria-describedby` only while help is collapsed.
 Hint, status, and error lines (`.field__hint`, `.field__status`, `.field__error`) align with a button, link button, checkbox, radio, or switch.
 Place them directly after the control, or inside a `.field` wrapper.

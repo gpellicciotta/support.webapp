@@ -84,14 +84,7 @@
 }
 
 .field__help {
-  min-inline-size: 0;
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  background-color: var(--color-surface-sunken);
-  color: var(--color-text);
-  font-size: var(--text-sm);
-  overflow-wrap: break-word;
+  color: var(--color-text-help);
 }
 
 .field__control {
@@ -197,6 +190,7 @@ select.field__control:not([multiple], [size]:not([size='1'])):disabled {
   border-color: var(--color-success);
 }
 
+.field__help,
 .field__hint,
 .field__counter,
 .field__status,
@@ -209,7 +203,7 @@ select.field__control:not([multiple], [size]:not([size='1'])):disabled {
 }
 
 /* Message lines start and end where the text inside the control does, as the help toggle's icon does. */
-.field > :is(.field__hint, .field__counter, .field__status, .field__error) {
+.field > :is(.field__help, .field__hint, .field__counter, .field__status, .field__error) {
   padding-inline: var(--_field-text-inset);
 }
 

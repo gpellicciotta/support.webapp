@@ -23,8 +23,10 @@
 /*
  * Column layout: each field puts its label in a shared start column and its control and messages in column 2.
  * Below 16em, as on a phone with 200% text, every field stacks its label above its control so the control keeps full width.
- * Controls and labels align to start so multi-line labels keep the first text line level; help toggles share column 1.
- * Hint and counter share one row below the control without narrowing the control column.
+ * Controls and labels align to start so multi-line labels keep the first text line level.
+ * A help toggle takes its own track right after the label text, and the label column still ends at the shared control start.
+ * Opened help sits right under the label and wraps inside the label column, never in the control column.
+ * Hint and counter share one row below the control, each in its own track, without narrowing the control column.
  * A `.field--stacked` field skips these rules and puts its label above its control, as in a plain form.
  */
 .form--columns {
@@ -33,16 +35,48 @@
 
 @container form (inline-size >= 16em) {
   .form--columns .field:not(.field--stacked) {
-    grid-template-columns: clamp(var(--width-field-label-min), calc(100% - var(--width-text-min) - var(--space-3)), var(--width-field-label)) minmax(0, 1fr);
+    --_form-label-column: clamp(var(--width-field-label-min), calc(100cqi - var(--width-text-min) - var(--space-3)), var(--width-field-label));
+    --_form-column-gap: min(var(--space-3), 3.75vw);
+
+    grid-template-columns: var(--_form-label-column) minmax(0, 1fr);
     align-items: start;
   }
 
   .form--columns .field:not(.field--stacked):has(> .field__counter) {
-    grid-template-columns: clamp(var(--width-field-label-min), calc(100% - var(--width-text-min) - var(--space-3)), var(--width-field-label)) minmax(0, 1fr) auto;
+    grid-template-columns: var(--_form-label-column) minmax(0, 1fr) auto;
+  }
+
+  /* A help toggle sits directly beside its label inside the label column, never in a column of its own. */
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle) {
+    --_form-control-column: calc(100cqi - var(--_form-label-column) - var(--_form-column-gap));
+
+    grid-template-columns: minmax(0, max-content) minmax(var(--target-min), 1fr) var(--_form-control-column);
+  }
+
+  /*
+   * With a counter too, the counter takes a fourth track sized to its text, so a long hint wraps before it.
+   * The zero-width `::after` spans tracks 3 and 4 at the control column width.
+   * Track 3 is `0fr`, so it grows only to fit that span, and track 2 takes the rest of the label column.
+   */
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle):has(> .field__counter) {
+    grid-template-columns: minmax(0, max-content) minmax(var(--target-min), 1fr) 0fr max-content;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle):has(> .field__counter)::after {
+    content: '';
+    grid-column: 3 / -1;
+    grid-row: 1;
+    align-self: start;
+    inline-size: var(--_form-control-column);
+    block-size: 0;
   }
 
   .form--columns .field:not(.field--stacked) > :not(.field__label, .field__help-toggle) {
     grid-column: 2 / -1;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle) > :not(.field__label, .field__help-toggle) {
+    grid-column: 3 / -1;
   }
 
   .form--columns .field:not(.field--stacked) > .field__label {
@@ -66,44 +100,69 @@
     overflow-wrap: break-word;
   }
 
-  .form--columns .field:not(.field--stacked):has(> :is(.field__hint, .field__counter, .field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))) {
+  /* Without open help, the label spans every message row, and the last, flexible row takes any extra label height. */
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> :is(.field__hint, .field__counter, .field__status:not([hidden]), .field__error:not([hidden]))) {
     grid-template-rows: auto 1fr;
   }
 
-  .form--columns .field:not(.field--stacked):has(> :is(.field__hint, .field__counter, .field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))) > .field__label {
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> :is(.field__hint, .field__counter, .field__status:not([hidden]), .field__error:not([hidden]))) > .field__label {
     grid-row: 1 / span 2;
   }
 
-  .form--columns .field:not(.field--stacked):has(> :is(.field__hint, .field__counter)):has(> :is(.field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))),
-  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))),
-  .form--columns .field:not(.field--stacked):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) {
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> :is(.field__hint, .field__counter)):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))),
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) {
     grid-template-rows: auto auto 1fr;
   }
 
-  .form--columns .field:not(.field--stacked):has(> :is(.field__hint, .field__counter)):has(> :is(.field__help:not([hidden]), .field__status:not([hidden]), .field__error:not([hidden]))) > .field__label,
-  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))) > .field__label,
-  .form--columns .field:not(.field--stacked):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) > .field__label {
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> :is(.field__hint, .field__counter)):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))) > .field__label,
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) > .field__label {
     grid-row: 1 / span 3;
   }
 
-  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))) {
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> :is(.field__hint, .field__counter)):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) {
     grid-template-rows: auto auto auto 1fr;
   }
 
-  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> :is(.field__status:not([hidden]), .field__error:not([hidden]))) > .field__label {
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help:not([hidden]))):has(> :is(.field__hint, .field__counter)):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) > .field__label {
     grid-row: 1 / span 4;
   }
 
-  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) {
-    grid-template-rows: auto auto auto auto 1fr;
+  /*
+   * Open help sits right under its label and wraps inside the label column, as help does in a settings table's name cell.
+   * The label and the help toggle alone size row 1; the control spans rows 1 and 2, so row 2 takes only its extra height.
+   * Messages start in row 3, and help spans down to the last, flexible row, so long help never pushes them down.
+   * A label taller than its control still pushes the messages below it while help is open.
+   * Rows have no gap, so the unused rows take no space; help and messages keep one small step above them as a margin.
+   */
+  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])) {
+    grid-template-rows: repeat(6, auto) 1fr;
+    row-gap: 0;
   }
 
-  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])):has(> :is(.field__hint, .field__counter)):has(> .field__status:not([hidden])):has(> .field__error:not([hidden])) > .field__label {
-    grid-row: 1 / span 5;
+  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])) > .field__label {
+    grid-row: 1;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])) > :is(.field__control, .segmented, .field-group) {
+    grid-row: 1 / span 2;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help:not([hidden])) > :not(.field__label, .field__help-toggle, .field__control, .segmented, .field-group) {
+    margin-block-start: var(--space-1);
+  }
+
+  .form--columns .field:not(.field--stacked) > .field__help {
+    grid-column: 1;
+    grid-row: 2 / -1;
+    padding-inline: 0;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle) > .field__help {
+    grid-column: 1 / 3;
   }
 
   .form--columns .field:not(.field--stacked):has(> .field__help-toggle) > .field__label {
-    padding-inline-end: calc(var(--target-min) + var(--space-1));
+    max-inline-size: calc(var(--_form-label-column) - var(--target-min) - var(--_form-column-gap));
   }
 
   .form--columns .field:not(.field--stacked):has(> .segmented) > .field__label {
@@ -115,17 +174,35 @@
   }
 
   .form--columns .field:not(.field--stacked) > .field__help-toggle {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
-    justify-self: end;
+    justify-self: start;
   }
 
-  .form--columns .field:not(.field--stacked) > .field__hint:has(~ .field__counter) {
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help-toggle)) > .field__hint:has(~ .field__counter) {
     grid-column: 2;
   }
 
-  .form--columns .field:not(.field--stacked) > .field__counter {
+  .form--columns .field:not(.field--stacked):not(:has(> .field__help-toggle)) > .field__counter {
     grid-column: 3;
+    justify-self: end;
+  }
+
+  /* When a field has both a help toggle and a counter, hint and counter share one row below the control in tracks 3 and 4. */
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle):has(> .field__counter) > :is(.field__hint, .field__counter) {
+    grid-row: 2;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle):has(> .field__help:not([hidden])):has(> .field__counter) > :is(.field__hint, .field__counter) {
+    grid-row: 3;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle) > .field__hint:has(~ .field__counter) {
+    grid-column: 3;
+  }
+
+  .form--columns .field:not(.field--stacked):has(> .field__help-toggle) > .field__counter {
+    grid-column: 4;
     justify-self: end;
   }
 

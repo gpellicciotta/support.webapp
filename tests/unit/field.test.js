@@ -131,7 +131,7 @@ describe('createField', () => {
 });
 
 describe('attachField', () => {
-    it('previews current collapsed help only for a mouse and removes the preview on destroy', () => {
+    it('previews current collapsed help on mouse hover and keyboard focus, and removes the preview on destroy', () => {
         const element = mount(SKELETON);
         const field = attachField(element);
         const toggle = element.querySelector('.field__help-toggle');
@@ -140,16 +140,25 @@ describe('attachField', () => {
         enter('touch');
         expect(preview()).toBeNull();
         element.querySelector('.field__help').textContent = 'Updated help';
+        toggle.focus();
+        expect(preview()?.textContent).toBe('Updated help');
+        doc.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        expect(preview()).toBeNull();
+        toggle.blur();
         enter('mouse');
         expect(preview()?.textContent).toBe('Updated help');
         toggle.click();
         enter('mouse');
+        expect(preview()).toBeNull();
+        toggle.blur();
+        toggle.focus();
         expect(preview()).toBeNull();
         toggle.click();
         enter('mouse');
         expect(preview()?.textContent).toBe('Updated help');
         field.destroy();
         enter('mouse');
+        toggle.focus();
         expect(doc.querySelector('.tooltip')).toBeNull();
     });
 
@@ -460,5 +469,34 @@ describe('the field text inset token', () => {
     it('is declared in base and derived by the field from the public token', () => {
         expect(css('../../src/css/base.css')).toMatch(/--field-text-inset:\s*calc\(var\(--space-3\) \+ var\(--border-width\)\)/);
         expect(css('../../src/css/components/field.css')).toMatch(/--_field-text-inset:\s*var\(--field-text-inset\)/);
+    });
+});
+
+describe('the field help text token and styling', () => {
+    const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+    it('declares --color-text-help as a required look token mapped to the hint color in every look', () => {
+        const contract = JSON.parse(read('../../src/contract.json'));
+        expect(contract.tokens).toContainEqual({
+            name: '--color-text-help',
+            category: 'Text',
+            group: 'color',
+            owner: 'look',
+            required: true
+        });
+        for (const look of ['neutral', 'warm', 'bright', '_template']) {
+            expect(read(`../../src/looks/${look}/look.css`), look).toMatch(/--color-text-help:\s*var\(--color-text-muted\);/);
+        }
+    });
+
+    it('styles .field__help without a background or box padding, using --color-text-help', () => {
+        const css = read('../../src/css/components/field.css').replace(/\/\*[\s\S]*?\*\//g, '');
+        const rule = css.match(/\.field__help\s*\{([^}]*)\}/);
+        expect(rule).not.toBeNull();
+        expect(rule[1]).toMatch(/color:\s*var\(--color-text-help\);/);
+        expect(rule[1]).not.toMatch(/background-color:/);
+        expect(rule[1]).not.toMatch(/border-radius:/);
+        expect(rule[1]).not.toMatch(/padding:/);
+        expect(css).toMatch(/\.field > :is\([^)]*\.field__help[^)]*\)\s*\{\s*padding-inline:\s*var\(--_field-text-inset\);/);
     });
 });

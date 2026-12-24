@@ -70,17 +70,21 @@ test('status and error lines sit one small step below the control', async ({ pag
     expect(problems).toEqual([]);
 });
 
-test('hint, counter, status, and error text align with the text inside the control', async ({ page }) => {
+test('help, hint, counter, status, and error text align with the text inside the control', async ({ page }) => {
     const problems = await openGallery(page);
-    const offsets = await page.locator('#field .field, #select .field').evaluateAll((fields) => fields.flatMap((field) => {
+    await page.locator('#field .field[data-field]').first().locator('.field__help-toggle').click();
+    await page.locator('#form [aria-controls="form-name-help"]').click();
+    const offsets = await page.locator('#field .field, #select .field, #form .form .field:has(> .field__control)').evaluateAll((fields) => fields.flatMap((field) => {
         const control = field.querySelector(':scope > .field__control');
         const box = control.getBoundingClientRect();
         const style = getComputedStyle(control);
         const textStart = box.left + Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.paddingLeft);
         // Text controls pad both sides alike; a select's end padding also holds its chevron, so use the start padding.
         const textEnd = box.right - Number.parseFloat(style.borderRightWidth) - Number.parseFloat(style.paddingLeft);
-        return [...field.querySelectorAll(':scope > :is(.field__hint, .field__counter, .field__status, .field__error)')]
+        return [...field.querySelectorAll(':scope > :is(.field__help, .field__hint, .field__counter, .field__status, .field__error)')]
             .filter((part) => part.getClientRects().length > 0)
+            // Column form help wraps inside the label column instead; form.spec.js checks it starts with the label text.
+            .filter((part) => !(part.classList.contains('field__help') && field.matches('.form--columns .field:not(.field--stacked)')))
             .map((part) => {
                 const partBox = part.getBoundingClientRect();
                 const partStyle = getComputedStyle(part);
@@ -92,6 +96,7 @@ test('hint, counter, status, and error text align with the text inside the contr
                 };
             });
     }));
+    expect(offsets.filter((offset) => offset.part.includes('field__help')).length).toBeGreaterThanOrEqual(2);
     expect(offsets.filter((offset) => !offset.counter).length).toBeGreaterThanOrEqual(5);
     expect(offsets.filter((offset) => offset.counter).length).toBeGreaterThanOrEqual(2);
     for (const offset of offsets) {

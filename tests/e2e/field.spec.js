@@ -130,22 +130,28 @@ test.describe('on a touch screen', () => {
     });
 });
 
-test('the help toggle works by keyboard and keeps the help text described', async ({ page }) => {
+test('the help toggle previews on keyboard focus, closes on Escape, and toggles inline help', async ({ page }) => {
     const problems = await openGallery(page);
     const field = page.locator('#field .field[data-field]').first();
     const toggle = field.getByRole('button', { name: /^Help for / });
     const help = field.locator('.field__help');
+    const preview = page.getByRole('tooltip').filter({ hasText: (await help.textContent()).trim() });
     const control = field.locator('.field__control');
     expect(await describedBy(control)).toContain(await help.getAttribute('id'));
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(help).toBeHidden();
     expectRing(await ring(toggle), await tokenColor(page, '--color-focus'), 'help toggle');
+    await expect(preview).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(preview).toBeHidden();
     await page.keyboard.press('Enter');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(help).toBeVisible();
+    await expect(preview).toBeHidden();
     await page.keyboard.press('Space');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(help).toBeHidden();
+    await expect(preview).toBeHidden();
     expect(problems).toEqual([]);
 });
 
@@ -260,3 +266,37 @@ for (const width of [390, 1440]) {
         expect(starts.controlInset).toBeCloseTo(starts.token, 1);
     });
 }
+
+test('field help text renders without a background in the hint color through --color-text-help', async ({ page }) => {
+    const problems = await openGallery(page);
+    const helpColor = await tokenColor(page, '--color-text-help');
+    const mutedColor = await tokenColor(page, '--color-text-muted');
+    expect(helpColor).toBe(mutedColor);
+
+    const liveField = page.locator('#field .field[data-field]').first();
+    await liveField.locator('.field__help-toggle').click();
+    const liveHelp = liveField.locator('.field__help');
+    await expect(liveHelp).toBeVisible();
+
+    const columnHelp = page.locator('#form-columns-title-help');
+    await expect(columnHelp).toBeVisible();
+
+    for (const [label, locator] of [['stacked field', liveHelp], ['column form', columnHelp]]) {
+        const computed = await styles(locator, ['background-color', 'color', 'border-top-left-radius', 'padding-top', 'padding-bottom']);
+        expect(computed['background-color'], `${label} background`).toBe('rgba(0, 0, 0, 0)');
+        expect(computed.color, `${label} color`).toBe(helpColor);
+        expect(computed['border-top-left-radius'], `${label} border radius`).toBe('0px');
+        expect(computed['padding-top'], `${label} top padding`).toBe('0px');
+        expect(computed['padding-bottom'], `${label} bottom padding`).toBe('0px');
+    }
+
+    // Overriding --color-text-help changes help text color without changing hint color.
+    const linkColor = await tokenColor(page, '--color-link');
+    await page.evaluate(() => {
+        document.documentElement.style.setProperty('--color-text-help', 'var(--color-link)');
+    });
+    expect((await styles(liveHelp, ['color'])).color).toBe(linkColor);
+    expect((await styles(columnHelp, ['color'])).color).toBe(linkColor);
+    expect((await styles(liveField.locator('.field__hint'), ['color'])).color).toBe(mutedColor);
+    expect(problems).toEqual([]);
+});

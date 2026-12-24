@@ -10,6 +10,10 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Tokens: Added `--color-text-help` to every look, defaulting to `--color-text-muted`, for field help text.
+- Components: Kept help buttons beside labels, previewed help on focus too, and styled `.field__help` in `--color-text-help`.
+- Components: Gave a column-form counter its own track beside the hint when the field has a help button, so they never overlap.
+- Components: Opened column-form help right under its label, wrapping inside the label column, so hints stay under the control.
 - Components: Stacked a reorderable chip combo's chips one per row, with Move up and Move down buttons.
 - Looks: Added `icon-chevron-up` to every look's sprite and to the core icon list.
 - Docs: Put Load earlier and Load more below the list they page, out of the Actions menu.

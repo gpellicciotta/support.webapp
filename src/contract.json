@@ -363,6 +363,13 @@
       "required": true
     },
     {
+      "name": "--color-text-help",
+      "category": "Text",
+      "group": "color",
+      "owner": "look",
+      "required": true
+    },
+    {
       "name": "--color-text-disabled",
       "category": "Text",
       "group": "color",

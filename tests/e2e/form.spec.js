@@ -218,7 +218,7 @@ test('column form layout aligns labels with the first text line and starts every
                     };
                 })
                 : null;
-            const messageBoxes = [...field.querySelectorAll(':scope > :is(.field__help, .field__hint, .field__status, .field__error):not([hidden])')]
+            const messageBoxes = [...field.querySelectorAll(':scope > :is(.field__hint, .field__status, .field__error):not([hidden])')]
                 .map((item) => ({ top: item.getBoundingClientRect().top, bottom: item.getBoundingClientRect().bottom }));
             const labelStyle = getComputedStyle(label);
             const labelContentHeight = labelBox.height - Number.parseFloat(labelStyle.paddingTop);
@@ -294,7 +294,7 @@ test('column form layout aligns labels with the first text line and starts every
     expect(problems).toEqual([]);
 });
 
-test('column form keeps help, hint, and error tight below the control under a tall label', async ({ page }) => {
+test('column form keeps hint and error tight below the control under a tall label', async ({ page }) => {
     const problems = await openGallery(page);
     const form = page.locator('#form .form--columns');
     const step = Number.parseFloat(await tokenLength(page, '--space-1'));
@@ -302,15 +302,11 @@ test('column form keeps help, hint, and error tight below the control under a ta
         const field = root.querySelector('.field:has(#form-columns-email)');
         field.querySelector('.field__label').textContent = 'Primary notification email address for weekly digests, status reports, and urgent security alerts';
         const control = field.querySelector('.field__control');
-        const help = document.createElement('p');
-        help.className = 'field__help';
-        help.textContent = 'Used for weekly summary notifications.';
         const hint = document.createElement('p');
         hint.className = 'field__hint';
         hint.textContent = 'Use a monitored inbox.';
-        field.insertBefore(help, control);
         field.insertBefore(hint, field.querySelector('.field__error'));
-        const boxes = [control, help, hint, field.querySelector('.field__error')].map((el) => {
+        const boxes = [control, hint, field.querySelector('.field__error')].map((el) => {
             const box = el.getBoundingClientRect();
             return { top: box.top, bottom: box.bottom };
         });
@@ -318,6 +314,92 @@ test('column form keeps help, hint, and error tight below the control under a ta
     });
     for (const gap of gaps) {
         expect(gap, 'consecutive message gaps stay within one small step').toBeLessThanOrEqual(step + 0.5);
+    }
+    expect(problems).toEqual([]);
+});
+
+test('column form opens help right under its label, wrapping inside the label column', async ({ page }) => {
+    const problems = await openGallery(page);
+    const form = page.locator('#form .form--columns');
+    const step = Number.parseFloat(await tokenLength(page, '--space-1'));
+    const longHelp = 'Shown as the heading in weekly summary emails. Keep it short, since mail apps cut long subjects, and avoid dates, which the email adds itself.';
+    for (const width of [390, 800, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const name of ['title', 'long help', 'roots', 'textarea']) {
+            const metrics = await form.evaluate((root, { name, longHelp }) => {
+                const titleHelp = root.querySelector('#form-columns-title-help');
+                const titleText = titleHelp.textContent;
+                const titleToggle = root.querySelector('[aria-controls="form-columns-title-help"]');
+                const rootsToggle = root.querySelector('[aria-controls="form-columns-roots-help"]');
+                const notes = root.querySelector('.field:has(#form-columns-notes)');
+                const notesHelp = document.createElement('p');
+                notesHelp.className = 'field__help';
+                notesHelp.textContent = 'Notes go to every reviewer.';
+                if (name === 'long help') {
+                    titleHelp.textContent = longHelp;
+                }
+                if (name === 'roots') {
+                    rootsToggle.click();
+                    titleToggle.click();
+                }
+                if (name === 'textarea') {
+                    titleToggle.click();
+                    notes.insertBefore(notesHelp, notes.querySelector('.field__control'));
+                }
+                const field = [...root.querySelectorAll(':scope > .field')].find((item) => item.querySelector(':scope > .field__help:not([hidden])'));
+                const textBox = (element) => {
+                    const range = document.createRange();
+                    range.selectNodeContents(element);
+                    const rects = [...range.getClientRects()];
+                    return {
+                        left: Math.min(...rects.map((rect) => rect.left)),
+                        right: Math.max(...rects.map((rect) => rect.right)),
+                        bottom: Math.max(...rects.map((rect) => rect.bottom))
+                    };
+                };
+                const label = field.querySelector(':scope > .field__label');
+                const toggle = field.querySelector(':scope > .field__help-toggle');
+                const help = field.querySelector(':scope > .field__help');
+                const control = field.querySelector(':scope > .field__control');
+                const hint = field.querySelector(':scope > .field__hint');
+                const other = root.querySelector('.field:has(#form-columns-priority) > .field__control');
+                const headBottom = Math.max(label.getBoundingClientRect().bottom, toggle ? toggle.getBoundingClientRect().bottom : 0);
+                const result = {
+                    stacked: field.classList.contains('field--stacked') || control.getBoundingClientRect().top >= label.getBoundingClientRect().bottom - 0.5,
+                    labelLeft: textBox(label).left,
+                    headBottom,
+                    help: help.getBoundingClientRect(),
+                    helpText: textBox(help),
+                    control: control.getBoundingClientRect(),
+                    otherLeft: other.getBoundingClientRect().left,
+                    hintTop: hint ? hint.getBoundingClientRect().top : null
+                };
+                titleHelp.textContent = titleText;
+                if (name === 'roots') {
+                    rootsToggle.click();
+                    titleToggle.click();
+                }
+                if (name === 'textarea') {
+                    notesHelp.remove();
+                    titleToggle.click();
+                }
+                return result;
+            }, { name, longHelp });
+            const where = `${width} px, ${name}`;
+            expect(metrics.help.top, `${where}: help starts below the label row`).toBeGreaterThanOrEqual(metrics.headBottom - 0.5);
+            expect(metrics.help.top - metrics.headBottom, `${where}: help sits right under the label row`).toBeLessThanOrEqual(step + 0.5);
+            if (!metrics.stacked) {
+                expect(Math.abs(metrics.helpText.left - metrics.labelLeft), `${where}: help text starts with the label text`).toBeLessThanOrEqual(1);
+                expect(metrics.help.right, `${where}: help wraps inside the label column`).toBeLessThanOrEqual(metrics.control.left + 0.5);
+                expect(metrics.helpText.right, `${where}: help text ends before the control`).toBeLessThan(metrics.control.left);
+                expect(Math.abs(metrics.control.left - metrics.otherLeft), `${where}: control keeps the shared start column`).toBeLessThanOrEqual(1);
+                expect(metrics.control.top, `${where}: control stays level with its label`).toBeLessThan(metrics.help.top);
+                if (metrics.hintTop !== null) {
+                    expect(metrics.hintTop - metrics.control.bottom, `${where}: hint stays right under the control`).toBeLessThanOrEqual(step + 0.5);
+                    expect(metrics.hintTop - metrics.control.bottom, `${where}: hint keeps one small step from the control`).toBeGreaterThanOrEqual(step - 0.5);
+                }
+            }
+        }
     }
     expect(problems).toEqual([]);
 });
@@ -387,17 +469,51 @@ test('column form labels wrap only between words and stack when a word does not 
     expect(problems).toEqual([]);
 });
 
-test('form help toggle sits directly after its label text and column form shows open help', async ({ page }) => {
+test('form help toggle sits directly after its label text in stacked and column forms', async ({ page }) => {
     const problems = await openGallery(page);
-    const stackedField = page.locator('#form form[data-form] .field:has(> .field__help-toggle)');
-    const gap = await stackedField.evaluate((field) => {
-        const label = field.querySelector(':scope > .field__label').getBoundingClientRect();
+    const fields = page.locator('#form .field:has(> .field__help-toggle)');
+    expect(await fields.count()).toBeGreaterThanOrEqual(3);
+    const gaps = await fields.evaluateAll((list) => list.map((field) => {
+        const label = field.querySelector(':scope > .field__label');
         const toggle = field.querySelector(':scope > .field__help-toggle').getBoundingClientRect();
-        return toggle.left - label.right;
-    });
-    expect(gap).toBeGreaterThanOrEqual(0);
-    expect(gap).toBeLessThanOrEqual(24);
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const textRight = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
+        return { label: label.textContent.trim(), gap: toggle.left - textRight };
+    }));
+    for (const { label, gap } of gaps) {
+        expect(gap, `${label} toggle sits beside its label text`).toBeGreaterThanOrEqual(0);
+        expect(gap, `${label} toggle never sits in a column of its own`).toBeLessThanOrEqual(24);
+    }
     await expect(page.locator('#form .form--columns #form-columns-title-help')).toBeVisible();
+    expect(problems).toEqual([]);
+});
+
+test('column form help field keeps a long hint clear of a wide counter', async ({ page }) => {
+    const problems = await openGallery(page);
+    const field = page.locator('#form .form--columns .field:has(> .field__help-toggle):has(> .field__counter)');
+    const others = page.locator('#form .form--columns .field:not(.field--stacked):not(:has(> .field__help-toggle)) > .field__control');
+    for (const width of [390, 800, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await field.evaluate((element) => {
+            element.querySelector(':scope > .field__control').maxLength = 5000;
+            element.querySelector(':scope > .field__hint').textContent = 'Shown as the heading in weekly summary emails, so keep it short and specific to the week.';
+        });
+        await field.locator('.field__control').fill('x'.repeat(1200));
+        await expect(field.locator('.field__counter')).toHaveText('1200 / 5000');
+        const boxes = await field.evaluate((element) => {
+            const textBox = (part) => {
+                const range = document.createRange();
+                range.selectNodeContents(element.querySelector(`:scope > ${part}`));
+                const rects = [...range.getClientRects()];
+                return { left: Math.min(...rects.map((rect) => rect.left)), right: Math.max(...rects.map((rect) => rect.right)) };
+            };
+            return { hint: textBox('.field__hint'), counter: textBox('.field__counter'), control: element.querySelector(':scope > .field__control').getBoundingClientRect().left };
+        });
+        const otherLeft = await others.first().evaluate((control) => control.getBoundingClientRect().left);
+        expect(boxes.hint.right, `${width}px hint ends before the counter starts`).toBeLessThan(boxes.counter.left);
+        expect(Math.abs(boxes.control - otherLeft), `${width}px control keeps the shared start column`).toBeLessThanOrEqual(1);
+    }
     expect(problems).toEqual([]);
 });
 

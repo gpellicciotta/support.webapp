@@ -27,7 +27,7 @@ The gallery shows each group in the selected look and theme, with computed value
 | Group               | Intent and usage                                                       | Gallery                                                                                    |
 | :------------------ | :--------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
 | Grounds             | Page and surface backgrounds; pick by elevation and state.             | [Grounds](../../src/demo/visual-style-gallery.html#tokens-grounds)                         |
-| Text                | Body, muted, disabled, and link text; never use muted for key content. | [Text](../../src/demo/visual-style-gallery.html#tokens-text)                               |
+| Text                | Body, muted, help, disabled, and link text; keep key text in body.     | [Text](../../src/demo/visual-style-gallery.html#tokens-text)                               |
 | Lines and focus     | Dividers, control borders, and the focus ring color.                   | [Lines and focus](../../src/demo/visual-style-gallery.html#tokens-lines-and-focus)         |
 | Main action         | The one primary action per view, with its states.                      | [Main action](../../src/demo/visual-style-gallery.html#tokens-main-action)                 |
 | Danger              | Destructive actions and errors only, never decoration.                 | [Danger](../../src/demo/visual-style-gallery.html#tokens-danger)                           |
@@ -438,14 +438,20 @@ Fields, choices, and forms share markup for labels, help, character counts, erro
 - `createField(doc, options)` builds the skeleton; `attachField(element, options)` enhances server-rendered markup.
 - `createField` returns the field element, control, and validation methods; its help toggle enhances the markup.
 - The help toggle is a real button with `aria-expanded` and `aria-controls`; collapsed help stays described.
-- Hover the button with a mouse to preview collapsed help. Click or use the keyboard to toggle inline help.
+- The help button sits beside its label, never in a column of its own.
+- Hover or focus the button to preview collapsed help. Click or use the keyboard to toggle inline help.
 - The button names the preview in `aria-describedby` only while help is collapsed.
+- Inline help renders without a background in `--color-text-help`, which defaults to `--color-text-muted`.
+- Opened help always appears right under its label; in a column form, it wraps inside the label column.
+  **[Decided]** Help leaves the control column, so the control's hint, counter, and error stay right under it.
+  **[Why]** Help keeps its visual tie to the label, as in a settings table's name cell.
 - The counter shows the length against `maxlength` and joins `aria-describedby`.
 - Invalid: `aria-invalid` on the control, a danger border, and an error line with the alert icon.
 - Pending: `aria-busy` on the field, and a muted status line with the more icon.
 - Valid: a success border, and a status line with the check icon and a message.
 - Read-only: a sunken ground without a border; focus still shows the focus border and glow.
 - Hint, counter, status, and error lines align their text start with the text inside their control.
+  Help lines do too in stacked fields; in a column form's label column, help text starts with the label text.
   This applies to fields, buttons, link buttons, checkboxes, radios, and switches.
 - A message line outside `.field` takes `padding-inline: var(--field-text-inset)` to align with the control text.
   End-aligned numeric controls use the same inset on the end side.
@@ -922,9 +928,8 @@ Use the [catalog skeleton](components.md#tooltip) and enhance it with `attachToo
 **[Decided]** Explicit tooltip text and `aria-describedby` expose descriptions to assistive technology without duplicate native titles.
 Keep an independent accessible name on the trigger and unique IDs on descriptions.
 Keyboard focus and mouse hover reveal the tooltip; Escape closes it while focus stays on the trigger.
-The field help preview is the one exception: only mouse hover reveals it, never keyboard focus.
-**[Decided]** The help button shows its preview on mouse hover only, a 4 px gap below the button.
-**[Why]** Keyboard and touch users open the same text inline with the toggle, so a focus tooltip would repeat it.
+**[Decided]** The help button shows its preview on hover and keyboard focus, a 4 px gap below the button.
+**[Why]** Keeping hover and focus consistent lets keyboard users preview help before toggling inline text.
 Hover persists over the tooltip, and scrolling or resizing repositions the open panel.
 Native mode requires both popover methods; otherwise, attachment removes `popover` and uses hidden-state positioning.
 The tooltip uses surface, text, border, spacing, and elevation tokens across every look and theme.
