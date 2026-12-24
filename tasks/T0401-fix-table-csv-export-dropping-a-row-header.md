@@ -30,3 +30,9 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
 ## Execution Log
 - [2026-12-24] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-24] **[Read]**
+  Suspended T0401 because prerequisite T0379 is not integrated into main yet. Branch base 7d556e6b lacks T0379's isActionsColumn, help traits, and docs.
+  - T0379 remains on branch task/T0379-add-a-sticky-total-row-header-help-or at 2cce262b.
+  - Added T0379 to needs; rebase or recreate T0401 branch after T0379 merges.
+
