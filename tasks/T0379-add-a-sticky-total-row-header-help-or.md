@@ -205,3 +205,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - After: after-r4/card-edges-320-200-spacing-dark.png.
   - Before: review-r4-agent/synthetic-card-edges-390-light.png.
 
+- [2026-12-24] **[Verify]**
+  Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 929675, run 20261224T100347-929633-f82465.
+
