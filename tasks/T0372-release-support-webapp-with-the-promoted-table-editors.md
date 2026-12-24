@@ -51,3 +51,7 @@ Created on 2026-12-22 from the human's review of the plan web UI, which should r
 - [2026-12-24] **[Verify]**
   Prepared the release on main 9b5558fd: full check passed (3051 unit, 2352 browser, 7 integration, lint, pack) and the release dry run planned v0.7.0 then v0.7.1-pre.
 
+- [2026-12-24] **[Implement]**
+  Renamed the version to 1.0.0-pre at the human's request and released v1.0.0; main and tag v1.0.0 pushed, GitHub release created, v1.0.1-pre started.
+  - Release: https://github.com/gpellicciotta/support.webapp/releases/tag/v1.0.0.
+
