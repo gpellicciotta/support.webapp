@@ -1,0 +1,17 @@
+{"schema": 1,
+ "completed": [
+  {"item": "R2-01 short numeric header links end-justify", "evidence": "24a96aa9; table.spec.js short numeric test red 8 px, then green"},
+  {"item": "R2-02 numeric inline help end-aligns", "evidence": "24a96aa9; table.spec.js end edge test red 41.7 px, then green"},
+  {"item": "Table browser suites pass", "evidence": "table, table-state, ui-wireframes-table specs: 124 passed, 88 skipped"},
+  {"item": "Docs and visual proof", "evidence": "components.md rules in 24a96aa9; after-r2 screenshots; validation-proof.md round 2"},
+  {"item": "Diagnosed failed full check", "evidence": "only table-state.spec.js:5 desktop-light failed: icons.svg request aborted by page.reload; 1807 passed"},
+  {"item": "Confirmed failure is a pre-existing flake", "evidence": "table-state.spec.js:5 --repeat-each 10: 19 passed, 1 failed, same aborted icons.svg; test and admin demo unchanged since T0288"}
+ ],
+ "remaining": ["Green supervised full check on 24a96aa9", "Round 3 human review"],
+ "next_action": "Rerun plan tasks supervise T0379 -- python scripts/devops.py check; propose a separate task to ignore aborted requests on reload in table-state.spec.js:5",
+ "blocker": null,
+ "scope": {"independent": ["Fix the aborted icons.svg flake in table-state.spec.js:5"],
+  "boundaries": "tests/e2e/table-state.spec.js only; no T0379 source touches it",
+  "acceptance": "table-state.spec.js:5 passes 50 repeats in all projects",
+  "dependencies": "none",
+  "retained_commits": ["24a96aa9"]}}
