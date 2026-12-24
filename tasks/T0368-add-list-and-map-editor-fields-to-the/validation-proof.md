@@ -873,3 +873,22 @@ Exit code: 0.
 
 Command: `python scripts/devops.py lint`.
 Exit code: 0.
+
+### Supervised full check at `e2e9194`
+Command: `python scripts/devops.py check`, under `plan tasks supervise`, run `20261224T013616-3313343-5d0ddb`, PID 3313402.
+Exit code: 0, not timed out.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+============================== 68 passed in 0.62s ==============================
+ Test Files  72 passed (72)
+      Tests  3017 passed (3017)
+[... 2678 lines omitted: Playwright progress ...]
+  148 skipped
+  2300 passed (26.6m)
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+npm notice total files: 152
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
