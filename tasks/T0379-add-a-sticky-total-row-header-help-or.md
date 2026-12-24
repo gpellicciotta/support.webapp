@@ -248,3 +248,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Review]**
   Round 6 requested (mode: human).
 
+- [2026-12-24] **[Review]**
+  Human check by @gpellicciotta at 01a4d6a: at 390 and 320 px with 200% text, only the first card holds column help; Help for Turns opens 4 to 8 px under its label; no console errors.
+
