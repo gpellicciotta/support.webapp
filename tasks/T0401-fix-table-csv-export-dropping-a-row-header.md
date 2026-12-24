@@ -1,6 +1,7 @@
 ---
 id: T0401
 owner: "@gemini"
+session: antigravity-20261224-fdc78a
 needs: []
 branch: task/T0401-fix-table-csv-export-dropping-a-row-header
 worktree: .plan/work/T0401-fix-table-csv-export-dropping-a-row-header
@@ -14,7 +15,11 @@ protocol: standard
 # T0401: Fix table CSV export dropping a row-header column and shifting array-row values after omitted columns
 
 ## Goals
-Fix table CSV export dropping a row-header column and shifting array-row values after omitted columns.
+Make `formatTableCsv()` export exactly the data columns the table shows, as found in T0379's round 7 review (R7-01 to R7-03).
+- A row-header column 0 is never treated as an Actions column, matching `defaultBuildRow()`.
+- Array rows read each kept column by its original column index, so omitting a column never shifts later values.
+- Unit tests cover help-, helpHref- and href-only non-sortable columns and the `csv: false`, `csv: true` and `csv` function overrides.
+Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright test tests/e2e/table.spec.js`.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0401.
