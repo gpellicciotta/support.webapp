@@ -41,3 +41,7 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
 - [2026-12-24] **[Decide]**
   T0379 merged as 1dff7359; fast-forwarded the unchanged T0401 branch onto main so work starts on the merged table.js.
 
+- [2026-12-24] **[Implement]**
+  Kept row-header column 0 and csvLabel columns in formatTableCsv and indexed array rows by original column index.
+  - Touched undeclared tests/e2e/table.spec.js per spec; 4 counted files, 171 lines.
+
