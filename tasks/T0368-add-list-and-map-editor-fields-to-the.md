@@ -469,3 +469,9 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
   Round 6 rejected by @gemini: Rejected with 3 blocking defects found across implementation, wireframe alignment, and side-by-side visual verification at 1280 px and 390 px.
   - Findings: [review-findings-6.md](T0368-add-list-and-map-editor-fields-to-the/review-findings-6.md).
 
+- [2026-12-24] **[Implement]**
+  Fixed round 6 defects 1 to 3 at f954f4a.
+  - Copybook libraries is reorderable in wireframe and gallery (AJ7).
+  - Wireframe drops its help override; stacked help follows field.css.
+  - attachHelpToggle scrolls opened help into view.
+
