@@ -155,3 +155,13 @@ Visual matrix: 1440, 390, and 320 px, light and dark, at 100%, 200%, and 200% wi
 - Page overflow at 200% text (14 px at 390, 80 px at 320) comes from the gallery header and avatar, as round 1 found.
 - Screenshots: [1440 light](after-r1/totals-1440-light-100.png), [help open](after-r1/help-open-1440-light-100.png), [help open at 1024](after-r1/help-open-1024-light-100.png).
 - Screenshots: [sticky with help open, dark](after-r1/help-open-sticky-1440-dark-100.png), [Status link focus](after-r1/focus-status-link-1440-light-100.png), [390 dark cards](after-r1/totals-390-dark-100.png).
+
+Supervised check run `20261224T001818-2695984-b649c1` failed `menu.spec.js:282` in 4 projects (strict `body > .tooltip--label` locator).
+After scoping the locator to the shown tooltip: `npx playwright test tests/e2e/menu.spec.js -g "hides the label tooltip while an icon-button Actions menu is open" --reporter=line` (exit code 0)
+```text
+[1/4] [desktop-dark] › tests/e2e/menu.spec.js:282:1 › hides the label tooltip while an icon-button Actions menu is open
+[2/4] [desktop-light] › tests/e2e/menu.spec.js:282:1 › hides the label tooltip while an icon-button Actions menu is open
+[3/4] [mobile-light] › tests/e2e/menu.spec.js:282:1 › hides the label tooltip while an icon-button Actions menu is open
+[4/4] [mobile-dark] › tests/e2e/menu.spec.js:282:1 › hides the label tooltip while an icon-button Actions menu is open
+  4 passed (5.7s)
+```
