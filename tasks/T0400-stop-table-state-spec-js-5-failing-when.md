@@ -25,7 +25,7 @@ Completion check: `npx playwright test tests/e2e/table-state.spec.js:5 --repeat-
 
 ## Task Execution Steps
 - [x] **[Implement]** Implement required changes for T0400.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
+- [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
