@@ -5,7 +5,7 @@ session: claude-20261223-85f7c6
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: suspended
+status: active
 started_at: "2026-12-23T20:56:44Z"
 ended_at: —
 review: agent
