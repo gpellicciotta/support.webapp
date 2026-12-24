@@ -177,3 +177,10 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Verify]**
   Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 588090, run 20261224T092456-587997-b0323c.
 
+- [2026-12-24] **[Verify]**
+  Supervised full check exited 0 at ee8e75c4: lint, 2924 Vitest, 1810 Playwright with 150 skipped, 7 integration tests, and package dry run passed.
+  - Evidence in validation-proof.md.
+  - Files touched: 10.
+  - Lines touched: 1701.
+  - Reopenings: 0.
+
