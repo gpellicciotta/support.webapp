@@ -139,3 +139,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Verify]**
   Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 3216221, run 20261224T012059-3216144-1f40ef.
 
+- [2026-12-24] **[Verify]**
+  Supervised check failed only table-state.spec.js:5 desktop-light: icons.svg request aborted by page.reload; 1807 tests passed.
+  - Ten repeats per project reproduced it once in 20; T0379 never touches that test.
+
