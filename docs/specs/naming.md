@@ -99,6 +99,7 @@ Modules without a component key hold shared helpers and never style anything:
 | `live-region.js`  | `createLiveRegion`                     | toast, field, form, loading, pull-refresh |
 | `i18n.js`         | `setCatalog`, `applyTranslations`, `t` | every app                                 |
 | `auto-refresh.js` | `attachAutoRefresh`                    | apps following the Refresh pattern        |
+| `dom-patch.js`    | `patchChildren`, `patchNode`, `listen` | `dom-builders.js`, `data-loader.js`, apps |
 
 - A utility module imports no component module.
 - A new utility module needs an entry in this table.

@@ -44,11 +44,12 @@ test('admin console demo renders Overview server facts from a fake adapter and h
     await expect(repoBanner).toHaveCount(0);
     await expect(overview.locator('[data-fact="repository"] .chip--status')).toHaveText('Connected');
 
-    // Simulate a server fetch failure and recover via Retry.
+    // Simulate a server fetch failure and recover via Retry; existing facts stay visible under the warning.
     await page.locator('[data-demo-overview="fail-once"]').click();
     const errorBanner = overview.locator('[data-data-loader-error="failed"]');
     await expect(errorBanner).toBeVisible();
-    await expect(errorBanner).toHaveAttribute('role', 'alert');
+    await expect(errorBanner).toHaveClass(/banner--warning/);
+    await expect(overview.locator('[data-fact="status"] .chip--status')).toHaveText('Running');
     await errorBanner.locator('[data-data-loader-action="retry"]').click();
     await expect(errorBanner).toHaveCount(0);
     await expect(overview.locator('[data-fact="status"] .chip--status')).toHaveText('Running');

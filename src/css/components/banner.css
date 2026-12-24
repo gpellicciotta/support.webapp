@@ -94,3 +94,30 @@
 .banner--danger > .icon {
   color: var(--color-danger);
 }
+
+/* Local time inside a banner carries its UTC instant in a tooltip: dotted underline, focus glow, and 44 px phone target. */
+.banner time[tabindex] {
+  border-radius: var(--radius-control);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.banner time[tabindex]:is(:focus-visible, .is-focus) {
+  outline: var(--focus-ring-width) solid transparent;
+  box-shadow: var(--focus-glow);
+}
+
+.banner time > span > span {
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .banner time[tabindex] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--target-min);
+    min-inline-size: var(--target-min);
+    vertical-align: middle;
+  }
+}

@@ -9,6 +9,7 @@
  *   controllers for cleanup via `destroy()`.
  */
 
+import { listen } from './dom-patch.js';
 import { createIcon } from './icon.js';
 import { attachInlineConfirm } from './inline-confirm.js';
 
@@ -26,6 +27,7 @@ const SEVERITIES = {
 };
 
 let tableCounter = 0;
+let inlineConfirmCounter = 0;
 
 /**
  * Tell whether a value is a DOM `Node`, working across realms and injected documents.
@@ -118,6 +120,7 @@ export function createDomBuilders(doc = globalThis.document, defaults = {}) {
      */
     function createElementIn(activeDoc, tag, props, children) {
         const element = activeDoc.createElement(tag);
+        const upperTag = element.tagName;
         let deferredValue;
         let hasDeferredValue = false;
 
@@ -126,7 +129,7 @@ export function createDomBuilders(doc = globalThis.document, defaults = {}) {
                 continue;
             }
             if (key.startsWith('on') && key.length > 2 && typeof value === 'function') {
-                element.addEventListener(key.slice(2), value);
+                listen(element, key.slice(2), value);
             }
             else if (key === 'class') {
                 if (value) {
@@ -137,6 +140,23 @@ export function createDomBuilders(doc = globalThis.document, defaults = {}) {
                 deferredValue = value;
                 hasDeferredValue = true;
             }
+            else if (key === 'checked' && upperTag === 'INPUT') {
+                // Use the HTML attribute so untouched checkboxes follow server patches while user toggles stay sticky.
+                if (value) {
+                    element.setAttribute('checked', '');
+                }
+                else {
+                    element.removeAttribute('checked');
+                }
+            }
+            else if (key === 'selected' && upperTag === 'OPTION') {
+                if (value) {
+                    element.setAttribute('selected', '');
+                }
+                else {
+                    element.removeAttribute('selected');
+                }
+            }
             else if (PROPERTIES.has(key)) {
                 element[key] = value;
             }
@@ -146,9 +166,39 @@ export function createDomBuilders(doc = globalThis.document, defaults = {}) {
         }
 
         appendChildren(activeDoc, element, children);
-        // Apply `value` after children so `<select>` matches its newly appended `<option>` elements.
+        // Apply `value` after children so `<select>` matches its options and untouched controls stay clean for patching.
         if (hasDeferredValue) {
-            element.value = deferredValue;
+            const valueText = String(deferredValue);
+            if (upperTag === 'INPUT' || upperTag === 'OPTION') {
+                element.setAttribute('value', valueText);
+            }
+            else if (upperTag === 'TEXTAREA') {
+                if (!element.hasChildNodes()) {
+                    element.append(activeDoc.createTextNode(valueText));
+                }
+                else {
+                    element.value = deferredValue;
+                }
+            }
+            else if (upperTag === 'SELECT') {
+                let matched = false;
+                for (const option of element.querySelectorAll('option')) {
+                    const isMatch = option.value === valueText;
+                    if (isMatch) {
+                        option.setAttribute('selected', '');
+                        matched = true;
+                    }
+                    else {
+                        option.removeAttribute('selected');
+                    }
+                }
+                if (!matched) {
+                    element.value = deferredValue;
+                }
+            }
+            else {
+                element.value = deferredValue;
+            }
         }
         return element;
     }
@@ -247,9 +297,6 @@ export function createDomBuilders(doc = globalThis.document, defaults = {}) {
         });
         const classes = ['field__control', classProp, className].filter(Boolean).join(' ');
         const element = createElementIn(activeDoc, 'select', { class: classes, ...rest }, optionNodes);
-        if (hasSelected) {
-            element.value = selectedValue;
-        }
         return element;
     }
 
@@ -514,6 +561,7 @@ export function createDomBuilders(doc = globalThis.document, defaults = {}) {
         const slot = createElementIn(activeDoc, 'div', {
             class: className,
             'data-inline-confirm-slot': true,
+            'data-key': `inline-confirm-${(inlineConfirmCounter += 1)}`,
             ...rest
         }, [trigger, question]);
         const controller = attachInlineConfirm(slot, {

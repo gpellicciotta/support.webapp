@@ -403,17 +403,25 @@ describe('admin-logs', () => {
             return Promise.resolve({ 'log-entries': sampleEntries().slice(0, 2) });
         });
 
-        controller = createAdminLogs(document, {
-            adapter: { fetchLogs },
-            onSignIn,
-            location: nav.location,
-            history: nav.history
-        });
-        document.body.append(controller.element);
+        // Initial loading state hides pager and announces polite status after 300 ms.
+        vi.useFakeTimers();
+        try {
+            controller = createAdminLogs(document, {
+                adapter: { fetchLogs },
+                onSignIn,
+                location: nav.location,
+                history: nav.history
+            });
+            document.body.append(controller.element);
 
-        // Initial loading state hides pager and announces polite status.
-        expect(controller.element.querySelector('[data-data-loader-status]').textContent).toContain('Loading log entries');
-        expect(controller.element.querySelector('[data-table-state-pager]').hidden).toBe(true);
+            expect(controller.element.querySelector('[data-data-loader-status]').textContent).toBe('');
+            vi.advanceTimersByTime(300);
+            expect(controller.element.querySelector('[data-data-loader-status]').textContent).toContain('Loading log entries');
+            expect(controller.element.querySelector('[data-table-state-pager]').hidden).toBe(true);
+        }
+        finally {
+            vi.useRealTimers();
+        }
 
         // Fail initial load -> alert banner with Retry.
         mode = 'ok';

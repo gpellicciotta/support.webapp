@@ -132,6 +132,10 @@ The rules of [ADR-0001](ADR-0001-layer-model-and-token-contract.md) apply to com
   It reuses [collapsible.js](../../src/js/collapsible.js), [release-notes.js](../../src/js/release-notes.js), and [icon.js](../../src/js/icon.js), leaving app help copy and server fetching local.
 - **[Decided]** on 2026-11-24: `dom-builders` moved in from the admin consoles as [dom-builders.js](../../src/js/dom-builders.js).
   It exports `createDomBuilders`, `h`, `setChildren`, and catalog builders using [icon.js](../../src/js/icon.js) and [inline-confirm.js](../../src/js/inline-confirm.js).
+- **[Decided]** on 2026-12-23: [dom-patch.js](../../src/js/dom-patch.js) adds `patchChildren`, `patchNode`, and `listen` for steady refreshes.
+  [data-loader.js](../../src/js/data-loader.js) keeps shown content in place, skips unchanged data, delays first-load status 300 ms, warns inline with `<time>`, and calls `onUnauthorized` on 401.
+  [auto-refresh.js](../../src/js/auto-refresh.js) chains timers after each poll settles and exposes `pause()` and `resume()`.
+  **[Why]** Replacing a view on every poll flickers, drops focus and drafts, and keeps polling after a session expires.
 - **[Decided]** on 2026-11-24: `data-loader` moved in from the admin consoles as [data-loader.js](../../src/js/data-loader.js).
   It exports `createDataLoader`, `attachDataLoader`, and `loadInto`, using [dom-builders.js](../../src/js/dom-builders.js) for status lines, banners, and actions.
 - **[Decided]** on 2026-11-24: `table-state` moved in from the admin consoles as [table-state.js](../../src/js/table-state.js).
@@ -163,7 +167,7 @@ Documented as contracts without components of their own:
   - A refresh never reloads a screen with a form, so typed input survives.
   - A refresh updates the UI only when the data changed, so selections and scroll positions survive.
   - Installed apps also refresh on pull-down, through `pull-refresh.js`.
-  - The `auto-refresh.js` utility times polls and returns; what to refresh stays with the app.
+  - The `auto-refresh.js` utility times non-overlapping polls, supports `pause()` and `resume()`, and reports returns; what to refresh stays with the app.
   - **[Decided]** with the user on 2026-11-23: promoted from Auth's SPA before a second app needed it.
 
 ### Internationalization contract

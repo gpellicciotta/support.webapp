@@ -349,6 +349,7 @@ export function attachAdminOverview(root, options = {}) {
 
     let destroyed = false;
     let lastStatus = null;
+    let lastNormalized = null;
     let autoRefresh = null;
 
     root.setAttribute('data-admin-overview', '');
@@ -384,6 +385,7 @@ export function attachAdminOverview(root, options = {}) {
             render: (rawStatus) => {
                 lastStatus = rawStatus;
                 const normalized = normalizeServerStatus(rawStatus, options);
+                lastNormalized = normalized;
                 const helpers = { dom, formatTime, labels, refresh, context: options.context };
                 const rows = typeof options.facts === 'function'
                     ? options.facts(normalized, helpers)
@@ -413,6 +415,18 @@ export function attachAdminOverview(root, options = {}) {
                     extra
                 ];
             }
+        }).then((ok) => {
+            if (ok && !destroyed && lastNormalized) {
+                const statusNode = body.querySelector('[data-admin-overview-status]');
+                if (statusNode) {
+                    const updatedClock = formatTime(new Date(now()), labels.empty).slice(11);
+                    const updatedText = resolveText(labels.updated, updatedClock, effectiveInterval, lastNormalized);
+                    if (updatedText && statusNode.textContent !== updatedText) {
+                        statusNode.textContent = updatedText;
+                    }
+                }
+            }
+            return ok;
         });
     }
 
@@ -451,9 +465,7 @@ export function attachAdminOverview(root, options = {}) {
             interval: effectiveInterval,
             longAbsence: options.longAbsence ?? effectiveInterval,
             now,
-            onPoll: () => {
-                refresh({ quiet: true });
-            },
+            onPoll: () => refresh({ quiet: true }),
             onReturn: ({ long }) => {
                 if (long) {
                     refresh({ quiet: true });

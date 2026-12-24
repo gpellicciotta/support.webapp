@@ -172,6 +172,7 @@ describe('admin-changelog', () => {
     afterEach(() => {
         controller?.destroy();
         controller = null;
+        vi.useRealTimers();
     });
 
     describe('pure helpers and validation', () => {
@@ -202,6 +203,7 @@ describe('admin-changelog', () => {
 
     describe('adapter loading and rendering', () => {
         it('shows loading status while fetching and renders parsed releases grouped by area with statuses', async () => {
+            vi.useFakeTimers();
             const pending = deferred();
             const fetchReleases = vi.fn(() => pending.promise);
             const root = document.createElement('div');
@@ -212,13 +214,15 @@ describe('admin-changelog', () => {
             expect(root.hasAttribute('data-admin-changelog')).toBe(true);
             const status = root.querySelector('[data-data-loader-status]');
             expect(status?.getAttribute('role')).toBe('status');
+            expect(status?.textContent).toBe('');
+            vi.advanceTimersByTime(300);
             expect(status?.textContent).toBe('Loading changelog…');
             expect(fetchReleases).toHaveBeenCalledTimes(1);
 
             pending.resolve(makeAuthReleases(4));
             await flushMicrotasks();
 
-            expect(root.querySelector('[data-data-loader-status]')).toBeNull();
+            expect(root.querySelector('[data-data-loader-status]')?.textContent).toBe('');
             expect(root.querySelector('[data-release-notes]')).not.toBeNull();
             expect(root.querySelector('[data-release-notes-filters]')).toBeNull();
             const blocks = [...root.querySelectorAll('[data-release-notes-release]')];
@@ -302,7 +306,7 @@ describe('admin-changelog', () => {
     });
 
     describe('paging ten at a time', () => {
-        it('shows 10 releases initially, reveals older pages via Show older, and resets paging on refresh', async () => {
+        it('shows 10 releases initially, reveals older pages via Show older, and keeps shown releases on unchanged refresh', async () => {
             const root = document.createElement('div');
             document.body.append(root);
 
@@ -324,10 +328,10 @@ describe('admin-changelog', () => {
             expect(root.querySelectorAll('[data-release-notes-release]')).toHaveLength(21);
             expect(root.querySelector('[data-release-notes-more]')).toBeNull();
 
-            // Refresh resets back to the first page of 10 releases.
+            // Unchanged refresh keeps the already-rendered releases in place.
             await controller.refresh();
-            expect(root.querySelectorAll('[data-release-notes-release]')).toHaveLength(10);
-            expect(root.querySelector('[data-release-notes-more]')?.textContent).toBe('Show 10 older releases');
+            expect(root.querySelectorAll('[data-release-notes-release]')).toHaveLength(21);
+            expect(root.querySelector('[data-release-notes-more]')).toBeNull();
         });
     });
 

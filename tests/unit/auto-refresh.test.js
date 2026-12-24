@@ -151,6 +151,98 @@ describe('attachAutoRefresh', () => {
         doc.set('visible');
         expect(onReturn).toHaveBeenCalledExactlyOnceWith({ away: 61_000, long: true });
     });
+
+    it('times the next poll from when the previous onPoll promise settles, never overlapping', async () => {
+        let resolveFirst;
+        let rejectSecond;
+        const onPoll = vi.fn()
+            .mockImplementationOnce(() => new Promise((resolve) => {
+                resolveFirst = resolve;
+            }))
+            .mockImplementationOnce(() => new Promise((_resolve, reject) => {
+                rejectSecond = reject;
+            }))
+            .mockImplementation(() => Promise.resolve());
+
+        controller = attachAutoRefresh({ document: fakeDocument(), onPoll, interval: 5_000, now });
+
+        advance(5_000);
+        expect(onPoll).toHaveBeenCalledTimes(1);
+
+        // Even after several intervals pass, an unsettled poll blocks the next timer.
+        advance(20_000);
+        expect(onPoll).toHaveBeenCalledTimes(1);
+
+        resolveFirst();
+        await Promise.resolve();
+        await Promise.resolve();
+
+        advance(4_999);
+        expect(onPoll).toHaveBeenCalledTimes(1);
+        advance(1);
+        expect(onPoll).toHaveBeenCalledTimes(2);
+
+        // A rejected poll promise still schedules the next poll after the interval.
+        advance(10_000);
+        expect(onPoll).toHaveBeenCalledTimes(2);
+        rejectSecond(new Error('network down'));
+        await Promise.resolve();
+        await Promise.resolve();
+
+        advance(5_000);
+        expect(onPoll).toHaveBeenCalledTimes(3);
+    });
+
+    it('pauses polls and return callbacks until resume is called', async () => {
+        let resolveInflight;
+        const onPoll = vi.fn()
+            .mockImplementationOnce(() => new Promise((resolve) => {
+                resolveInflight = resolve;
+            }))
+            .mockImplementation(() => Promise.resolve());
+        const onReturn = vi.fn();
+        const doc = fakeDocument();
+
+        controller = attachAutoRefresh({ document: doc, onPoll, onReturn, interval: 5_000, longAbsence: 2_000, now });
+        expect(controller.isPaused()).toBe(false);
+
+        advance(5_000);
+        expect(onPoll).toHaveBeenCalledTimes(1);
+
+        controller.pause();
+        expect(controller.isPaused()).toBe(true);
+
+        // Settling an in-flight poll while paused schedules nothing.
+        resolveInflight();
+        await Promise.resolve();
+        await Promise.resolve();
+
+        advance(30_000);
+        doc.set('hidden');
+        advance(5_000);
+        doc.set('visible');
+        expect(onPoll).toHaveBeenCalledTimes(1);
+        expect(onReturn).not.toHaveBeenCalled();
+
+        // Resuming starts a fresh poll timer and restores onReturn.
+        controller.resume();
+        expect(controller.isPaused()).toBe(false);
+        advance(4_999);
+        expect(onPoll).toHaveBeenCalledTimes(1);
+        advance(1);
+        expect(onPoll).toHaveBeenCalledTimes(2);
+
+        doc.set('hidden');
+        advance(3_000);
+        doc.set('visible');
+        expect(onReturn).toHaveBeenCalledExactlyOnceWith({ away: 3_000, long: true });
+
+        // Calling resume after destroy stays stopped.
+        controller.destroy();
+        controller.resume();
+        advance(10_000);
+        expect(onPoll).toHaveBeenCalledTimes(2);
+    });
 });
 
 describe('Refresh pattern documentation', () => {

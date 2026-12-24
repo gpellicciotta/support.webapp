@@ -284,6 +284,31 @@ describe('admin-overview', () => {
             expect(root.querySelector('[data-admin-overview-status]').textContent).toContain('Updated 10:00:30.');
         });
 
+        it('updates the Updated clock even when a poll returns unchanged server status data', async () => {
+            vi.useFakeTimers();
+            let clock = new Date(2026, 10, 24, 10, 0, 0).getTime();
+            const fetchStatus = vi.fn(async () => authStatus({ extra: { 'logged-in-sessions': 5 } }));
+
+            const root = document.createElement('div');
+            document.body.append(root);
+            controller = attachAdminOverview(root, {
+                adapter: { fetchStatus },
+                now: () => clock
+            });
+            await flushMicrotasks();
+
+            const list = root.querySelector('.list--facts');
+            expect(root.querySelector('[data-admin-overview-status]').textContent).toContain('Updated 10:00:00.');
+
+            clock += 30_000;
+            vi.advanceTimersByTime(30_000);
+            await flushMicrotasks();
+
+            expect(fetchStatus).toHaveBeenCalledTimes(2);
+            expect(root.querySelector('.list--facts')).toBe(list);
+            expect(root.querySelector('[data-admin-overview-status]').textContent).toContain('Updated 10:00:30.');
+        });
+
         it('stops reloading while hidden and refreshes on return after a hidden interval', async () => {
             vi.useFakeTimers();
             let clock = new Date(2026, 10, 24, 12, 0, 0).getTime();

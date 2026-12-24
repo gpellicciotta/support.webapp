@@ -1253,8 +1253,26 @@ Upgrading an existing app:
 - Wire `attachUnreadButton` and `attachInbox` to your [notices.js](../../src/js/notices.js) store and handle `inbox:action` with your API client.
 - See the [Notifications inbox section](../../src/demo/visual-style-gallery.html#inbox) and the interactive [portal shell demo](../../src/demo/shell-portal.html#sample-inbox-title).
 
+### dom-patch
+Light-DOM child patching and recorded event listeners ([dom-patch.js](../../src/js/dom-patch.js)).
+Updates rendered trees in place so focus, typed drafts, checks, selections, and scroll survive refreshes.
+
+```js
+import { listen, patchChildren } from './dom-patch.js';
+
+const button = listen(document.createElement('button'), 'click', onOpen);
+patchChildren(container, [button]);
+```
+
+- `patchChildren(container, nodes)` reuses nodes matched by `data-key`, else by position and tag, copying attributes and text.
+- Browser dirty-value rules preserve user-edited values, checks, and selections while untouched controls follow new server attributes.
+- `listen(node, type, handler, options)` records attached listeners so `patchChildren` moves fresh handlers onto reused nodes.
+- Listeners attached directly with `addEventListener` stay on the old node and are not moved.
+- Subtrees carrying `data-patch-keep` are skipped so nested loaders manage their own DOM.
+- `patchNode(current, next)` patches one reused element or text node in place.
+
 ### dom-builders
-DOM builders ([dom-builders.js](../../src/js/dom-builders.js)), using [icon.js](../../src/js/icon.js) and [inline-confirm.js](../../src/js/inline-confirm.js).
+DOM builders ([dom-builders.js](../../src/js/dom-builders.js)), using [dom-patch.js](../../src/js/dom-patch.js), [icon.js](../../src/js/icon.js), and [inline-confirm.js](../../src/js/inline-confirm.js).
 Builds light-DOM elements and catalog component skeletons without `innerHTML`, using `data-*` hooks and native ARIA states.
 
 ```js
@@ -1269,7 +1287,7 @@ const slot = dom.inlineConfirm(
 
 - Call `createDomBuilders(doc, { icons })` to bind builders to an injected `document` and release `inlineConfirm` listeners via `destroy()`.
 - Top-level exports mirror those methods: `h`, `setChildren`, `button`, `select`, `checkbox`, `facts`, `dataTable`, `severityOf`, `severityChip`, `statusLine`, `errorBanner`, `emptyState`, and `inlineConfirm`.
-- `h(tag, props, ...children)` wires `on*` listeners and sets `value`, `checked`, `disabled`, `hidden`, `open`, and `selected` properties.
+- `h(tag, props, ...children)` wires `on*` listeners through `listen()` and sets `value`, `checked`, and `selected` as attributes so untouched controls follow patches.
 - `h` and `setChildren` flatten nested arrays, skip `null`, `undefined`, and `false`, and escape primitives as text nodes.
 - Each component builder emits its normative catalog skeleton from this document.
 - `severityOf(name)` normalizes `warn` to `warning`, `danger` to `error`, and unknown names to `info`.
@@ -1281,8 +1299,8 @@ Upgrading an existing app:
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live builder usage.
 
 ### data-loader
-Data loading helper ([data-loader.js](../../src/js/data-loader.js)), using [dom-builders.js](../../src/js/dom-builders.js).
-Loads async data into a container with loading, failed with Retry, and 401 Sign in states.
+Data loading helper ([data-loader.js](../../src/js/data-loader.js)), using [dom-builders.js](../../src/js/dom-builders.js), [dom-patch.js](../../src/js/dom-patch.js), [live-region.js](../../src/js/live-region.js), and [tooltip.js](../../src/js/tooltip.js).
+Loads async data into a container, keeping content in place across refreshes and patching changed data only.
 
 ```js
 import { attachDataLoader } from './data-loader.js';
@@ -1291,24 +1309,28 @@ const loader = attachDataLoader(container, {
     what: 'Server status',
     fetcher: ({ signal }) => fetchJson('/server', { signal }),
     render: (status) => dom.facts(rowsOf(status), true),
-    onSignIn: () => ctx.signIn()
+    onUnauthorized: () => pauseUpdates(),
+    focusTarget: () => heading
 });
 await loader.load();
-await loader.reload({ quiet: true });
+await loader.reload();
 ```
 
-- `createDataLoader(defaults)` binds shared `document`, `dom`, `onSignIn`, and text formatters, returning `load`, `loadInto`, `cancel`, and `destroy`.
-- `attachDataLoader(container, defaults)` binds one container with `load`, `reload`, `cancel`, and `destroy`.
+- `createDataLoader(defaults)` binds shared `document`, `dom`, `onSignIn`, `onUnauthorized`, and formatters, returning `load`, `loadInto`, `clearWarning`, `pause`, `resume`, `cancel`, and `destroy`.
+- `attachDataLoader(container, defaults)` binds one container with `load`, `reload`, `clearWarning`, `pause`, `resume`, `cancel`, and `destroy`.
 - `loadInto(container, ctx, what, fetcher, render, options)` and `loadInto(container, options)` support direct one-off loads.
 - Newest call per container wins; superseded calls abort their `AbortSignal`, drop late results, and resolve to `false`.
-- Non-quiet loads render `statusLine` with `data-data-loader-status` outside `aria-busy`; quiet refreshes keep content under `aria-busy="true"`.
-- Failures render `errorBanner` (`role="alert"`) with `data-data-loader-error="failed"` and a Retry button (`data-data-loader-action="retry"`).
-- A 401 error renders `data-data-loader-error="unauthorized"` and a primary Sign in button (`data-data-loader-action="sign-in"`) when `onSignIn` exists.
+- An empty polite `.loading__status` (`data-data-loader-status`) mounts once before requests, sets its text after 300 ms (`loadingDelay`) on first load only, and clears without replacing the live region.
+- Subsequent loads keep shown content under `aria-busy="true"`, skip `render` on unchanged data (`key`), patch changed data via `patchChildren`, and follow bottom-scrolled containers (`follow`).
+- First-load failures render a `.banner--danger` (`role="alert"`, `data-data-loader-error="failed"`) that stays in place across retries.
+- Refresh failures keep shown content and prepend a two-line `.banner--warning` (`data-data-loader-warning`) with a local `<time datetime>`, UTC tooltip, Retry button, and per-episode live-region announcement.
+- Retry sets `aria-disabled="true"` while running so focus stays on Retry if it fails again, and moves focus to `focusTarget` on success.
+- On 401, `onUnauthorized(error)` keeps content, clears warnings, and disables Retry; without `onUnauthorized`, a danger banner offers Sign in (`data-data-loader-action="sign-in"`).
 
 Upgrading an existing app:
-- Replace local `loadInto` in Auth's and ToDo's `admin/js/ui.mjs` with [data-loader.js](../../src/js/data-loader.js); call `setSpriteUrl` before error banners render.
-- Positional `loadInto(container, ctx, what, fetcher, render, { quiet })` calls keep working, or bind shared defaults with `createDataLoader({ onSignIn })`.
-- See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for Retry, 401, and quiet refresh.
+- Replace local `loadInto` in Auth's and ToDo's `admin/js/ui.mjs` with [data-loader.js](../../src/js/data-loader.js); call `setSpriteUrl` before banners render.
+- Pass `onUnauthorized` to pause [auto-refresh.js](../../src/js/auto-refresh.js) and keep content on 401, or pass `onSignIn` for a Sign in banner.
+- See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for Retry, 401, and steady refresh.
 
 ### table-state
 Paged, sorted, and filtered table state ([table-state.js](../../src/js/table-state.js)), using [dom-builders.js](../../src/js/dom-builders.js).

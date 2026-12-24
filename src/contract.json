@@ -1036,6 +1036,7 @@
     "notices",
     "inbox",
     "help-page",
+    "dom-patch",
     "dom-builders",
     "data-loader",
     "table-state",

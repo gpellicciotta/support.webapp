@@ -105,7 +105,7 @@ test('admin console demo expands and collapses event JSON details, filters, page
     await page.locator('[data-demo-events="fail-once"]').click();
     const errorBanner = screen.locator('[data-data-loader-error="failed"]');
     await expect(errorBanner).toBeVisible();
-    await expect(errorBanner).toHaveAttribute('role', 'alert');
+    await expect(errorBanner).toHaveClass(/banner--warning/);
     await errorBanner.locator('[data-data-loader-action="retry"]').click();
     await expect(errorBanner).toHaveCount(0);
     await expect(items).toHaveCount(initialCount);

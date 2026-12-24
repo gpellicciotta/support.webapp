@@ -10,6 +10,9 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Modules: Added [dom-patch.js](src/js/dom-patch.js) to patch DOM children in place while preserving focus, drafts, checks, scroll, and recorded listeners.
+- Modules: Made [data-loader.js](src/js/data-loader.js) keep content during refreshes, skip unchanged data, delay first-load status 300 ms, and warn inline on failures.
+- Modules: Made [auto-refresh.js](src/js/auto-refresh.js) wait for each poll promise to settle and added `pause()` and `resume()`.
 - Components: Wrapped an avatar stack onto more rows when large text makes its portraits wider than the container.
 - Docs: Kept the gallery's Look and Accent selects inside a 320 px viewport at 200% text.
 - Tokens: Added `--color-text-help` to every look, defaulting to `--color-text-muted`, for field help text.
@@ -25,6 +28,7 @@ All notable changes to this project are documented here.
 - Components: Added sortable, filterable data tables with URL hash state, responsive cards, UTC tooltips, and CSV export.
 - Components: Opened the chip combo's full option list on click or tap, so touch users see choices without typing.
 - Docs: Wrapped long chip labels in the chip combo wireframe status line, preventing 320 px overflow at 200% text.
+- Docs: Drew a task detail in [ui-wireframes.html](docs/design/ui-wireframes.html) that refreshes in place, pauses after a 401, and shows UTC tooltips.
 - Docs: Drew the Actions menu wireframe's more icon as vertical dots, matching `icon-more` and the visual style guide.
 - Components: Stacked field help toggles below their label below 12em so labels stay whole at 200% text.
 - Components: Kept help page and nested card words whole at 320 px with 200% text and text spacing.

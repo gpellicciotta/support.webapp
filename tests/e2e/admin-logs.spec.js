@@ -82,7 +82,7 @@ test('admin console demo filters log entry cards by level, survives reload, page
     await page.locator('[data-demo-logs="fail-once"]').click();
     const errorBanner = logs.locator('[data-data-loader-error="failed"]');
     await expect(errorBanner).toBeVisible();
-    await expect(errorBanner).toHaveAttribute('role', 'alert');
+    await expect(errorBanner).toHaveClass(/banner--warning/);
     await errorBanner.locator('[data-data-loader-action="retry"]').click();
     await expect(errorBanner).toHaveCount(0);
     await expect(items).toHaveCount(initialCount);
