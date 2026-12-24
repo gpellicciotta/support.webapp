@@ -149,3 +149,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Decide]**
   @gpellicciotta accepted the split: the icons.svg reload flake in table-state.spec.js:5 moves to T0400; T0379 keeps 24a96aa9 and resumes for round 3 review.
 
+- [2026-12-24] **[Verify]**
+  Resumed after the T0400 split; at 24a96aa9, 2921 fast tests and 170 table, wireframe and menu browser tests passed.
+  - Evidence in validation-proof.md, Round 3 resume.
+
