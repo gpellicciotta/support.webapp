@@ -960,3 +960,15 @@ Wireframe and app side by side, after:
 Both now show Move up and Move down on Copybook libraries, and stacked help starting with the hint text.
 Before: [round 6 Copybook pair](round-6-copybook-1280-light.png) and [round 6 help pair at 390](round-6-help-open-390-light.png).
 Not done: the non-blocking duplicate `#wf-list-map .list-field*` rules stay; removing them is a wider wireframe refactor.
+
+### Supervised full check at `f954f4a`
+Command: `python scripts/devops.py check`, under `plan tasks supervise`, run `20261224T023918-3702158-43a89c`, PID 3702202.
+Exit code: 0, not timed out.
+
+```text
+      Tests  3018 passed (3018)
+[... Playwright progress omitted ...]
+  148 skipped
+  2312 passed (27.0m)
+      Tests  7 passed (7)
+```
