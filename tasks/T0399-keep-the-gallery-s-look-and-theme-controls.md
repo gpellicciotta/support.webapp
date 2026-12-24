@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 1884.9, input: 34, output: 6997, cache_read: 1886263, cache_write: 26947}
 work_duration: 1885.1
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-24T00:53:58Z"
 ---
 # T0399: Keep the gallery's Look and Theme controls inside a 320 px viewport at 200% text
 
@@ -50,4 +53,7 @@ Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ver
   - Files touched: 4.
   - Lines touched: 43.
   - Reopenings: 0.
+
+- [2026-12-24] **[Review]**
+  Round 1 requested (mode: agent).
 
