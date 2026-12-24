@@ -86,3 +86,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - Size note: rework brings the task to 9 files, 1276 lines.
   - Splitting now would separate fixes from the features they repair.
 
+- [2026-12-24] **[Decide]**
+  Decided that a numeric column with help ends its label against the end-edge help button, not where the numbers end; the style guide records why.
+
