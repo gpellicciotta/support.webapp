@@ -89,3 +89,28 @@ Running 64 tests using 2 workers
   4 skipped
   60 passed (44.9s)
 ```
+
+### Full check
+`plan tasks supervise T0400 --timeout 1h -- python scripts/devops.py check`, run `20261224T021654-3588712-a51bc5`, PID 3588793 (exit code 0, 21m 36s).
+Excerpts from the supervisor log, with the worktree path shown as `{{project-root}}`:
+
+```text
+All 29 markdown files passed linting.
+Command: {{project-root}}/.venv/bin/python -m ruff check scripts tests
+All checks passed!
+Command: {{project-root}}/.venv/bin/python -m ruff format --check scripts tests
+10 files already formatted
+[... 24 lines omitted ...]
+ Test Files  71 passed (71)
+      Tests  2977 passed (2977)
+[... 258 lines omitted ...]
+  ✓   251 [desktop-light] › tests/e2e/reload-aborts.spec.js:6:1 › a reload that aborts an in-flight icon sprite request is not a problem, but an abort outside a reload is (1.6s)
+[... 558 lines omitted ...]
+  ✓   749 [desktop-dark] › tests/e2e/reload-aborts.spec.js:6:1 › a reload that aborts an in-flight icon sprite request is not a problem, but an abort outside a reload is (1.5s)
+[... 1403 lines omitted ...]
+  146 skipped
+  1846 passed (21.0m)
+[... 5 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+```
