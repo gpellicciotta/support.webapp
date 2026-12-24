@@ -1,6 +1,7 @@
 ---
 id: T0399
 owner: "@claude"
+session: claude-20261224-2487e4
 needs: []
 branch: task/T0399-keep-the-gallery-s-look-and-theme-controls
 worktree: .plan/work/T0399-keep-the-gallery-s-look-and-theme-controls
