@@ -117,6 +117,10 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - tests/unit/list-field.test.js (new)
 - tests/unit/map-field.test.js (new)
 - tests/e2e/list-field.spec.js (new)
+- src/js/editor-parts.js (new, added in Phase 2: shared editor shell and helpers)
+- src/js/field.js (added in Phase 2: exports attachHelpToggle)
+- src/demo/gallery.css (added in Phase 2: table cell and heading specimens)
+- tests/unit/tokens.test.js (added in Phase 2: form and field companions of the editor partials)
 
 Size estimate: 7 files, 380 lines
 

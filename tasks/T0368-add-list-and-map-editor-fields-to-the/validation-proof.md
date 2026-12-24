@@ -748,3 +748,83 @@ Exit code: 0.
 ### Screenshots
 After: [table help closed](r14-table-help-closed-1280-light.png), [table help open](r14-table-help-open-1280-light.png), [table help open, dark](r14-table-help-open-1280-dark.png), [form help open](r14-form-help-open-1280-light.png), [form help open, dark](r14-form-help-open-1280-dark.png), [form help at 200% text](r14-form-help-open-1280-light-200.png), [phone headings help open](r14-form-help-open-390-light.png), [cards help open](r14-cards-help-open-390-light.png), [review page](r14-review-page.png).
 Before: the round 13 wireframe, [wireframe-r13.html](wireframe-r13.html), with [table help open](r13-table-help-open-1280-light.png) and [form help open](r13-form-help-open-1280-light.png).
+
+## Phase 2: List and Map Field Components
+Commits `ccded39` and `182b2eb`, on `main` at `cf08728`.
+
+### Red phase
+Command: `npx vitest run tests/unit/list-field.test.js tests/unit/map-field.test.js`, before the modules existed.
+Exit code: 1.
+
+```text
+ FAIL  tests/unit/list-field.test.js [ tests/unit/list-field.test.js ]
+Error: Failed to resolve import "../../src/js/list-field.js" from "tests/unit/list-field.test.js". Does the file exist?
+[... 18 lines omitted ...]
+Error: Failed to resolve import "../../src/js/map-field.js" from "tests/unit/map-field.test.js". Does the file exist?
+[... 19 lines omitted ...]
+ Test Files  2 failed (2)
+      Tests  no tests
+```
+
+### Green phase
+Command: `npx vitest run tests/unit/list-field.test.js tests/unit/map-field.test.js`.
+Exit code: 0.
+
+```text
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+```
+
+Command: `npx vitest run`, the full fast suite.
+Exit code: 0.
+
+```text
+ Test Files  72 passed (72)
+      Tests  3017 passed (3017)
+```
+
+Command: `npx playwright test tests/e2e/list-field.spec.js --project=desktop-light --reporter=line`.
+Exit code: 0.
+
+```text
+Running 28 tests using 2 workers
+
+  1 skipped
+  27 passed (23.6s)
+```
+
+The skipped test is the 200% text check at 1280 px, which runs only at phone widths.
+
+Command: `PW_WORKERS=6 npx playwright test tests/e2e/list-field.spec.js tests/e2e/field.spec.js tests/e2e/form.spec.js tests/e2e/field-polish.spec.js tests/e2e/chip-combo.spec.js tests/e2e/tooltip.spec.js --reporter=line`, all four projects, before the phone-heading change.
+Exit code: 0.
+
+```text
+Running 464 tests using 6 workers
+
+  6 skipped
+  458 passed (2.4m)
+```
+
+Command: `PW_WORKERS=6 npx playwright test tests/e2e/verify-ui.spec.js tests/e2e/word-wrap.spec.js tests/e2e/small-controls.spec.js tests/e2e/button-alignment.spec.js tests/e2e/bright.spec.js tests/e2e/warm.spec.js tests/e2e/page.spec.js --reporter=line`.
+Exit code: 0.
+
+```text
+  14 skipped
+  362 passed (2.7m)
+```
+
+Command: `python scripts/devops.py lint`.
+Exit code: 0.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+```
+
+### Screenshots
+App gallery, after: [list 1280 light](app-list-field-1280-light.png), [list 1280 dark](app-list-field-1280-dark.png), [list 390 light](app-list-field-390-light.png), [list 390 dark](app-list-field-390-dark.png), [list 320 light](app-list-field-320-light.png), [list 320 at 200%](app-list-field-320-light-text200.png), [map 1280 light](app-map-field-1280-light.png), [map 1280 dark](app-map-field-1280-dark.png), [map 390 light](app-map-field-390-light.png), [map 390 dark](app-map-field-390-dark.png), [map 320 at 200%](app-map-field-320-light-text200.png).
+Overlays and states: [help tooltip 1280](app-list-field-tooltip-1280-light.png), [help tooltip 390](app-list-field-tooltip-390-light.png), [help open 1280](app-list-field-help-open-1280-light.png), [help open 390](app-list-field-help-open-390-light.png), [map errors 1280](app-map-field-errors-1280-light.png), [map errors 390](app-map-field-errors-390-light.png).
+Before: the gallery had no list or map sections; the approved wireframe is the reference, [filled 1280 light](wireframe-filled-1280-light.png) and [filled 390 dark](wireframe-filled-390-dark.png).
+Side by side, the app matches the wireframe: add rows first, sunken item rows, map key, value, and remove columns, and phone headings below 40rem.
+Known difference: the gallery's settings table scrolls inside its frame at phone widths; the wireframe's card table belongs to plan's consumer screen.
