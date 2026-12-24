@@ -131,3 +131,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Two browser tests failed first with 8 px and 41.7 px offsets; then 124 table browser tests passed.
   - Evidence in validation-proof.md, Review round 2 rework.
 
+- [2026-12-24] **[Visual]**
+  Captured round 2 rework at 1440 and 390 px, light and dark, with numeric help open.
+  - After: after-r2/short-numeric-desktop-light.png and after-r2/totals-help-open-desktop-dark.png.
+  - Before: review-r2-agent/short-numeric-href-misaligned-1280-light.png and help-inline-open-1280-light.png.
+
