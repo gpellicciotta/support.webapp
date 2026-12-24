@@ -5,7 +5,7 @@ session: claude-20261224-caddae
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: suspended
+status: active
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -14,9 +14,10 @@ protocol: standard
 usage:
   worker: {turns: 17, duration_s: 4703.5, input: 668, output: 182942, cache_read: 40995154, cache_write: 778035}
 work_duration: 42528.7
-review_status: pending
+review_status: rejected
 review_round: 6
 review_requested_at: "2026-12-24T11:04:10Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -250,4 +251,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 
 - [2026-12-24] **[Review]**
   Human check by @gpellicciotta at 01a4d6a: at 390 and 320 px with 200% text, only the first card holds column help; Help for Turns opens 4 to 8 px under its label; no console errors.
+
+- [2026-12-24] **[Review]**
+  Round 6 rejected by @gpellicciotta: Round 6 rejected only for R6-01: formatTableCsv must keep non-sortable data columns by reusing isActionsColumn, with a unit test.
+  - Findings: [review-findings-6.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-6.md).
 
