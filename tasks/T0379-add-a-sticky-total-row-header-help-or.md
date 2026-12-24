@@ -227,3 +227,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - Decided: non-sortable columns with type, numeric, help, or links hold data.
   - Size note: rework brings the task to 10 files, 2019 lines.
 
+- [2026-12-24] **[Verify]**
+  Two unit and two browser tests failed first, at 32 px and a missing # link; then 2928 fast and 178 table browser tests passed.
+  - Evidence in validation-proof.md, Review round 5 rework.
+
