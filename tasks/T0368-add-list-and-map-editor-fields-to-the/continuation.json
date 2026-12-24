@@ -1,0 +1,16 @@
+{"schema": 1,
+ "completed": [
+  {"item": "List and map field modules, styles, gallery, docs", "evidence": "commit 182b2eb"},
+  {"item": "Unit tests for add, remove, duplicate keys, value shape", "evidence": "vitest list-field and map-field 45/45; fast suite 3017/3017"},
+  {"item": "Gallery Playwright test at 1280 and 390 px", "evidence": "tests/e2e/list-field.spec.js 27 passed"},
+  {"item": "Supervised full check at 182b2eb", "evidence": "run 20261224T005802-3085990-d83826: 2292 passed, 8 failed, all in ui-wireframes.spec.js"},
+  {"item": "Fix for the 8 wireframe failures, uncommitted", "evidence": "form help and Agents chips tests failed first on the old wireframe, then 7/7 passed on desktop-light"}
+ ],
+ "remaining": [
+  "Run ui-wireframes, list-field, chip-combo specs on all four projects",
+  "Commit the wireframe and spec fix; record proof, log, and changelog",
+  "Rerun the full devops check under plan tasks supervise, then check the Verify step"
+ ],
+ "next_action": "Run PW_WORKERS=6 npx playwright test tests/e2e/ui-wireframes.spec.js tests/e2e/list-field.spec.js tests/e2e/chip-combo.spec.js, then commit the fix",
+ "blocker": null,
+ "scope": null}
