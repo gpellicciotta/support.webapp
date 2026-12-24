@@ -68,3 +68,6 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
 - [2026-12-24] **[Complete]**
   Task completed successfully.
 
+- [2026-12-24] **[Review]**
+  Final check by @gpellicciotta on main df6aceba: 30 table unit and 50 table browser tests pass; formatTableCsv keeps row-header and csvLabel columns and reads array rows by original index.
+
