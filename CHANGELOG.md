@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- DevEx: Made reload specs ignore only requests their own reload aborts, so an in-flight icon sprite no longer fails them.
 - Modules: Added [dom-patch.js](src/js/dom-patch.js) to patch DOM children in place while preserving focus, drafts, checks, scroll, and recorded listeners.
 - Modules: Made [data-loader.js](src/js/data-loader.js) keep content during refreshes, skip unchanged data, delay first-load status 300 ms, and warn inline on failures.
 - Modules: Made [auto-refresh.js](src/js/auto-refresh.js) wait for each poll promise to settle and added `pause()` and `resume()`.

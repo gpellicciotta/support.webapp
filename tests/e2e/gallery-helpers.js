@@ -5,6 +5,35 @@ export const GALLERY = '/demo/visual-style-gallery.html';
 export const MIN_TARGET = 44;
 export const STATES = [':not(.is-hover, .is-focus, .is-active, :disabled, [aria-disabled="true"])', '.is-hover', '.is-focus', '.is-active', ':disabled'];
 
+const pendingReloads = new WeakMap();
+
+/**
+ * Reload the page and mark it as reloading, so `isReloadAbort` can tell its aborted requests apart.
+ * @param {import('@playwright/test').Page} page page to reload
+ * @param {Parameters<import('@playwright/test').Page['reload']>[0]} [options] `page.reload` options
+ * @returns {Promise<import('@playwright/test').Response | null>} main resource response
+ */
+export async function reloadPage(page, options) {
+    pendingReloads.set(page, (pendingReloads.get(page) ?? 0) + 1);
+    try {
+        return await page.reload(options);
+    }
+    finally {
+        pendingReloads.set(page, pendingReloads.get(page) - 1);
+    }
+}
+
+/**
+ * Tell whether a failed request was aborted by a `reloadPage` call, such as an icon sprite still loading.
+ * Every other failure, including aborts outside a reload, still counts as a problem.
+ * @param {import('@playwright/test').Page} page page the request belongs to
+ * @param {import('@playwright/test').Request} request failed request
+ * @returns {boolean} whether the test's own reload aborted the request
+ */
+export function isReloadAbort(page, request) {
+    return (pendingReloads.get(page) ?? 0) > 0 && request.failure()?.errorText === 'net::ERR_ABORTED';
+}
+
 /**
  * Wait for pending color transitions before reading computed styles.
  * @param {import('@playwright/test').Page} page page to settle

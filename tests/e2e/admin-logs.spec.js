@@ -1,7 +1,7 @@
 // Browser integration checks for admin-logs.js in the admin console shell demo:
 // filtered and paged entry cards, URL hash persistence across reload, empty/error/401 states, and cross-look layout checks.
 import { expect, test } from '@playwright/test';
-import { selectGalleryLook, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
+import { isReloadAbort, reloadPage, selectGalleryLook, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
 
 /**
  * Open the admin console demo at `#/logs` (with optional hash query) and collect console, page, and HTTP errors.
@@ -13,7 +13,7 @@ async function openLogs(page, hash = '#/logs') {
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
-    page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
+    page.on('requestfailed', (request) => isReloadAbort(page, request) || problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
     const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'networkidle' });
     expect(response.status()).toBe(200);
@@ -59,7 +59,7 @@ test('admin console demo filters log entry cards by level, survives reload, page
     expect(await page.evaluate(() => history.length)).toBe(historyBefore);
 
     // Reloading the page keeps the Error level filter and the narrowed cards.
-    await page.reload({ waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'networkidle' });
     await settleGalleryStyles(page);
     await expect(levelSelect).toHaveValue('error');
     await expect(items).toHaveCount(errorCount);

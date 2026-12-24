@@ -1,13 +1,13 @@
 // Browser integration checks for table-state.js in the admin console shell demo.
 import { expect, test } from '@playwright/test';
-import { settleGalleryStyles, smallTargets } from './gallery-helpers.js';
+import { isReloadAbort, reloadPage, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
 
 test('admin console demo persists filters and page in the hash without history entries and survives reload', async ({ page }) => {
     test.skip(page.viewportSize().width < 1024, 'admin console demo targets desktop widths');
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
-    page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
+    page.on('requestfailed', (request) => isReloadAbort(page, request) || problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
 
     const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'networkidle' });
@@ -55,7 +55,7 @@ test('admin console demo persists filters and page in the hash without history e
     expect(await page.evaluate(() => history.length)).toBe(historyBefore);
 
     // Reloading the page restores the filter, page size, and page 2 rows from the hash query.
-    await page.reload({ waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'networkidle' });
     await settleGalleryStyles(page);
     await expect(page.locator('#admin-status')).toHaveValue('active');
     await expect(page.locator('#admin-size')).toHaveValue('2');

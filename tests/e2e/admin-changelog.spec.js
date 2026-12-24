@@ -2,7 +2,7 @@
 // two pages of releases from a fake adapter, status chips, area groups, empty/error/401 states,
 // Overview version link navigation, and cross-look layout and target checks.
 import { expect, test } from '@playwright/test';
-import { selectGalleryLook, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
+import { isReloadAbort, reloadPage, selectGalleryLook, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
 
 /**
  * Open the admin console demo at the requested hash and collect console, page, and HTTP errors.
@@ -14,7 +14,7 @@ async function openChangelog(page, hash = '#/changelog') {
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
-    page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
+    page.on('requestfailed', (request) => isReloadAbort(page, request) || problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
     const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'networkidle' });
     expect(response.status()).toBe(200);
@@ -118,7 +118,7 @@ test('admin changelog filters by version and text, persists across reload and ba
     await expect(page).toHaveURL(/#\/changelog\?.*version=2\.4\.0/);
 
     // Reload restores both filters and filtered result.
-    await page.reload({ waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'networkidle' });
     await settleGalleryStyles(page);
     await expect(search).toHaveValue('broadcasts');
     await expect(versionSelect).toHaveValue('2.4.0');
