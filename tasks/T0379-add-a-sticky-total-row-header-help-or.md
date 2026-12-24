@@ -276,3 +276,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Review]**
   Round 7 requested (mode: human).
 
+- [2026-12-24] **[Review]**
+  Final human review by @gpellicciotta: round 7 approved; R7-01 to R7-03 concern formatTableCsv beyond this task's scope and moved to T0401, which the release now needs.
+
