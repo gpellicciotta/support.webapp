@@ -106,3 +106,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - Fixed the locator at the test's shown tooltip; 4 projects pass.
   - Undeclared file: tests/e2e/menu.spec.js, 2 lines.
 
+- [2026-12-24] **[Verify]**
+  Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 2905467, run 20261224T004015-2905379-294083.
+
