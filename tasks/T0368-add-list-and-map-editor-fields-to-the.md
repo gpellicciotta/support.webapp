@@ -431,3 +431,6 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
   - The full check at 182b2eb failed 8 wireframe tests.
   - Dropped duplicate help rules; drawn chips use up and down.
 
+- [2026-12-24] **[Verify]**
+  Updated tests failed first on the old wireframe, then passed; three specs 750 passed on all projects; lint passed.
+
