@@ -406,3 +406,27 @@ ESLINT_OK
 
 Screenshots: [390 light](after-r4/card-edges-390-light.png), [390 dark](after-r4/card-edges-390-dark.png), [320 px 200% spacing light](after-r4/card-edges-320-200-spacing-light.png), [dark](after-r4/card-edges-320-200-spacing-dark.png).
 Before: [synthetic-card-edges-390-light.png](review-r4-agent/synthetic-card-edges-390-light.png) and [synthetic-card-numeric-wrap-320-200-spacing.png](review-r4-agent/synthetic-card-numeric-wrap-320-200-spacing.png).
+
+### Round 4 supervised full check
+
+`plan tasks supervise T0379 -- python scripts/devops.py check` (exit 0, run 20261224T100347-929633-f82465, PID 929675, at 2cf983a3)
+
+```text
+[... 2 lines omitted ...]
+All 29 markdown files passed linting.
+[... 2 lines omitted ...]
+All checks passed!
+[... 21 lines omitted ...]
+============================== 68 passed in 0.82s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2927 passed (2927)
+[... 2193 lines omitted ...]
+  152 skipped
+  1812 passed (20.9m)
+[... 5 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+[... 168 lines omitted ...]
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
