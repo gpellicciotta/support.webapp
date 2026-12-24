@@ -1,6 +1,7 @@
 ---
 id: T0400
 owner: "@claude"
+session: claude-20261224-55e10e
 needs: []
 branch: task/T0400-stop-table-state-spec-js-5-failing-when
 worktree: .plan/work/T0400-stop-table-state-spec-js-5-failing-when
