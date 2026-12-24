@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 1800.2, input: 2, output: 16}
+  worker: {turns: 2, duration_s: 1817.5, input: 8, output: 1622, cache_read: 317659, cache_write: 8372}
 work_duration: 1818.2
 ---
 # T0399: Keep the gallery's Look and Theme controls inside a 320 px viewport at 200% text
