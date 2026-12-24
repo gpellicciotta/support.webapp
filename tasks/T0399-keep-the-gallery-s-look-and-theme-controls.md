@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 2, duration_s: 1817.5, input: 8, output: 1622, cache_read: 317659, cache_write: 8372}
-work_duration: 1818.2
+work_duration: 1835.5
 ---
 # T0399: Keep the gallery's Look and Theme controls inside a 320 px viewport at 200% text
 
