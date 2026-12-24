@@ -5,7 +5,7 @@ session: claude-20261223-85f7c6
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: active
+status: suspended
 started_at: "2026-12-23T20:56:44Z"
 ended_at: —
 review: agent
@@ -393,4 +393,7 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
   Started the full check under plan tasks supervise, PID 2466321.
   - Command: python scripts/devops.py check.
   - Run 20261223T235149-2466235-a6c93c.
+
+- [2026-12-24] **[Suspended]**
+  Continuation checkpoint suspended the task: needs human action: Human accepts or changes AK1 and AK2 in review.html. Next action: Human accepts or changes AK1 and AK2 in review.html.
 
