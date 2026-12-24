@@ -5,7 +5,7 @@ session: claude-20261224-1a27b8
 needs: []
 branch: task/T0368-add-list-and-map-editor-fields-to-the
 worktree: .plan/work/T0368-add-list-and-map-editor-fields-to-the
-status: active
+status: suspended
 started_at: "2026-12-23T20:56:44Z"
 ended_at: —
 review: agent
@@ -18,8 +18,8 @@ review_round: 5
 reviewed_by: "@gpellicciotta"
 work_duration: 40201.1
 contributors: "@claude, @gemini"
-size_status: approved
-size_estimate: 2 files, 1911 lines
+size_status: requested
+size_estimate: 11 files, 2836 lines
 size_approved: 2 files, 2363 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T22:53:57Z"
@@ -416,4 +416,7 @@ The human approved AJ1, AJ2, AJ3, AJ4, AJ5 and AJ7, and asked for two changes to
   Started the full check under plan tasks supervise, PID 3086082.
   - Command: python scripts/devops.py check.
   - Run 20261224T005802-3085990-d83826.
+
+- [2026-12-24] **[Size]**
+  Size approval requested by the work loop: 11 files, 2836 lines exceeds 5x the approved 2 files, 2363 lines.
 
