@@ -46,3 +46,8 @@ Completion check: `npx playwright test tests/e2e/table-state.spec.js:5 --repeat-
   - Vitest: 2977 passed; integration: 7 passed.
   - Playwright: 1846 passed, 146 skipped.
 
+- [2026-12-24] **[Implement]**
+  Applied the reload fix beyond the declared file, as the spec asked for repeating patterns.
+  - Changed: gallery-helpers, admin-changelog, admin-logs, admin-system-events, theme-switch specs.
+  - Added: tests/e2e/reload-aborts.spec.js.
+
