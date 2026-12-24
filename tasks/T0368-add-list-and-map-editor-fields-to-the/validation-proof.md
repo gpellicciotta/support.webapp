@@ -892,3 +892,71 @@ All checks passed!
 npm notice total files: 152
 gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
+
+## Review Round 6 Rework
+Commit `f954f4a`, fixing defects 1 to 3 of [review-findings-6.md](review-findings-6.md).
+
+### Red phase
+Command: `npx playwright test tests/e2e/list-field.spec.js tests/e2e/ui-wireframes.spec.js --project=desktop-light -g "choices list adds back|help toggle previews help|bottom edge scrolls|Copybook libraries items|opens form help right under its label" --reporter=line --workers=4`, before the fixes.
+Exit code: 1.
+
+```text
+  1) [desktop-light] › tests/e2e/list-field.spec.js:166:9 › at 1280 px › a choices list adds back a removed stored item, and an origins list refuses a case variant
+    Error: expect(locator).toBeDisabled() failed
+    Error: element(s) not found
+  3) [desktop-light] › tests/e2e/list-field.spec.js:297:9 › at 1280 px › a help toggle at the bottom edge scrolls its opened help into view
+    Expected: true
+    Received: false
+  6) [desktop-light] › tests/e2e/ui-wireframes.spec.js:446:5 › opens form help right under its label, inside a side label column, at 390 px with normal text
+    Error: field 0: help start
+    Expected: <= 1
+    Received:    13
+  11) [desktop-light] › tests/e2e/ui-wireframes.spec.js:1132:5 › moves Project roots and Copybook libraries items up and down, and keeps Embed origins unordered, over file
+[... 8 more failures of the same four tests at other widths and origins omitted ...]
+  12 failed
+  3 passed (4.3m)
+```
+
+The three passing tests are the gallery's help alignment checks: the app already followed T0397's stacked inset.
+
+### Green phase
+Command: the same selection, after the fixes.
+Exit code: 0.
+
+```text
+  15 passed (7.2s)
+```
+
+Command: `PW_WORKERS=6 npx playwright test tests/e2e/list-field.spec.js tests/e2e/ui-wireframes.spec.js tests/e2e/field.spec.js tests/e2e/form.spec.js tests/e2e/field-polish.spec.js tests/e2e/chip-combo.spec.js tests/e2e/tooltip.spec.js tests/e2e/word-wrap.spec.js tests/e2e/small-controls.spec.js tests/e2e/verify-ui.spec.js --reporter=line`, all four projects.
+Exit code: 0.
+
+```text
+  20 skipped
+  1212 passed (5.5m)
+```
+
+Command: `npx vitest run`, the full fast suite, with the new `createMapField` destroy test.
+Exit code: 0.
+
+```text
+ Test Files  72 passed (72)
+      Tests  3018 passed (3018)
+```
+
+Command: `python scripts/devops.py lint`.
+Exit code: 0.
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+```
+
+### Screenshots
+Wireframe and app side by side, after:
+- Copybook libraries: [wireframe 1280 light](rev6-wireframe-copybook-1280-light.png), [app 1280 light](rev6-app-copybook-1280-light.png), [wireframe 390 light](rev6-wireframe-copybook-390-light.png), [app 390 light](rev6-app-copybook-390-light.png), [wireframe 390 dark](rev6-wireframe-copybook-390-dark.png), [app 390 dark](rev6-app-copybook-390-dark.png).
+- Help open: [wireframe 1280 light](rev6-wireframe-help-open-1280-light.png), [app 1280 light](rev6-app-help-open-1280-light.png), [wireframe 390 light](rev6-wireframe-help-open-390-light.png), [app 390 light](rev6-app-help-open-390-light.png), [wireframe 390 dark](rev6-wireframe-help-open-390-dark.png), [app 390 dark](rev6-app-help-open-390-dark.png).
+
+Both now show Move up and Move down on Copybook libraries, and stacked help starting with the hint text.
+Before: [round 6 Copybook pair](round-6-copybook-1280-light.png) and [round 6 help pair at 390](round-6-help-open-390-light.png).
+Not done: the non-blocking duplicate `#wf-list-map .list-field*` rules stay; removing them is a wider wireframe refactor.

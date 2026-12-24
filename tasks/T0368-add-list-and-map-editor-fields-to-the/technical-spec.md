@@ -33,7 +33,7 @@ The consumers are plan `views/config.js`, plan#T0926's task pages, and modernize
 - List field: a remove icon button ends each row; `reorderable` adds Move up and Move down before it.
 - List field: a move keeps focus on the pressed button, or its sibling once disabled, and is announced.
 - List field: below 20em, a reorderable row's buttons take their own line; they narrow toward 44 px.
-- Project roots is reorderable; Embed origins and Copybook libraries are not.
+- Project roots and Copybook libraries are reorderable (AJ7); Embed origins is not.
 - List field: below 14em of field width, as at 200% text on phones, remove takes its own line at the row end.
 - List field: item text has a `<wbr>` break chance after `/`, `:`, `=`, `-`, and after `.` or `,` not followed by a digit, keeping version numbers and decimals whole.
 - List field: item text uses `overflow-wrap: break-word`, breaking inside a part only when it is wider than its line.
