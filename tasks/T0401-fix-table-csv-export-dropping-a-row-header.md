@@ -5,9 +5,9 @@ session: antigravity-20261224-dfce1b
 needs: []
 branch: task/T0401-fix-table-csv-export-dropping-a-row-header
 worktree: .plan/work/T0401-fix-table-csv-export-dropping-a-row-header
-status: active
+status: completed
 started_at: "2026-12-24T12:07:53Z"
-ended_at: —
+ended_at: "2026-12-24T12:45:14Z"
 review: agent
 preview: none
 protocol: standard
@@ -19,6 +19,7 @@ review_round: 1
 review_requested_at: "2026-12-24T12:43:34Z"
 reviewed_by: "@claude"
 review_session: claude-20261224-39993c
+completion-commit: df6acebaf93dca0b6300fb3fb4f8348214e83a16
 ---
 # T0401: Fix table CSV export dropping a row-header column and shifting array-row values after omitted columns
 
@@ -63,4 +64,7 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
 - [2026-12-24] **[Review]**
   Round 1 approved by @claude: Approved: `formatTableCsv()` now keeps a row-header column 0 and `csvLabel` columns, and reads array rows by original index.
   - Findings: [review-findings-1.md](T0401-fix-table-csv-export-dropping-a-row-header/review-findings-1.md).
+
+- [2026-12-24] **[Complete]**
+  Task completed successfully.
 
