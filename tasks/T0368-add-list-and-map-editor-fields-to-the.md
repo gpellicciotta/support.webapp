@@ -479,3 +479,6 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
   Stacked help keeps T0397's control-text inset in wireframe and app, instead of changing field.css.
   - Why: T0397 locks that inset in field.css, its spec, and tests.
 
+- [2026-12-24] **[Verify]**
+  New tests failed first (12 of 15), then passed; affected specs 1212 passed on all projects; fast suite 3018/3018; lint passed.
+
