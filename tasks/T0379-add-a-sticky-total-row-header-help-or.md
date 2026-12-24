@@ -5,7 +5,7 @@ session: claude-20261224-74cfea
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: suspended
+status: active
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -14,9 +14,10 @@ protocol: standard
 usage:
   worker: {turns: 15, duration_s: 4364.6, input: 578, output: 160918, cache_read: 37452393, cache_write: 663647}
 work_duration: 40227.6
-review_status: pending
+review_status: rejected
 review_round: 5
 review_requested_at: "2026-12-24T10:26:10Z"
+reviewed_by: "@gpellicciotta"
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -216,4 +217,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 
 - [2026-12-24] **[Review]**
   Round 5 requested (mode: human).
+
+- [2026-12-24] **[Review]**
+  Round 5 rejected by @gpellicciotta: Round 5 rejected: fix R5-01 (column 0 card help right under its label) and R5-02 (non-sortable data columns keep data-label and card help, no action-slot overlap), with tests.
+  - Findings: [review-findings-5.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-5.md).
 
