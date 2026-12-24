@@ -5,7 +5,7 @@ session: claude-20261224-74cfea
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: active
+status: suspended
 started_at: "2026-12-23T22:53:46Z"
 ended_at: —
 review: human
@@ -14,10 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 15, duration_s: 4364.6, input: 578, output: 160918, cache_read: 37452393, cache_write: 663647}
 work_duration: 40227.6
-review_status: rejected
-review_round: 4
-review_requested_at: "2026-12-24T09:47:55Z"
-reviewed_by: "@gpellicciotta"
+review_status: pending
+review_round: 5
+review_requested_at: "2026-12-24T10:26:10Z"
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -214,4 +213,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - Files touched: 10.
   - Lines touched: 1869.
   - Reopenings: 0.
+
+- [2026-12-24] **[Review]**
+  Round 5 requested (mode: human).
 
