@@ -38,3 +38,6 @@ Completion check: `npx playwright test tests/e2e/table-state.spec.js:5 --repeat-
   - Command: python scripts/devops.py check.
   - Completion check: 100 passed, 100 mobile skipped by design.
 
+- [2026-12-24] **[Verify]**
+  Launched supervised check verify-20261224T021654-3588712-a51bc5 as PID 3588793; the work loop consumes its result.
+
