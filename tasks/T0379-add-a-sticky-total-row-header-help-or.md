@@ -236,3 +236,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - After: after-r5/card-col0-open-390-mobile-light.png.
   - Before: review-r5-agent/r5-card-col0-open-390-light.png.
 
+- [2026-12-24] **[Verify]**
+  Started supervised full check: plan tasks supervise T0379 -- python scripts/devops.py check, PID 1347478, run 20261224T104218-1347415-f64af4.
+
