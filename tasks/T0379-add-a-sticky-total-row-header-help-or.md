@@ -127,3 +127,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Fixed R2-01 and R2-02 at 24a96aa9: short numeric label links end-justify, and numeric inline help end-aligns.
   - components.md records both rules; CHANGELOG entry already covers the unreleased feature.
 
+- [2026-12-24] **[Verify]**
+  Two browser tests failed first with 8 px and 41.7 px offsets; then 124 table browser tests passed.
+  - Evidence in validation-proof.md, Review round 2 rework.
+
