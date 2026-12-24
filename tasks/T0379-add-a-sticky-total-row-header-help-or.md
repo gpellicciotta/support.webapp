@@ -169,3 +169,8 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Three unit and two browser tests failed first; then 22 table unit and 174 table, wireframe and menu browser tests passed.
   - Evidence in validation-proof.md, Review round 3 rework.
 
+- [2026-12-24] **[Visual]**
+  Captured first-card help at 390 px light and dark, 320 px with 200% text, and numeric sort focus at 1440 px.
+  - After: after-r3/cards-390-help-open-mobile-light.png.
+  - Before: review-r3-human/cards-390-no-help.png.
+
