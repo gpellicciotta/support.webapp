@@ -14,8 +14,8 @@ protocol: standard
 usage:
   worker: {turns: 44, duration_s: 19155.2, input: 1000702, output: 662593, cache_read: 131550490, cache_write: 2082668}
   review: {turns: 1, duration_s: 439.7, input: 496004, output: 42960, cache_read: 5488262}
-review_status: rejected
-review_round: 6
+review_status: pending
+review_round: 7
 work_duration: 46470.2
 contributors: "@claude, @gemini"
 size_status: approved
@@ -23,8 +23,7 @@ size_estimate: 11 files, 2836 lines
 size_approved: 11 files, 2836 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-24T01:00:47Z"
-review_requested_at: "2026-12-24T02:14:17Z"
-reviewed_by: "@gemini"
+review_requested_at: "2026-12-24T03:07:26Z"
 review_session: antigravity-20261224-a64635
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
@@ -489,4 +488,7 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
 
 - [2026-12-24] **[Verify]**
   Supervised full check passed at f954f4a: exit 0, Playwright 2312 passed, 148 skipped, 0 failed; fast suite 3018/3018. See validation-proof.md.
+
+- [2026-12-24] **[Review]**
+  Round 7 requested (mode: agent).
 
