@@ -650,7 +650,7 @@ All checks passed!
 Command: `npx vitest run` (exit code: 0)
 
 ```text
- RUN  v5.1.0 /mnt/dev-volume/Dev-Projects/support.webapp/.plan/work/T0370-keep-content-in-place-while-a-view-refreshes
+ RUN  v5.1.0 {{worktree}}
 
  Test Files  71 passed (71)
       Tests  2905 passed (2905)
@@ -700,4 +700,31 @@ Command: `npm run test:integration` (exit code: 0)
  Test Files  3 passed (3)
       Tests  7 passed (7)
    Duration  27.09s (tests 100%)
+```
+
+
+### Final full verification (commit `0aa42e32`)
+Command: `python scripts/devops.py check` (exit code: 0, supervised verification `20261223T234811-2429701-ced9dd`)
+
+```text
+All 29 markdown files passed linting.
+All checks passed!
+10 files already formatted
+> @gpellicciotta/support.webapp@0.7.0-pre lint
+> eslint .
+============================== 68 passed in 0.64s ==============================
+ Test Files  71 passed (71)
+      Tests  2905 passed (2905)
+[... 2003 lines omitted ...]
+  62 skipped
+  1714 passed (18.4m)
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+npm notice Tarball Details
+npm notice name: @gpellicciotta/support.webapp
+npm notice version: 0.7.0-pre
+npm notice package size: 1.2 MB
+npm notice unpacked size: 2.2 MB
+npm notice total files: 147
+gpellicciotta-support.webapp-0.7.0-pre.tgz
 ```
