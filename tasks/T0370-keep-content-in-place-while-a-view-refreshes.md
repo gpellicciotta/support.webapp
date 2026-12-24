@@ -13,9 +13,8 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 26, duration_s: 11990.9, input: 1630552, output: 608204, cache_read: 81262264, cache_write: 801958}
-review_status: rejected
-review_round: 3
-reviewed_by: "@gpellicciotta"
+review_status: pending
+review_round: 4
 work_duration: 36878.7
 size_status: approved
 size_estimate: 13 files, 1700 lines
@@ -23,6 +22,7 @@ size_approved: 13 files, 1700 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T14:55:01Z"
 contributors: "@claude"
+review_requested_at: "2026-12-24T00:20:50Z"
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
@@ -206,4 +206,7 @@ Claude decided this in the user's name, under the user's delegation of final rev
   Completion validation found 2 errors; pending fix turn 1 of 2.
   - TF017.
   - TF018.
+
+- [2026-12-24] **[Review]**
+  Round 4 requested (mode: agent).
 
