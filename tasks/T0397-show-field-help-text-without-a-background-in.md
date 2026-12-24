@@ -102,3 +102,6 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   - Evidence: validation-proof.md, Round 13 Rework section.
   - Before: [desktop](T0397-show-field-help-text-without-a-background-in/before-help-under-label-desktop-light.png); after: [desktop](T0397-show-field-help-text-without-a-background-in/after-help-under-label-desktop-light.png).
 
+- [2026-12-24] **[Doc]**
+  Documented label-column help in visual-style-guide.md and components.md, and added a CHANGELOG entry.
+
