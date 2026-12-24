@@ -501,3 +501,6 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
 - [2026-12-24] **[Complete]**
   Task completed successfully.
 
+- [2026-12-24] **[Review]**
+  Final check by @gpellicciotta on main: 3029 unit and 796 browser tests pass; gallery list and map fields match the approved round 14 wireframe at 1280, 390 and 320 px with 200% text.
+
