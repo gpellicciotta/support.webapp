@@ -284,3 +284,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Round 7 approved by @gpellicciotta.
   - Findings: [review-findings-7.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-7.md).
 
+- [2026-12-24] **[Verify]**
+  Merged main at 2cce262b, kept both CHANGELOG sides; fast tests passed (68 + 3048); started 'plan tasks supervise T0379 -- python scripts/devops.py check' as PID 2373520.
+
