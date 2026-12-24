@@ -5,9 +5,9 @@ session: claude-20261224-2487e4
 needs: []
 branch: task/T0399-keep-the-gallery-s-look-and-theme-controls
 worktree: .plan/work/T0399-keep-the-gallery-s-look-and-theme-controls
-status: active
+status: completed
 started_at: "2026-12-24T00:00:35Z"
-ended_at: —
+ended_at: "2026-12-24T01:00:42Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-24T00:53:58Z"
 reviewed_by: "@gemini"
 review_session: antigravity-20261224-8e2df3
+completion-commit: f9274c3dd91d85fb332807667d40afefda63a942
 ---
 # T0399: Keep the gallery's Look and Theme controls inside a 320 px viewport at 200% text
 
@@ -63,4 +64,7 @@ Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/ver
 - [2026-12-24] **[Review]**
   Round 1 approved by @gemini: Approved.
   - Findings: [review-findings-1.md](T0399-keep-the-gallery-s-look-and-theme-controls/review-findings-1.md).
+
+- [2026-12-24] **[Complete]**
+  Task completed successfully.
 
