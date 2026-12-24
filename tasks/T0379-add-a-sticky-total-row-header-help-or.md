@@ -89,3 +89,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 - [2026-12-24] **[Decide]**
   Decided that a numeric column with help ends its label against the end-edge help button, not where the numbers end; the style guide records why.
 
+- [2026-12-24] **[Verify]**
+  Unit tests failed 6 times and browser tests 3 times on round 1 sources; then 2921 fast tests, 122 table browser tests, and lint passed.
+  - Evidence in validation-proof.md, Review round 1 rework.
+
