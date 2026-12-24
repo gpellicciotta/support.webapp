@@ -5,9 +5,9 @@ session: claude-20261224-ca45f8
 needs: []
 branch: task/T0379-add-a-sticky-total-row-header-help-or
 worktree: .plan/work/T0379-add-a-sticky-total-row-header-help-or
-status: active
+status: completed
 started_at: "2026-12-23T22:53:46Z"
-ended_at: —
+ended_at: "2026-12-24T12:37:53Z"
 review: human
 preview: none
 protocol: standard
@@ -18,6 +18,7 @@ review_status: approved
 review_round: 7
 review_requested_at: "2026-12-24T12:01:15Z"
 reviewed_by: "@gpellicciotta"
+completion-commit: 1dff7359ddbc55c708562904fd03f17ee07994b5
 ---
 # T0379: Add a sticky total row, header help or link beside sort buttons, and Load more paging to the sortable table
 
@@ -289,4 +290,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
 
 - [2026-12-24] **[Verify]**
   Supervised 'python scripts/devops.py check' (PID 2373520) exited 0 on merge commit 2cce262b: 2348 browser tests passed, 160 skipped, 7 integration tests passed.
+
+- [2026-12-24] **[Complete]**
+  Task completed successfully.
 
