@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 42, duration_s: 18063.8, input: 1000608, output: 638360, cache_read: 123035037, cache_write: 2028612}
-review_status: pending
+review_status: rejected
 review_round: 6
 work_duration: 44912.0
 contributors: "@claude, @gemini"
@@ -23,6 +23,8 @@ size_approved: 11 files, 2836 lines
 size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-24T01:00:47Z"
 review_requested_at: "2026-12-24T02:14:17Z"
+reviewed_by: "@gemini"
+review_session: antigravity-20261224-a64635
 ---
 # T0368: Add list and map editor fields to the design system, promoted from the modernize.server profile view
 
@@ -461,4 +463,8 @@ Before, the gallery had no list or map fields; the approved wireframe is the bas
 
 - [2026-12-24] **[Review]**
   Round 6 requested (mode: agent).
+
+- [2026-12-24] **[Review]**
+  Round 6 rejected by @gemini: Rejected with 3 blocking defects found across implementation, wireframe alignment, and side-by-side visual verification at 1280 px and 390 px.
+  - Findings: [review-findings-6.md](T0368-add-list-and-map-editor-fields-to-the/review-findings-6.md).
 
