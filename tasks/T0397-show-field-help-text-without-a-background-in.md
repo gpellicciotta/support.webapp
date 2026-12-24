@@ -97,3 +97,8 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
   Moved opened column-form help under its label, wrapping inside the label column, per the round 13 decision; the control spans rows 1 and 2 so messages stay under it.
   - Size note: 17 files, 413 lines; label-column help reworks form.css row rules.
 
+- [2026-12-24] **[Verify]**
+  Ran the new help placement test red then green; the completion check, field specs, Vitest, ESLint, and Markdown lint passed.
+  - Evidence: validation-proof.md, Round 13 Rework section.
+  - Before: [desktop](T0397-show-field-help-text-without-a-background-in/before-help-under-label-desktop-light.png); after: [desktop](T0397-show-field-help-text-without-a-background-in/after-help-under-label-desktop-light.png).
+
