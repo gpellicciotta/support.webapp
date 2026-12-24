@@ -165,3 +165,7 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   - Decided: a field the Total card leaves out takes help to the first data card.
   - Size note: rework brings the task to 10 files, 1701 lines.
 
+- [2026-12-24] **[Verify]**
+  Three unit and two browser tests failed first; then 22 table unit and 174 table, wireframe and menu browser tests passed.
+  - Evidence in validation-proof.md, Review round 3 rework.
+
