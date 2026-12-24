@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 5, duration_s: 5768.5, input: 391631, output: 132579, cache_read: 21247669, cache_write: 141316}
+  worker: {turns: 6, duration_s: 5793.6, input: 391643, output: 134463, cache_read: 22160861, cache_write: 152125}
   review: {turns: 1, duration_s: 203.8, input: 54, output: 12924, cache_read: 1704419, cache_write: 72500}
 review_status: rejected
 review_round: 1
