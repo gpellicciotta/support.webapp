@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 26, duration_s: 11990.9, input: 1630552, output: 608204, cache_read: 81262264, cache_write: 801958}
-review_status: pending
+review_status: rejected
 review_round: 4
 work_duration: 36878.7
 size_status: approved
@@ -23,6 +23,8 @@ size_approved_by: "@gpellicciotta"
 size_approved_at: "2026-12-23T14:55:01Z"
 contributors: "@claude"
 review_requested_at: "2026-12-24T00:20:50Z"
+reviewed_by: "@claude"
+review_session: claude-20261224-67c734
 ---
 # T0370: Keep content in place while a view refreshes, replacing it only after the refresh succeeds
 
@@ -209,4 +211,8 @@ Claude decided this in the user's name, under the user's delegation of final rev
 
 - [2026-12-24] **[Review]**
   Round 4 requested (mode: agent).
+
+- [2026-12-24] **[Review]**
+  Round 4 rejected by @claude: Rejected for three blocking defects: two behavior bugs and one wireframe deviation.
+  - Findings: [review-findings-4.md](T0370-keep-content-in-place-while-a-view-refreshes/review-findings-4.md).
 

@@ -4,10 +4,13 @@ round: 4
 verdict: rejected
 blocking: 3
 reviewer: "@claude"
-reviewed_at: 2026-12-24T00:20:52Z
+reviewed_at: 2026-12-24T00:30:09Z
 reviewed_commit: "0aa42e32"
 base_commit: "1da3ec4"
 branch: task/T0370-keep-content-in-place-while-a-view-refreshes
+session: claude-20261224-67c734
+session_agent: claude-code
+session_created_at: 2026-12-24T00:20:52Z
 ---
 # Review Findings: Task T0370 (Round 4)
 
