@@ -5,9 +5,9 @@ session: claude-20261223-47369f
 needs: []
 branch: task/T0397-show-field-help-text-without-a-background-in
 worktree: .plan/work/T0397-show-field-help-text-without-a-background-in
-status: active
+status: completed
 started_at: "2026-12-23T22:00:29Z"
-ended_at: —
+ended_at: "2026-12-24T00:23:28Z"
 review: agent
 preview: none
 protocol: standard
@@ -21,6 +21,7 @@ review_session: antigravity-20261224-4ef54b
 work_duration: 8577.3
 contributors: "@gemini"
 reviewed_by: "@gemini"
+completion-commit: cf08728d5befb58a8f2f432409ca7e97473782c5
 ---
 # T0397: Show field help text without a background, in the hint color, through its own help-text token
 
@@ -126,4 +127,7 @@ Completion check: `npx playwright test tests/e2e/form.spec.js tests/e2e/ui-wiref
 - [2026-12-24] **[Review]**
   Round 2 approved by @gemini: Approved.
   - Findings: [review-findings-2.md](T0397-show-field-help-text-without-a-background-in/review-findings-2.md).
+
+- [2026-12-24] **[Complete]**
+  Task completed successfully.
 
