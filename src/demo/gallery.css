@@ -137,13 +137,17 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .gallery-controls label, .gallery-controls legend { font-weight: var(--weight-medium); }
 
 .gallery-controls select {
   min-block-size: var(--control-height);
-  min-inline-size: var(--width-menu);
+  /* Keeps the menu width, but shrinks to the row on narrow screens with large text. */
+  inline-size: var(--width-menu);
+  max-inline-size: 100%;
   padding-inline: var(--space-3);
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-control);

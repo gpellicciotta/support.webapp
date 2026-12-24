@@ -616,6 +616,7 @@ Give standalone fallback spans `role="img"` and an accessible name; hide decorat
 Applications choose fallback markup when images are absent or fail; CSS does not detect broken image requests.
 Use `.avatar-stack` to overlap portraits, with an optional named group and individually named members.
 Unmodified stack members use responsive sizing; explicit `avatar--sm`, `avatar--md`, and `avatar--lg` modifiers preserve their normal dimensions.
+A stack wraps onto more rows when its portraits outgrow the container, such as at 200% text on a phone.
 Avoid stacks for large rosters, where a list provides clearer navigation.
 
 **[Decided]** Avatar sizes use existing space tokens; responsive stacks use ground-colored rings to separate overlapping faces.

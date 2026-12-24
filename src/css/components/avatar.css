@@ -50,8 +50,11 @@
 }
 
 /* Catalog companion block: overlapping portraits ringed by the page ground. */
+/* Wraps onto more rows when large text makes the portraits wider than the container. */
 .avatar-stack {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
   justify-content: center;
   padding-inline: var(--space-2);
 }

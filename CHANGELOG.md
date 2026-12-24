@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.7.0-pre
+- Components: Wrapped an avatar stack onto more rows when large text makes its portraits wider than the container.
+- Docs: Kept the gallery's Look and Accent selects inside a 320 px viewport at 200% text.
 - Tokens: Added `--color-text-help` to every look, defaulting to `--color-text-muted`, for field help text.
 - Components: Kept help buttons beside labels, previewed help on focus too, and styled `.field__help` in `--color-text-help`.
 - Components: Gave a column-form counter its own track beside the hint when the field has a help button, so they never overlap.

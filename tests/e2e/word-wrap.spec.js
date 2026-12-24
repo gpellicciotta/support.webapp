@@ -24,6 +24,39 @@ for (const width of [390, 320]) {
     }
 }
 
+for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
+    test(`the gallery controls stay inside a 320 px viewport with ${name}`, async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 900 });
+        const problems = await openGallery(page);
+        for (const content of styles) {
+            await page.addStyleTag({ content });
+        }
+        const outside = await page.locator('.gallery-controls').evaluate((form) => [...form.querySelectorAll('*')].flatMap((element) => {
+            const box = element.getBoundingClientRect();
+            if (box.width === 0 || (box.left >= -0.5 && box.right <= innerWidth + 0.5)) {
+                return [];
+            }
+            return [`${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''} ${Math.round(box.left)}-${Math.round(box.right)}`];
+        }));
+        expect(outside, 'gallery controls past the viewport edge').toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'page scrolls sideways').toBeLessThanOrEqual(0);
+        expect(problems).toEqual([]);
+    });
+}
+
+test('the gallery controls keep menu-wide selects on one row at 1280 px with 100% text', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const problems = await openGallery(page);
+    const layout = await page.locator('.gallery-controls').evaluate((form) => {
+        const menu = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--width-menu')) * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const tops = [...form.children].map((child) => Math.round(child.getBoundingClientRect().bottom));
+        return { menu, widths: [...form.querySelectorAll('select')].map((select) => select.getBoundingClientRect().width), bottoms: new Set(tops).size };
+    });
+    expect(layout.widths).toEqual([layout.menu, layout.menu]);
+    expect(layout.bottoms, 'look, accent, and theme controls share one row').toBe(1);
+    expect(problems).toEqual([]);
+});
+
 test('the escaping text probe flags text past its row and text clipped without an ellipsis', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
