@@ -226,3 +226,26 @@ Screenshots, column form with Title and Project roots help open:
 - After: [desktop light](after-help-under-label-desktop-light.png), [desktop dark](after-help-under-label-desktop-dark.png), [mobile light](after-help-under-label-mobile-light.png).
 - Each capture returned HTTP 200 with no console errors, page errors, or failed requests.
 
+
+Full project check on commit `91721d3e`, run under `plan tasks supervise` (run `20261224T000009-2535701-55ed8b`):
+
+Command: `.venv/bin/python scripts/devops.py check`
+Exit code: `0`
+```text
+All 29 markdown files passed linting.
+[... 2 lines omitted ...]
+All checks passed!
+[... 19 lines omitted ...]
+============================== 68 passed in 0.69s ==============================
+[... 5 lines omitted ...]
+ Test Files  70 passed (70)
+      Tests  2946 passed (2946)
+[... 2018 lines omitted ...]
+  62 skipped
+  1726 passed (18.7m)
+[... 5 lines omitted ...]
+ Test Files  3 passed (3)
+      Tests  7 passed (7)
+[... 167 lines omitted ...]
+gpellicciotta-support.webapp-0.7.0-pre.tgz
+```
