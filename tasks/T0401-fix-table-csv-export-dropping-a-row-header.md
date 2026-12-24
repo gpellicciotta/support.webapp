@@ -1,7 +1,7 @@
 ---
 id: T0401
 owner: "@gemini"
-session: antigravity-20261224-fdc78a
+session: antigravity-20261224-dfce1b
 needs: []
 branch: task/T0401-fix-table-csv-export-dropping-a-row-header
 worktree: .plan/work/T0401-fix-table-csv-export-dropping-a-row-header
