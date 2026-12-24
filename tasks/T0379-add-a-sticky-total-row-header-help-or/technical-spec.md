@@ -14,10 +14,14 @@ The sources are modernize.server `dom.js` `table()` (`total`, `table__sort--besi
 - In card mode it renders as the first card, static, with a strong bottom border.
 
 ### Header help or link beside the sort button
-- `column.help` (text) adds a `.table__help` icon button after the sort button.
-  It is named `Help for {label}`, toggles `aria-expanded`, and opens a library tooltip on hover, focus, and click.
+- `column.help` (text) adds a `.table__help` icon button, named `Help for {label}`, after the label or sort button.
+  It sits at the header cell's end edge, after the label in DOM and Tab order, numeric columns included.
+  Hover and focus preview the text in a library tooltip; a click closes the tooltip and opens `p.table__head-help` under the label.
+  The button carries `aria-controls` and `aria-expanded`; the sticky total row follows the taller header.
 - `column.helpHref` adds a `.table__help` icon link to a help page instead, named `Help for {label}`.
-- `column.href` turns the label into a link; the sort button then stands beside it as `.table__sort--beside`, named `Sort by {label}`.
+- `column.href` turns the label into a `.table__head-label` link; the sort button stands beside it as `.table__sort--beside`, named `Sort by {label}`.
+  In a numeric column the sort button comes first, so the label ends where the numbers end.
+  Label links keep a 44 px target and an inset focus glow; icon-only header controls get label tooltips.
 - A header with either feature wraps its content in `.table__head`, a flex row; numeric headers end-align it.
 - `aria-sort` stays on the `<th>`; the indicator rules use descendant selectors.
 - Card mode hides the header; the guide says header help must stay supplementary.
@@ -25,11 +29,11 @@ The sources are modernize.server `dom.js` `table()` (`total`, `table__sort--besi
 ### Load more paging
 - `options.onLoadMore` (async, returns `{ rows, hasMore }`) with `options.hasMore` enables Load more.
 - Load more ignores `pageSize`; every loaded row shows, and sorting and filtering apply to loaded rows.
-- `createTable` adds `<div class="pager table__load-more" data-table-load-more>` below the table and empty states.
-  It holds status text and an end-aligned `Load more` secondary button.
+- `createTable` adds `<div class="table__load-more" data-table-load-more>` below the table and empty states.
+  It holds a `<nav class="pager">` with status text and an end-aligned `Load more` secondary button, then the last-page hint.
 - Status text reads `12 sessions loaded` while more exist, and `All 20 sessions loaded` at the end.
 - On the last page the button gets `aria-disabled="true"`, stays focusable, and a visible hint reads `This is the last page.`, linked by `aria-describedby`.
-- While loading, the button is `aria-disabled` and `aria-busy`, and the status reads `Loading more sessions…`.
+- While loading, the button is `aria-disabled` and `aria-busy`, and the status reads and announces `Loading more sessions…`.
 - Success appends rows, re-renders, and announces `Loaded 5 more sessions.`; failure announces `Could not load more sessions.` and re-enables the button.
 - The toolbar count reads `3 of 12 loaded sessions` while filtering with more to load.
 - The controller adds `loadMore()`, `appendRows(rows, { hasMore })`, and `setHasMore(value)`.

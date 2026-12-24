@@ -80,3 +80,78 @@ Process ID: 2387504
 
 The log ends with `npm pack --dry-run` listing 147 files in `gpellicciotta-support.webapp-0.7.0-pre.tgz`; the supervisor recorded exit code 0.
 
+### Review round 1 rework
+Key changes for R1-01 to R1-09, with R1-02 as the Human Decision changed it:
+- Header help sits at the cell's end edge, after the label in DOM and Tab order; a click opens `p.table__head-help` under the label.
+- Label links and text use `.table__head-label`, with a 44 px target and an inset focus glow; numeric links follow their sort button.
+- Icon-only header controls get label tooltips; Load more announces loading; the gallery help list uses the List component.
+- The total row shows no hover; sticky header and total cells drop their collapsed bottom borders for inset dividers, one z-index apart.
+
+Red phase, unit: `npx vitest run tests/unit/table.test.js` (exit code 1)
+```text
+     × previews header help in a tooltip and opens it inline under the label on click 14ms
+     × adds a help link and a label link beside its sort button, all after or around the label 9ms
+     × names icon-only header controls in label tooltips on keyboard focus 7ms
+     × appends rows through Load more, announces them, and marks the last page 12ms
+     × keeps the total card still on hover, divides the sticky header, and layers the total below it 1ms
+     × gives header label links a 44 px target and an inset focus glow, and keeps help links unpadded 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  6 failed | 13 passed (19)
+```
+
+Red phase, browser, with the new tests run against the round 1 sources (exit code 1):
+`npx playwright test tests/e2e/table.spec.js -g "totals" --reporter=line --project=desktop-light --project=mobile-light`
+```text
+  1) [desktop-light] › tests/e2e/table.spec.js:225:1 › gallery totals table pins its total row, opens header help, and pages with Load more 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: 6
+    Received: 3
+  2) [desktop-light] › tests/e2e/table.spec.js:330:1 › gallery totals table puts header help on the end edge, after the label, and opens it under the label 
+    Error: expect(locator).toBeFocused() failed
+    Expected: focused
+    Received: inactive
+  3) [mobile-light] › tests/e2e/table.spec.js:225:1 › gallery totals table pins its total row, opens header help, and pages with Load more 
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 1
+  3 failed
+  1 skipped
+```
+
+Green phase, browser: `npx playwright test tests/e2e/table.spec.js tests/e2e/table-state.spec.js tests/e2e/ui-wireframes-table.spec.js --reporter=line` (exit code 0)
+```text
+[10/208] [desktop-light] › tests/e2e/table.spec.js:225:1 › gallery totals table pins its total row, opens header help, and pages with Load more
+[11/208] [desktop-light] › tests/e2e/table.spec.js:330:1 › gallery totals table puts header help on the end edge, after the label, and opens it under the label
+[62/208] [desktop-dark] › tests/e2e/table.spec.js:225:1 › gallery totals table pins its total row, opens header help, and pages with Load more
+[63/208] [desktop-dark] › tests/e2e/table.spec.js:330:1 › gallery totals table puts header help on the end edge, after the label, and opens it under the label
+[114/208] [mobile-light] › tests/e2e/table.spec.js:225:1 › gallery totals table pins its total row, opens header help, and pages with Load more
+[115/208] [mobile-light] › tests/e2e/table.spec.js:330:1 › gallery totals table puts header help on the end edge, after the label, and opens it under the label
+[166/208] [mobile-dark] › tests/e2e/table.spec.js:225:1 › gallery totals table pins its total row, opens header help, and pages with Load more
+[167/208] [mobile-dark] › tests/e2e/table.spec.js:330:1 › gallery totals table puts header help on the end edge, after the label, and opens it under the label
+  86 skipped
+  122 passed (54.4s)
+```
+
+Green phase, fast suite: `npx vitest run` (exit code 0)
+```text
+ Test Files  70 passed (70)
+      Tests  2921 passed (2921)
+```
+
+Lint: `python scripts/devops.py lint` (exit code 0)
+```text
+Command: {{worktree}}/.venv/bin/lint-markdown check --offline
+All 29 markdown files passed linting.
+Command: {{worktree}}/.venv/bin/python -m ruff check scripts tests
+All checks passed!
+Command: {{worktree}}/.venv/bin/python -m ruff format --check scripts tests
+10 files already formatted
+> eslint .
+```
+
+Visual matrix: 1440, 390, and 320 px, light and dark, at 100%, 200%, and 200% with WCAG 1.4.12 text spacing, plus 1024 and 800 px.
+- Zero mid-word breaks, escaping text, header part overlaps, table overflow, console errors, or failed requests.
+- Page overflow at 200% text (14 px at 390, 80 px at 320) comes from the gallery header and avatar, as round 1 found.
+- Screenshots: [1440 light](after-r1/totals-1440-light-100.png), [help open](after-r1/help-open-1440-light-100.png), [help open at 1024](after-r1/help-open-1024-light-100.png).
+- Screenshots: [sticky with help open, dark](after-r1/help-open-sticky-1440-dark-100.png), [Status link focus](after-r1/focus-status-link-1440-light-100.png), [390 dark cards](after-r1/totals-390-dark-100.png).
