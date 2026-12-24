@@ -4,10 +4,13 @@ round: 1
 verdict: approved
 blocking: 0
 reviewer: "@claude"
-reviewed_at: 2026-12-24T12:43:34Z
+reviewed_at: 2026-12-24T12:45:11Z
 reviewed_commit: "0d671ca8"
 base_commit: "1dff735"
 branch: task/T0401-fix-table-csv-export-dropping-a-row-header
+session: claude-20261224-39993c
+session_agent: claude-code
+session_created_at: 2026-12-24T12:43:34Z
 ---
 # Review Findings: Task T0401 (Round 1)
 

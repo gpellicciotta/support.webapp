@@ -13,9 +13,11 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 2, duration_s: 435.0, input: 274215, output: 37607, cache_read: 4432568}
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-24T12:43:34Z"
+reviewed_by: "@claude"
+review_session: claude-20261224-39993c
 ---
 # T0401: Fix table CSV export dropping a row-header column and shifting array-row values after omitted columns
 
@@ -30,7 +32,7 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
 - [x] **[Implement]** Implement required changes for T0401.
 - [x] **[Verify]**    Verify implementation with automated test suites.
 - [x] **[Doc]**       Update documentation and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-24] **[Doc]**
@@ -56,4 +58,8 @@ Completion check: `npx vitest run tests/unit/table.test.js` and `npx playwright 
 
 - [2026-12-24] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-24] **[Review]**
+  Round 1 approved by @claude: Approved: `formatTableCsv()` now keeps a row-header column 0 and `csvLabel` columns, and reads array rows by original index.
+  - Findings: [review-findings-1.md](T0401-fix-table-csv-export-dropping-a-row-header/review-findings-1.md).
 
