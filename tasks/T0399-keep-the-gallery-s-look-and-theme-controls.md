@@ -14,7 +14,10 @@ protocol: standard
 # T0399: Keep the gallery's Look and Theme controls inside a 320 px viewport at 200% text
 
 ## Goals
-Keep the gallery's Look and Theme controls inside a 320 px viewport at 200% text.
+At 320 px with 200% text, the gallery's Look controls end at x=400, so the page scrolls sideways by 80 px.
+Make the gallery controls wrap inside the viewport at every supported width and text size, as the UI guidelines require.
+Found during T0398's final check on main 054978e8.
+Completion check: `npx playwright test tests/e2e/word-wrap.spec.js tests/e2e/verify-ui.spec.js`.
 
 ## Task Execution Steps
 - [ ] **[Implement]** Implement required changes for T0399.
