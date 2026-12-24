@@ -256,3 +256,6 @@ Recorded by Claude as @gpellicciotta under delegation; findings in review-findin
   Round 6 rejected by @gpellicciotta: Round 6 rejected only for R6-01: formatTableCsv must keep non-sortable data columns by reusing isActionsColumn, with a unit test.
   - Findings: [review-findings-6.md](T0379-add-a-sticky-total-row-header-help-or/review-findings-6.md).
 
+- [2026-12-24] **[Implement]**
+  Addressed R6-01: formatTableCsv now reuses isActionsColumn, so only Actions columns leave the CSV; added a unit test with non-sortable data and Actions columns, failing first.
+
