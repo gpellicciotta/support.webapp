@@ -1,0 +1,174 @@
+/*
+ * Markdown: the content that markdown.js renders, inside an element with the `markdown` class.
+ * Blocks stack with one gap, and nothing widens the page: wide tables and code blocks scroll inside their own box.
+ * Variants: none; inline code from raw HTML or a refused link looks like any other inline code.
+ */
+.markdown {
+  /* Long table cells wrap at this width, so dates and numbers stay on one line in their natural column width. */
+  --_markdown-cell-max: calc(var(--width-text-min) * 1.5);
+
+  min-inline-size: 0;
+  line-height: var(--leading-relaxed);
+  overflow-wrap: break-word;
+}
+
+.markdown > * {
+  margin-block: 0;
+}
+
+.markdown > * + * {
+  margin-block-start: var(--space-3);
+}
+
+.markdown > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: var(--space-2);
+}
+
+.markdown > * + :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: var(--space-5);
+}
+
+.markdown :is(ul, ol) {
+  padding-inline-start: var(--space-5);
+}
+
+/* Bullets keep one look wherever the renderer sits, even inside another list. */
+.markdown ul {
+  list-style-type: disc;
+}
+
+.markdown :is(ul, ol) ul {
+  list-style-type: circle;
+}
+
+.markdown li > :is(ul, ol, p, blockquote, .markdown__table, .markdown__code) {
+  margin-block: var(--space-1) 0;
+}
+
+.markdown li + li {
+  margin-block-start: var(--space-1);
+}
+
+.markdown a {
+  color: var(--color-link);
+}
+
+.markdown a:hover {
+  color: var(--color-link-hover);
+}
+
+.markdown del {
+  color: var(--color-text-muted);
+}
+
+/* Inline code wraps between words, and breaks a path or name only where it is wider than its line. */
+.markdown :not(pre) > code {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: break-word;
+}
+
+.markdown blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.markdown blockquote > * {
+  margin-block: 0;
+}
+
+.markdown blockquote > * + * {
+  margin-block-start: var(--space-2);
+}
+
+.markdown hr {
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+/* Tables and code scroll sideways inside their own box, which takes keyboard focus for that. */
+.markdown__table {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+/* Columns take their natural width; the table fills its box at least. */
+.markdown__table > table {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.markdown__table :is(th, td) {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-border);
+  max-inline-size: var(--_markdown-cell-max);
+  text-align: start;
+  vertical-align: top;
+}
+
+.markdown__table tbody tr:last-child > td {
+  border-block-end: 0;
+}
+
+.markdown__table th {
+  background-color: var(--color-surface-sunken);
+  font-weight: var(--weight-semibold);
+}
+
+.markdown__table [data-align='center'] {
+  text-align: center;
+}
+
+.markdown__table [data-align='right'] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown__code {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface-sunken);
+}
+
+.markdown__code-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3) var(--space-1);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.markdown__code-lang {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.markdown__copy {
+  margin-inline-start: auto;
+}
+
+.markdown__code > pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.markdown__table:focus-visible,
+.markdown__code > pre:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset-inset);
+}

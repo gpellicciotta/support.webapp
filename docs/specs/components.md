@@ -63,6 +63,7 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | `collapsible`   | Collapsible   | `collapsible.js`: `attachCollapsible`                                                             | collapsed, expanded                                                 | button with `aria-expanded` and `aria-controls`             |
 | `release-notes` | Release notes | `release-notes.js`: `createReleaseNotes`, `attachReleaseNotes`, using `collapsible.js`, `icon.js` | collapsibles or open blocks; filters, area groups, status, paging   | filter group `aria-pressed`; `role="list"`; findable panels |
 | `help-page`     | Help page     | `help-page.js`: `createHelpPage`, `attachHelpPage`, `buildFeedbackMailto`, `parseHelpQuery`       | search, topic chips, FAQ collapsibles, no-results, release notes    | labeled search; `aria-pressed` chips; findable FAQ panels   |
+| `markdown`      | Markdown      | `markdown.js`: `renderMarkdown`, `parseBlocks`, `parseInline`, `safeHref`, using `live-region.js` | tables, nested lists, quotes, code with Copy; unsafe input as code  | scrolling boxes take focus; `th scope`; copy announced      |
 | `list`          | List          | none                                                                                              | simple list, definition rows, bordered facts, compact facts         | native `ul`, `ol`, or `dl`                                  |
 | `view-header`   | View header   | none                                                                                              | title with optional muted summary; empty summary collapses          | heading level set by the app; `role="status"` when live     |
 | `toolbar`       | Toolbar       | none                                                                                              | wrapping filter fields and actions aligned to the bottom edge       | `role="search"` landmark; labeled native controls           |
@@ -664,6 +665,48 @@ Upgrading an existing app:
 - Replace local help view filtering, FAQ expand-all, query parsing, and feedback mailto helpers with `attachHelpPage` from [help-page.js](../../src/js/help-page.js).
 - Keep app-specific help text and server info fetching local; call `setFeedback` on sign-in or status updates and `setReleases` after parsing the changelog.
 - See the [Help page section](../../src/demo/visual-style-gallery.html#help-page) of the gallery and the standalone [help-page.html](../../src/demo/help-page.html) demo.
+
+### markdown
+Markdown renderer ([markdown.js](../../src/js/markdown.js), [markdown.css](../../src/css/components/markdown.css)), moved in from plan.
+- `renderMarkdown(markdown, options)` returns block elements built with `createElement`; append them inside `.markdown`.
+- Supports headings, paragraphs, bold, italic, strikethrough, inline code, links, nested lists, quotes, rules, tables, and fenced code.
+- Never inserts HTML: raw HTML and every refused link show as written, as inline code. No option switches that off.
+- An element of raw HTML runs to its matching end tag, and an unclosed one to the end of its block.
+  Quoted attribute values may hold `>`.
+  Tags never count toward nesting inside comments, CDATA, processing instructions, or declarations with quotes and internal subsets.
+  Tags also never count inside the content of `script`, `style`, `textarea`, and `title`.
+  Markdown inside the element stays as written.
+- Links pass only as `http`, `https`, or `mailto` targets or relative paths; `options.link(href)` accepts, rewrites, or refuses (`null`) each one.
+- `options.headingOffset` shifts heading levels, never past `h6`; `options.document` injects the document.
+- Each code block has a Copy button that reads Copied for 2 seconds and announces through the live region.
+  Set `options.labels` (`copy`, `copyDone`, `copied`, `copyFailed`), and `options.clipboard` or `options.announce` to replace the defaults.
+- Wide tables and code blocks scroll inside their own box, which takes keyboard focus. No syntax highlighting.
+- Bullets are discs, and nested bullets open circles, even when `.markdown` sits inside another list.
+- Also exports `parseBlocks(markdown)`, `parseInline(text)`, and `safeHref(href)`.
+
+```html
+<div class="markdown">
+  <p>Run <code>plan work</code>, or read <a href="/help/work-loop">the guide</a>.</p>
+  <div class="markdown__table" tabindex="0">
+    <table>
+      <thead><tr><th scope="col" data-align="left">Task</th><th scope="col" data-align="right">Turns</th></tr></thead>
+      <tbody><tr><td data-align="left">T0101</td><td data-align="right">3</td></tr></tbody>
+    </table>
+  </div>
+  <div class="markdown__code">
+    <div class="markdown__code-bar">
+      <span class="markdown__code-lang">sh</span>
+      <button class="button button--quiet button--small markdown__copy" type="button">Copy</button>
+    </div>
+    <pre tabindex="0"><code>plan work</code></pre>
+  </div>
+</div>
+```
+
+Upgrading an existing app:
+- Replace plan's `markdown.js` and its `app__help-code` and `app__help-quote` styles with `renderMarkdown` and `.markdown`.
+- Pass `link` to route app paths, since the package has no app router.
+- See the [Markdown section](../../src/demo/visual-style-gallery.html#markdown) of the gallery.
 
 ### list
 List. Native collection and description markup; no JavaScript module.

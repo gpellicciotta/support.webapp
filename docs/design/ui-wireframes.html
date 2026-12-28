@@ -1219,6 +1219,158 @@
         /* Status lines echo long chip labels such as project#Txxxx, so they wrap within narrow viewports. */
         #wf-chip-combo .wireframe-log { overflow-wrap: break-word; }
     </style>
+    <style data-screen="wf-markdown">
+        /*
+         * Screen styles of #wf-markdown: draft .markdown rules for the package's markdown.css, with semantic tokens only,
+         * and the example uses at reading width and at side panel width.
+         */
+        #wf-markdown .wf-markdown-uses {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-6);
+            margin: var(--space-4) 0 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-markdown .wf-markdown-use > h3 { margin-block: 0 var(--space-1); }
+        #wf-markdown .wf-markdown-use > p {
+            margin-block: 0 var(--space-3);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        #wf-markdown .wf-markdown-frame {
+            padding: var(--space-4);
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-card);
+            background-color: var(--color-surface);
+        }
+        #wf-markdown .wf-markdown-frame--panel { max-inline-size: var(--width-side-panel); }
+        #wf-markdown .wf-markdown-source { margin-block-start: var(--space-3); }
+        #wf-markdown .wf-markdown-source > summary {
+            padding-block: var(--space-2);
+            cursor: pointer;
+        }
+        #wf-markdown .wf-markdown-source > pre {
+            overflow-x: auto;
+            margin: 0;
+            padding: var(--space-3);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+        }
+        #wf-markdown .wireframe-log { overflow-wrap: break-word; }
+
+        /* Draft markdown.css: blocks stack with one gap, and nothing widens the page. */
+        #wf-markdown .markdown {
+            min-inline-size: 0;
+            line-height: var(--leading-relaxed);
+            overflow-wrap: break-word;
+        }
+        #wf-markdown .markdown > * { margin-block: 0; }
+        #wf-markdown .markdown > * + * { margin-block-start: var(--space-3); }
+        #wf-markdown .markdown > h4 + *,
+        #wf-markdown .markdown > h5 + * { margin-block-start: var(--space-2); }
+        #wf-markdown .markdown > * + h4,
+        #wf-markdown .markdown > * + h5 { margin-block-start: var(--space-5); }
+        #wf-markdown .markdown ul,
+        #wf-markdown .markdown ol { padding-inline-start: var(--space-5); }
+        #wf-markdown .markdown li > ul,
+        #wf-markdown .markdown li > ol { margin-block: var(--space-1) 0; }
+        #wf-markdown .markdown li + li { margin-block-start: var(--space-1); }
+        #wf-markdown .markdown a { color: var(--color-link); }
+        #wf-markdown .markdown a:hover { color: var(--color-link-hover); }
+        #wf-markdown .markdown del { color: var(--color-text-muted); }
+        /* Bullets keep one look wherever the renderer sits, even inside another list. */
+        #wf-markdown .markdown ul { list-style-type: disc; }
+        #wf-markdown .markdown ul ul,
+        #wf-markdown .markdown ol ul { list-style-type: circle; }
+        /* Inline code wraps between words, and breaks a path or name only where it is wider than its line. */
+        #wf-markdown .markdown :not(pre) > code {
+            padding: 0 var(--space-1);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            overflow-wrap: break-word;
+        }
+        #wf-markdown .markdown blockquote {
+            margin-inline: 0;
+            padding-inline-start: var(--space-3);
+            border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
+            color: var(--color-text-muted);
+        }
+        #wf-markdown .markdown blockquote > * { margin-block: 0; }
+        #wf-markdown .markdown blockquote > * + * { margin-block-start: var(--space-2); }
+        #wf-markdown .markdown hr {
+            border: 0;
+            border-block-start: var(--border-width) solid var(--color-border);
+        }
+        /* Tables and code scroll sideways inside their own box, which takes keyboard focus for that. */
+        #wf-markdown .markdown__table {
+            overflow-x: auto;
+            max-inline-size: 100%;
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-control);
+        }
+        /* Columns take their natural width, so dates and numbers stay on one line; long cells wrap at a cap. */
+        #wf-markdown .markdown__table > table {
+            inline-size: max-content;
+            min-inline-size: 100%;
+            border-collapse: collapse;
+            font-size: var(--text-sm);
+        }
+        #wf-markdown .markdown__table th,
+        #wf-markdown .markdown__table td {
+            padding: var(--space-2) var(--space-3);
+            border-block-end: var(--border-width) solid var(--color-border);
+            max-inline-size: calc(var(--width-text-min) * 1.5);
+            text-align: start;
+            vertical-align: top;
+        }
+        #wf-markdown .markdown__table tbody tr:last-child > td { border-block-end: 0; }
+        #wf-markdown .markdown__table th {
+            background-color: var(--color-surface-sunken);
+            font-weight: var(--weight-semibold);
+        }
+        #wf-markdown .markdown__table [data-align='center'] { text-align: center; }
+        #wf-markdown .markdown__table [data-align='right'] {
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+        #wf-markdown .markdown__code {
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-control);
+            background-color: var(--color-surface-sunken);
+        }
+        #wf-markdown .markdown__code-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+            padding-inline: var(--space-3) var(--space-1);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-markdown .markdown__code-lang {
+            color: var(--color-text-muted);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+        }
+        #wf-markdown .markdown__copy { margin-inline-start: auto; }
+        #wf-markdown .markdown__code > pre {
+            overflow-x: auto;
+            margin: 0;
+            padding: var(--space-3);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            line-height: var(--leading-normal);
+        }
+        #wf-markdown .markdown__table:focus-visible,
+        #wf-markdown .markdown__code > pre:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: var(--focus-ring-offset-inset);
+        }
+    </style>
 </head>
 <body>
     <header class="wireframe-header">
@@ -1247,6 +1399,7 @@
             <li><a href="#wf-actions-menu">Anchored Actions menu</a></li>
             <li><a href="#wf-steady-refresh">View that refreshes in place</a></li>
             <li><a href="#wf-chip-combo">Chip combo box</a></li>
+            <li><a href="#wf-markdown">Markdown help text and answers</a></li>
         </ol>
     </nav>
 
@@ -6175,6 +6328,174 @@
                         if (button) {
                             screen.say(button.getAttribute('aria-label') + ': the component updates the chips and announces the change.');
                         }
+                    });
+                })();
+            </script>
+        </section>
+
+        <section id="wf-markdown" class="wireframe-screen" aria-labelledby="wf-markdown-title">
+            <h2 id="wf-markdown-title">Markdown help text and answers</h2>
+            <p>
+                One renderer turns help texts and assistant answers into page elements, and never inserts HTML.
+                It shows headings, paragraphs, bold, italic, strikethrough, inline code, links, nested lists, quotes, rules, tables, and code blocks.
+                Wide tables and code blocks scroll inside their own box, which takes keyboard focus, so the page never scrolls sideways.
+                Each code block shows its language and a Copy button; the button reads Copied for 2 seconds, and the live region says Copied the code.
+                Raw HTML and a link the app refuses show as written, as inline code.
+                Every screen start state shows the filled content.
+            </p>
+            <ol class="wf-markdown-uses">
+                <li class="wf-markdown-use">
+                    <h3>Help text at reading width</h3>
+                    <p>plan help topic, rendered with headingOffset: 3, so # becomes h4. Example data only.</p>
+                    <div class="wf-markdown-frame">
+                        <div class="markdown">
+                            <h4>Start the work loop</h4>
+                            <p>The work loop picks the <strong>next ready task</strong>, runs it in its own <em>worktree</em>, and <del>waits for you</del> asks for review only when the task needs one. Run <code>plan work</code> from the project folder, or read <a href="#wf-markdown">the work loop guide</a>.</p>
+                            <h5>Before you start</h5>
+                            <ol>
+                                <li>Install the agents you want to use.</li>
+                                <li>Check each agent:
+                                    <ul>
+                                        <li><code>plan agents list</code> shows its name.</li>
+                                        <li>Its usage stays under the limit.</li>
+                                    </ul>
+                                </li>
+                                <li>Stage the tasks.</li>
+                            </ol>
+                            <blockquote><p>The tasks and agents below are invented examples.</p></blockquote>
+                            <div class="markdown__table" tabindex="0">
+                                <table>
+                                    <thead>
+                                        <tr><th scope="col" data-align="left">Task</th><th scope="col" data-align="left">Agent</th><th scope="col" data-align="right">Turns</th><th scope="col" data-align="center">Status</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td data-align="left">T0101</td><td data-align="left">claude</td><td data-align="right">3</td><td data-align="center">active</td></tr>
+                                        <tr><td data-align="left">T0102</td><td data-align="left">codex</td><td data-align="right">12</td><td data-align="center">finished</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <hr>
+                            <div class="markdown__code">
+                                <div class="markdown__code-bar">
+                                    <span class="markdown__code-lang">sh</span>
+                                    <button class="button button--quiet button--small markdown__copy" type="button">Copy</button>
+                                </div>
+                                <pre tabindex="0"><code>plan work --section "Next Milestone" --max-usage 85</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="wf-markdown-source">
+                        <summary>Markdown source</summary>
+                        <pre tabindex="0"># Start the work loop
+
+The work loop picks the **next ready task**, runs it in its own *worktree*, and ~~waits for you~~ asks for review only when the task needs one.
+Run `plan work` from the project folder, or read [the work loop guide](/help/work-loop).
+
+## Before you start
+
+1. Install the agents you want to use.
+2. Check each agent:
+   - `plan agents list` shows its name.
+   - Its usage stays under the limit.
+3. Stage the tasks.
+
+&gt; The tasks and agents below are invented examples.
+
+| Task  | Agent  | Turns |  Status  |
+| :---- | :----- | ----: | :------: |
+| T0101 | claude |     3 |  active  |
+| T0102 | codex  |    12 | finished |
+
+---
+
+```sh
+plan work --section "Next Milestone" --max-usage 85
+```</pre>
+                    </details>
+                </li>
+                <li class="wf-markdown-use">
+                    <h3>Assistant answer at side panel width</h3>
+                    <p>The chat of T0404 renders each answer this way. The wide table and the long command scroll inside their boxes. Example data only.</p>
+                    <div class="wf-markdown-frame wf-markdown-frame--panel">
+                        <div class="markdown">
+                            <p>The slowest step is the <strong>Verify</strong> run. These are the last two runs:</p>
+                            <div class="markdown__table" tabindex="0">
+                                <table>
+                                    <thead>
+                                        <tr><th scope="col" data-align="left">Run</th><th scope="col" data-align="left">Started</th><th scope="col" data-align="right">Duration</th><th scope="col" data-align="right">Tests</th><th scope="col" data-align="right">Failed</th><th scope="col" data-align="right">Workers</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td data-align="left">41</td><td data-align="left">2026-12-27 09:14</td><td data-align="right">6 min 12 s</td><td data-align="right">1204</td><td data-align="right">0</td><td data-align="right">4</td></tr>
+                                        <tr><td data-align="left">42</td><td data-align="left">2026-12-28 08:02</td><td data-align="right">9 min 40 s</td><td data-align="right">1211</td><td data-align="right">3</td><td data-align="right">4</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p>To rerun only the failed tests:</p>
+                            <div class="markdown__code">
+                                <div class="markdown__code-bar">
+                                    <span class="markdown__code-lang">sh</span>
+                                    <button class="button button--quiet button--small markdown__copy" type="button">Copy</button>
+                                </div>
+                                <pre tabindex="0"><code>npx playwright test --last-failed --workers=4 --reporter=line tests/e2e/example.spec.js</code></pre>
+                            </div>
+                            <p>A code block without a language keeps its Copy button:</p>
+                            <div class="markdown__code">
+                                <div class="markdown__code-bar">
+                                    <button class="button button--quiet button--small markdown__copy" type="button">Copy</button>
+                                </div>
+                                <pre tabindex="0"><code>3 failed
+1208 passed</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="wf-markdown-use">
+                    <h3>Unsafe input shows as inline code</h3>
+                    <p>Raw HTML, a javascript: link, and the intranet link that the app's link option refused show as written, as inline code.</p>
+                    <div class="wf-markdown-frame">
+                        <div class="markdown">
+                            <p>Click <code>&lt;b onclick="alert(1)"&gt;here&lt;/b&gt;</code> or <code>[this link](javascript:alert(1))</code>.</p>
+                            <p><code>&lt;script&gt;alert('hi')&lt;/script&gt;</code></p>
+                            <p>See <code>[the intranet page](https://intranet.example/x)</code> for details.</p>
+                        </div>
+                    </div>
+                    <details class="wf-markdown-source">
+                        <summary>Markdown source</summary>
+                        <pre tabindex="0">Click &lt;b onclick="alert(1)"&gt;here&lt;/b&gt; or [this link](javascript:alert(1)).
+
+&lt;script&gt;alert('hi')&lt;/script&gt;
+
+See [the intranet page](https://intranet.example/x) for details.</pre>
+                    </details>
+                </li>
+            </ol>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-markdown, in its own scope: Copy buttons copy their block's code and say so.
+                (() => {
+                    const screen = wireframe.screen('wf-markdown');
+                    const timers = new WeakMap();
+
+                    // Shows Copied on the button for 2 seconds, then Copy again.
+                    const confirm = (button) => {
+                        clearTimeout(timers.get(button));
+                        button.textContent = 'Copied';
+                        timers.set(button, setTimeout(() => {
+                            button.textContent = 'Copy';
+                        }, 2000));
+                    };
+
+                    screen.root.addEventListener('click', event => {
+                        const button = event.target.closest('.markdown__copy');
+                        if (!button) {
+                            return;
+                        }
+                        const text = button.closest('.markdown__code').querySelector('pre > code').textContent;
+                        const write = navigator.clipboard?.writeText(text) ?? Promise.reject(new Error('no clipboard'));
+                        write.then(() => {
+                            confirm(button);
+                            screen.say('Copied the code.');
+                        }, () => screen.say('Could not copy the code.'));
                     });
                 })();
             </script>

@@ -93,6 +93,7 @@
                     <li><a href="#entry-list">Entry list</a></li>
                     <li><a href="#release-notes">Release notes</a></li>
                     <li><a href="#help-page">Help page</a></li>
+                    <li><a href="#markdown">Markdown</a></li>
                     <li><a href="#detail-panel">Detail panel</a></li>
                     <li><a href="#progress">Progress</a></li>
                     <li><a href="#spinner">Spinner</a></li>
@@ -1541,6 +1542,16 @@
                     </div>
                 </section>
             </div>
+        </section>
+        <section id="markdown" class="gallery-section" aria-labelledby="markdown-title">
+            <h2 id="markdown-title">Markdown</h2>
+            <p>markdown.js renders help texts and assistant answers as page elements, and never inserts HTML. Wide tables and code blocks scroll inside their own box. Each code block has a Copy button that reads Copied for 2 seconds and announces the copy. Raw HTML and refused links show as written, as inline code. Example data only.</p>
+            <h3>Help text at reading width</h3>
+            <div class="markdown-demo-frame"><div class="markdown" data-markdown-demo="help"></div></div>
+            <h3>Assistant answer at side panel width</h3>
+            <div class="markdown-demo-frame markdown-demo-frame--panel"><div class="markdown" data-markdown-demo="answer"></div></div>
+            <h3>Unsafe input shows as inline code</h3>
+            <div class="markdown-demo-frame"><div class="markdown" data-markdown-demo="unsafe"></div></div>
         </section>
         <section id="dialog" class="gallery-section" aria-labelledby="dialog-section-title">
             <h2 id="dialog-section-title">Dialog</h2>

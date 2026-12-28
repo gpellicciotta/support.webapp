@@ -10,6 +10,9 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.0.1-pre
+- Components: Added [markdown.js](src/js/markdown.js), a safe Markdown renderer from plan with tables, quotes, and copyable code blocks.
+- Components: Showed raw HTML and refused links in rendered Markdown as written, as inline code, each element whole up to its matching end tag.
+- Components: Pinned Markdown bullets to discs, with open circles for nested bullets, even inside a host list.
 - Docs: Clarified that form, card and row actions stay out of the Actions menu, and that only rows with several actions need a ⋯ menu.
 
 ## v1.0.0 [released: 2026-12-24]

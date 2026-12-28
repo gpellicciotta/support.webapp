@@ -101,6 +101,9 @@ The rules of [ADR-0001](ADR-0001-layer-model-and-token-contract.md) apply to com
   It is a module with classes, not a function: apps extend `View` and `RoutedView`.
 - **[Decided]** on 2026-11-23: `release-notes` moved in from Auth's Help view and admin console as [release-notes.js](../../src/js/release-notes.js) and [release-notes.css](../../src/css/components/release-notes.css).
   It renders plain release objects without importing support.js, reusing `collapsible.js`, `icon.js`, and catalog badge, chip, and button variants.
+- **[Decided]** on 2026-12-28: the Markdown renderer moved in from plan as [markdown.js](../../src/js/markdown.js) and [markdown.css](../../src/css/components/markdown.css).
+  It gained tables, strikethrough, quotes, and copyable code blocks, and shows raw HTML and refused links as inline code.
+  **[Why]** plan's help texts and the chat of T0404 must render answers the same way, safely, with no third-party parser.
 - **[Decided]** on 2026-11-23: pre-paint theme booting ([theme-boot.js](../../src/js/theme-boot.js)) and callback-based account theme sync moved into [theme-switch.js](../../src/js/theme-switch.js) from Auth.
   Apps pass `data-theme-switch-app`, optional `data-theme-switch-legacy-key`, and `load`/`save` callbacks, keeping account APIs out of the package.
 - **[Decided]** on 2026-11-23: `install-prompt` moved in from Auth, counters, and meteo as [install-prompt.js](../../src/js/install-prompt.js).

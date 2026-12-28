@@ -10,6 +10,7 @@ import { createTable, createTimeCell } from '../js/table.js';
 import { attachAccountMenu } from '../js/account-menu.js';
 import { attachCollapsible } from '../js/collapsible.js';
 import { attachHelpPage } from '../js/help-page.js';
+import { renderMarkdown } from '../js/markdown.js';
 import { attachReleaseNotes } from '../js/release-notes.js';
 import { attachTabs } from '../js/tabs.js';
 import { attachSelection } from '../js/selection.js';
@@ -26,6 +27,74 @@ export { applyTheme, themes } from '../js/theme-switch.js';
 
 // Add each new look here and as an option of the look select.
 export const looks = ['neutral', 'warm', 'bright'];
+
+// Markdown samples of the gallery's Markdown section, with example data only.
+const markdownSamples = {
+    help: {
+        options: { headingOffset: 3 },
+        markdown: [
+            '# Start the work loop',
+            '',
+            'The work loop picks the **next ready task**, runs it in its own *worktree*, and ~~waits for you~~ asks for review only when the task needs one.',
+            'Run `plan work` from the project folder, or read [the work loop guide](#markdown).',
+            '',
+            '## Before you start',
+            '',
+            '1. Install the agents you want to use.',
+            '2. Check each agent:',
+            '   - `plan agents list` shows its name.',
+            '   - Its usage stays under the limit.',
+            '3. Stage the tasks.',
+            '',
+            '> The tasks and agents below are invented examples.',
+            '',
+            '| Task  | Agent  | Turns |  Status  |',
+            '| :---- | :----- | ----: | :------: |',
+            '| T0101 | claude |     3 |  active  |',
+            '| T0102 | codex  |    12 | finished |',
+            '',
+            '---',
+            '',
+            '```sh',
+            'plan work --section "Next Milestone" --max-usage 85',
+            '```'
+        ].join('\n')
+    },
+    answer: {
+        options: {},
+        markdown: [
+            'The slowest step is the **Verify** run. These are the last two runs:',
+            '',
+            '| Run | Started          |   Duration | Tests | Failed | Workers |',
+            '| :-- | :--------------- | ---------: | ----: | -----: | ------: |',
+            '| 41  | 2026-12-27 09:14 | 6 min 12 s |  1204 |      0 |       4 |',
+            '| 42  | 2026-12-28 08:02 | 9 min 40 s |  1211 |      3 |       4 |',
+            '',
+            'To rerun only the failed tests:',
+            '',
+            '```sh',
+            'npx playwright test --last-failed --workers=4 --reporter=line tests/e2e/example.spec.js',
+            '```',
+            '',
+            'A code block without a language keeps its Copy button:',
+            '',
+            '```',
+            '3 failed',
+            '1208 passed',
+            '```'
+        ].join('\n')
+    },
+    unsafe: {
+        options: { link: href => (href.startsWith('https://intranet.example/') ? null : href) },
+        markdown: [
+            'Click <b onclick="alert(1)">here</b> or [this link](javascript:alert(1)).',
+            '',
+            '<script>alert(\'hi\')</script>',
+            '',
+            'See [the intranet page](https://intranet.example/x) for details.'
+        ].join('\n')
+    }
+};
 
 const accents = { warm: ['spring', 'summer', 'autumn', 'winter'], bright: ['blue', 'yellow', 'red'] };
 
@@ -717,6 +786,10 @@ if (typeof document !== 'undefined' && document.querySelector('.gallery-main')) 
             readLocation: false,
             feedback: { address: 'support@example.test', appName: 'Gallery', version: '0.4.1', user: { name: 'Alex North', email: 'alex@example.test' } }
         });
+    }
+    for (const root of document.querySelectorAll('[data-markdown-demo]')) {
+        const { markdown, options } = markdownSamples[root.dataset.markdownDemo];
+        root.replaceChildren(...renderMarkdown(markdown, { document, ...options }));
     }
     for (const tabs of document.querySelectorAll('[data-tabs-root]')) {
         attachTabs(tabs);

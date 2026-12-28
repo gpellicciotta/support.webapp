@@ -513,6 +513,19 @@
   gap: var(--space-4);
 }
 
+/* Markdown samples sit in the plain frame of the approved wf-markdown wireframe, not in a card. */
+.markdown-demo-frame {
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+/* Markdown sample at side panel width, as an assistant answer shows in the chat panel. */
+.markdown-demo-frame--panel {
+  max-inline-size: var(--width-side-panel);
+}
+
 .detail-panel-frame {
   display: flex;
   max-inline-size: var(--width-side-panel);
