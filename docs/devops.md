@@ -34,6 +34,7 @@ python scripts/devops.py serve --port 4173
 `tests` runs pytest and Vitest; `test --slow` runs Playwright in desktop/mobile viewports and light/dark modes.
 Without a selection, `test --slow` also runs the pack and pack-and-vendor integration tests, `npm run test:integration`.
 `check` runs Markdown lint, Ruff, ESLint, the unit, browser, and integration tests, and `npm pack --dry-run`.
+Task work and reviews run `tests` plus `tests --slow` with the affected spec files; `check` runs before releases.
 The package ships source files directly; no compilation or copy step runs.
 The server binds to localhost and serves `src/` with explicit JavaScript and CSS media types.
 Playwright starts and stops its own server; CI runs `tests` and `check` on pushes and pull requests.
