@@ -128,7 +128,10 @@ The ⋯ hides while the screen has no actions; if it had focus, focus moves to `
 - Actions do something, such as Download, Open task, or Delete.
 - View options change what the screen shows, such as a sort order or a filter.
 - A view-global action acts on the whole screen, such as Download or Delete of the screen's item.
-- Keep controls that act on part of the screen where they act, such as a step's checkbox, a form's submit, or a row's button; never list them in the Actions menu.
+- Keep controls that act on part of the screen where they act; never list them in the Actions menu:
+  - An action on data or choices in a form or card is a control on that form or card, such as Save, a step's checkbox, or Run job beside its job select.
+  - An action on one table row stays in that row, such as Remove.
+- When in doubt, ask what the action needs: if that is chosen or shown in a form, card or row, the action belongs there.
 - Put paging controls, such as Load earlier, Load more or a pager, below the list or table they page; never list them in the Actions menu.
 - Put every view-global action and view option in the Actions menu by default.
 - Keep a control visible only where it adds a lot of value, and state that reason in the screen's spec.
@@ -138,13 +141,14 @@ The ⋯ hides while the screen has no actions; if it had focus, focus moves to `
 - Give a disabled item a `.menu__hint` that says why; it stays focusable, so keyboard users can read the reason.
 - A log page keeps its mode switch and Live toggle visible, since readers use them while reading.
 - A table keeps its sortable column headers, and below 48rem its cards keep a Sort by select, since sorting belongs to the rows it orders.
-- A row or card with one action shows it as one button; with two or more, it gets its own ⋯ menu holding only those actions.
+- A row with one action may show it as a button; a row with two or more must use its own ⋯ menu, holding only that row's actions.
+- A card may collect secondary actions in its own ⋯ menu, but keeps an action visible beside the input it uses.
 - A screen action also shows as an action bar button only with `visible: true` and a non-empty `visible-reason`.
 - The screen action bar warns in the console about `visible: true` without a reason, and shows that action only in the menu.
 - The action bar groups its buttons at its end edge, and the group wraps as a whole under the footer.
 
 **[Decided]** The Actions menu holds view-global actions only; controls for part of the screen stay where they act.
-**[Why]** One predictable place for screen actions, without moving row, step and form controls away from what they change.
+**[Why]** One predictable place for screen actions, without moving row, step, card and form controls away from what they change.
 
 ### Data table
 Use the [Data table section](../../src/demo/visual-style-gallery.html#table) for structured records that users scan, sort, or filter.
@@ -164,7 +168,7 @@ The sortable headers and table sorting pattern are promoted from `modernize.serv
 - Below `data-table-cards-below` (`48rem` by default) or whenever the table overflows its frame, `.table__view[data-table-cards]` renders each row as a labeled card and reveals a synchronized "Sort by" select (grouped per column above six sortable columns).
 - Show local times in `<time class="table__time" datetime="{{utc}}" tabindex="0">` with one library UTC tooltip open at a time and a 44 px target on phones.
 - Sticky `thead th` headers live in [shell.css](../../src/css/shell.css) and sit under `--_app-top-offset` in page-scroll shells.
-- A row with one action shows it as a button; a row with two or more uses an anchored ⋯ Actions menu.
+- A row with one action may show it as a button; a row with two or more must use an anchored ⋯ Actions menu.
 - A total row sums the filtered rows and sticks directly below the sticky header; in cards it leads as the Total card.
 - Header help is a muted help icon at the header cell's end edge, after the column name.
   Hover and focus preview its sentence in a tooltip; a click opens it under the label. A help page uses a help link instead.

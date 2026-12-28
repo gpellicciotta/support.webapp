@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.0.1-pre
+- Docs: Clarified that form, card and row actions stay out of the Actions menu, and that only rows with several actions need a ⋯ menu.
 
 ## v1.0.0 [released: 2026-12-24]
 - Components: Added sortable, filterable data tables with URL hash state, phone cards, UTC tooltips, and CSV export.
