@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.2-pre
+- DevEx: Raised the browser tests' parallel workers from two to four; `PW_WORKERS` still overrides the count.
 - DevEx: Made the browser tests wait for the load event instead of network idle when they open a page.
 
 ## v1.1.1 [released: 2026-12-29]

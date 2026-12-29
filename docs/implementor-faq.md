@@ -27,8 +27,9 @@ See Mandatory Layout Rules in the [visual style guide](specs/visual-style-guide.
 The browser suite takes nearly all of that time; no single test is slow.
 - Measured on 2026-12-29: 698 browser tests run on four projects, which gives 2792 runs, 162 of them skipped.
 - A run takes 1.5 s on average, 1.1 s at the median, and 16.6 s at most.
-- The runs add up to 67 minutes of browser time, which two parallel workers halve to 34 minutes.
+- The runs add up to 67 minutes of browser time, which the two parallel workers of that day halved to 34 minutes.
 - The 3172 unit tests take under 10 seconds.
 - `ui-wireframes.spec.js` takes 21% of the browser time, then `verify-ui.spec.js` and `chip-combo.spec.js` with 10% each.
 
-[playwright.config.js](../playwright.config.js) sets the workers; `PW_WORKERS` overrides the count.
+[playwright.config.js](../playwright.config.js) now sets four workers; `PW_WORKERS` overrides the count.
+Set `PW_WORKERS=2` when other projects need the machine at the same time.

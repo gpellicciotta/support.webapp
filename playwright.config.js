@@ -26,7 +26,7 @@ export default defineConfig({
     testDir: './tests/e2e',
     fullyParallel: true,
     // Caps parallel browsers; set PW_WORKERS to override.
-    workers: Number(process.env.PW_WORKERS) || 2,
+    workers: Number(process.env.PW_WORKERS) || 4,
     retries: 0,
     timeout: 120_000,
     use: { baseURL, browserName: 'chromium' },
