@@ -147,3 +147,20 @@ test('opens the gallery\'s inline confirmation, and finds Keep before Delete at 
     expect(await brokenActionGroups(page)).toEqual([]);
     expect(problems).toEqual([]);
 });
+
+for (const name of ['shell-single-screen.html', 'shell-list-editor.html', 'shell-toolbar.html', 'shell-portal.html']) {
+    test(`keeps the action bar's buttons at its end edge on ${name}`, async ({ page }) => {
+        const problems = await open(page, `/demo/${name}`);
+        const gaps = await page.locator('.app__action-bar').evaluate((bar) => {
+            const buttons = [...bar.querySelectorAll('button')].filter(button => button.getBoundingClientRect().width > 0);
+            if (buttons.length === 0) {
+                return [];
+            }
+            const style = getComputedStyle(bar);
+            const edge = bar.getBoundingClientRect().right - parseFloat(style.paddingRight);
+            return [Math.round(edge - Math.max(...buttons.map(button => button.getBoundingClientRect().right)))];
+        });
+        expect(gaps.every(gap => Math.abs(gap) <= 1), `gap to the end edge: ${gaps}`).toBe(true);
+        expect(problems).toEqual([]);
+    });
+}

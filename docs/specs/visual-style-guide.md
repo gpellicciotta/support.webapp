@@ -24,14 +24,15 @@ These rules hold for every wireframe, component, demo, and app screen. [layout-r
 
 - Buttons of a panel, form, dialog, card, or in-place question sit at its end edge, which is the right edge in left-to-right text.
 - `Cancel`, or its counterpart such as `Keep`, comes before the main action, so the main action is last.
-- Text directly above or below a search or filter field starts where the text inside the field starts.
-  This covers its hint, help, status, count, and error lines.
+- Text that explains the contents or the effect of what we type or choose in a search or filter field starts where the field text starts.
+  This covers the hint, help, status, count, and error lines directly above or below the field.
+  The field's label is not such text: it stays at the outer edge of the field.
+- Buttons in the action bar sit in one `app__action-group` at its end edge, also a single button and view switches.
 - A screen that deviates states its reason in its specification, and the browser test names the exemption.
 
 Known exemptions:
 - An empty state centers its actions with its text.
 - Filter chips, pagers, toolbars, and selection bars are not panel buttons; they follow their own sections.
-- A field label stays at the outer edge of its field, as in every other field.
 
 **[Decided]** The inline confirmation puts `Keep` before its confirming action and keeps wrapped buttons at the end edge.
 **[Why]** It was the one shared component that put the main action first, which made the chat's question differ from every other.
