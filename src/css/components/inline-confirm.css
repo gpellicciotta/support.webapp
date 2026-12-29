@@ -3,6 +3,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    /* Buttons that wrap below the question stay at the end edge. */
+    justify-content: flex-end;
     gap: var(--space-2) min(var(--space-3), 3.75vw);
     min-inline-size: 0;
     max-inline-size: 100%;

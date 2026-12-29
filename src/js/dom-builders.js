@@ -549,7 +549,7 @@ export function createDomBuilders(doc = globalThis.document, defaults = {}) {
             role: 'group',
             'aria-label': label,
             'data-inline-confirm': true
-        }, [questionText, confirmBtn, cancelBtn]);
+        }, [questionText, cancelBtn, confirmBtn]);
         let onTriggerClick = null;
         if (typeof text === 'function') {
             // Runs before attachInlineConfirm's click listener so the question reflects the latest state.

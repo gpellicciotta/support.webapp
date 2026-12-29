@@ -1254,8 +1254,8 @@ Inline confirmation. The second confirmation tier; the third is a dialog asking 
 ```html
 <div class="inline-confirm" data-inline-confirm role="group" aria-label="Confirm delete">
   <p class="inline-confirm__question">Delete forever?</p>
-  <button class="button button--danger" type="button" data-inline-confirm-answer="yes">Delete</button>
   <button class="button button--secondary" type="button" data-inline-confirm-answer="no">Keep</button>
+  <button class="button button--danger" type="button" data-inline-confirm-answer="yes">Delete</button>
 </div>
 ```
 

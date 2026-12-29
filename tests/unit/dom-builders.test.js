@@ -356,6 +356,8 @@ describe('dom-builders', () => {
             expect(yesBtn.className).toBe('button button--danger');
             expect(noBtn.className).toBe('button button--secondary');
             expect(noBtn.textContent).toBe('Keep');
+            // Keep comes before the confirming action, as Cancel does in every button group.
+            expect([...question.querySelectorAll('button')]).toEqual([noBtn, yesBtn]);
 
             trigger.click();
             expect(question.hidden).toBe(false);

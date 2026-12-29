@@ -19,6 +19,24 @@ Principles, token groups, patterns, and the shell of the shared design system, w
 
 ---
 
+## Mandatory Layout Rules
+These rules hold for every wireframe, component, demo, and app screen. [layout-rules.spec.js](../../tests/e2e/layout-rules.spec.js) enforces them.
+
+- Buttons of a panel, form, dialog, card, or in-place question sit at its end edge, which is the right edge in left-to-right text.
+- `Cancel`, or its counterpart such as `Keep`, comes before the main action, so the main action is last.
+- Text directly above or below a search or filter field starts where the text inside the field starts.
+  This covers its hint, help, status, count, and error lines.
+- A screen that deviates states its reason in its specification, and the browser test names the exemption.
+
+Known exemptions:
+- An empty state centers its actions with its text.
+- Filter chips, pagers, toolbars, and selection bars are not panel buttons; they follow their own sections.
+- A field label stays at the outer edge of its field, as in every other field.
+
+**[Decided]** The inline confirmation puts `Keep` before its confirming action and keeps wrapped buttons at the end edge.
+**[Why]** It was the one shared component that put the main action first, which made the chat's question differ from every other.
+**[Alternatives]** We rejected keeping the destructive action first, because one order everywhere is easier to learn.
+
 ## Token Groups
 [contract.json](../../src/contract.json) lists every token with its group and owner.
 Base tokens live in [base.css](../../src/css/base.css); look tokens live in each look's `look.css`.
@@ -73,6 +91,7 @@ Below 64rem, the modal becomes a full-height sheet; desktop dialogs remain cente
 Import `attachInlineConfirm(row, { onConfirm, onCancel })` from [inline-confirm.js](../../src/js/inline-confirm.js).
 The row contains `data-inline-confirm-content`, its `data-inline-confirm-trigger`, and a hidden `data-inline-confirm` question group.
 Label the group and use `data-inline-confirm-answer="yes"` and `data-inline-confirm-answer="no"` buttons.
+Put the `no` button first and the `yes` button last; the group keeps them at its end edge.
 Opening focuses the question; Keep or Escape restores the row and trigger focus.
 Confirmation restores the row before invoking `onConfirm`; the caller performs the actual operation.
 Call the returned controller's `destroy()` to restore content and remove listeners.
