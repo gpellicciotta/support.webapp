@@ -1,7 +1,7 @@
 <!-- BEGIN plan (managed by plan init) -->
-This project tracks its work with plan: run `plan tasks list --layout plan`; the plan lives in [.plan/PLAN.md](.plan/PLAN.md) and `.plan/tasks/`.
+This project tracks its work with plan: run `plan tasks list --layout plan`. The store lives in `.plan/` with tasks in `.plan/tasks/`.
 Load the `plan-task-usage-guidelines` skill before creating, starting, or changing tasks.
-Change [.plan/PLAN.md](.plan/PLAN.md) and task frontmatter only through `plan` commands.
+Change the plan index and task frontmatter only through `plan` commands.
 <!-- END plan -->
 
 # support.webapp
