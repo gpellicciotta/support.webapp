@@ -13,6 +13,8 @@ All notable changes to this project are documented here.
 - Components: Added [markdown.js](src/js/markdown.js), a safe Markdown renderer from plan with tables, quotes, and copyable code blocks.
 - Components: Showed raw HTML and refused links in rendered Markdown as written, as inline code, each element whole up to its matching end tag.
 - Components: Pinned Markdown bullets to discs, with open circles for nested bullets, even inside a host list.
+- Components: Added [chat.js](src/js/chat.js), an assistant chat panel with streamed Markdown answers, a growing message box, Stop, Retry, and New conversation.
+- Components: Added a list of open questions to the chat, each with its own answer box and kept draft.
 - Docs: Clarified that form, card and row actions stay out of the Actions menu, and that only rows with several actions need a ⋯ menu.
 
 ## v1.0.0 [released: 2026-12-24]

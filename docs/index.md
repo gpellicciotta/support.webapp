@@ -18,6 +18,7 @@ Overview of all documentation for the `support.webapp` project.
 - [neutral.md](specs/looks/neutral.md): Neutral look provenance, usage, and contract gap values.
 - [warm.md](specs/looks/warm.md): Warm look, seasons, fonts, glyphs, and the look template.
 - [devops.md](devops.md): Tool setup, documentation checks, versioning, releasing, plan store, and task workflow.
+- [implementor-faq.md](implementor-faq.md): Questions about how and why the project works as it does.
 - [roadmap.md](roadmap.md): Phases, entry and exit criteria, and adoption order.
 - [auth-redesign.md](plans/auth-redesign.md): How auth moves onto the system, with its new Admin Console.
 

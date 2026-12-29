@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <script src="../js/theme-boot.js" data-theme-switch-app="support-webapp-chat-demo"></script>
+    <link rel="icon" href="data:,">
+    <title>Chat demo · support.webapp</title>
+    <link id="look-stylesheet" rel="stylesheet" href="../looks/neutral/index.css">
+    <link rel="stylesheet" href="gallery.css">
+    <script type="module" src="chat-demo.js"></script>
+</head>
+<body class="app app--scroll-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="app__top-bar">
+        <a class="app__brand" href="visual-style-gallery.html#chat"><span>Chat Demo</span></a>
+        <div class="app__top-actions">
+            <a class="button button--quiet" href="visual-style-gallery.html#chat">Gallery</a>
+        </div>
+    </header>
+    <main class="app__main" id="main" tabindex="-1">
+        <section class="gallery-section" aria-labelledby="demo-settings-title">
+            <h2 id="demo-settings-title">Demo settings</h2>
+            <p>
+                A scripted source answers, streams, stops, and fails on demand; no server is involved and all data is invented.
+                Start states: <a href="?start=empty"><code>?start=empty</code></a>, <a href="?start=loading"><code>?start=loading</code></a>,
+                <a href="?start=error"><code>?start=error</code></a>, <a href="?start=readonly"><code>?start=readonly</code></a>,
+                and <a href="?questions=20"><code>?questions=20</code></a>.
+            </p>
+            <form class="gallery-controls" aria-label="Demo settings">
+                <div class="gallery-controls__look">
+                    <label for="look-select">Look</label>
+                    <select id="look-select" name="look">
+                        <option value="neutral">Neutral</option>
+                        <option value="warm">Warm</option>
+                        <option value="bright">Bright</option>
+                    </select>
+                </div>
+                <div class="gallery-controls__look">
+                    <label for="accent-select">Accent</label>
+                    <select id="accent-select" name="accent" disabled>
+                        <option value="">Default</option>
+                    </select>
+                </div>
+                <fieldset class="gallery-controls__theme">
+                    <legend>Theme</legend>
+                    <label><input type="radio" name="theme" value="system" checked> System</label>
+                    <label><input type="radio" name="theme" value="light"> Light</label>
+                    <label><input type="radio" name="theme" value="dark"> Dark</label>
+                </fieldset>
+            </form>
+        </section>
+
+        <section class="gallery-section" aria-labelledby="chat-demo-title">
+            <h2 id="chat-demo-title">Assistant chat</h2>
+            <div class="chat-demo__controls" role="group" aria-label="Chat simulation">
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="chat-demo-stream" checked>
+                    <span class="checkbox__label">Source streams</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="chat-demo-can-stop" checked>
+                    <span class="checkbox__label">Source can stop</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="chat-demo-fail">
+                    <span class="checkbox__label">Next send fails</span>
+                </label>
+                <button class="button button--secondary button--small" type="button" id="chat-demo-note">Server note</button>
+                <button class="button button--secondary button--small" type="button" id="chat-demo-ask">New question</button>
+                <button class="button button--secondary button--small" type="button" id="chat-demo-elsewhere">Answered elsewhere</button>
+                <div class="gallery-controls__look">
+                    <label for="chat-demo-width">Panel width</label>
+                    <select id="chat-demo-width">
+                        <option value="min">Narrowest side panel</option>
+                        <option value="default">Side panel</option>
+                        <option value="max">Widest side panel</option>
+                        <option value="screen">Whole screen</option>
+                    </select>
+                </div>
+            </div>
+            <div class="chat-demo__frame" id="chat-demo-frame" data-width="min"></div>
+        </section>
+    </main>
+</body>
+</html>

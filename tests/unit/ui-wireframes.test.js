@@ -5,7 +5,7 @@ import { Linter } from 'eslint';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 const pageUrl = new URL('../../docs/design/ui-wireframes.html', import.meta.url);
-const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh', 'wf-chip-combo', 'wf-markdown'];
+const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh', 'wf-chip-combo', 'wf-markdown', 'wf-chat'];
 
 let document;
 
@@ -123,7 +123,13 @@ describe('ui-wireframes.html', () => {
         for (const id of screens) {
             const style = document.querySelector(`style[data-screen="${id}"]`);
             expect(style, id).not.toBeNull();
-            const rules = style.textContent.replace(/\/\*[\s\S]*?\*\//g, '').match(/[^{}]+(?=\{)/g) || [];
+            const css = style.textContent.replace(/\/\*[\s\S]*?\*\//g, '');
+            // Keyframe steps are no selectors; the animation's name carries the screen instead.
+            const keyframes = /@keyframes\s+([\w-]+)\s*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g;
+            for (const [, name] of css.matchAll(keyframes)) {
+                expect(name.startsWith(`${id}-`), name).toBe(true);
+            }
+            const rules = css.replace(keyframes, '').match(/[^{}]+(?=\{)/g) || [];
             for (const selector of rules.flatMap(rule => rule.split(','))) {
                 const text = selector.trim();
                 if (text && !text.startsWith('@')) {

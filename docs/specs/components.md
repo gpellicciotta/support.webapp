@@ -708,6 +708,149 @@ Upgrading an existing app:
 - Pass `link` to route app paths, since the package has no app router.
 - See the [Markdown section](../../src/demo/visual-style-gallery.html#markdown) of the gallery.
 
+### chat
+Assistant chat panel ([chat.js](../../src/js/chat.js), [chat.css](../../src/css/components/chat.css)), built for plan and modernize.server.
+- `createChat(doc, options)` builds a `section.chat`; `attachChat(element, options)` fills an existing element. Both return the controller.
+- The controller has `element`, `destroy()`, `reload()`, `focus()`, `setAvailable(available, reason)`, `addMessage(message)`, and `refreshQuestions()`.
+- The chat fills the height of its container, such as the side panel or a phone sheet. It never calls `fetch`.
+- Call `setSpriteUrl` of [icon.js](../../src/js/icon.js) first, since the header buttons use sprite icons.
+
+The app passes `options.source`:
+
+```js
+const source = {
+    // The newest page, its messages oldest first; `before` continues an earlier page.
+    loadMessages: async ({ before, limit }) => ({ messages: [], hasOlder: false }),
+    // Resolves with the final answer; calls onEvent while the answer is written.
+    sendMessage: async (text, { onEvent, signal }) => message,
+    // Optional: asks the server to end the running answer.
+    stopMessage: async messageId => {},
+    // Optional: starts a new conversation; the chat then shows its empty state.
+    reset: async () => {},
+    // Optional: the open questions, and the answer to one of them.
+    loadQuestions: async () => [{ id, text, author, 'created-at': createdAt }],
+    answerQuestion: async (id, text) => message
+};
+```
+
+A message:
+
+```jsonc
+{
+  "id": "17",
+  "role": "assistant",            // "user", "assistant", or "system"
+  "author": "AI engineer",        // optional for "user" and "assistant"
+  "text": "The conversion of **PAYROLL1** failed twice.",
+  "created-at": "2026-12-28T10:04:00Z",
+  "state": "done",                // "running", "done", "stopped", or "failed"
+  "activities": ["Read the conversion report of iteration 6"],  // optional
+  "question": { "author": "AI engineer on T0405", "text": "Load 50 at a time?" },  // optional, on our answer to a question
+  "question-id": "q7"             // optional, on a "system" message that announces a question
+}
+```
+
+Events passed to `onEvent`, each with a `type`:
+- `message-start` carries `message`, the new assistant message in state `running`.
+- `text-delta` carries `text` to append to the answer.
+- `activity` carries `text`, one line saying what the assistant does.
+- `message-end` carries `message`, the finished message.
+- A source that cannot stream sends `message-start` and later `message-end`, or only resolves with the answer.
+
+Messages:
+- Assistant text renders through [markdown](#markdown) again as each delta arrives. Our own and system messages stay plain text.
+- Each message starts with who wrote it and when. `options.formatTime` replaces the local time of day.
+- A `system` message needs `author` and `created-at`; its text shows small and gray below that heading.
+- `addMessage` adds a message the server sent on its own, or replaces the message with the same `id`.
+- A finished answer lists its `activities` in a closed steps part. A `stopped` or `failed` answer shows a badge.
+
+Running answers:
+- A progress line under the answer shows the latest activity, else `Thinking` with a ray of light passing over it.
+- A bar moves over the full chat width on the top edge of the message box area.
+- Under `prefers-reduced-motion` the bar fades and `Thinking` brightens in place.
+- Screen readers hear once that the assistant answers, and hear the answer when it ends.
+- Send reads Stop while an answer runs. Stop marks the answer stopped, calls `stopMessage` with its `id`, and aborts `signal`.
+- Without `stopMessage`, Send stays disabled until the answer ends. The box stays usable for drafting in both cases.
+
+Message box:
+- It starts one line high, grows with its text up to 8 lines, then scrolls inside itself.
+- Enter sends, Shift+Enter adds a line, and Enter during text composition never sends.
+- Focus shows as an accent-colored border inside the box, so a panel never clips it.
+- A rejected `sendMessage` returns our text to the box and shows the reason in an alert without a button.
+  Send then reads Retry until the next send or a change of the text.
+- An answer that breaks off after it started keeps what arrived, shows a Failed badge, and shows the reason.
+- `setAvailable(false, reason)` disables Send and shows the reason as the hint. Drafting stays possible.
+
+Scrolling:
+- The view follows new text while we are at the bottom, also when the alert or a growing box shrinks the messages area.
+- After we scroll up, the view stays and `Jump to latest` shows.
+- Our own send, a failed send, and an opened steps part always scroll into view.
+
+New conversation:
+- The `+` button asks once in place with [inline-confirm](#inline-confirm). New conversation stops a running answer and calls `source.reset()`.
+- The question shows each sentence on its own line, above `Cancel` and `New conversation`, both right-aligned.
+  The labels `confirmQuestion` and `confirmDetail` hold the two sentences.
+- A source without `reset` shows no button.
+
+Open questions:
+- A source with `loadQuestions` gets a header button whose badge and accessible name carry the number, capped at `99+`.
+- The button opens the list in place of the messages and the message box. Back, or Escape, returns to the chat as we left it.
+- Each question shows who asks and when, its text, and a right-aligned `Answer` button. The oldest comes first.
+- `Answer` opens one answer box at a time, with `Cancel` and `Send answer`. A closed box keeps its text as a draft, shown by a badge.
+- `answerQuestion` resolves with the message to show in the chat, with its `question`. `loadMessages` returns the same message later.
+- A failed answer keeps its text, and `Send answer` reads Retry until the text changes.
+- Call `refreshQuestions()` when questions changed on the server.
+  A new question adds a `New question.` line with a link to it; an answered one leaves the list.
+- While the assistant is unavailable, the list can be read and `Answer` is disabled with the reason.
+
+Options:
+- `labels` replaces every visible text; labels with a number or a name are functions.
+- `link` and `markdown` pass to `renderMarkdown`, such as the link policy and the clipboard.
+- `actions` holds the app's own header controls, such as Close.
+- `icons`, `headingLevel`, `pageSize`, `formatTime`, `now`, `available`, and `unavailableReason` set the rest.
+
+```html
+<section class="chat" aria-labelledby="chat-1-title">
+  <header class="chat__header">
+    <button class="icon-button chat__back" type="button" aria-label="Back to the chat" hidden>…</button>
+    <h2 class="chat__title" id="chat-1-title" tabindex="-1">Assistant</h2>
+    <button class="icon-button chat__questions-button" type="button" aria-label="5 open questions">
+      … <span class="badge badge--count chat__questions-count" aria-hidden="true">5</span>
+    </button>
+    <button class="icon-button chat__new" type="button" aria-label="New conversation">…</button>
+    <div class="chat__app-actions"></div>
+    <div class="inline-confirm chat__confirm" role="group" hidden>…</div>
+  </header>
+  <div class="chat__questions" role="region" aria-label="Open questions" hidden>…</div>
+  <div class="chat__log" role="region" aria-label="Messages" tabindex="0">
+    <ol class="chat__messages">
+      <li class="chat__message chat__message--user"><p class="chat__meta">You · 10:02</p><p class="chat__text">Why did it fail?</p></li>
+      <li class="chat__message chat__message--assistant">
+        <p class="chat__meta">AI engineer · 10:04</p>
+        <div class="markdown chat__body">…</div>
+        <p class="chat__progress"><span class="chat__progress-text chat__progress-text--thinking">Thinking</span></p>
+      </li>
+    </ol>
+    <button class="button button--secondary button--small chat__jump" type="button" hidden>Jump to latest</button>
+  </div>
+  <div class="chat__error" role="alert" hidden></div>
+  <form class="chat__composer" novalidate>
+    <div class="chat__bar" aria-hidden="true" hidden></div>
+    <div class="chat__box">
+      <textarea class="chat__input" rows="1" aria-label="Message to the assistant" placeholder="Ask a question"></textarea>
+      <button class="button button--small chat__send" type="submit">Send</button>
+    </div>
+    <p class="chat__hint">Enter sends, Shift+Enter adds a line.</p>
+  </form>
+  <p class="visually-hidden chat__status" role="status" aria-live="polite"></p>
+</section>
+```
+
+Adopting it in an app:
+- Give the chat's container a height, since `.chat` fills it.
+- Write the source object over the app's own routes, and call `addMessage` and `refreshQuestions` from its server events.
+- There is no Start or Stop of the assistant itself, and no list of conversations.
+- See the [chat demo](../../src/demo/chat.html) and the [Chat section](../../src/demo/visual-style-gallery.html#chat) of the gallery.
+
 ### list
 List. Native collection and description markup; no JavaScript module.
 

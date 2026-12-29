@@ -1039,6 +1039,7 @@
     "inbox",
     "help-page",
     "markdown",
+    "chat",
     "dom-patch",
     "dom-builders",
     "data-loader",

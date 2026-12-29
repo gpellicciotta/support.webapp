@@ -1,0 +1,1021 @@
+/**
+ * Chat panel for an assistant (ADR-0003): messages, a growing message box, streamed Markdown answers, and open questions.
+ *
+ * - Talks to its app only through `options.source`; the component never calls `fetch` and knows no route.
+ * - Renders assistant text through `markdown.js` while it arrives; our own and system messages stay plain text.
+ * - Follows the newest text at the bottom, and offers Jump to latest once we scrolled up.
+ * - Turns Send into Stop while an answer runs, and into Retry after a failed send.
+ * - Lists open questions in place of the chat, each with its own answer box and kept draft.
+ * - Builds all nodes with `createElement`, never with `innerHTML`.
+ */
+
+import { createIcon } from './icon.js';
+import { attachInlineConfirm } from './inline-confirm.js';
+import { renderMarkdown } from './markdown.js';
+import { attachLabelTooltips } from './tooltip.js';
+
+const DEFAULT_LABELS = {
+    title: 'Assistant',
+    questionsTitle: 'Open questions',
+    back: 'Back to the chat',
+    newConversation: 'New conversation',
+    confirmGroup: 'Confirm new conversation',
+    confirmQuestion: 'Start a new conversation?',
+    confirmDetail: 'This clears the current messages.',
+    confirmYes: 'New conversation',
+    confirmNo: 'Cancel',
+    messages: 'Messages',
+    loading: 'Loading the messages',
+    emptyTitle: 'No messages yet',
+    emptyText: 'Ask a question to start the conversation.',
+    loadErrorTitle: 'Messages did not load',
+    loadErrorText: reason => reason || 'The server did not answer.',
+    retry: 'Retry',
+    jump: 'Jump to latest',
+    input: 'Message to the assistant',
+    placeholder: 'Ask a question',
+    hint: 'Enter sends, Shift+Enter adds a line.',
+    unavailable: 'The assistant is not available. You can still write a draft.',
+    send: 'Send',
+    stop: 'Stop',
+    stopName: 'Stop the answer',
+    sendFailed: reason => `The message was not sent${reason ? `: ${reason}` : '.'}`,
+    answerInterrupted: reason => `The answer stopped early${reason ? `: ${reason}` : '.'}`,
+    stopFailed: reason => `The answer could not be stopped${reason ? `: ${reason}` : '.'}`,
+    resetFailed: reason => `The new conversation did not start${reason ? `: ${reason}` : '.'}`,
+    you: 'You',
+    assistant: 'Assistant',
+    thinking: 'Thinking',
+    steps: count => (count === 1 ? '1 step' : `${count} steps`),
+    stopped: 'Stopped',
+    failed: 'Failed',
+    answering: author => `${author} is answering.`,
+    answered: (author, text) => `${author} answered: ${text}`,
+    note: (author, text) => (author ? `${author}: ${text}` : text),
+    stoppedStatus: 'Stopped the answer.',
+    resetDone: 'Started a new conversation.',
+    questionsButton: count => (count === 0 ? 'Open questions' : `${count} open question${count === 1 ? '' : 's'}`),
+    questionsRegion: 'Open questions',
+    questionsNote: 'The assistant is not available, so answers cannot be sent.',
+    questionsEmptyTitle: 'No open questions',
+    questionsEmptyText: 'Questions from the assistant show here.',
+    questionsFailed: reason => `The open questions did not load${reason ? `: ${reason}` : '.'}`,
+    answer: 'Answer',
+    draft: 'Draft',
+    answerInput: text => `Answer to: ${text}`,
+    cancel: 'Cancel',
+    sendAnswer: 'Send answer',
+    answerFailed: reason => `The answer was not sent${reason ? `: ${reason}` : '.'}`,
+    answerSent: count => `Sent the answer. ${count === 0 ? 'No' : count} open question${count === 1 ? '' : 's'} left.`,
+    newQuestion: 'New question.',
+    showQuestion: 'Show the question',
+    questionAnswered: 'Answered.',
+    newQuestionStatus: author => (author ? `New question from ${author}.` : 'New question.')
+};
+
+const DEFAULT_ICONS = {
+    back: 'back',
+    questions: 'help',
+    newConversation: 'plus'
+};
+
+const ROLES = ['user', 'assistant', 'system'];
+const MARKDOWN_LABELS = ['copy', 'copyDone', 'copied', 'copyFailed'];
+// Within this distance from the bottom, in px, the view counts as following the newest text.
+const FOLLOW_SLACK = 8;
+
+let instances = 0;
+
+/**
+ * Build an element with properties, attributes, and children.
+ * @param {Document} doc document that creates the element
+ * @param {string} tag element name
+ * @param {object} [settings] `className`, `text`, `hidden`, `attributes`, and `dataset`
+ * @param {...(Node|string|null|undefined)} children child nodes and texts; empty ones are skipped
+ * @returns {HTMLElement} the element
+ */
+function build(doc, tag, settings = {}, ...children) {
+    const element = doc.createElement(tag);
+    if (settings.className) {
+        element.className = settings.className;
+    }
+    if (settings.text !== undefined) {
+        element.textContent = settings.text;
+    }
+    if (settings.hidden) {
+        element.hidden = true;
+    }
+    for (const [name, value] of Object.entries(settings.attributes ?? {})) {
+        if (value !== undefined && value !== null) {
+            element.setAttribute(name, value);
+        }
+    }
+    for (const [name, value] of Object.entries(settings.dataset ?? {})) {
+        element.dataset[name] = value;
+    }
+    element.append(...children.filter(child => child !== null && child !== undefined));
+    return element;
+}
+
+/**
+ * Read the reason of a failure as one sentence.
+ * @param {unknown} error rejection value
+ * @returns {string} the reason ending in a period, or an empty string
+ */
+function reasonOf(error) {
+    const reason = String(error?.message ?? error ?? '').trim();
+    return reason && !/[.!?]$/.test(reason) ? `${reason}.` : reason;
+}
+
+/**
+ * Format a timestamp as the local time of day.
+ * @param {string|undefined} value ISO 8601 timestamp
+ * @returns {string} hours and minutes, or an empty string for a missing or invalid timestamp
+ */
+function timeOfDay(value) {
+    const date = new Date(value ?? NaN);
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+/**
+ * Fill an element with the chat and attach its behavior.
+ * @param {HTMLElement} element element that becomes the `.chat`; its content is replaced
+ * @param {object} options chat options
+ * @param {object} options.source the app's source object: `loadMessages` and `sendMessage`, and optionally
+ *   `stopMessage`, `reset`, `loadQuestions`, and `answerQuestion`
+ * @param {Partial<typeof DEFAULT_LABELS>} [options.labels] replacements of visible texts; functions take the same arguments
+ * @param {(href: string) => string|null|undefined} [options.link] link policy passed to the Markdown renderer
+ * @param {object} [options.markdown] further options of `renderMarkdown`, such as `clipboard` and `announce`
+ * @param {Node[]} [options.actions] app controls for the header slot, such as a Close button
+ * @param {Partial<typeof DEFAULT_ICONS>} [options.icons] sprite icon names of the header buttons
+ * @param {number} [options.headingLevel] level of the title heading, 2 by default
+ * @param {number} [options.pageSize] number of messages asked from `loadMessages`, 50 by default
+ * @param {(value: string|undefined) => string} [options.formatTime] formats `created-at`, the local time of day by default
+ * @param {() => string} [options.now] timestamp of messages the component adds itself, the current time by default
+ * @param {boolean} [options.available] whether the assistant takes messages, `true` by default
+ * @param {string} [options.unavailableReason] hint shown while the assistant is unavailable
+ * @returns {{element: HTMLElement, destroy: () => void, reload: () => Promise<void>, focus: () => void,
+ *   setAvailable: (available: boolean, reason?: string) => void, addMessage: (message: object) => void,
+ *   refreshQuestions: () => Promise<void>}} the chat controller
+ */
+export function attachChat(element, options = {}) {
+    const doc = element.ownerDocument;
+    const view = doc.defaultView;
+    const source = options.source;
+    if (typeof source?.loadMessages !== 'function' || typeof source?.sendMessage !== 'function') {
+        throw new TypeError('The chat source needs loadMessages and sendMessage.');
+    }
+    const labels = { ...DEFAULT_LABELS, ...options.labels };
+    const icons = { ...DEFAULT_ICONS, ...options.icons };
+    const formatTime = options.formatTime ?? timeOfDay;
+    const now = options.now ?? (() => new Date().toISOString());
+    const prefix = `chat-${++instances}`;
+    const markdownLabels = Object.fromEntries(MARKDOWN_LABELS.filter(name => labels[name] !== undefined).map(name => [name, labels[name]]));
+    const markdownOptions = { document: doc, link: options.link, labels: markdownLabels, ...options.markdown };
+    const canStop = () => typeof source.stopMessage === 'function';
+    const canReset = typeof source.reset === 'function';
+    const hasQuestions = typeof source.loadQuestions === 'function';
+
+    /**
+     * Resolve a label, calling it with the arguments when it is a function.
+     * @param {string} name label key
+     * @param {...unknown} values label arguments
+     * @returns {string} the visible text
+     */
+    const label = (name, ...values) => {
+        const value = labels[name];
+        return String(typeof value === 'function' ? value(...values) : value);
+    };
+    const el = (tag, settings, ...children) => build(doc, tag, settings, ...children);
+    const iconButton = (className, name, icon, extra = {}) => el('button', {
+        className: `icon-button ${className}`,
+        attributes: { type: 'button', 'aria-label': name, title: name, ...extra }
+    }, createIcon(doc, icon));
+
+    // Header: Back, the title, the open questions button, New conversation, the app's slot, and the question asked in place.
+    const back = iconButton('chat__back', label('back'), icons.back);
+    back.hidden = true;
+    const headingLevel = Math.min(6, Math.max(1, Math.floor(options.headingLevel ?? 2)));
+    const title = el('h' + headingLevel, { className: 'chat__title', text: label('title'), attributes: { id: `${prefix}-title`, tabindex: '-1' } });
+    const count = el('span', { className: 'badge badge--count chat__questions-count', hidden: true, attributes: { 'aria-hidden': 'true' } });
+    const questionsButton = iconButton('chat__questions-button', label('questionsButton', 0), icons.questions);
+    questionsButton.append(count);
+    questionsButton.hidden = !hasQuestions;
+    const newButton = iconButton('chat__new', label('newConversation'), icons.newConversation, {
+        'data-inline-confirm-content': '',
+        'data-inline-confirm-trigger': ''
+    });
+    const appActions = el('div', { className: 'chat__app-actions' }, ...(options.actions ?? []));
+    const confirm = el('div', {
+        className: 'inline-confirm chat__confirm',
+        hidden: true,
+        attributes: { 'data-inline-confirm': '', role: 'group', 'aria-label': label('confirmGroup'), tabindex: '-1' }
+    },
+    // Each sentence starts on its own line; Cancel comes before the action, both at the end edge.
+    el('p', { className: 'inline-confirm__question chat__confirm-question' },
+        el('span', { className: 'chat__confirm-line', text: label('confirmQuestion') }),
+        ' ',
+        el('span', { className: 'chat__confirm-line', text: label('confirmDetail') })),
+    el('button', { className: 'button button--secondary button--small', text: label('confirmNo'), attributes: { type: 'button', 'data-inline-confirm-answer': 'no' } }),
+    el('button', { className: 'button button--danger button--small', text: label('confirmYes'), attributes: { type: 'button', 'data-inline-confirm-answer': 'yes' } }));
+    const header = el('header', { className: 'chat__header' }, back, title, questionsButton, newButton, appActions, confirm);
+
+    // Open questions view: a note while answers cannot be sent, the list, and its empty state.
+    const questionsNote = el('p', { className: 'chat__questions-note', hidden: true, text: label('questionsNote'), attributes: { id: `${prefix}-note` } });
+    const questionList = el('ol', { className: 'chat__question-list' });
+    const questionsEmpty = el('div', { className: 'empty-state chat__questions-empty', hidden: true },
+        el('p', { className: 'empty-state__title', text: label('questionsEmptyTitle') }),
+        el('p', { className: 'empty-state__text', text: label('questionsEmptyText') }));
+    const questionsView = el('div', {
+        className: 'chat__questions',
+        hidden: true,
+        attributes: { role: 'region', 'aria-label': label('questionsRegion') }
+    }, questionsNote, questionList, questionsEmpty);
+
+    // Messages: the list, and its loading, empty, and failed states; Jump to latest floats at the bottom.
+    const list = el('ol', { className: 'chat__messages' });
+    const loading = el('section', { className: 'loading chat__loading', hidden: true, attributes: { 'aria-label': label('messages') } },
+        el('p', { className: 'loading__status', text: label('loading'), attributes: { role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' } }),
+        el('div', { className: 'loading__content', attributes: { 'aria-busy': 'true' } },
+            el('div', { className: 'loading__skeleton', attributes: { 'aria-hidden': 'true' } },
+                el('div', { className: 'loading__placeholder' }),
+                el('div', { className: 'loading__placeholder' }),
+                el('div', { className: 'loading__placeholder' }))));
+    const empty = el('div', { className: 'empty-state chat__empty', hidden: true },
+        el('p', { className: 'empty-state__title', text: label('emptyTitle') }),
+        el('p', { className: 'empty-state__text', text: label('emptyText') }));
+    const loadErrorText = el('p', { className: 'empty-state__text' });
+    const loadRetry = el('button', { className: 'button', text: label('retry'), attributes: { type: 'button' } });
+    const loadError = el('div', { className: 'empty-state chat__load-error', hidden: true },
+        el('p', { className: 'empty-state__title', text: label('loadErrorTitle') }),
+        loadErrorText,
+        el('div', { className: 'empty-state__actions' }, loadRetry));
+    const jump = el('button', { className: 'button button--secondary button--small chat__jump', hidden: true, text: label('jump'), attributes: { type: 'button' } });
+    const log = el('div', { className: 'chat__log', attributes: { role: 'region', 'aria-label': label('messages'), tabindex: '0' } },
+        list, loading, empty, loadError, jump);
+
+    // Message box: the alert of a failed send, the bar of a running answer, the box with Send, and the hint.
+    const alert = el('div', { className: 'chat__error', hidden: true, attributes: { role: 'alert' } });
+    const bar = el('div', { className: 'chat__bar', hidden: true, attributes: { 'aria-hidden': 'true' } });
+    const hint = el('p', { className: 'chat__hint', text: label('hint'), attributes: { id: `${prefix}-hint` } });
+    const input = el('textarea', {
+        className: 'chat__input',
+        attributes: { rows: '1', 'aria-label': label('input'), 'aria-describedby': hint.id, placeholder: label('placeholder') }
+    });
+    const send = el('button', { className: 'button button--small chat__send', text: label('send'), attributes: { type: 'submit' } });
+    const composer = el('form', { className: 'chat__composer', attributes: { novalidate: '' } },
+        bar, el('div', { className: 'chat__box' }, input, send), hint);
+    const status = el('p', { className: 'visually-hidden chat__status', attributes: { role: 'status', 'aria-live': 'polite' } });
+
+    element.classList.add('chat');
+    element.setAttribute('aria-labelledby', title.id);
+    if (element.localName !== 'section' && !element.hasAttribute('role')) {
+        element.setAttribute('role', 'region');
+    }
+    element.replaceChildren(header, questionsView, log, alert, composer, status);
+
+    /** @type {{message: object, item: HTMLElement}[]} */
+    let entries = [];
+    /** @type {{abort: AbortController, text: string, user: object, entry: object, started: boolean}|null} */
+    let run = null;
+    let following = true;
+    let available = options.available !== false;
+    let unavailableReason = options.unavailableReason;
+    let failure = null;
+    let destroyed = false;
+    let loads = 0;
+    let questions = [];
+    /** Ids of the questions seen so far; `null` until the first load, so that load adds no New question line. */
+    let known = null;
+    const drafts = new Map();
+    let openId = null;
+    let savedScroll = 0;
+
+    const say = (text) => {
+        status.textContent = text;
+    };
+    const inQuestions = () => element.classList.contains('chat--questions');
+    const atBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < FOLLOW_SLACK;
+    const toLatest = () => {
+        log.scrollTop = log.scrollHeight;
+        following = true;
+        jump.hidden = true;
+    };
+    // Keeps the newest text in view while we follow, and offers Jump to latest once we scrolled up.
+    const grew = () => {
+        if (following) {
+            toLatest();
+        }
+        else {
+            jump.hidden = false;
+        }
+    };
+    // Scrolls a box so a part shows in full, or from its first line when it is taller than the box.
+    const reveal = (box, part) => {
+        const frame = box.getBoundingClientRect();
+        const at = part.getBoundingClientRect();
+        if (at.top < frame.top || at.height > frame.height) {
+            box.scrollTop += at.top - frame.top;
+        }
+        else if (at.bottom > frame.bottom) {
+            box.scrollTop += at.bottom - frame.bottom;
+        }
+    };
+    const showOnly = (part) => {
+        list.hidden = part !== list;
+        for (const other of [loading, empty, loadError]) {
+            other.hidden = part !== other;
+        }
+    };
+    // Grows a box with its text up to its maximum height, then lets it scroll inside itself.
+    const autosize = (box) => {
+        box.style.blockSize = 'auto';
+        const max = parseFloat(view.getComputedStyle(box).maxBlockSize);
+        const height = box.scrollHeight;
+        const full = Number.isFinite(max) && height > max;
+        box.classList.toggle('chat__input--full', full);
+        box.style.blockSize = height > 0 ? `${full ? max : height}px` : '';
+    };
+
+    // Send reads Stop while an answer runs and Retry after a failed send; without Stop in the source it waits for the end.
+    const updateSend = () => {
+        const stopping = Boolean(run) && canStop();
+        send.textContent = label(stopping ? 'stop' : failure?.retry ? 'retry' : 'send');
+        send.classList.toggle('button--secondary', stopping);
+        if (stopping) {
+            send.setAttribute('aria-label', label('stopName'));
+        }
+        else {
+            send.removeAttribute('aria-label');
+        }
+        bar.hidden = !run;
+        send.disabled = !available || (Boolean(run) && !canStop());
+    };
+    // Shows or clears the alert above the message box; `retry` makes Send read Retry until the text changes.
+    const setFailure = (text, retry = false) => {
+        failure = text ? { retry } : null;
+        alert.textContent = text ?? '';
+        alert.hidden = !text;
+        updateSend();
+    };
+
+    const authorOf = message => message.author ?? (message.role === 'user' ? label('you') : message.role === 'assistant' ? label('assistant') : '');
+    const metaOf = (author, createdAt) => el('p', { className: 'chat__meta', text: [author, formatTime(createdAt)].filter(Boolean).join(' · ') });
+    const isOpen = id => questions.some(question => String(question.id) === String(id));
+    const progressText = (message) => {
+        const latest = message.activities?.at(-1);
+        return el('span', { className: `chat__progress-text${latest ? '' : ' chat__progress-text--thinking'}`, text: latest ?? label('thinking') });
+    };
+
+    /**
+     * Build the list item of one message.
+     * @param {object} message message of the source, or one the component added
+     * @returns {HTMLElement} the `.chat__message` item
+     */
+    const messageItem = (message) => {
+        const role = ROLES.includes(message.role) ? message.role : 'system';
+        const item = el('li', { className: `chat__message chat__message--${role}` }, metaOf(authorOf({ ...message, role }), message['created-at']));
+        if (message.id !== undefined && message.id !== null) {
+            item.dataset.id = String(message.id);
+        }
+        const questionId = message['question-id'];
+        if (role === 'system' && questionId !== undefined && questionId !== null) {
+            item.classList.add('chat__message--question');
+            const link = isOpen(questionId)
+                ? el('button', { className: 'link-button chat__link', text: label('showQuestion'), attributes: { type: 'button' }, dataset: { question: String(questionId) } })
+                : label('questionAnswered');
+            item.append(el('p', { className: 'chat__text' }, `${label('newQuestion')} `, link));
+            return item;
+        }
+        if (role === 'system') {
+            item.append(el('p', { className: 'chat__text', text: message.text ?? '' }));
+            return item;
+        }
+        if (message.question) {
+            item.classList.add('chat__message--answer');
+            item.append(el('blockquote', { className: 'chat__quote' },
+                el('p', { className: 'chat__meta', text: message.question.author ?? '' }),
+                el('p', { className: 'chat__text', text: message.question.text ?? '' })));
+        }
+        if (role === 'user') {
+            item.append(el('p', { className: 'chat__text', text: message.text ?? '' }));
+            return item;
+        }
+        item.append(el('div', { className: 'markdown chat__body' }, ...renderMarkdown(message.text ?? '', markdownOptions)));
+        if (message.state === 'running') {
+            item.append(el('p', { className: 'chat__progress' }, progressText(message)));
+            return item;
+        }
+        if (message.activities?.length) {
+            item.append(el('details', { className: 'chat__activities' },
+                el('summary', { text: label('steps', message.activities.length) }),
+                el('ul', {}, ...message.activities.map(line => el('li', { text: line })))));
+        }
+        if (message.state === 'stopped' || message.state === 'failed') {
+            const failed = message.state === 'failed';
+            item.append(el('p', { className: 'chat__state' },
+                el('span', { className: `badge${failed ? ' badge--danger' : ''}`, text: label(failed ? 'failed' : 'stopped') })));
+        }
+        return item;
+    };
+
+    const findEntry = id => (id === undefined || id === null ? undefined : entries.find(entry => String(entry.message.id) === String(id)));
+    const append = (message) => {
+        const entry = { message, item: messageItem(message) };
+        entries.push(entry);
+        showOnly(list);
+        list.append(entry.item);
+        grew();
+        return entry;
+    };
+    const redraw = (entry, message = entry.message) => {
+        const item = messageItem(message);
+        entry.item.replaceWith(item);
+        entry.message = message;
+        entry.item = item;
+    };
+    const remove = (entry) => {
+        entry.item.remove();
+        entries = entries.filter(other => other !== entry);
+        if (entries.length === 0) {
+            showOnly(empty);
+        }
+    };
+    // Adds a message, or replaces the one with the same id.
+    const upsert = (message) => {
+        const entry = findEntry(message.id);
+        if (entry) {
+            redraw(entry, message);
+            grew();
+            return entry;
+        }
+        return append(message);
+    };
+
+    // Ends the running answer with its final message, and tells screen readers the answer.
+    const endRun = (current, message) => {
+        if (run !== current) {
+            return;
+        }
+        run = null;
+        const final = { ...(message ?? current.entry.message) };
+        if (!final.state || final.state === 'running') {
+            final.state = 'done';
+        }
+        redraw(current.entry, final);
+        updateSend();
+        grew();
+        if (final.state === 'done') {
+            say(label('answered', authorOf(final), current.entry.item.querySelector('.chat__body').textContent));
+        }
+    };
+    // A send that failed before any answer returns our text to the box; a broken answer keeps what arrived.
+    const failRun = (current, error) => {
+        if (run !== current) {
+            return;
+        }
+        run = null;
+        if (!current.started && !current.entry.message.text) {
+            remove(current.entry);
+            remove(current.user);
+            input.value = input.value ? `${current.text}\n${input.value}` : current.text;
+            autosize(input);
+            setFailure(label('sendFailed', reasonOf(error)), true);
+        }
+        else {
+            redraw(current.entry, { ...current.entry.message, state: 'failed' });
+            setFailure(label('answerInterrupted', reasonOf(error)));
+        }
+        following = true;
+        toLatest();
+    };
+    const onEvent = (current, event) => {
+        if (run !== current || !event) {
+            return;
+        }
+        const message = current.entry.message;
+        if (event.type === 'message-start') {
+            current.started = true;
+            redraw(current.entry, { ...message, ...event.message, text: event.message?.text ?? message.text, activities: [...(event.message?.activities ?? message.activities)], state: 'running' });
+            say(label('answering', authorOf(current.entry.message)));
+            grew();
+        }
+        else if (event.type === 'text-delta') {
+            message.text += event.text ?? '';
+            current.entry.item.querySelector('.chat__body').replaceChildren(...renderMarkdown(message.text, markdownOptions));
+            grew();
+        }
+        else if (event.type === 'activity') {
+            message.activities.push(event.text);
+            current.entry.item.querySelector('.chat__progress').replaceChildren(progressText(message));
+            grew();
+        }
+        else if (event.type === 'message-end') {
+            endRun(current, event.message);
+        }
+    };
+    // Marks the running answer stopped at once, asks the server to end it, and aborts the send.
+    const stop = () => {
+        const current = run;
+        if (!current) {
+            return;
+        }
+        run = null;
+        redraw(current.entry, { ...current.entry.message, state: 'stopped' });
+        updateSend();
+        grew();
+        say(label('stoppedStatus'));
+        const id = current.entry.message.id;
+        if (canStop() && id !== undefined && id !== null) {
+            Promise.resolve().then(() => source.stopMessage(id)).catch((error) => {
+                if (!destroyed) {
+                    setFailure(label('stopFailed', reasonOf(error)));
+                }
+            });
+        }
+        current.abort.abort();
+    };
+    const submit = () => {
+        if (destroyed) {
+            return;
+        }
+        if (run) {
+            if (canStop()) {
+                stop();
+            }
+            return;
+        }
+        const text = input.value.trim();
+        if (!text || !available) {
+            return;
+        }
+        setFailure(null);
+        const user = append({ role: 'user', text, 'created-at': now() });
+        input.value = '';
+        autosize(input);
+        const current = { abort: new AbortController(), text, user, entry: null, started: false };
+        current.entry = append({ role: 'assistant', text: '', state: 'running', activities: [], 'created-at': now() });
+        run = current;
+        updateSend();
+        toLatest();
+        let pending;
+        try {
+            pending = Promise.resolve(source.sendMessage(text, { onEvent: event => onEvent(current, event), signal: current.abort.signal }));
+        }
+        catch (error) {
+            pending = Promise.reject(error);
+        }
+        pending.then(message => endRun(current, message), error => failRun(current, error));
+    };
+
+    // Open questions: the header button carries their number and opens their list in place of the chat.
+    const questionOf = id => questions.find(question => String(question.id) === String(id));
+    const itemOf = id => [...questionList.children].find(item => item.dataset.id === String(id));
+    const answerTarget = item => item?.querySelector('.chat__answer-button:not([hidden]), textarea');
+    const updateCount = () => {
+        const total = questions.length;
+        const name = label('questionsButton', total);
+        count.textContent = total > 99 ? '99+' : String(total);
+        count.hidden = total === 0;
+        questionsButton.setAttribute('aria-label', name);
+        questionsButton.setAttribute('title', name);
+        questionList.hidden = total === 0;
+        questionsEmpty.hidden = total > 0;
+    };
+    const setAnswerable = (button) => {
+        button.disabled = !available;
+        if (available) {
+            button.removeAttribute('aria-describedby');
+        }
+        else {
+            button.setAttribute('aria-describedby', questionsNote.id);
+        }
+    };
+    // One question: who asks and when, its full text, a Draft badge for an unsent answer, and its own Answer button.
+    const questionItem = (question) => {
+        const answer = el('button', {
+            className: 'button button--secondary button--small chat__answer-button',
+            text: label('answer'),
+            attributes: { type: 'button' },
+            dataset: { action: 'answer' }
+        });
+        setAnswerable(answer);
+        const draft = el('span', { className: 'badge chat__draft', text: label('draft'), hidden: !drafts.get(String(question.id))?.trim() });
+        return el('li', { className: 'chat__question', dataset: { id: String(question.id) } },
+            el('p', { className: 'chat__meta' }, `${[question.author, formatTime(question['created-at'])].filter(Boolean).join(' · ')} `, draft),
+            el('p', { className: 'chat__question-text', text: question.text ?? '' }),
+            answer);
+    };
+    // As in the chat: a failed answer shows its alert, and Send answer reads Retry until the text changes.
+    const setAnswerFailure = (form, text) => {
+        const error = form.querySelector('.chat__answer-error');
+        error.textContent = text ?? '';
+        error.hidden = !text;
+        form.querySelector('[type="submit"]').textContent = label(text ? 'retry' : 'sendAnswer');
+    };
+    // Closing a box keeps its text as the question's draft, so nothing typed is lost.
+    const closeAnswer = (focusButton) => {
+        const item = openId === null ? undefined : itemOf(openId);
+        const id = openId;
+        openId = null;
+        if (!item) {
+            return;
+        }
+        const form = item.querySelector('.chat__answer');
+        drafts.set(id, form.querySelector('textarea').value);
+        form.remove();
+        item.querySelector('.chat__draft').hidden = !drafts.get(id).trim();
+        const button = item.querySelector('.chat__answer-button');
+        button.hidden = false;
+        if (focusButton) {
+            button.focus();
+        }
+    };
+    // Only one box is open at a time; opening another keeps the first one's text as its draft.
+    const openAnswer = (id) => {
+        if (openId === id || !available) {
+            return;
+        }
+        closeAnswer(false);
+        const item = itemOf(id);
+        const question = questionOf(id);
+        if (!item || !question) {
+            return;
+        }
+        const box = el('textarea', { className: 'chat__input', attributes: { rows: '2', 'aria-label': label('answerInput', String(question.text ?? '').slice(0, 60)) } });
+        box.value = drafts.get(id) ?? '';
+        item.querySelector('.chat__answer-button').hidden = true;
+        item.append(el('form', { className: 'chat__answer', attributes: { novalidate: '' } },
+            el('div', { className: 'chat__box' }, box),
+            el('p', { className: 'chat__answer-error', hidden: true, attributes: { role: 'alert' } }),
+            el('div', { className: 'chat__answer-actions' },
+                el('button', { className: 'button button--secondary button--small', text: label('cancel'), attributes: { type: 'button' }, dataset: { action: 'cancel' } }),
+                el('button', { className: 'button button--small', text: label('sendAnswer'), attributes: { type: 'submit' } }))));
+        openId = id;
+        autosize(box);
+        box.focus();
+        reveal(questionsView, item);
+        box.setSelectionRange(box.value.length, box.value.length);
+    };
+    // Redraws the New question lines, so the link of a question that left the list reads Answered.
+    const redrawQuestionLines = () => {
+        for (const entry of entries) {
+            if (entry.message['question-id'] !== undefined && entry.message['question-id'] !== null) {
+                redraw(entry);
+            }
+        }
+    };
+    // The question leaves the list; when it held the focus, the next one, else Back, gets it.
+    const removeQuestion = (id, moveFocus) => {
+        const item = itemOf(id);
+        questions = questions.filter(question => String(question.id) !== String(id));
+        drafts.delete(String(id));
+        if (openId === String(id)) {
+            openId = null;
+        }
+        const next = item?.nextElementSibling ?? item?.previousElementSibling;
+        const hadFocus = Boolean(item?.contains(doc.activeElement));
+        item?.remove();
+        updateCount();
+        if ((moveFocus || hadFocus) && inQuestions()) {
+            (answerTarget(next) ?? back).focus();
+        }
+    };
+    /**
+     * Take over the open questions of the server: new ones join the list and the chat, answered ones leave the list.
+     * @param {object[]} loaded open questions of the source
+     */
+    const applyQuestions = (loaded) => {
+        const sorted = [...loaded].sort((a, b) => String(a['created-at'] ?? '').localeCompare(String(b['created-at'] ?? '')));
+        const ids = new Set(sorted.map(question => String(question.id)));
+        for (const question of [...questions]) {
+            if (!ids.has(String(question.id))) {
+                removeQuestion(String(question.id), false);
+            }
+        }
+        const fresh = sorted.filter(question => !questionOf(question.id));
+        questions = [...questions, ...fresh];
+        questionList.append(...fresh.map(questionItem));
+        updateCount();
+        for (const question of fresh) {
+            if (known && !known.has(String(question.id))) {
+                append({ id: `question-${question.id}`, role: 'system', author: question.author, 'created-at': question['created-at'], 'question-id': question.id });
+                say(label('newQuestionStatus', question.author));
+            }
+        }
+        known = new Set([...(known ?? []), ...ids]);
+        redrawQuestionLines();
+    };
+    const sendAnswer = (form) => {
+        const id = form.closest('.chat__question').dataset.id;
+        const question = questionOf(id);
+        const text = form.querySelector('textarea').value.trim();
+        if (!text || !available || !question || typeof source.answerQuestion !== 'function') {
+            return;
+        }
+        setAnswerFailure(form, null);
+        const buttons = [...form.querySelectorAll('button')];
+        for (const button of buttons) {
+            button.disabled = true;
+        }
+        Promise.resolve().then(() => source.answerQuestion(question.id, text)).then((message) => {
+            if (destroyed) {
+                return;
+            }
+            // Our own answer counts as a send: Back shows it at the bottom of the chat.
+            following = true;
+            removeQuestion(id, true);
+            upsert(message ?? { role: 'user', text, 'created-at': now(), question: { author: question.author, text: question.text } });
+            redrawQuestionLines();
+            say(label('answerSent', questions.length));
+        }, (error) => {
+            if (destroyed || !form.isConnected) {
+                return;
+            }
+            for (const button of buttons) {
+                button.disabled = false;
+            }
+            setAnswerFailure(form, label('answerFailed', reasonOf(error)));
+            reveal(questionsView, form);
+        });
+    };
+    const showQuestions = (targetId) => {
+        confirm.hidden = true;
+        if (!inQuestions()) {
+            savedScroll = log.scrollTop;
+        }
+        element.classList.add('chat--questions');
+        questionsButton.hidden = true;
+        newButton.hidden = true;
+        back.hidden = false;
+        questionsView.hidden = false;
+        title.textContent = label('questionsTitle');
+        const item = targetId === null ? undefined : itemOf(targetId);
+        if (item) {
+            reveal(questionsView, item);
+            answerTarget(item).focus();
+        }
+        else {
+            questionsView.scrollTop = 0;
+            title.focus();
+        }
+    };
+    // Back shows the chat where we left it, with the drafted message still in the box.
+    const showChat = () => {
+        element.classList.remove('chat--questions');
+        questionsView.hidden = true;
+        back.hidden = true;
+        questionsButton.hidden = !hasQuestions;
+        newButton.hidden = !canReset;
+        title.textContent = label('title');
+        if (following) {
+            toLatest();
+        }
+        else {
+            log.scrollTop = savedScroll;
+        }
+        autosize(input);
+        (hasQuestions ? questionsButton : input).focus();
+    };
+
+    const refreshQuestions = () => {
+        if (!hasQuestions) {
+            return Promise.resolve();
+        }
+        return Promise.resolve().then(() => source.loadQuestions()).then((loaded) => {
+            if (!destroyed) {
+                applyQuestions(loaded ?? []);
+            }
+        }, (error) => {
+            if (!destroyed) {
+                say(label('questionsFailed', reasonOf(error)));
+            }
+        });
+    };
+    const loadMessages = () => {
+        const load = ++loads;
+        showOnly(loading);
+        return Promise.resolve().then(() => source.loadMessages({ before: undefined, limit: options.pageSize ?? 50 })).then((page) => {
+            if (destroyed || load !== loads) {
+                return;
+            }
+            // A send that started during the load keeps its own two messages at the end.
+            const own = run ? [run.user, run.entry] : [];
+            const loaded = (page?.messages ?? []).filter(message => !own.some(entry => entry.message.id !== undefined && String(entry.message.id) === String(message.id)));
+            entries = [...loaded.map(message => ({ message, item: messageItem(message) })), ...own];
+            list.replaceChildren(...entries.map(entry => entry.item));
+            showOnly(entries.length ? list : empty);
+            toLatest();
+        }, (error) => {
+            if (destroyed || load !== loads) {
+                return;
+            }
+            loadErrorText.textContent = label('loadErrorText', reasonOf(error));
+            showOnly(loadError);
+        });
+    };
+    const reload = () => Promise.all([loadMessages(), refreshQuestions()]).then(() => undefined);
+
+    const setAvailable = (value, reason) => {
+        available = Boolean(value);
+        unavailableReason = reason;
+        hint.textContent = available ? label('hint') : (unavailableReason ?? label('unavailable'));
+        questionsNote.hidden = available;
+        for (const button of questionList.querySelectorAll('.chat__answer-button')) {
+            setAnswerable(button);
+        }
+        for (const button of questionList.querySelectorAll('.chat__answer [type="submit"]')) {
+            button.disabled = !available;
+        }
+        updateSend();
+    };
+
+    // New conversation asks once in place; only Yes stops a running answer, resets the source, and empties the chat.
+    const startNew = () => {
+        stop();
+        Promise.resolve().then(() => source.reset()).then(() => {
+            if (destroyed) {
+                return;
+            }
+            entries = [];
+            list.replaceChildren();
+            setFailure(null);
+            showOnly(empty);
+            following = true;
+            jump.hidden = true;
+            say(label('resetDone'));
+            input.focus();
+        }, (error) => {
+            if (!destroyed) {
+                setFailure(label('resetFailed', reasonOf(error)));
+            }
+        });
+    };
+    const confirmNew = canReset ? attachInlineConfirm(header, { onConfirm: startNew }) : null;
+    newButton.hidden = !canReset;
+
+    const cleanups = [];
+    const listen = (target, type, handler, capture = false) => {
+        target.addEventListener(type, handler, capture);
+        cleanups.push(() => target.removeEventListener(type, handler, capture));
+    };
+    // Enter sends, Shift+Enter adds a line, and Enter that ends an IME composition never sends.
+    const sendsOnEnter = event => event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229;
+
+    listen(composer, 'submit', (event) => {
+        event.preventDefault();
+        submit();
+    });
+    listen(input, 'keydown', (event) => {
+        if (!sendsOnEnter(event)) {
+            return;
+        }
+        event.preventDefault();
+        if (!run) {
+            submit();
+        }
+    });
+    listen(input, 'input', () => {
+        autosize(input);
+        if (failure) {
+            setFailure(null);
+        }
+    });
+    listen(log, 'scroll', () => {
+        following = atBottom();
+        if (following) {
+            jump.hidden = true;
+        }
+    });
+    // An opened steps part scrolls into view; that of the newest message keeps the chat at its bottom.
+    listen(log, 'toggle', (event) => {
+        if (!event.target.open || !event.target.classList?.contains('chat__activities')) {
+            return;
+        }
+        if (event.target.closest('.chat__message') === list.lastElementChild) {
+            toLatest();
+        }
+        reveal(log, event.target);
+    }, true);
+    listen(log, 'click', (event) => {
+        const link = event.target.closest?.('[data-question]');
+        if (link) {
+            showQuestions(link.dataset.question);
+        }
+    });
+    listen(jump, 'click', () => {
+        toLatest();
+        input.focus();
+    });
+    listen(loadRetry, 'click', () => {
+        loadMessages();
+    });
+    listen(questionsButton, 'click', () => showQuestions(null));
+    listen(back, 'click', showChat);
+    listen(questionList, 'click', (event) => {
+        const button = event.target.closest?.('button[data-action]');
+        if (!button) {
+            return;
+        }
+        if (button.dataset.action === 'answer') {
+            openAnswer(button.closest('.chat__question').dataset.id);
+        }
+        else {
+            closeAnswer(true);
+        }
+    });
+    listen(questionList, 'submit', (event) => {
+        event.preventDefault();
+        sendAnswer(event.target);
+    });
+    listen(questionList, 'input', (event) => {
+        if (event.target.localName !== 'textarea') {
+            return;
+        }
+        autosize(event.target);
+        setAnswerFailure(event.target.closest('.chat__answer'), null);
+    });
+    // In an answer box, Enter sends and Shift+Enter adds a line, as in the message box.
+    listen(questionList, 'keydown', (event) => {
+        if (event.target.localName !== 'textarea' || !sendsOnEnter(event)) {
+            return;
+        }
+        event.preventDefault();
+        sendAnswer(event.target.closest('.chat__answer'));
+    });
+    // Escape in an answer box cancels the answer; elsewhere in the list view it goes back to the chat.
+    listen(element, 'keydown', (event) => {
+        if (event.key !== 'Escape' || !inQuestions() || event.defaultPrevented) {
+            return;
+        }
+        event.preventDefault();
+        if (event.target.closest?.('.chat__answer')) {
+            closeAnswer(true);
+        }
+        else {
+            showChat();
+        }
+    });
+    // The alert and a growing message box shrink the messages area; while we follow, its bottom stays in view.
+    const observer = typeof view?.ResizeObserver === 'function'
+        ? new view.ResizeObserver(() => {
+            if (following && !inQuestions()) {
+                toLatest();
+            }
+        })
+        : null;
+    observer?.observe(log);
+    const tooltips = attachLabelTooltips(header);
+
+    setAvailable(available, unavailableReason);
+    autosize(input);
+    reload();
+
+    return {
+        element,
+        reload,
+        refreshQuestions,
+        setAvailable,
+        focus() {
+            (inQuestions() ? title : input).focus();
+        },
+        addMessage(message) {
+            if (destroyed || !message) {
+                return;
+            }
+            const current = run;
+            if (current && message.id !== undefined && String(message.id) === String(current.entry.message.id) && message.state !== 'running') {
+                endRun(current, message);
+                return;
+            }
+            upsert(message);
+            if (message.role !== 'user' && message.text) {
+                say(label('note', authorOf(message), message.text));
+            }
+        },
+        destroy() {
+            if (destroyed) {
+                return;
+            }
+            destroyed = true;
+            run?.abort.abort();
+            run = null;
+            observer?.disconnect();
+            tooltips.destroy();
+            confirmNew?.destroy();
+            for (const cleanup of cleanups) {
+                cleanup();
+            }
+        }
+    };
+}
+
+/**
+ * Create a `.chat` section and attach the chat controller to it.
+ * @param {Document} doc document that creates the elements
+ * @param {object} options options accepted by `attachChat`
+ * @returns {ReturnType<typeof attachChat>} the chat controller, with `element`
+ */
+export function createChat(doc, options = {}) {
+    return attachChat(doc.createElement('section'), options);
+}

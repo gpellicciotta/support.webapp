@@ -94,6 +94,7 @@
                     <li><a href="#release-notes">Release notes</a></li>
                     <li><a href="#help-page">Help page</a></li>
                     <li><a href="#markdown">Markdown</a></li>
+                    <li><a href="#chat">Chat</a></li>
                     <li><a href="#detail-panel">Detail panel</a></li>
                     <li><a href="#progress">Progress</a></li>
                     <li><a href="#spinner">Spinner</a></li>
@@ -1552,6 +1553,47 @@
             <div class="markdown-demo-frame markdown-demo-frame--panel"><div class="markdown" data-markdown-demo="answer"></div></div>
             <h3>Unsafe input shows as inline code</h3>
             <div class="markdown-demo-frame"><div class="markdown" data-markdown-demo="unsafe"></div></div>
+        </section>
+        <section id="chat" class="gallery-section" aria-labelledby="chat-title">
+            <h2 id="chat-title">Chat</h2>
+            <p>One assistant chat panel: Markdown answers that appear while they are written, a growing message box, Stop and Retry, New conversation, and a list of open questions. Try sending, streaming, stopping, and answering in the <a href="chat.html">chat demo</a>.</p>
+            <h3>Message kinds</h3>
+            <div class="chat chat-specimen" role="group" aria-label="Message kinds">
+                <ol class="chat__messages">
+                    <li class="chat__message chat__message--user">
+                        <p class="chat__meta">You · 10:02</p>
+                        <p class="chat__text">Why did the PAYROLL1 conversion fail?</p>
+                    </li>
+                    <li class="chat__message chat__message--assistant">
+                        <p class="chat__meta">AI engineer · 10:04</p>
+                        <div class="markdown chat__body"><p>The conversion of <strong>PAYROLL1</strong> failed in the <strong>Verify</strong> step.</p></div>
+                        <details class="chat__activities"><summary>1 step</summary><ul><li>Read the conversion report of iteration 6</li></ul></details>
+                    </li>
+                    <li class="chat__message chat__message--system">
+                        <p class="chat__meta">Work manager · 10:05</p>
+                        <p class="chat__text">T0412 is waiting for review.</p>
+                    </li>
+                    <li class="chat__message chat__message--system chat__message--question">
+                        <p class="chat__meta">AI engineer on T0415 · 10:06</p>
+                        <p class="chat__text">New question. <button class="link-button chat__link" type="button">Show the question</button></p>
+                    </li>
+                    <li class="chat__message chat__message--user chat__message--answer">
+                        <p class="chat__meta">You · 10:07</p>
+                        <blockquote class="chat__quote"><p class="chat__meta">AI engineer on T0415</p><p class="chat__text">Split the chat tests into a unit file and a browser file?</p></blockquote>
+                        <p class="chat__text">Yes, split them.</p>
+                    </li>
+                    <li class="chat__message chat__message--assistant">
+                        <p class="chat__meta">AI engineer · 10:07</p>
+                        <div class="markdown chat__body"><p>Starting the rerun of the <strong>Verify</strong> step for</p></div>
+                        <p class="chat__state"><span class="badge">Stopped</span></p>
+                    </li>
+                    <li class="chat__message chat__message--assistant">
+                        <p class="chat__meta">AI engineer · 10:08</p>
+                        <div class="markdown chat__body"></div>
+                        <p class="chat__progress"><span class="chat__progress-text chat__progress-text--thinking">Thinking</span></p>
+                    </li>
+                </ol>
+            </div>
         </section>
         <section id="dialog" class="gallery-section" aria-labelledby="dialog-section-title">
             <h2 id="dialog-section-title">Dialog</h2>

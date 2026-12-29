@@ -8,7 +8,7 @@ import { TEXT_200, TEXT_SPACING, brokenWords, enlargeText, escapingText, expectA
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const pagePath = fileURLToPath(new URL('../../docs/design/ui-wireframes.html', import.meta.url));
-const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh', 'wf-chip-combo', 'wf-markdown'];
+const screens = ['wf-table', 'wf-list-map', 'wf-actions-menu', 'wf-steady-refresh', 'wf-chip-combo', 'wf-markdown', 'wf-chat'];
 
 // Serves the whole repository, as a static host of the docs would, so the page's ../../src links resolve.
 let server;
@@ -1435,5 +1435,503 @@ test('keeps Load earlier and Load more out of every Actions menu and below the l
     expect(await midWordBreaks(taskPaging), 'task').toEqual([]);
     expect(await escapingText(taskPaging), 'task').toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), 'task').toBeLessThanOrEqual(320);
+    expect(errors).toEqual([]);
+});
+
+test('grows the chat message box with its text, sends on Enter, and keeps Shift+Enter as a new line', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const input = screen.locator('#wf-chat-input');
+    const oneLine = (await input.boundingBox()).height;
+    await input.fill('First line');
+    for (const line of ['Second line', 'Third line', 'Fourth line']) {
+        await input.press('Shift+Enter');
+        await input.pressSequentially(line);
+    }
+    await expect(input).toHaveValue('First line\nSecond line\nThird line\nFourth line');
+    expect((await input.boundingBox()).height).toBeGreaterThan(oneLine * 2);
+    const before = await screen.locator('.chat__message--user').count();
+    await input.press('Enter');
+    await expect(screen.locator('.chat__message--user')).toHaveCount(before + 1);
+    await expect(input).toHaveValue('');
+    await expect.poll(async () => (await input.boundingBox()).height).toBeLessThanOrEqual(oneLine + 1);
+    // While the answer runs, Send becomes Stop; Stop marks the answer stopped.
+    await expect(screen.locator('#wf-chat-send')).toHaveText('Stop');
+    await expect(screen.locator('.chat__progress')).toBeVisible();
+    await screen.locator('#wf-chat-send').click();
+    await expect(screen.locator('.chat__message--assistant').last().locator('.badge')).toHaveText('Stopped');
+    await expect(screen.locator('#wf-chat-send')).toHaveText('Send');
+    expect(errors).toEqual([]);
+});
+
+test('streams a chat answer with the view following, and offers Jump to latest after scrolling up', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const log = screen.locator('#wf-chat-log');
+    await screen.locator('#wf-chat-input').fill('Why did it fail?');
+    await screen.locator('#wf-chat-input').press('Enter');
+    await expect(screen.locator('.chat__progress-text')).toHaveText('Read the conversion report of iteration 6');
+    await log.evaluate((node) => {
+        node.scrollTop = 0;
+    });
+    await expect(screen.locator('#wf-chat-jump')).toBeVisible();
+    expect(await log.evaluate(node => node.scrollTop)).toBe(0);
+    await screen.locator('#wf-chat-jump').click();
+    await expect(screen.locator('#wf-chat-jump')).toBeHidden();
+    await expect(screen.locator('.chat__message--assistant').last().locator('.markdown__code')).toBeVisible({ timeout: 15000 });
+    await expect(screen.locator('.chat__progress')).toHaveCount(0);
+    expect(await log.evaluate(node => node.scrollHeight - node.scrollTop - node.clientHeight)).toBeLessThan(8);
+    expect(errors).toEqual([]);
+});
+
+test('keeps the chat screen inside 320 px with 200% text', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(`${origins.http()}#wf-chat`);
+    await page.addStyleTag({ content: TEXT_200 });
+    const frame = page.locator('#wf-chat-frame');
+    await expect(frame).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(await frame.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
+    expect(await midWordBreaks(page.locator('#wf-chat'))).toEqual([]);
+    expect(await escapingText(page.locator('#wf-chat'))).toEqual([]);
+    expect(errors).toEqual([]);
+});
+
+test('opens the open questions in place of the chat from a numbered header button, and returns to the chat as we left it', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const button = screen.locator('#wf-chat-questions-button');
+    const log = screen.locator('#wf-chat-log');
+    await expect(button).toHaveAccessibleName('5 open questions');
+    await expect(button).toHaveAttribute('title', '5 open questions');
+    await expect(screen.locator('#wf-chat-questions-count')).toHaveText('5');
+    await expect(screen.locator('.chat__slot')).toHaveCount(0);
+    await screen.locator('#wf-chat-input').fill('Half a message');
+    await log.evaluate((node) => {
+        node.scrollTop = 0;
+    });
+    await button.click();
+    await expect(screen.locator('#wf-chat-heading')).toHaveText('Open questions');
+    await expect(screen.locator('#wf-chat-back')).toBeVisible();
+    await expect(log).toBeHidden();
+    await expect(screen.locator('#wf-chat-composer')).toBeHidden();
+    await expect(button).toBeHidden();
+    const items = screen.locator('.chat__question');
+    await expect(items).toHaveCount(5);
+    await expect(items.first()).toContainText('Load older messages');
+    await expect(items.first().locator('.chat__meta')).toContainText('AI engineer on T0405 · 09:12');
+    // Only one answer box is open at a time, and the first one's text stays as its draft.
+    await items.nth(0).getByRole('button', { name: 'Answer' }).click();
+    await expect(items.nth(0).locator('textarea')).toBeFocused();
+    await items.nth(0).locator('textarea').fill('All at once');
+    await items.nth(1).getByRole('button', { name: 'Answer' }).click();
+    await expect(screen.locator('.chat__answer')).toHaveCount(1);
+    await expect(items.nth(0).locator('.badge')).toHaveText('Draft');
+    await items.nth(1).locator('textarea').fill('Delete it');
+    await items.nth(1).locator('textarea').press('Enter');
+    await expect(items).toHaveCount(4);
+    // The button is hidden while the list shows, so its name is read from its label.
+    await expect(button).toHaveAttribute('aria-label', '4 open questions');
+    await expect(screen.locator('#wf-chat-questions-count')).toHaveText('4');
+    await expect(items.nth(1).getByRole('button', { name: 'Answer' })).toBeFocused();
+    await items.nth(0).getByRole('button', { name: 'Answer' }).click();
+    await expect(items.nth(0).locator('textarea')).toHaveValue('All at once');
+    // Escape in an answer box cancels it; Escape in the list goes back to the chat.
+    await page.keyboard.press('Escape');
+    await expect(screen.locator('.chat__answer')).toHaveCount(0);
+    await expect(items.nth(0).getByRole('button', { name: 'Answer' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(screen.locator('#wf-chat-heading')).toHaveText('Assistant');
+    await expect(log).toBeVisible();
+    await expect(screen.locator('#wf-chat-input')).toHaveValue('Half a message');
+    // The answer just sent stands at the end of the conversation, in view.
+    await expect(screen.locator('.chat__message--answer')).toHaveCount(1);
+    await expect(screen.locator('.chat__message--answer')).toBeInViewport({ ratio: 0.9 });
+    await expect(button).toBeFocused();
+    // Without a new answer, Back returns to the place we left.
+    await log.evaluate((node) => {
+        node.scrollTop = 0;
+    });
+    await expect(screen.locator('#wf-chat-jump')).toBeHidden();
+    await button.click();
+    await screen.locator('#wf-chat-back').click();
+    expect(await log.evaluate(node => node.scrollTop)).toBe(0);
+    expect(errors).toEqual([]);
+});
+
+test('turns Send answer into Retry after a failed answer, and shows No open questions without a button after the last one', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const items = screen.locator('.chat__question');
+    await screen.locator('#wf-chat-fail').check();
+    await screen.locator('#wf-chat-questions-button').click();
+    await items.first().getByRole('button', { name: 'Answer' }).click();
+    await items.first().locator('textarea').fill('All at once');
+    await items.first().getByRole('button', { name: 'Send answer' }).click();
+    await expect(items.first().locator('.chat__answer-error')).toBeVisible();
+    await expect(items.first().locator('textarea')).toHaveValue('All at once');
+    await expect(items).toHaveCount(5);
+    await expect(items.first().locator('.chat__answer-error button')).toHaveCount(0);
+    await expect(items.first().locator('.chat__answer-actions button')).toHaveText(['Cancel', 'Retry']);
+    await items.first().locator('textarea').fill('All of them at once');
+    await expect(items.first().locator('.chat__answer-actions button')).toHaveText(['Cancel', 'Send answer']);
+    await expect(items.first().locator('.chat__answer-error')).toBeHidden();
+    await screen.locator('#wf-chat-fail').check();
+    await items.first().getByRole('button', { name: 'Send answer' }).click();
+    await items.first().getByRole('button', { name: 'Retry' }).click();
+    await expect(items).toHaveCount(4);
+    for (let left = 4; left > 0; left -= 1) {
+        await items.first().getByRole('button', { name: 'Answer' }).click();
+        await items.first().locator('textarea').fill('Yes');
+        await items.first().getByRole('button', { name: 'Send answer' }).click();
+        await expect(items).toHaveCount(left - 1);
+    }
+    await expect(screen.getByRole('heading', { name: 'No open questions' })).toBeVisible();
+    await expect(screen.locator('#wf-chat-questions-empty button')).toHaveCount(0);
+    await expect(screen.locator('#wf-chat-back')).toBeFocused();
+    await expect(screen.locator('#wf-chat-questions-count')).toBeHidden();
+    await screen.locator('#wf-chat-back').click();
+    await expect(screen.locator('#wf-chat-questions-button')).toHaveAccessibleName('Open questions');
+    await expect(screen.locator('#wf-chat-log')).toBeVisible();
+    expect(errors).toEqual([]);
+});
+
+test('links a new question from its chat line, and keeps an open answer box when another question is answered elsewhere', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const items = screen.locator('.chat__question');
+    await screen.locator('#wf-chat-ask').click();
+    await expect(screen.locator('#wf-chat-questions-button')).toHaveAccessibleName('6 open questions');
+    const line = screen.locator('.chat__message--question');
+    await expect(line).toContainText('New question.');
+    await expect(line.locator('.chat__meta')).toHaveText(/^AI engineer on T0415 · \d\d:\d\d$/);
+    await line.getByRole('button', { name: 'Show the question' }).click();
+    await expect(items).toHaveCount(6);
+    await expect(items.last().getByRole('button', { name: 'Answer' })).toBeFocused();
+    await items.last().getByRole('button', { name: 'Answer' }).click();
+    await items.last().locator('textarea').fill('Two files');
+    await screen.locator('#wf-chat-elsewhere').click();
+    await expect(items).toHaveCount(5);
+    await expect(items.first()).not.toContainText('Load older messages');
+    await expect(items.last().locator('textarea')).toHaveValue('Two files');
+    await items.last().locator('textarea').press('Enter');
+    await expect(items).toHaveCount(4);
+    await screen.locator('#wf-chat-back').click();
+    // Both answers show in the chat, and the line of an answered question no longer links to the list.
+    await expect(screen.locator('.chat__message--answer')).toHaveCount(2);
+    await expect(line).toContainText('Answered');
+    await expect(line.getByRole('button')).toHaveCount(0);
+    expect(errors).toEqual([]);
+});
+
+test('reads the open questions with Answer disabled when read-only, and shows no number without open questions', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}?start=readonly#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    await screen.locator('#wf-chat-questions-button').click();
+    await expect(screen.locator('#wf-chat-questions-note')).toHaveText('The assistant is not running, so answers cannot be sent.');
+    const answer = screen.locator('.chat__question').first().getByRole('button', { name: 'Answer' });
+    await expect(answer).toBeDisabled();
+    await expect(answer).toHaveAccessibleDescription('The assistant is not running, so answers cannot be sent.');
+    await page.goto(`${origins.http()}?start=empty#wf-chat`);
+    await expect(screen.locator('#wf-chat-questions-button')).toHaveAccessibleName('Open questions');
+    await expect(screen.locator('#wf-chat-questions-count')).toBeHidden();
+    expect(errors).toEqual([]);
+});
+
+test('names every chat header icon button in a tooltip, asks Cancel or New conversation, and hints Ask a question', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const label = page.locator('#wf-chat-label');
+    await expect(screen.locator('#wf-chat-input')).toHaveAttribute('placeholder', 'Ask a question');
+    for (const [id, name] of [['#wf-chat-questions-button', '5 open questions'], ['#wf-chat-new', 'New conversation'], ['#wf-chat-close', 'Close panel']]) {
+        await expect(screen.locator(id)).toHaveAttribute('title', name);
+        await screen.locator(id).hover();
+        await expect(label).toBeVisible();
+        await expect(label).toHaveText(name);
+    }
+    await page.mouse.move(0, 0);
+    await expect(label).toBeHidden();
+    await expect(screen.locator('#wf-chat-close')).toHaveAttribute('title', 'Close panel');
+    await screen.locator('#wf-chat-new').click();
+    await expect(screen.locator('#wf-chat-confirm')).toContainText('Start a new conversation? This clears the current messages.');
+    // Cancel comes first, both buttons sit at the end edge, and each sentence starts on its own line.
+    const asked = await screen.locator('#wf-chat-confirm').evaluate((box) => {
+        const lines = [...box.querySelectorAll('.chat__confirm-line')].map(line => line.getBoundingClientRect());
+        const buttons = [...box.querySelectorAll('button')];
+        const style = getComputedStyle(box);
+        const inner = box.getBoundingClientRect().right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
+        return {
+            names: buttons.map(button => button.textContent),
+            lines: lines.length,
+            below: lines[1].top - lines[0].bottom,
+            starts: Math.abs(lines[1].left - lines[0].left),
+            end: Math.abs(inner - buttons.at(-1).getBoundingClientRect().right),
+            row: Math.abs(buttons[0].getBoundingClientRect().top - buttons[1].getBoundingClientRect().top)
+        };
+    });
+    expect(asked.names).toEqual(['Cancel', 'New conversation']);
+    expect(asked.lines).toBe(2);
+    expect(asked.below).toBeGreaterThanOrEqual(-1);
+    expect(asked.starts).toBeLessThanOrEqual(1);
+    expect(asked.end).toBeLessThanOrEqual(1);
+    expect(asked.row).toBeLessThanOrEqual(1);
+    await screen.locator('#wf-chat-confirm').getByRole('button', { name: 'Cancel' }).click();
+    await expect(screen.locator('#wf-chat-new')).toBeFocused();
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Shift+Tab');
+    await expect(label).toBeVisible();
+    await expect(label).toHaveText('5 open questions');
+    await screen.locator('#wf-chat-questions-button').click();
+    await screen.locator('#wf-chat-back').hover();
+    await expect(label).toHaveText('Back to the chat');
+    expect(errors).toEqual([]);
+});
+
+test('fills the whole phone screen with the chat, and Close returns to the side panel', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${origins.http()}#wf-chat`);
+    const frame = page.locator('#wf-chat-frame');
+    await page.locator('#wf-chat-width').selectOption('screen');
+    await expect(page.locator('#wf-chat-input')).toBeFocused();
+    expect(await frame.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+    await page.locator('#wf-chat-close').click();
+    await expect(page.locator('#wf-chat-width')).toHaveValue('20rem');
+    expect((await frame.boundingBox()).width).toBeLessThanOrEqual(320);
+    expect(errors).toEqual([]);
+});
+
+test('keeps the open questions and the whole-screen chat inside 320 px with 200% text', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(`${origins.http()}#wf-chat`);
+    await page.addStyleTag({ content: TEXT_200 });
+    const screen = page.locator('#wf-chat');
+    await screen.locator('#wf-chat-questions-button').click();
+    await screen.locator('.chat__question').nth(2).getByRole('button', { name: 'Answer' }).click();
+    for (const target of [screen, page.locator('#wf-chat-frame')]) {
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+        expect(await target.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0);
+        expect(await midWordBreaks(target)).toEqual([]);
+        expect(await escapingText(target)).toEqual([]);
+        await page.locator('#wf-chat-width').selectOption('screen');
+    }
+    expect(errors).toEqual([]);
+});
+
+// The text baseline of a one-line message box and of a button label, from their fonts and boxes.
+const baselines = screen => screen.evaluate((root) => {
+    const metrics = (node) => {
+        const context = document.createElement('canvas').getContext('2d');
+        const style = getComputedStyle(node);
+        context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } = context.measureText('Send');
+        return { ascent, descent, style };
+    };
+    const input = root.querySelector('#wf-chat-input');
+    const text = metrics(input);
+    const line = parseFloat(text.style.lineHeight);
+    const top = input.getBoundingClientRect().top + parseFloat(text.style.paddingTop);
+    const send = root.querySelector('#wf-chat-send');
+    const range = document.createRange();
+    range.selectNodeContents(send);
+    const label = metrics(send);
+    const box = range.getBoundingClientRect();
+    return { text: top + (line - text.ascent - text.descent) / 2 + text.ascent, label: box.top + (box.height - label.ascent - label.descent) / 2 + label.ascent };
+});
+
+for (const large of [false, true]) {
+    test(`aligns the chat hint with the typed text, and the text with the Send label${large ? ' at 200% text' : ''}`, async ({ page }) => {
+        await page.goto(`${origins.http()}#wf-chat`);
+        if (large) {
+            await page.addStyleTag({ content: TEXT_200 });
+        }
+        const screen = page.locator('#wf-chat');
+        const input = screen.locator('#wf-chat-input');
+        await input.fill('Typed');
+        const edge = node => node.getBoundingClientRect().left + parseFloat(getComputedStyle(node).paddingLeft);
+        expect(Math.abs(await input.evaluate(edge) - await screen.locator('#wf-chat-hint').evaluate(edge))).toBeLessThan(0.5);
+        const { text, label } = await baselines(screen);
+        expect(Math.abs(text - label)).toBeLessThan(1);
+    });
+}
+
+test('turns Send into Retry after a failed send, without a button in the alert, and keeps the newest message in view', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const log = screen.locator('#wf-chat-log');
+    const input = screen.locator('#wf-chat-input');
+    const send = screen.locator('#wf-chat-send');
+    const gap = () => log.evaluate(node => node.scrollHeight - node.scrollTop - node.clientHeight);
+    await screen.locator('#wf-chat-fail').check();
+    await input.fill('First line');
+    await input.press('Shift+Enter');
+    await input.pressSequentially('Second line');
+    await expect.poll(gap).toBeLessThan(2);
+    await input.press('Enter');
+    await expect(screen.locator('#wf-chat-error')).toBeVisible();
+    await expect(screen.locator('#wf-chat-error button')).toHaveCount(0);
+    await expect(send).toHaveText('Retry');
+    await expect(send).toHaveAccessibleName('Retry');
+    await expect.poll(gap).toBeLessThan(2);
+    await input.pressSequentially('.');
+    await expect(send).toHaveText('Send');
+    await expect(screen.locator('#wf-chat-error')).toBeHidden();
+    await screen.locator('#wf-chat-fail').check();
+    await send.click();
+    const before = await screen.locator('.chat__message--user').count();
+    await send.click();
+    await expect(screen.locator('.chat__message--user')).toHaveCount(before + 1);
+    await expect(send).toHaveText('Stop');
+    expect(errors).toEqual([]);
+});
+
+test('scrolls the chat so an expanded steps part is in view', async ({ page }) => {
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const log = screen.locator('#wf-chat-log');
+    const steps = screen.locator('.chat__activities').first();
+    // A lower messages area leaves only the closed line in view at its bottom edge, so its list opens below the edge.
+    await log.evaluate((node) => {
+        node.scrollTop = 0;
+        const summary = node.querySelector('.chat__activities > summary').getBoundingClientRect();
+        node.style.maxBlockSize = `${summary.bottom - node.getBoundingClientRect().top + 2}px`;
+    });
+    await expect(screen.locator('#wf-chat-jump')).toBeHidden();
+    await steps.locator('summary').evaluate(node => node.click());
+    await expect(steps).toHaveAttribute('open', '');
+    await expect.poll(() => steps.evaluate((node) => {
+        const view = node.closest('.chat__log').getBoundingClientRect();
+        const box = node.getBoundingClientRect();
+        return box.top >= view.top - 1 && box.bottom <= view.bottom + 1;
+    })).toBe(true);
+    // An open steps part of the newest answer keeps the chat at its bottom.
+    await log.evaluate(node => node.style.removeProperty('max-block-size'));
+    await screen.locator('#wf-chat-stream').uncheck();
+    await screen.locator('#wf-chat-input').fill('Again?');
+    await screen.locator('#wf-chat-input').press('Enter');
+    await expect(screen.locator('#wf-chat-send')).toHaveText('Send', { timeout: 15000 });
+    await screen.locator('.chat__activities').last().locator('summary').click();
+    await expect.poll(() => log.evaluate(node => node.scrollHeight - node.scrollTop - node.clientHeight)).toBeLessThan(2);
+});
+
+test('shows a moving bar over the whole chat width while an answer runs, and a fading one with reduced motion', async ({ page }) => {
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const bar = screen.locator('#wf-chat-bar');
+    const look = () => bar.evaluate((node) => {
+        const style = getComputedStyle(node, '::before');
+        return { transform: style.transform, opacity: Number(style.opacity) };
+    });
+    await expect(bar).toBeHidden();
+    await screen.locator('#wf-chat-input').fill('Why did it fail?');
+    await screen.locator('#wf-chat-input').press('Enter');
+    await expect(bar).toBeVisible();
+    await expect(screen.locator('.spinner')).toHaveCount(0);
+    const [width, whole] = await Promise.all(['#wf-chat-bar', '.chat'].map(selector => screen.locator(selector).evaluate(node => node.getBoundingClientRect().width)));
+    expect(Math.abs(width - whole)).toBeLessThan(1);
+    const first = await look();
+    await expect.poll(async () => (await look()).transform).not.toBe(first.transform);
+    // Reduced motion: the bar stays in place, and its strength changes instead.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const still = await look();
+    expect(still.transform).toBe('none');
+    await expect.poll(async () => Math.abs((await look()).opacity - still.opacity)).toBeGreaterThan(0.1);
+    expect((await look()).transform).toBe('none');
+    await screen.locator('#wf-chat-send').click();
+    await expect(bar).toBeHidden();
+});
+
+test('lets a ray of light pass over Thinking, brightens it in place with reduced motion, and keeps the steps plain', async ({ page }) => {
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const text = screen.locator('.chat__progress-text');
+    const look = () => text.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { position: style.backgroundPositionX, image: style.backgroundImage, color: style.color, animation: style.animationName };
+    });
+    await screen.locator('#wf-chat-input').fill('Why did it fail?');
+    await screen.locator('#wf-chat-input').press('Enter');
+    await expect(text).toHaveText('Thinking');
+    const first = await look();
+    expect(first.image).toContain('linear-gradient');
+    await expect.poll(async () => (await look()).position).not.toBe(first.position);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const still = await look();
+    expect(still.image).toBe('none');
+    await expect.poll(async () => (await look()).color).not.toBe(still.color);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(text).toHaveText('Read the conversion report of iteration 6');
+    expect(await look()).toMatchObject({ image: 'none', animation: 'none' });
+    // Forced colors keep the word readable, without the light.
+    await screen.locator('#wf-chat-send').click();
+    await page.emulateMedia({ forcedColors: 'active' });
+    await screen.locator('#wf-chat-input').fill('And now?');
+    await screen.locator('#wf-chat-input').press('Enter');
+    await expect(text).toHaveText('Thinking');
+    expect(await look()).toMatchObject({ image: 'none', animation: 'none' });
+    expect((await look()).color).not.toBe('rgba(0, 0, 0, 0)');
+});
+
+test('heads server notes and new questions with who and when, small and gray at the start edge', async ({ page }) => {
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const note = screen.locator('.chat__message--system').first();
+    await expect(note.locator('.chat__meta')).toHaveText(/^Work manager · \d\d:\d\d$/);
+    await expect(note.locator('.chat__text')).toHaveText('T0412 is waiting for review.');
+    const left = locator => locator.evaluate(node => node.getBoundingClientRect().left);
+    const answer = screen.locator('.chat__message--assistant .chat__meta').first();
+    await screen.locator('#wf-chat-note').click();
+    await expect(screen.locator('.chat__message').last().locator('.chat__meta')).toHaveText(/^Work manager · \d\d:\d\d$/);
+    await screen.locator('#wf-chat-ask').click();
+    const line = screen.locator('.chat__message--question').last();
+    await expect(line.locator('.chat__meta')).toHaveText(/ · \d\d:\d\d$/);
+    for (const item of [note, line]) {
+        expect(Math.abs(await left(item.locator('.chat__meta')) - await left(answer))).toBeLessThan(1);
+        expect(Math.abs(await left(item.locator('.chat__text')) - await left(answer))).toBeLessThan(1);
+        const [size, normal] = await Promise.all([item.locator('.chat__text'), screen.locator('.chat__message--user .chat__text').first()].map(text => text.evaluate(node => parseFloat(getComputedStyle(node).fontSize))));
+        expect(size).toBeLessThan(normal);
+    }
+});
+
+test('puts who asks above each question, buttons at the right, and the sent answer in the chat', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const item = screen.locator('.chat__question').first();
+    const box = locator => locator.evaluate(node => node.getBoundingClientRect().toJSON());
+    await screen.locator('#wf-chat-questions-button').click();
+    const [meta, text, answer, row] = await Promise.all([item.locator('.chat__meta'), item.locator('.chat__question-text'), item.getByRole('button', { name: 'Answer' }), item].map(box));
+    expect(meta.bottom).toBeLessThanOrEqual(text.top);
+    expect(text.bottom).toBeLessThanOrEqual(answer.top);
+    expect(Math.abs(answer.right - row.right)).toBeLessThan(1);
+    await item.getByRole('button', { name: 'Answer' }).click();
+    const [cancel, send] = await Promise.all(['Cancel', 'Send answer'].map(name => box(item.getByRole('button', { name }))));
+    expect(cancel.right).toBeLessThanOrEqual(send.left);
+    expect(Math.abs(send.right - row.right)).toBeLessThan(1);
+    await item.locator('textarea').fill('50 at a time');
+    await item.getByRole('button', { name: 'Send answer' }).click();
+    await expect(screen.locator('.chat__question')).toHaveCount(4);
+    await screen.locator('#wf-chat-back').click();
+    const sent = screen.locator('.chat__message--answer');
+    await expect(sent).toContainText('You');
+    await expect(sent.locator('.chat__quote')).toContainText('AI engineer on T0405');
+    await expect(sent.locator('.chat__quote')).toContainText('Load older messages 50 at a time, or all of them at once?');
+    await expect(sent.locator('.chat__text').last()).toHaveText('50 at a time');
+    // An answer sent while another one runs stays, and the running one still ends in place.
+    await screen.locator('#wf-chat-input').fill('Go on');
+    await screen.locator('#wf-chat-input').press('Enter');
+    await screen.locator('#wf-chat-ask').click();
+    await expect(screen.locator('#wf-chat-send')).toHaveText('Send', { timeout: 20000 });
+    await expect(screen.locator('.chat__message').last()).toContainText('New question.');
     expect(errors).toEqual([]);
 });

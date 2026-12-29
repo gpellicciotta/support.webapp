@@ -1371,6 +1371,398 @@
             outline-offset: var(--focus-ring-offset-inset);
         }
     </style>
+    <style data-screen="wf-chat">
+        /*
+         * Screen styles of #wf-chat: draft .chat rules for the package's chat.css, with semantic tokens only,
+         * and the frame that stands in for the side panel or the phone sheet.
+         */
+        #wf-chat .wf-chat-frame {
+            --_wf-chat-width: 20rem;
+            inline-size: 100%;
+            max-inline-size: var(--_wf-chat-width);
+            block-size: 38rem;
+            margin-block-start: var(--space-4);
+            overflow: hidden;
+            border: var(--border-width) solid var(--color-border);
+            border-radius: var(--radius-card);
+            background-color: var(--color-surface);
+        }
+        #wf-chat .wireframe-log { overflow-wrap: break-word; }
+        #wf-chat .wf-chat-sprite { display: none; }
+
+        /*
+         * Draft chat.css: header, app slot, the scrolling messages, and the message box, in one column.
+         * Inline paddings shrink on narrow phones, so 200% text keeps room for whole words.
+         */
+        #wf-chat .chat {
+            container: wf-chat / inline-size;
+            display: flex;
+            flex-direction: column;
+            block-size: 100%;
+            min-inline-size: 0;
+        }
+        #wf-chat .chat__header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-chat .chat__title {
+            flex: 1 1 auto;
+            min-inline-size: 0;
+            margin: 0;
+            font-size: var(--text-md);
+            overflow-wrap: break-word;
+        }
+        #wf-chat .chat__app-actions {
+            display: flex;
+            gap: var(--space-1);
+        }
+        /*
+         * The question takes its own row, so the title and the app actions stay in place.
+         * Its sentences each start on their own line, above Cancel and the action at the end edge.
+         */
+        #wf-chat .chat__confirm {
+            flex: 1 1 100%;
+            justify-content: flex-end;
+        }
+        #wf-chat .chat__confirm-question { flex-basis: 100%; }
+        #wf-chat .chat__confirm-line { display: block; }
+        #wf-chat .chat__title:focus { outline: none; }
+        #wf-chat .chat__title:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: var(--focus-ring-offset);
+        }
+        /* The open questions button carries their number as a small badge on its corner, as the notifications button does. */
+        #wf-chat .chat__questions-button { position: relative; }
+        #wf-chat .chat__questions-count {
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline-end: 0;
+            padding-inline: var(--space-1);
+            border-color: var(--color-surface);
+            background-color: var(--color-primary);
+            color: var(--color-on-primary);
+            pointer-events: none;
+        }
+        #wf-chat .chat [hidden] { display: none; }
+        /*
+         * In a narrow chat, as on a phone with 200% text, the buttons share the first header row and the title takes
+         * the whole second row, so it keeps whole words; Back stays at the start and the other buttons at the end.
+         */
+        @container wf-chat (max-width: 18rem) {
+            #wf-chat .chat__header {
+                justify-content: flex-end;
+                column-gap: 0;
+                padding-inline: min(var(--space-3), 3.75vw);
+            }
+            #wf-chat .chat__header > .chat__title {
+                order: 1;
+                flex-basis: 100%;
+            }
+            #wf-chat .chat__header > .chat__confirm { order: 2; }
+            #wf-chat .chat__header > #wf-chat-back { margin-inline-end: auto; }
+        }
+        #wf-chat .chat.is-questions > .chat__log,
+        #wf-chat .chat.is-questions > .chat__error,
+        #wf-chat .chat.is-questions > .chat__composer { display: none; }
+        #wf-chat .chat__log {
+            position: relative;
+            flex: 1 1 auto;
+            min-block-size: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: var(--space-3) min(var(--space-3), 3.75vw);
+            container-type: inline-size;
+        }
+        #wf-chat .chat__log:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: var(--focus-ring-offset-inset);
+        }
+        #wf-chat .chat__messages {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-chat .chat__message {
+            min-inline-size: 0;
+            overflow-wrap: break-word;
+        }
+        #wf-chat .chat__meta {
+            margin: 0 0 var(--space-1);
+            color: var(--color-text-muted);
+            font-size: var(--text-xs);
+        }
+        /* Our own messages sit at the end in a sunken bubble and keep their line breaks. */
+        #wf-chat .chat__message--user {
+            align-self: flex-end;
+            max-inline-size: 85%;
+            padding: var(--space-2) min(var(--space-3), 3.75vw);
+            border-radius: var(--radius-card);
+            background-color: var(--color-surface-sunken);
+        }
+        #wf-chat .chat__text {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+        /* In a narrow log, such as a phone at 200% text, our bubble takes the full line so words stay whole. */
+        @container (max-width: 16rem) {
+            #wf-chat .chat__message--user { max-inline-size: 100%; }
+        }
+        /* Server notes and new questions carry the same heading as an answer, above small gray text. */
+        #wf-chat .chat__message--system {
+            max-inline-size: 100%;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        #wf-chat .chat__activities {
+            margin-block-start: var(--space-2);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        #wf-chat .chat__activities > summary {
+            padding-block: var(--space-1);
+            cursor: pointer;
+        }
+        #wf-chat .chat__activities > ul {
+            margin: var(--space-1) 0 0;
+            padding-inline-start: var(--space-5);
+        }
+        #wf-chat .chat__state { margin: var(--space-2) 0 0; }
+        /* Progress line: the latest activity, else Thinking; the bar above the message box shows the motion. */
+        #wf-chat .chat__progress {
+            margin: var(--space-2) 0 0;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+        /* Thinking: a ray of light passes over the letters from left to right, lighter than the text in both themes. */
+        #wf-chat .chat__progress-text--thinking {
+            display: inline-block;
+            background-image: linear-gradient(100deg,
+                var(--color-text-muted) 38%,
+                light-dark(color-mix(in srgb, var(--color-text-muted) 25%, var(--color-bg)), var(--color-text)) 50%,
+                var(--color-text-muted) 62%);
+            background-size: 300% 100%;
+            background-clip: text;
+            color: transparent;
+            animation: wf-chat-shine 1800ms linear infinite;
+        }
+        @keyframes wf-chat-shine {
+            from { background-position-x: 100%; }
+            to { background-position-x: 0%; }
+        }
+        /* Jump to latest floats at the bottom of the scrolling messages. */
+        #wf-chat .chat__jump {
+            position: sticky;
+            inset-block-end: 0;
+            display: flex;
+            margin: var(--space-3) auto 0;
+            box-shadow: 0 var(--space-1) var(--space-3) var(--color-shadow);
+        }
+        #wf-chat .chat__jump[hidden] { display: none; }
+        #wf-chat .chat__error {
+            margin: 0;
+            padding: var(--space-2) var(--space-3);
+            border-block-start: var(--border-width) solid var(--color-danger);
+            background-color: var(--color-danger-bg);
+            overflow-wrap: break-word;
+        }
+        /* While an answer runs, a bar over the full chat width moves on the top edge of the message box area, without moving the layout. */
+        #wf-chat .chat__bar {
+            position: absolute;
+            inset-block-start: calc(-1 * var(--space-1));
+            inset-inline: 0;
+            block-size: var(--space-1);
+            overflow: hidden;
+            background-color: var(--color-surface-sunken);
+        }
+        #wf-chat .chat__bar::before {
+            content: '';
+            display: block;
+            inline-size: 40%;
+            block-size: 100%;
+            background-color: var(--color-primary);
+            animation: wf-chat-bar var(--duration-spin) linear infinite;
+        }
+        @keyframes wf-chat-bar {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(250%); }
+        }
+        /* Reduced motion: nothing moves. The bar fades and Thinking brightens in place, so we still see that work goes on. */
+        @keyframes wf-chat-fade {
+            from { opacity: 1; }
+            to { opacity: 0.25; }
+        }
+        @keyframes wf-chat-brighten {
+            from { color: var(--color-text-muted); }
+            to { color: var(--color-text); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #wf-chat .chat__bar::before {
+                inline-size: 100%;
+                animation: wf-chat-fade 1200ms ease-in-out infinite alternate;
+            }
+            #wf-chat .chat__progress-text--thinking {
+                background-image: none;
+                color: var(--color-text-muted);
+                animation: wf-chat-brighten 1200ms ease-in-out infinite alternate;
+            }
+        }
+        #wf-chat .chat__composer {
+            position: relative;
+            padding: var(--space-2) var(--space-3) var(--space-3);
+            border-block-start: var(--border-width) solid var(--color-border);
+        }
+        /* The box shows focus as an accent border inside its own edge, so a panel never clips it. */
+        #wf-chat .chat__box {
+            display: flex;
+            align-items: flex-end;
+            gap: var(--space-2);
+            padding: var(--space-1);
+            padding-inline-start: var(--space-3);
+            border: var(--border-width) solid var(--color-border-strong);
+            border-radius: var(--radius-control);
+            background-color: var(--color-bg);
+        }
+        #wf-chat .chat__box:focus-within {
+            border-color: var(--color-focus);
+            box-shadow: inset 0 0 0 var(--border-width) var(--color-focus);
+        }
+        #wf-chat .chat__input {
+            flex: 1 1 auto;
+            min-inline-size: 0;
+            max-block-size: calc(7lh + var(--target-min));
+            min-block-size: var(--target-min);
+            margin: 0;
+            /* One line is as high as the button beside it, so both texts share a baseline. */
+            padding: calc((var(--target-min) - 1lh) / 2) 0;
+            overflow-y: hidden;
+            border: 0;
+            outline: none;
+            box-shadow: none;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            line-height: var(--leading-normal);
+            resize: none;
+        }
+        #wf-chat .chat__input::placeholder {
+            color: var(--color-text-muted);
+            opacity: 1;
+        }
+        #wf-chat .chat__input.is-full { overflow-y: auto; }
+        /* The label has the text size of the box, so their baselines match at every text size. */
+        #wf-chat .chat__send {
+            flex-shrink: 0;
+            font-size: inherit;
+        }
+        /* The hint starts below the typed text: inside the box's border and padding. */
+        #wf-chat .chat__hint {
+            margin: var(--space-1) 0 0;
+            padding-inline-start: calc(var(--border-width) + var(--space-3));
+            color: var(--color-text-muted);
+            font-size: var(--text-xs);
+            overflow-wrap: break-word;
+        }
+        @media (forced-colors: active) {
+            #wf-chat .chat__bar::before {
+                forced-color-adjust: none;
+                background-color: Highlight;
+            }
+            #wf-chat .chat__progress-text--thinking {
+                background-image: none;
+                color: CanvasText;
+                animation: none;
+            }
+            #wf-chat .chat__box:focus-within { border-color: Highlight; }
+        }
+
+        /* A new question shows as a heading and one line in the chat, with a link that opens the list at that question. */
+        #wf-chat .chat__message--question .link-button {
+            min-block-size: 0;
+            padding-inline: var(--space-1);
+            font-size: inherit;
+        }
+
+        /* An answered question: who asked and the question as a quote, then our answer. */
+        #wf-chat .chat__quote {
+            margin: 0 0 var(--space-2);
+            padding-inline-start: var(--space-2);
+            border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+        }
+
+        /* Open questions replace the messages and the message box in the whole panel; the list scrolls, oldest first. */
+        #wf-chat .chat__questions {
+            flex: 1 1 auto;
+            min-block-size: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: var(--space-3) min(var(--space-3), 3.75vw);
+        }
+        #wf-chat .chat__questions-note {
+            margin: 0 0 var(--space-3);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            overflow-wrap: break-word;
+        }
+        #wf-chat .chat__question-list {
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-chat .chat__question {
+            min-inline-size: 0;
+            padding-block: var(--space-3);
+            overflow-wrap: break-word;
+        }
+        #wf-chat .chat__question + .chat__question { border-block-start: var(--border-width) solid var(--color-border); }
+        #wf-chat .chat__question:first-child { padding-block-start: 0; }
+        #wf-chat .chat__question-text {
+            margin: 0 0 var(--space-2);
+            white-space: pre-wrap;
+        }
+        #wf-chat .chat__answer-button {
+            display: block;
+            inline-size: fit-content;
+            margin-inline-start: auto;
+        }
+        #wf-chat .chat__answer { margin-block-start: var(--space-2); }
+        #wf-chat .chat__answer .chat__input { max-block-size: calc(5lh + var(--target-min)); }
+        #wf-chat .chat__answer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: var(--space-2);
+            margin-block-start: var(--space-2);
+        }
+        #wf-chat .chat__answer-error {
+            margin: var(--space-2) 0 0;
+            padding: var(--space-2) min(var(--space-3), 3.75vw);
+            border-inline-start: var(--border-width-strong) solid var(--color-danger);
+            background-color: var(--color-danger-bg);
+        }
+
+        /* The whole-screen layout stands in for the chat as it opens on a phone: it covers the page until Close. */
+        #wf-chat .wf-chat-frame.is-whole-screen {
+            position: fixed;
+            inset: 0;
+            z-index: var(--layer-dialog);
+            max-inline-size: none;
+            block-size: 100dvh;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+        }
+    </style>
 </head>
 <body>
     <header class="wireframe-header">
@@ -1400,6 +1792,7 @@
             <li><a href="#wf-steady-refresh">View that refreshes in place</a></li>
             <li><a href="#wf-chip-combo">Chip combo box</a></li>
             <li><a href="#wf-markdown">Markdown help text and answers</a></li>
+            <li><a href="#wf-chat">Assistant chat</a></li>
         </ol>
     </nav>
 
@@ -6497,6 +6890,966 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                             screen.say('Copied the code.');
                         }, () => screen.say('Could not copy the code.'));
                     });
+                })();
+            </script>
+        </section>
+        <section id="wf-chat" class="wireframe-screen" aria-labelledby="wf-chat-title">
+            <h2 id="wf-chat-title">Assistant chat</h2>
+            <p>
+                One chat panel for plan and modernize.<wbr>server, at side panel width and as a phone sheet.
+                Answers render as Markdown while they are written; a line under a running answer says what the assistant does, and a bar moves over the full width.
+                The message box grows with its text up to 8 lines; Enter sends and Shift+Enter adds a line.
+                While an answer runs, Send becomes Stop, and the box stays usable for drafting. After a failed send, Send becomes Retry until the text changes.
+                The view follows new text at the bottom, and shows an opened steps part in full; after we scroll up, Jump to latest brings us back.
+                New conversation, the + button, asks once in place, with Cancel before New conversation at the right, then empties the chat.
+                The ? button shows the number of open questions and opens their list in place of the chat; Back returns to the chat as we left it.
+                Each question has its own Answer box, and a sent answer shows in the chat with its question. Header icon buttons show their name in a tooltip. Example data only.
+            </p>
+            <div class="wireframe-controls" role="group" aria-label="Chat simulation">
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="wf-chat-stream" checked>
+                    <span class="checkbox__label">Source streams</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="wf-chat-can-stop" checked>
+                    <span class="checkbox__label">Source can stop</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="wf-chat-fail">
+                    <span class="checkbox__label">Next send fails</span>
+                </label>
+                <button class="button button--secondary button--small" type="button" id="wf-chat-note">Server note</button>
+                <button class="button button--secondary button--small" type="button" id="wf-chat-ask">New question</button>
+                <button class="button button--secondary button--small" type="button" id="wf-chat-elsewhere">Answered elsewhere</button>
+                <label>Panel width
+                    <select id="wf-chat-width">
+                        <option value="20rem">20rem</option>
+                        <option value="25rem">25rem</option>
+                        <option value="40rem">40rem</option>
+                        <option value="screen">Screen</option>
+                    </select>
+                </label>
+            </div>
+            <svg class="wf-chat-sprite" aria-hidden="true" focusable="false">
+                <symbol id="wf-chat-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+                <symbol id="wf-chat-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+                <symbol id="wf-chat-icon-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+                <symbol id="wf-chat-icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 16.5h.01"/></symbol>
+            </svg>
+
+            <div class="wf-chat-frame" id="wf-chat-frame">
+                <section class="chat" aria-labelledby="wf-chat-heading">
+                    <header class="chat__header">
+                        <button class="icon-button" id="wf-chat-back" type="button" aria-label="Back to the chat" title="Back to the chat" hidden>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-chat-icon-back"/></svg>
+                        </button>
+                        <h3 class="chat__title" id="wf-chat-heading" tabindex="-1">Assistant</h3>
+                        <button class="icon-button chat__questions-button" id="wf-chat-questions-button" type="button" aria-label="5 open questions" title="5 open questions">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-chat-icon-question"/></svg>
+                            <span class="badge badge--count chat__questions-count" id="wf-chat-questions-count" aria-hidden="true">5</span>
+                        </button>
+                        <button class="icon-button" id="wf-chat-new" type="button" aria-label="New conversation" title="New conversation" data-inline-confirm-content data-inline-confirm-trigger>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-chat-icon-plus"/></svg>
+                        </button>
+                        <div class="chat__app-actions">
+                            <button class="icon-button" id="wf-chat-close" type="button" aria-label="Close panel" title="Close panel">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-chat-icon-close"/></svg>
+                            </button>
+                        </div>
+                        <div class="inline-confirm chat__confirm" id="wf-chat-confirm" data-inline-confirm role="group" aria-label="Confirm new conversation" tabindex="-1" hidden>
+                            <p class="inline-confirm__question chat__confirm-question"><span class="chat__confirm-line">Start a new conversation?</span> <span class="chat__confirm-line">This clears the current messages.</span></p>
+                            <button class="button button--secondary button--small" type="button" data-inline-confirm-answer="no">Cancel</button>
+                            <button class="button button--danger button--small" type="button" data-inline-confirm-answer="yes">New conversation</button>
+                        </div>
+                    </header>
+                    <div class="chat__questions" id="wf-chat-questions" role="region" aria-label="Open questions" hidden>
+                        <p class="chat__questions-note" id="wf-chat-questions-note" hidden>The assistant is not running, so answers cannot be sent.</p>
+                        <ol class="chat__question-list" id="wf-chat-question-list"></ol>
+                        <div class="empty-state" id="wf-chat-questions-empty" hidden>
+                            <h4 class="empty-state__title">No open questions</h4>
+                            <p class="empty-state__text">Questions from the assistant show here.</p>
+                        </div>
+                    </div>
+                    <div class="chat__log" id="wf-chat-log" role="region" aria-label="Messages" tabindex="0">
+                        <ol class="chat__messages" id="wf-chat-messages"></ol>
+                        <section class="loading" id="wf-chat-loading" aria-label="Messages" hidden>
+                            <p class="loading__status" role="status" aria-live="polite" aria-atomic="true">Loading the messages</p>
+                            <div class="loading__content" aria-busy="true">
+                                <div class="loading__skeleton" aria-hidden="true">
+                                    <div class="loading__placeholder"></div>
+                                    <div class="loading__placeholder"></div>
+                                    <div class="loading__placeholder"></div>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="empty-state" id="wf-chat-empty" hidden>
+                            <h4 class="empty-state__title">No messages yet</h4>
+                            <p class="empty-state__text">Ask about this project's tasks, runs, and reviews.</p>
+                        </div>
+                        <div class="empty-state" id="wf-chat-load-error" hidden>
+                            <h4 class="empty-state__title">Messages did not load</h4>
+                            <p class="empty-state__text">The server did not answer.</p>
+                            <div class="empty-state__actions"><button class="button" id="wf-chat-load-retry" type="button">Retry</button></div>
+                        </div>
+                        <button class="button button--secondary button--small chat__jump" id="wf-chat-jump" type="button" hidden>Jump to latest</button>
+                    </div>
+                    <div class="chat__error" id="wf-chat-error" role="alert" hidden>
+                        The message was not sent: the server did not answer.
+                    </div>
+                    <form class="chat__composer" id="wf-chat-composer" novalidate>
+                        <div class="chat__bar" id="wf-chat-bar" aria-hidden="true" hidden></div>
+                        <div class="chat__box">
+                            <textarea class="chat__input" id="wf-chat-input" rows="1" aria-label="Message to the assistant" aria-describedby="wf-chat-hint" placeholder="Ask a question"></textarea>
+                            <button class="button button--small chat__send" id="wf-chat-send" type="submit">Send</button>
+                        </div>
+                        <p class="chat__hint" id="wf-chat-hint">Enter sends, Shift+Enter adds a line.</p>
+                    </form>
+                    <p class="visually-hidden" id="wf-chat-status" role="status" aria-live="polite"></p>
+                </section>
+            </div>
+            <span class="tooltip tooltip--label" id="wf-chat-label" role="tooltip" aria-hidden="true" popover="manual"></span>
+            <p class="wireframe-log" role="status"></p>
+            <script>
+                // Screen script of #wf-chat, in its own scope: a scripted source answers, streams, stops, and fails on demand.
+                (() => {
+                    const screen = wireframe.screen('wf-chat');
+                    const { element } = wireframe;
+                    const log = screen.$('#wf-chat-log');
+                    const list = screen.$('#wf-chat-messages');
+                    const input = screen.$('#wf-chat-input');
+                    const send = screen.$('#wf-chat-send');
+                    const hint = screen.$('#wf-chat-hint');
+                    const jump = screen.$('#wf-chat-jump');
+                    const error = screen.$('#wf-chat-error');
+                    const status = screen.$('#wf-chat-status');
+                    const hintText = hint.textContent;
+                    let running = null;
+                    let following = true;
+                    let available = true;
+                    let failed = false;
+                    let nextId = 10;
+
+                    // Renders the inline subset the example answers use: **bold** and `code`; everything else stays text.
+                    const inline = (text) => text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map((part) => {
+                        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+                            return element('strong', { textContent: part.slice(2, -2) });
+                        }
+                        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+                            return element('code', { textContent: part.slice(1, -1) });
+                        }
+                        return document.createTextNode(part);
+                    });
+
+                    // Turns example blocks into the elements markdown.js builds: paragraphs, bullet lists, and code blocks.
+                    const renderBlocks = (blocks) => {
+                        const body = element('div', { className: 'markdown chat__body' });
+                        for (const block of blocks) {
+                            if (block.p !== undefined) {
+                                body.append(element('p', {}, ...inline(block.p)));
+                            }
+                            else if (block.ul) {
+                                body.append(element('ul', {}, ...block.ul.map(item => element('li', {}, ...inline(item)))));
+                            }
+                            else if (block.code !== undefined) {
+                                const bar = element('div', { className: 'markdown__code-bar' },
+                                    element('span', { className: 'markdown__code-lang', textContent: block.lang }),
+                                    element('button', { className: 'button button--quiet button--small markdown__copy', type: 'button', textContent: 'Copy' }));
+                                const pre = element('pre', { tabIndex: 0 }, element('code', { textContent: block.code }));
+                                body.append(element('div', { className: 'markdown__code' }, bar, pre));
+                            }
+                        }
+                        return body;
+                    };
+
+                    const time = () => new Date().toTimeString().slice(0, 5);
+
+                    const meta = (message) => element('p', { className: 'chat__meta', textContent: `${message.author} · ${message.time}` });
+
+                    const activitiesOf = (lines) => element('details', { className: 'chat__activities' },
+                        element('summary', { textContent: lines.length === 1 ? '1 step' : `${lines.length} steps` }),
+                        element('ul', {}, ...lines.map(line => element('li', { textContent: line }))));
+
+                    const progressLine = () => element('p', { className: 'chat__progress' },
+                        element('span', { className: 'chat__progress-text chat__progress-text--thinking', textContent: 'Thinking' }));
+
+                    // Builds one message item; assistant text renders as Markdown, our own and system text stays plain.
+                    const messageItem = (message) => {
+                        if (message.role === 'question') {
+                            return element('li', { className: 'chat__message chat__message--system chat__message--question', dataset: { id: message.id } },
+                                meta(message),
+                                element('p', { className: 'chat__text' }, 'New question. ',
+                                    element('button', { className: 'link-button', type: 'button', textContent: 'Show the question', dataset: { question: message.questionId } })));
+                        }
+                        const item = element('li', { className: `chat__message chat__message--${message.role}`, dataset: { id: message.id } });
+                        item.append(meta(message));
+                        if (message.role === 'system') {
+                            item.append(element('p', { className: 'chat__text', textContent: message.text }));
+                            return item;
+                        }
+                        if (message.question) {
+                            item.classList.add('chat__message--answer');
+                            item.append(element('blockquote', { className: 'chat__quote' },
+                                element('p', { className: 'chat__meta', textContent: message.question.author }),
+                                element('p', { className: 'chat__text', textContent: message.question.text })));
+                        }
+                        if (message.role === 'user') {
+                            item.append(element('p', { className: 'chat__text', textContent: message.text }));
+                            return item;
+                        }
+                        item.append(renderBlocks(message.blocks));
+                        if (message.activities?.length) {
+                            item.append(activitiesOf(message.activities));
+                        }
+                        if (message.state === 'stopped') {
+                            item.append(element('p', { className: 'chat__state' }, element('span', { className: 'badge', textContent: 'Stopped' })));
+                        }
+                        return item;
+                    };
+
+                    const atBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < 8;
+
+                    const toLatest = () => {
+                        log.scrollTop = log.scrollHeight;
+                        following = true;
+                        jump.hidden = true;
+                    };
+
+                    // Keeps the newest text in view while we follow, and offers Jump to latest once we scrolled up.
+                    const grew = () => {
+                        if (following) {
+                            toLatest();
+                        }
+                        else {
+                            jump.hidden = false;
+                        }
+                    };
+
+                    log.addEventListener('scroll', () => {
+                        following = atBottom();
+                        if (following) {
+                            jump.hidden = true;
+                        }
+                    });
+                    // The alert and a growing message box shrink the messages area; while we follow, its bottom stays in view.
+                    new ResizeObserver(() => {
+                        if (following) {
+                            toLatest();
+                        }
+                    }).observe(log);
+
+                    // Scrolls a box so a part shows in full, or from its first line when it is taller than the box.
+                    const reveal = (box, part) => {
+                        const view = box.getBoundingClientRect();
+                        const at = part.getBoundingClientRect();
+                        if (at.top < view.top || at.height > view.height) {
+                            box.scrollTop += at.top - view.top;
+                        }
+                        else if (at.bottom > view.bottom) {
+                            box.scrollTop += at.bottom - view.bottom;
+                        }
+                    };
+                    // An opened steps part scrolls into view; that of the newest message keeps the chat at its bottom.
+                    log.addEventListener('toggle', (event) => {
+                        if (!event.target.open) {
+                            return;
+                        }
+                        if (event.target.closest('.chat__message') === list.lastElementChild) {
+                            toLatest();
+                        }
+                        reveal(log, event.target);
+                    }, true);
+                    jump.addEventListener('click', () => {
+                        toLatest();
+                        input.focus();
+                    });
+
+                    const showOnly = (which) => {
+                        list.hidden = which !== 'list';
+                        for (const id of ['loading', 'empty', 'load-error']) {
+                            screen.$(`#wf-chat-${id}`).hidden = which !== id;
+                        }
+                    };
+
+                    const append = (message) => {
+                        showOnly('list');
+                        const item = messageItem(message);
+                        list.append(item);
+                        grew();
+                        return item;
+                    };
+
+                    // Grows the box with its text up to its maximum height, then scrolls inside it.
+                    const autosize = (box = input) => {
+                        box.style.blockSize = 'auto';
+                        const max = parseFloat(getComputedStyle(box).maxBlockSize);
+                        const full = box.scrollHeight > max;
+                        box.classList.toggle('is-full', full);
+                        box.style.blockSize = `${Math.min(box.scrollHeight, max)}px`;
+                    };
+
+                    // Send turns into Stop while an answer runs; without Stop in the source, Send waits for the end.
+                    const updateSend = () => {
+                        const canStop = screen.$('#wf-chat-can-stop').checked;
+                        const stopping = Boolean(running) && canStop;
+                        send.textContent = stopping ? 'Stop' : failed ? 'Retry' : 'Send';
+                        send.classList.toggle('button--secondary', stopping);
+                        send.setAttribute('aria-label', stopping ? 'Stop the answer' : send.textContent);
+                        screen.$('#wf-chat-bar').hidden = !running;
+                        send.disabled = !available || (Boolean(running) && !canStop);
+                    };
+
+                    // After a failed send, the alert shows and Send reads Retry, until the next send or a change of the text.
+                    const setFailed = (value) => {
+                        failed = value;
+                        error.hidden = !value;
+                        updateSend();
+                    };
+
+                    const say = (text) => {
+                        status.textContent = text;
+                        screen.say(text);
+                    };
+
+                    const answer = {
+                        activities: ['Read the conversion report of iteration 6', 'Compared the checks of runs 41 and 42'],
+                        blocks: [
+                            { p: 'The conversion of **PAYROLL1** failed twice, both times in the **Verify** step.' },
+                            { p: 'Run 42 stopped on these checks:' },
+                            { ul: ['`balance` differs by 0.02 in 3 rows.', '`hire-date` is empty in 1 row.'] },
+                            { p: 'To rerun only the failed checks:' },
+                            { code: 'plan work T0412 --only-failed', lang: 'sh' }
+                        ]
+                    };
+
+                    // Splits the answer into small text deltas, as a streaming source sends them.
+                    const deltas = () => answer.blocks.flatMap((block, index) => {
+                        const text = block.p ?? block.code ?? block.ul.join('\n');
+                        return text.match(/\S+\s*/g).map(word => ({ index, word }));
+                    });
+
+                    // Rebuilds the answer body from the text received so far, as the component re-renders Markdown.
+                    const partial = (received) => answer.blocks.flatMap((block, index) => {
+                        const text = received[index];
+                        if (text === undefined) {
+                            return [];
+                        }
+                        if (block.ul) {
+                            return [{ ul: text.split('\n') }];
+                        }
+                        return [block.code !== undefined ? { code: text, lang: block.lang } : { p: text }];
+                    });
+
+                    const finish = (state) => {
+                        const { item, message, timers } = running;
+                        timers.forEach(clearTimeout);
+                        item.querySelector('.chat__progress')?.remove();
+                        const done = { ...message, blocks: state === 'done' ? answer.blocks : message.blocks, state, activities: message.activities };
+                        const ended = messageItem(done);
+                        item.replaceWith(ended);
+                        running = null;
+                        updateSend();
+                        grew();
+                        if (state === 'done') {
+                            say(`${message.author} answered: ${ended.querySelector('.chat__body').textContent}`);
+                        }
+                        else {
+                            say('Stopped the answer.');
+                        }
+                    };
+
+                    // Plays the four events: message-start, activity, text-delta, and message-end, or start and end only.
+                    const run = () => {
+                        const streams = screen.$('#wf-chat-stream').checked;
+                        const message = { id: String(nextId++), role: 'assistant', author: 'AI engineer', time: time(), blocks: [], activities: [], state: 'running' };
+                        const item = append(message);
+                        const progress = progressLine();
+                        item.append(progress);
+                        running = { item, message, timers: [] };
+                        updateSend();
+                        grew();
+                        say(`${message.author} is answering.`);
+                        const later = (ms, step) => running.timers.push(setTimeout(step, ms));
+                        if (!streams) {
+                            message.activities = answer.activities;
+                            later(2500, () => finish('done'));
+                            return;
+                        }
+                        // Thinking stays long enough to see its light pass.
+                        let at = 3000;
+                        for (const line of answer.activities) {
+                            later(at, () => {
+                                message.activities.push(line);
+                                const text = progress.querySelector('.chat__progress-text');
+                                text.textContent = line;
+                                text.classList.remove('chat__progress-text--thinking');
+                            });
+                            at += 1200;
+                        }
+                        const received = {};
+                        for (const { index, word } of deltas()) {
+                            later(at, () => {
+                                received[index] = (received[index] ?? '') + word;
+                                message.blocks = partial(received);
+                                item.querySelector('.chat__body').replaceWith(renderBlocks(message.blocks));
+                                grew();
+                            });
+                            at += 90;
+                        }
+                        later(at + 300, () => finish('done'));
+                    };
+
+                    const submit = () => {
+                        if (running) {
+                            if (screen.$('#wf-chat-can-stop').checked) {
+                                finish('stopped');
+                            }
+                            return;
+                        }
+                        const text = input.value.trim();
+                        if (!text || !available) {
+                            return;
+                        }
+                        setFailed(false);
+                        const fail = screen.$('#wf-chat-fail');
+                        if (fail.checked) {
+                            // A failed send keeps our text in the box, and Send reads Retry.
+                            fail.checked = false;
+                            setFailed(true);
+                            toLatest();
+                            screen.say('The send failed; the text stays in the box.');
+                            return;
+                        }
+                        append({ id: String(nextId++), role: 'user', author: 'You', time: time(), text });
+                        input.value = '';
+                        autosize();
+                        toLatest();
+                        run();
+                    };
+
+                    screen.$('#wf-chat-composer').addEventListener('submit', (event) => {
+                        event.preventDefault();
+                        submit();
+                    });
+
+                    // Enter sends, Shift+Enter adds a line, and Enter that ends an IME composition never sends.
+                    input.addEventListener('keydown', (event) => {
+                        if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) {
+                            return;
+                        }
+                        event.preventDefault();
+                        if (!running) {
+                            submit();
+                        }
+                    });
+                    input.addEventListener('input', () => {
+                        autosize();
+                        if (failed) {
+                            setFailed(false);
+                        }
+                    });
+
+                    screen.$('#wf-chat-can-stop').addEventListener('change', updateSend);
+
+                    // Panel width sets the side panel; Screen covers the page as the chat opens on a phone, until Close.
+                    const frame = screen.$('#wf-chat-frame');
+                    const width = screen.$('#wf-chat-width');
+                    let panelWidth = width.value;
+                    width.addEventListener('change', () => {
+                        const whole = width.value === 'screen';
+                        frame.classList.toggle('is-whole-screen', whole);
+                        if (!whole) {
+                            panelWidth = width.value;
+                            frame.style.setProperty('--_wf-chat-width', panelWidth);
+                        }
+                        autosize();
+                        if (whole) {
+                            input.focus();
+                            screen.say('The chat fills the whole screen; Close returns to the page.');
+                        }
+                    });
+                    screen.$('#wf-chat-close').addEventListener('click', () => {
+                        if (frame.classList.contains('is-whole-screen')) {
+                            frame.classList.remove('is-whole-screen');
+                            width.value = panelWidth;
+                            width.focus();
+                        }
+                        screen.say('The app closes the chat.');
+                    });
+                    screen.$('#wf-chat-note').addEventListener('click', () => {
+                        append({ id: String(nextId++), role: 'system', author: 'Work manager', time: time(), text: 'T0405 moved to review.' });
+                        screen.say('The server added a note to the chat.');
+                    });
+
+                    // New conversation asks in place; only Yes empties the chat.
+                    const newButton = screen.$('#wf-chat-new');
+                    const confirm = screen.$('#wf-chat-confirm');
+                    newButton.addEventListener('click', () => {
+                        newButton.hidden = true;
+                        confirm.hidden = false;
+                        confirm.focus();
+                    });
+                    const closeConfirm = () => {
+                        confirm.hidden = true;
+                        newButton.hidden = false;
+                        newButton.focus();
+                    };
+                    confirm.addEventListener('click', (event) => {
+                        const answerButton = event.target.closest('[data-inline-confirm-answer]');
+                        if (!answerButton) {
+                            return;
+                        }
+                        closeConfirm();
+                        if (answerButton.dataset.inlineConfirmAnswer === 'yes') {
+                            if (running) {
+                                finish('stopped');
+                            }
+                            list.replaceChildren();
+                            setFailed(false);
+                            showOnly('empty');
+                            say('Started a new conversation.');
+                            input.focus();
+                        }
+                    });
+                    confirm.addEventListener('keydown', (event) => {
+                        if (event.key === 'Escape') {
+                            closeConfirm();
+                        }
+                    });
+
+                    // Open questions: the header button carries their number and opens their list in place of the chat.
+                    const chat = screen.$('.chat');
+                    const title = screen.$('#wf-chat-heading');
+                    const back = screen.$('#wf-chat-back');
+                    const questionsButton = screen.$('#wf-chat-questions-button');
+                    const count = screen.$('#wf-chat-questions-count');
+                    const questionsView = screen.$('#wf-chat-questions');
+                    const questionList = screen.$('#wf-chat-question-list');
+                    const questionsEmpty = screen.$('#wf-chat-questions-empty');
+                    const label = screen.$('#wf-chat-label');
+                    let labelFor = null;
+                    let savedTitle = null;
+                    const questions = [
+                        { id: 'q1', author: 'AI engineer on T0405', time: '09:12', text: 'Load older messages 50 at a time, or all of them at once?' },
+                        { id: 'q2', author: 'AI engineer on T0407', time: '09:30', text: 'Keep the PAYROLL1 test data after the conversion, or delete it?' },
+                        {
+                            id: 'q3',
+                            author: 'Work manager',
+                            time: '09:41',
+                            text: 'The conversion of PAYROLL1 failed twice in the Verify step, both times on the balance check, which differs by two cents in three rows. '
+                                + 'The difference comes from rounding: the old system rounds each line, and the new one rounds the total.\n'
+                                + 'Should we change the new system to round each line as the old one does, accept the difference and record it in the conversion report, '
+                                + 'or stop the conversion until finance decides? A rerun takes about forty minutes, and two other tasks wait for it.'
+                        },
+                        { id: 'q4', author: 'AI engineer on T0412', time: '10:05', text: 'Should a human reviewer or the review agent take T0412?' },
+                        { id: 'q5', author: 'AI engineer on T0414', time: '10:20', text: 'Rename the hire-date check to start-date?' }
+                    ];
+                    let nextQuestion = 6;
+                    let openId = null;
+                    let savedScroll = 0;
+
+                    const itemOf = id => questionList.querySelector(`.chat__question[data-id="${id}"]`);
+                    const questionOf = id => questions.find(question => question.id === id);
+
+                    const updateCount = () => {
+                        const n = questions.length;
+                        const name = n === 0 ? 'Open questions' : `${n} open question${n === 1 ? '' : 's'}`;
+                        if (labelFor === questionsButton) {
+                            hideLabel();
+                        }
+                        count.textContent = n > 99 ? '99+' : String(n);
+                        count.hidden = n === 0;
+                        questionsButton.setAttribute('aria-label', name);
+                        questionsButton.setAttribute('title', name);
+                        questionList.hidden = n === 0;
+                        questionsEmpty.hidden = n > 0;
+                    };
+
+                    // One question: who asked it and when, its full text, a Draft badge for an unsent answer, and its own Answer button.
+                    const questionItem = (question) => {
+                        const answer = element('button', {
+                            className: 'button button--secondary button--small chat__answer-button',
+                            type: 'button',
+                            textContent: 'Answer',
+                            disabled: !available,
+                            dataset: { action: 'answer' }
+                        });
+                        if (!available) {
+                            answer.setAttribute('aria-describedby', 'wf-chat-questions-note');
+                        }
+                        const draft = element('span', { className: 'badge', textContent: 'Draft', hidden: !question.draft });
+                        return element('li', { className: 'chat__question', dataset: { id: question.id } },
+                            element('p', { className: 'chat__meta' }, `${question.author} · ${question.time} `, draft),
+                            element('p', { className: 'chat__question-text', textContent: question.text }),
+                            answer);
+                    };
+
+                    const answerBox = (question) => {
+                        const box = element('textarea', { className: 'chat__input', rows: 2, value: question.draft ?? '', attributes: { 'aria-label': `Answer to: ${question.text.slice(0, 60)}` } });
+                        return element('form', { className: 'chat__answer', noValidate: true },
+                            element('div', { className: 'chat__box' }, box),
+                            element('p', { className: 'chat__answer-error', attributes: { role: 'alert' }, hidden: true, textContent: 'The answer was not sent: the server did not answer.' }),
+                            element('div', { className: 'chat__answer-actions' },
+                                element('button', { className: 'button button--secondary button--small', type: 'button', textContent: 'Cancel', dataset: { action: 'cancel' } }),
+                                element('button', { className: 'button button--small', type: 'submit', textContent: 'Send answer' })));
+                    };
+
+                    // As in the chat: a failed answer shows its alert, and Send answer reads Retry until the text changes.
+                    const setAnswerFailed = (form, value) => {
+                        form.querySelector('.chat__answer-error').hidden = !value;
+                        form.querySelector('[type="submit"]').textContent = value ? 'Retry' : 'Send answer';
+                    };
+
+                    // Closing a box keeps its text as the question's draft, so nothing typed is lost.
+                    const closeAnswer = (focusButton) => {
+                        const item = openId && itemOf(openId);
+                        const question = openId && questionOf(openId);
+                        openId = null;
+                        if (!item) {
+                            return;
+                        }
+                        const form = item.querySelector('.chat__answer');
+                        question.draft = form.querySelector('textarea').value;
+                        form.remove();
+                        item.querySelector('.badge').hidden = !question.draft.trim();
+                        const button = item.querySelector('.chat__answer-button');
+                        button.hidden = false;
+                        if (focusButton) {
+                            button.focus();
+                        }
+                    };
+
+                    // Only one box is open at a time; opening another keeps the first one's text as its draft.
+                    const openAnswer = (id) => {
+                        if (openId === id) {
+                            return;
+                        }
+                        closeAnswer(false);
+                        const item = itemOf(id);
+                        const button = item.querySelector('.chat__answer-button');
+                        button.hidden = true;
+                        item.append(answerBox(questionOf(id)));
+                        openId = id;
+                        const box = item.querySelector('textarea');
+                        autosize(box);
+                        box.focus();
+                        reveal(questionsView, item);
+                        box.setSelectionRange(box.value.length, box.value.length);
+                    };
+
+                    // The question leaves the list, and the next one, else Back, gets the focus.
+                    const removeQuestion = (id, moveFocus) => {
+                        const index = questions.findIndex(question => question.id === id);
+                        if (index < 0) {
+                            return;
+                        }
+                        const item = itemOf(id);
+                        const next = item.nextElementSibling ?? item.previousElementSibling;
+                        const hadFocus = item.contains(document.activeElement);
+                        if (openId === id) {
+                            openId = null;
+                        }
+                        questions.splice(index, 1);
+                        item.remove();
+                        updateCount();
+                        if (moveFocus || hadFocus) {
+                            const target = next?.querySelector('.chat__answer-button:not([hidden]), textarea') ?? back;
+                            if (!chat.classList.contains('is-questions')) {
+                                return;
+                            }
+                            target.focus();
+                        }
+                    };
+
+                    // The answer shows in the chat with its question, and the line that announced the question no longer links to the list.
+                    const showAnswer = (question, text) => {
+                        const link = list.querySelector(`[data-question="${question.id}"]`);
+                        link?.replaceWith('Answered.');
+                        append({ id: String(nextId++), role: 'user', author: 'You', time: time(), text, question });
+                    };
+
+                    const sendAnswer = (form) => {
+                        const id = form.closest('.chat__question').dataset.id;
+                        const text = form.querySelector('textarea').value.trim();
+                        if (!text || !available) {
+                            return;
+                        }
+                        setAnswerFailed(form, false);
+                        const fail = screen.$('#wf-chat-fail');
+                        if (fail.checked) {
+                            // A failed answer keeps its text, and Send answer reads Retry.
+                            fail.checked = false;
+                            setAnswerFailed(form, true);
+                            reveal(questionsView, form);
+                            screen.say('The answer was not sent; its text stays in the box.');
+                            return;
+                        }
+                        for (const button of form.querySelectorAll('button')) {
+                            button.disabled = true;
+                        }
+                        setTimeout(() => {
+                            // Our own answer counts as a send: Back shows it at the bottom of the chat.
+                            following = true;
+                            showAnswer(questionOf(id), text);
+                            removeQuestion(id, true);
+                            say(`Sent the answer. ${questions.length === 0 ? 'No' : questions.length} open question${questions.length === 1 ? '' : 's'} left.`);
+                        }, 400);
+                    };
+
+                    const showQuestions = (targetId) => {
+                        if (!confirm.hidden) {
+                            confirm.hidden = true;
+                        }
+                        if (!chat.classList.contains('is-questions')) {
+                            savedScroll = log.scrollTop;
+                        }
+                        chat.classList.add('is-questions');
+                        for (const part of [questionsButton, newButton]) {
+                            part.hidden = true;
+                        }
+                        back.hidden = false;
+                        questionsView.hidden = false;
+                        title.textContent = 'Open questions';
+                        const item = targetId && itemOf(targetId);
+                        if (item) {
+                            item.scrollIntoView({ block: 'nearest' });
+                            item.querySelector('.chat__answer-button:not([hidden]), textarea').focus();
+                        }
+                        else {
+                            questionsView.scrollTop = 0;
+                            title.focus();
+                        }
+                        screen.say('The open questions replace the chat; Back returns to it.');
+                    };
+
+                    // Back shows the chat where we left it, with the drafted message still in the box.
+                    const showChat = () => {
+                        chat.classList.remove('is-questions');
+                        questionsView.hidden = true;
+                        back.hidden = true;
+                        for (const part of [questionsButton, newButton]) {
+                            part.hidden = false;
+                        }
+                        title.textContent = 'Assistant';
+                        if (following) {
+                            toLatest();
+                        }
+                        else {
+                            log.scrollTop = savedScroll;
+                        }
+                        autosize();
+                        questionsButton.focus();
+                        screen.say('Back in the chat.');
+                    };
+
+                    questionsButton.addEventListener('click', () => showQuestions(null));
+                    back.addEventListener('click', showChat);
+                    log.addEventListener('click', (event) => {
+                        const link = event.target.closest('[data-question]');
+                        if (link) {
+                            showQuestions(link.dataset.question);
+                        }
+                    });
+                    questionList.addEventListener('click', (event) => {
+                        const button = event.target.closest('button[data-action]');
+                        if (!button) {
+                            return;
+                        }
+                        const id = button.closest('.chat__question').dataset.id;
+                        if (button.dataset.action === 'answer') {
+                            openAnswer(id);
+                        }
+                        else if (button.dataset.action === 'cancel') {
+                            closeAnswer(true);
+                        }
+                    });
+                    questionList.addEventListener('submit', (event) => {
+                        event.preventDefault();
+                        sendAnswer(event.target);
+                    });
+                    questionList.addEventListener('input', (event) => {
+                        autosize(event.target);
+                        setAnswerFailed(event.target.form, false);
+                    });
+                    // In an answer box, Enter sends and Shift+Enter adds a line, as in the message box.
+                    questionList.addEventListener('keydown', (event) => {
+                        if (event.target.localName !== 'textarea' || event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) {
+                            return;
+                        }
+                        event.preventDefault();
+                        event.target.form.requestSubmit();
+                    });
+                    // Escape in an answer box cancels the answer; elsewhere in the list view it goes back to the chat.
+                    chat.addEventListener('keydown', (event) => {
+                        if (event.key !== 'Escape' || !chat.classList.contains('is-questions')) {
+                            return;
+                        }
+                        event.preventDefault();
+                        if (event.target.closest('.chat__answer')) {
+                            closeAnswer(true);
+                        }
+                        else {
+                            showChat();
+                        }
+                    });
+
+                    // The server adds a question: the number rises, the list gains it, and one chat message links to it.
+                    screen.$('#wf-chat-ask').addEventListener('click', () => {
+                        const question = { id: `q${nextQuestion++}`, author: 'AI engineer on T0415', time: time(), text: 'Split the chat tests into a unit file and a browser file?' };
+                        questions.push(question);
+                        questionList.append(questionItem(question));
+                        updateCount();
+                        append({ id: String(nextId++), role: 'question', author: question.author, time: question.time, questionId: question.id });
+                        say(`New question from ${question.author}.`);
+                    });
+                    // A question answered elsewhere leaves the list and shows with its answer in the chat; an open answer box stays open.
+                    screen.$('#wf-chat-elsewhere').addEventListener('click', () => {
+                        const other = questions.find(question => question.id !== openId);
+                        if (!other) {
+                            screen.say('No other open question to answer elsewhere.');
+                            return;
+                        }
+                        showAnswer(other, 'Yes, go ahead.');
+                        removeQuestion(other.id, false);
+                        say('A question was answered elsewhere.');
+                    });
+
+                    // Header icon buttons show their name in a label tooltip on mouse hover and keyboard focus, as attachLabelTooltips does.
+                    // Their native title stays on the button and steps aside while the tooltip shows.
+                    function placeLabel() {
+                        if (!labelFor) {
+                            return;
+                        }
+                        Object.assign(label.style, { position: 'fixed', margin: '0', inset: '0 auto auto 0' });
+                        const box = labelFor.getBoundingClientRect();
+                        const size = label.getBoundingClientRect();
+                        const below = box.bottom + 4 + size.height <= innerHeight - 4;
+                        label.style.top = `${below ? box.bottom + 4 : Math.max(4, box.top - 4 - size.height)}px`;
+                        label.style.left = `${Math.max(4, Math.min(box.left + (box.width - size.width) / 2, innerWidth - size.width - 4))}px`;
+                    }
+                    function hideLabel() {
+                        if (!labelFor) {
+                            return;
+                        }
+                        if (savedTitle !== null) {
+                            labelFor.setAttribute('title', savedTitle);
+                        }
+                        labelFor = null;
+                        savedTitle = null;
+                        if (label.matches(':popover-open')) {
+                            label.hidePopover();
+                        }
+                        removeEventListener('scroll', placeLabel, true);
+                        removeEventListener('resize', placeLabel);
+                    }
+                    function showLabel(control) {
+                        if (labelFor === control || control.hidden) {
+                            return;
+                        }
+                        hideLabel();
+                        labelFor = control;
+                        savedTitle = control.getAttribute('title');
+                        control.removeAttribute('title');
+                        label.textContent = control.getAttribute('aria-label');
+                        label.showPopover();
+                        addEventListener('scroll', placeLabel, true);
+                        addEventListener('resize', placeLabel);
+                        placeLabel();
+                    }
+                    const header = screen.$('.chat__header');
+                    const iconOf = target => target?.closest?.('.chat__header .icon-button');
+                    header.addEventListener('pointerover', (event) => {
+                        const control = event.pointerType === 'mouse' ? iconOf(event.target) : null;
+                        if (control) {
+                            showLabel(control);
+                        }
+                    });
+                    header.addEventListener('pointerout', (event) => {
+                        if (labelFor && !labelFor.contains(event.relatedTarget)) {
+                            hideLabel();
+                        }
+                    });
+                    header.addEventListener('focusin', (event) => {
+                        const control = iconOf(event.target);
+                        if (control && control.matches(':focus-visible')) {
+                            showLabel(control);
+                        }
+                    });
+                    header.addEventListener('focusout', (event) => {
+                        if (event.target === labelFor) {
+                            hideLabel();
+                        }
+                    });
+                    header.addEventListener('click', hideLabel);
+                    addEventListener('keydown', (event) => {
+                        if (labelFor && event.key === 'Escape') {
+                            hideLabel();
+                        }
+                    });
+
+                    // Copy buttons of code blocks copy their code and say so.
+                    log.addEventListener('click', (event) => {
+                        const button = event.target.closest('.markdown__copy');
+                        if (!button) {
+                            return;
+                        }
+                        const text = button.closest('.markdown__code').querySelector('pre > code').textContent;
+                        const write = navigator.clipboard?.writeText(text) ?? Promise.reject(new Error('no clipboard'));
+                        write.then(() => {
+                            button.textContent = 'Copied';
+                            setTimeout(() => {
+                                button.textContent = 'Copy';
+                            }, 2000);
+                            screen.say('Copied the code.');
+                        }, () => screen.say('Could not copy the code.'));
+                    });
+
+                    const earlier = [
+                        { id: '1', role: 'user', author: 'You', time: '10:02', text: 'Why did the PAYROLL1 conversion fail?\nIt ran overnight.' },
+                        { id: '2', role: 'assistant', author: 'AI engineer', time: '10:04', state: 'done', activities: answer.activities, blocks: answer.blocks.slice(0, 3) },
+                        { id: '3', role: 'system', author: 'Work manager', time: '10:05', text: 'T0412 is waiting for review.' },
+                        { id: '4', role: 'user', author: 'You', time: '10:07', text: 'Rerun the failed checks.' },
+                        { id: '5', role: 'assistant', author: 'AI engineer', time: '10:07', state: 'stopped', blocks: [{ p: 'Starting the rerun of the **Verify** step for' }] }
+                    ];
+
+                    const fill = () => {
+                        list.replaceChildren(...earlier.map(messageItem));
+                        showOnly('list');
+                        toLatest();
+                    };
+
+                    // Start states: loading and error show their own state; read-only shows the assistant as unavailable.
+                    if (wireframe.start === 'empty') {
+                        showOnly('empty');
+                    }
+                    else if (wireframe.start === 'loading') {
+                        showOnly('loading');
+                    }
+                    else if (wireframe.start === 'error') {
+                        showOnly('load-error');
+                    }
+                    else {
+                        fill();
+                    }
+                    if (wireframe.start === 'readonly') {
+                        available = false;
+                        hint.textContent = 'The assistant is not running. You can still write a draft.';
+                    }
+                    else {
+                        hint.textContent = hintText;
+                    }
+                    // The empty start has no open question, so the button shows no number; read-only disables Answer with the reason.
+                    if (wireframe.start === 'empty') {
+                        questions.length = 0;
+                    }
+                    questionList.replaceChildren(...questions.map(questionItem));
+                    screen.$('#wf-chat-questions-note').hidden = available;
+                    updateCount();
+                    screen.$('#wf-chat-load-retry').addEventListener('click', () => {
+                        fill();
+                        screen.say('Loaded the messages.');
+                    });
+                    updateSend();
+                    autosize();
                 })();
             </script>
         </section>

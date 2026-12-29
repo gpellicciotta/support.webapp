@@ -574,3 +574,42 @@
 .message-outside > .icon {
   margin-inline-start: calc(-1 * (var(--icon-md) + var(--space-1)));
 }
+
+/* Chat demo: simulation controls, and a frame that stands in for the side panel or covers the page as on a phone. */
+.chat-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.chat-demo__frame {
+  inline-size: 100%;
+  max-inline-size: var(--width-side-panel-min);
+  /* As high as the widest side panel is wide, so the messages scroll inside the frame. */
+  block-size: var(--width-side-panel-max);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.chat-demo__frame[data-width="default"] { max-inline-size: var(--width-side-panel); }
+.chat-demo__frame[data-width="max"] { max-inline-size: var(--width-side-panel-max); }
+
+.chat-demo__frame.is-whole-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-dialog);
+  max-inline-size: none;
+  block-size: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+
+/* The static chat specimen shows the message kinds at side panel width, without the panel's full height. */
+.chat-specimen {
+  max-inline-size: var(--width-side-panel);
+  block-size: auto;
+}

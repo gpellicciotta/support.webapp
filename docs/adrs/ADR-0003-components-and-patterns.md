@@ -104,6 +104,9 @@ The rules of [ADR-0001](ADR-0001-layer-model-and-token-contract.md) apply to com
 - **[Decided]** on 2026-12-28: the Markdown renderer moved in from plan as [markdown.js](../../src/js/markdown.js) and [markdown.css](../../src/css/components/markdown.css).
   It gained tables, strikethrough, quotes, and copyable code blocks, and shows raw HTML and refused links as inline code.
   **[Why]** plan's help texts and the chat of T0404 must render answers the same way, safely, with no third-party parser.
+- **[Decided]** on 2026-12-29: the assistant chat starts in the package as [chat.js](../../src/js/chat.js) and [chat.css](../../src/css/components/chat.css), with no app-local stage.
+  It reaches its app only through a source object, so it holds no route and no server protocol.
+  **[Why]** plan and modernize.server both need the same chat now, so a second app already exists.
 - **[Decided]** on 2026-11-23: pre-paint theme booting ([theme-boot.js](../../src/js/theme-boot.js)) and callback-based account theme sync moved into [theme-switch.js](../../src/js/theme-switch.js) from Auth.
   Apps pass `data-theme-switch-app`, optional `data-theme-switch-legacy-key`, and `load`/`save` callbacks, keeping account APIs out of the package.
 - **[Decided]** on 2026-11-23: `install-prompt` moved in from Auth, counters, and meteo as [install-prompt.js](../../src/js/install-prompt.js).
