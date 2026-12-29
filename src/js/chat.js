@@ -6,6 +6,8 @@
  * - Follows the newest text at the bottom, and offers Jump to latest once we scrolled up.
  * - Turns Send into Stop while an answer runs, and into Retry after a failed send.
  * - Lists open questions in place of the chat, each with its own answer box and kept draft.
+ * - Loads older messages near the top while the text in view keeps its place.
+ * - Searches the conversation in place of the chat, and jumps to a found message.
  * - Builds all nodes with `createElement`, never with `innerHTML`.
  */
 
@@ -70,11 +72,30 @@ const DEFAULT_LABELS = {
     newQuestion: 'New question.',
     showQuestion: 'Show the question',
     questionAnswered: 'Answered.',
-    newQuestionStatus: author => (author ? `New question from ${author}.` : 'New question.')
+    newQuestionStatus: author => (author ? `New question from ${author}.` : 'New question.'),
+    loadingOlder: 'Loading older messages',
+    olderFailed: 'Older messages did not load.',
+    start: 'Start of conversation',
+    loadingNewer: 'Loading newer messages',
+    newerFailed: 'Newer messages did not load.',
+    search: 'Search messages',
+    searchTitle: 'Search messages',
+    searchPlaceholder: 'Search messages',
+    searchHint: count => `Type at least ${count} letters to search this conversation.`,
+    searching: 'Searching',
+    found: (count, more) => `${count}${more ? ' or more' : ''} message${count === 1 && !more ? '' : 's'} found`,
+    noneFound: 'No messages found',
+    searchFailed: reason => `The search failed${reason ? `: ${reason}` : '.'}`,
+    moreMatches: 'Loading more matches',
+    resultsLabel: 'Messages found',
+    opening: 'Loading the message',
+    openFailed: reason => `The message did not load${reason ? `: ${reason}` : '.'}`,
+    shown: (author, time) => `Showing the message${author ? ` of ${author}` : ''}${time ? `, ${time}` : ''}.`
 };
 
 const DEFAULT_ICONS = {
     back: 'back',
+    search: 'search',
     questions: 'help',
     newConversation: 'plus'
 };
@@ -83,6 +104,13 @@ const ROLES = ['user', 'assistant', 'system'];
 const MARKDOWN_LABELS = ['copy', 'copyDone', 'copied', 'copyFailed'];
 // Within this distance from the bottom, in px, the view counts as following the newest text.
 const FOLLOW_SLACK = 8;
+// Within this distance from an edge of a scrolling list, in px, the next page loads.
+const NEAR_EDGE = 80;
+// How long a found message stays lit after a jump, in ms; chat.css fades it over the same time.
+const FOUND_MS = 2400;
+// Longest text before and after the found text in an excerpt, in characters.
+const EXCERPT_BEFORE = 30;
+const EXCERPT_AFTER = 50;
 
 let instances = 0;
 
@@ -128,13 +156,22 @@ function reasonOf(error) {
 }
 
 /**
- * Format a timestamp as the local time of day.
+ * Format a timestamp as the local time of day, with the date for another day and the year for another year.
  * @param {string|undefined} value ISO 8601 timestamp
- * @returns {string} hours and minutes, or an empty string for a missing or invalid timestamp
+ * @returns {string} the time, or an empty string for a missing or invalid timestamp
  */
 function timeOfDay(value) {
     const date = new Date(value ?? NaN);
-    return Number.isNaN(date.getTime()) ? '' : date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    if (Number.isNaN(date.getTime())) {
+        return '';
+    }
+    const today = new Date();
+    const time = { hour: '2-digit', minute: '2-digit' };
+    if (date.toDateString() === today.toDateString()) {
+        return date.toLocaleTimeString([], time);
+    }
+    const year = date.getFullYear() === today.getFullYear() ? {} : { year: 'numeric' };
+    return date.toLocaleString([], { month: 'short', day: 'numeric', ...year, ...time });
 }
 
 /**
@@ -142,7 +179,7 @@ function timeOfDay(value) {
  * @param {HTMLElement} element element that becomes the `.chat`; its content is replaced
  * @param {object} options chat options
  * @param {object} options.source the app's source object: `loadMessages` and `sendMessage`, and optionally
- *   `stopMessage`, `reset`, `loadQuestions`, and `answerQuestion`
+ *   `stopMessage`, `reset`, `loadQuestions`, `answerQuestion`, and `searchMessages` with `loadAround`
  * @param {Partial<typeof DEFAULT_LABELS>} [options.labels] replacements of visible texts; functions take the same arguments
  * @param {(href: string) => string|null|undefined} [options.link] link policy passed to the Markdown renderer
  * @param {object} [options.markdown] further options of `renderMarkdown`, such as `clipboard` and `announce`
@@ -150,13 +187,17 @@ function timeOfDay(value) {
  * @param {Partial<typeof DEFAULT_ICONS>} [options.icons] sprite icon names of the header buttons
  * @param {number} [options.headingLevel] level of the title heading, 2 by default
  * @param {number} [options.pageSize] number of messages asked from `loadMessages`, 50 by default
- * @param {(value: string|undefined) => string} [options.formatTime] formats `created-at`, the local time of day by default
+ * @param {number} [options.searchPageSize] number of matches asked from `searchMessages`, 20 by default
+ * @param {number} [options.searchDelay] pause after typing before a search starts, 300 ms by default
+ * @param {number} [options.searchMinLength] letters needed before a search starts, 2 by default
+ * @param {(value: string|undefined) => string} [options.formatTime] formats `created-at`;
+ *   by default the local time of day, with the date for another day
  * @param {() => string} [options.now] timestamp of messages the component adds itself, the current time by default
  * @param {boolean} [options.available] whether the assistant takes messages, `true` by default
  * @param {string} [options.unavailableReason] hint shown while the assistant is unavailable
  * @returns {{element: HTMLElement, destroy: () => void, reload: () => Promise<void>, focus: () => void,
  *   setAvailable: (available: boolean, reason?: string) => void, addMessage: (message: object) => void,
- *   refreshQuestions: () => Promise<void>}} the chat controller
+ *   refreshQuestions: () => Promise<void>, showMessage: (id: string) => Promise<void>}} the chat controller
  */
 export function attachChat(element, options = {}) {
     const doc = element.ownerDocument;
@@ -175,6 +216,15 @@ export function attachChat(element, options = {}) {
     const canStop = () => typeof source.stopMessage === 'function';
     const canReset = typeof source.reset === 'function';
     const hasQuestions = typeof source.loadQuestions === 'function';
+    const hasSearch = typeof source.searchMessages === 'function';
+    const canJump = typeof source.loadAround === 'function';
+    if (hasSearch && !canJump) {
+        throw new TypeError('A chat source with searchMessages needs loadAround.');
+    }
+    const pageSize = options.pageSize ?? 50;
+    const searchPageSize = options.searchPageSize ?? 20;
+    const searchDelay = options.searchDelay ?? 300;
+    const searchMinLength = options.searchMinLength ?? 2;
 
     /**
      * Resolve a label, calling it with the arguments when it is a function.
@@ -198,6 +248,8 @@ export function attachChat(element, options = {}) {
     const headingLevel = Math.min(6, Math.max(1, Math.floor(options.headingLevel ?? 2)));
     const title = el('h' + headingLevel, { className: 'chat__title', text: label('title'), attributes: { id: `${prefix}-title`, tabindex: '-1' } });
     const count = el('span', { className: 'badge badge--count chat__questions-count', hidden: true, attributes: { 'aria-hidden': 'true' } });
+    const searchButton = iconButton('chat__search-button', label('search'), icons.search);
+    searchButton.hidden = !hasSearch;
     const questionsButton = iconButton('chat__questions-button', label('questionsButton', 0), icons.questions);
     questionsButton.append(count);
     questionsButton.hidden = !hasQuestions;
@@ -218,7 +270,7 @@ export function attachChat(element, options = {}) {
         el('span', { className: 'chat__confirm-line', text: label('confirmDetail') })),
     el('button', { className: 'button button--secondary button--small', text: label('confirmNo'), attributes: { type: 'button', 'data-inline-confirm-answer': 'no' } }),
     el('button', { className: 'button button--danger button--small', text: label('confirmYes'), attributes: { type: 'button', 'data-inline-confirm-answer': 'yes' } }));
-    const header = el('header', { className: 'chat__header' }, back, title, questionsButton, newButton, appActions, confirm);
+    const header = el('header', { className: 'chat__header' }, back, title, searchButton, questionsButton, newButton, appActions, confirm);
 
     // Open questions view: a note while answers cannot be sent, the list, and its empty state.
     const questionsNote = el('p', { className: 'chat__questions-note', hidden: true, text: label('questionsNote'), attributes: { id: `${prefix}-note` } });
@@ -251,8 +303,27 @@ export function attachChat(element, options = {}) {
         loadErrorText,
         el('div', { className: 'empty-state__actions' }, loadRetry));
     const jump = el('button', { className: 'button button--secondary button--small chat__jump', hidden: true, text: label('jump'), attributes: { type: 'button' } });
+    // A row at each edge of the messages says that a page loads or failed, or that the conversation starts here.
+    const olderRow = el('p', { className: 'chat__edge chat__edge--older', hidden: true });
+    const newerRow = el('p', { className: 'chat__edge chat__edge--end', hidden: true });
+    const retryButton = () => el('button', { className: 'button button--secondary button--small', text: label('retry'), attributes: { type: 'button' } });
+    const olderRetry = retryButton();
+    const newerRetry = retryButton();
     const log = el('div', { className: 'chat__log', attributes: { role: 'region', 'aria-label': label('messages'), tabindex: '0' } },
-        list, loading, empty, loadError, jump);
+        olderRow, list, newerRow, loading, empty, loadError, jump);
+
+    // Search view: the field, a status line that starts where the typed text starts, and the scrolling matches.
+    const searchStatus = el('p', { className: 'chat__search-status', text: label('searchHint', searchMinLength), attributes: { id: `${prefix}-search-status` } });
+    const searchInput = el('input', {
+        className: 'field__control chat__search-input',
+        attributes: { type: 'search', autocomplete: 'off', 'aria-label': label('search'), 'aria-describedby': searchStatus.id, placeholder: label('searchPlaceholder') }
+    });
+    const results = el('ol', { className: 'chat__results', attributes: { 'aria-label': label('resultsLabel') } });
+    const resultsEdge = el('p', { className: 'chat__edge', hidden: true });
+    const searchRetry = retryButton();
+    const resultsBox = el('div', { className: 'chat__results-box' }, results, resultsEdge);
+    const searchView = el('div', { className: 'chat__search', hidden: true, attributes: { role: 'search', 'aria-label': label('search') } },
+        el('div', { className: 'chat__search-bar' }, searchInput), searchStatus, resultsBox);
 
     // Message box: the alert of a failed send, the bar of a running answer, the box with Send, and the hint.
     const alert = el('div', { className: 'chat__error', hidden: true, attributes: { role: 'alert' } });
@@ -272,7 +343,7 @@ export function attachChat(element, options = {}) {
     if (element.localName !== 'section' && !element.hasAttribute('role')) {
         element.setAttribute('role', 'region');
     }
-    element.replaceChildren(header, questionsView, log, alert, composer, status);
+    element.replaceChildren(header, questionsView, searchView, log, alert, composer, status);
 
     /** @type {{message: object, item: HTMLElement}[]} */
     let entries = [];
@@ -290,13 +361,63 @@ export function attachChat(element, options = {}) {
     const drafts = new Map();
     let openId = null;
     let savedScroll = 0;
+    let hasOlder = false;
+    /** The latest messages we left after a jump far back, as `{entries, hasOlder}`; `null` while they are on show. */
+    let latest = null;
+    /** State of the page above and below the messages: `idle`, `loading`, or `failed`. */
+    let older = 'idle';
+    let newer = 'idle';
+    /** Rises on every reset, reload, and jump, so a page that answers late is dropped. */
+    let pages = 0;
+    let foundTimer = null;
+    let searchRun = 0;
+    let searchTimer = null;
+    let matches = [];
+    let matchesMore = false;
+    let moreMatchesState = 'idle';
+    let opening = false;
 
     const say = (text) => {
         status.textContent = text;
     };
     const inQuestions = () => element.classList.contains('chat--questions');
+    const inSearch = () => element.classList.contains('chat--search');
     const atBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < FOLLOW_SLACK;
+    // Changes above the text in view keep that text where it is: its distance from the bottom stays the same.
+    const keepPlace = (change) => {
+        const rest = log.scrollHeight - log.scrollTop;
+        change();
+        log.scrollTop = log.scrollHeight - rest;
+    };
+    // Rewrites an edge row only when its state changed, so a focused Retry keeps the focus.
+    const setEdge = (row, state, parts) => {
+        row.hidden = list.hidden || state === 'hidden';
+        if (row.dataset.state !== state) {
+            row.dataset.state = state;
+            row.replaceChildren(...parts);
+        }
+    };
+    function showEdges() {
+        const top = older !== 'idle' ? older : (!hasOlder && entries.length > 0 ? 'start' : 'hidden');
+        keepPlace(() => setEdge(olderRow, top, top === 'failed' ? [label('olderFailed'), olderRetry] : [top === 'hidden' ? '' : label(top === 'loading' ? 'loadingOlder' : 'start')]));
+        const bottom = newer === 'idle' ? 'hidden' : newer;
+        setEdge(newerRow, bottom, bottom === 'failed' ? [label('newerFailed'), newerRetry] : [bottom === 'hidden' ? '' : label('loadingNewer')]);
+    }
+    // Returns from a page far back to the latest messages we left.
+    const rejoinLatest = () => {
+        pages += 1;
+        older = 'idle';
+        newer = 'idle';
+        entries = latest.entries;
+        hasOlder = latest.hasOlder;
+        latest = null;
+        list.replaceChildren(...entries.map(entry => entry.item));
+    };
     const toLatest = () => {
+        if (latest) {
+            rejoinLatest();
+            showOnly(entries.length ? list : empty);
+        }
         log.scrollTop = log.scrollHeight;
         following = true;
         jump.hidden = true;
@@ -321,12 +442,13 @@ export function attachChat(element, options = {}) {
             box.scrollTop += at.bottom - frame.bottom;
         }
     };
-    const showOnly = (part) => {
+    function showOnly(part) {
         list.hidden = part !== list;
         for (const other of [loading, empty, loadError]) {
             other.hidden = part !== other;
         }
-    };
+        showEdges();
+    }
     // Grows a box with its text up to its maximum height, then lets it scroll inside itself.
     const autosize = (box) => {
         box.style.blockSize = 'auto';
@@ -419,12 +541,22 @@ export function attachChat(element, options = {}) {
         return item;
     };
 
-    const findEntry = id => (id === undefined || id === null ? undefined : entries.find(entry => String(entry.message.id) === String(id)));
-    const append = (message) => {
-        const entry = { message, item: messageItem(message) };
-        entries.push(entry);
-        showOnly(list);
-        list.append(entry.item);
+    const sameId = (entry, id) => String(entry.message.id) === String(id);
+    const findEntry = id => (id === undefined || id === null ? undefined : [...entries, ...(latest?.entries ?? [])].find(entry => sameId(entry, id)));
+    const toEntries = messages => messages.map(message => ({ message, item: messageItem(message) }));
+    // The id the server knows a message by; lines the component added itself and unsent messages have none.
+    const serverId = entry => (entry.local || entry.message.id === undefined || entry.message.id === null ? null : String(entry.message.id));
+    // A message that arrives while we read far back joins the latest messages we left.
+    const append = (message, local = false) => {
+        const entry = { message, item: messageItem(message), local };
+        if (latest) {
+            latest.entries.push(entry);
+        }
+        else {
+            entries.push(entry);
+            showOnly(list);
+            list.append(entry.item);
+        }
         grew();
         return entry;
     };
@@ -437,8 +569,14 @@ export function attachChat(element, options = {}) {
     const remove = (entry) => {
         entry.item.remove();
         entries = entries.filter(other => other !== entry);
-        if (entries.length === 0) {
+        if (latest) {
+            latest.entries = latest.entries.filter(other => other !== entry);
+        }
+        else if (entries.length === 0) {
             showOnly(empty);
+        }
+        else {
+            showEdges();
         }
     };
     // Adds a message, or replaces the one with the same id.
@@ -659,7 +797,7 @@ export function attachChat(element, options = {}) {
     };
     // Redraws the New question lines, so the link of a question that left the list reads Answered.
     const redrawQuestionLines = () => {
-        for (const entry of entries) {
+        for (const entry of [...entries, ...(latest?.entries ?? [])]) {
             if (entry.message['question-id'] !== undefined && entry.message['question-id'] !== null) {
                 redraw(entry);
             }
@@ -699,7 +837,7 @@ export function attachChat(element, options = {}) {
         updateCount();
         for (const question of fresh) {
             if (known && !known.has(String(question.id))) {
-                append({ id: `question-${question.id}`, role: 'system', author: question.author, 'created-at': question['created-at'], 'question-id': question.id });
+                append({ id: `question-${question.id}`, role: 'system', author: question.author, 'created-at': question['created-at'], 'question-id': question.id }, true);
                 say(label('newQuestionStatus', question.author));
             }
         }
@@ -745,6 +883,7 @@ export function attachChat(element, options = {}) {
             savedScroll = log.scrollTop;
         }
         element.classList.add('chat--questions');
+        searchButton.hidden = true;
         questionsButton.hidden = true;
         newButton.hidden = true;
         back.hidden = false;
@@ -765,6 +904,7 @@ export function attachChat(element, options = {}) {
         element.classList.remove('chat--questions');
         questionsView.hidden = true;
         back.hidden = true;
+        searchButton.hidden = !hasSearch;
         questionsButton.hidden = !hasQuestions;
         newButton.hidden = !canReset;
         title.textContent = label('title');
@@ -794,15 +934,20 @@ export function attachChat(element, options = {}) {
     };
     const loadMessages = () => {
         const load = ++loads;
+        pages += 1;
+        older = 'idle';
+        newer = 'idle';
+        latest = null;
         showOnly(loading);
-        return Promise.resolve().then(() => source.loadMessages({ before: undefined, limit: options.pageSize ?? 50 })).then((page) => {
+        return Promise.resolve().then(() => source.loadMessages({ before: undefined, limit: pageSize })).then((page) => {
             if (destroyed || load !== loads) {
                 return;
             }
+            hasOlder = Boolean(page?.hasOlder);
             // A send that started during the load keeps its own two messages at the end.
             const own = run ? [run.user, run.entry] : [];
             const loaded = (page?.messages ?? []).filter(message => !own.some(entry => entry.message.id !== undefined && String(entry.message.id) === String(message.id)));
-            entries = [...loaded.map(message => ({ message, item: messageItem(message) })), ...own];
+            entries = [...toEntries(loaded), ...own];
             list.replaceChildren(...entries.map(entry => entry.item));
             showOnly(entries.length ? list : empty);
             toLatest();
@@ -815,6 +960,303 @@ export function attachChat(element, options = {}) {
         });
     };
     const reload = () => Promise.all([loadMessages(), refreshQuestions()]).then(() => undefined);
+
+    // Only one older page loads at a time; a failed page waits for Retry and loads nothing by itself.
+    const loadOlder = () => {
+        const first = entries.find(entry => serverId(entry) !== null);
+        if (destroyed || older !== 'idle' || !hasOlder || list.hidden || !first) {
+            return;
+        }
+        older = 'loading';
+        showEdges();
+        const mine = pages;
+        Promise.resolve().then(() => source.loadMessages({ before: serverId(first), limit: pageSize })).then((page) => {
+            if (destroyed || mine !== pages) {
+                return;
+            }
+            older = 'idle';
+            const added = toEntries((page?.messages ?? []).filter(message => !findEntry(message.id)));
+            hasOlder = Boolean(page?.hasOlder) && added.length > 0;
+            entries = [...added, ...entries];
+            keepPlace(() => list.prepend(...added.map(entry => entry.item)));
+            showEdges();
+            fillView();
+        }, (error) => {
+            if (destroyed || mine !== pages) {
+                return;
+            }
+            older = 'failed';
+            showEdges();
+            say(label('olderFailed', reasonOf(error)));
+        });
+    };
+    // A view too short to scroll, such as a tall screen with few messages, loads older pages until it can.
+    function fillView() {
+        if (log.clientHeight > 0 && log.scrollTop < NEAR_EDGE) {
+            loadOlder();
+        }
+    }
+    // After a jump far back, scrolling down loads newer pages until they meet the latest messages we left.
+    const loadNewer = () => {
+        const last = entries.findLast(entry => serverId(entry) !== null);
+        if (destroyed || !latest || newer !== 'idle' || !last) {
+            return;
+        }
+        newer = 'loading';
+        showEdges();
+        const mine = pages;
+        Promise.resolve().then(() => source.loadMessages({ after: serverId(last), limit: pageSize })).then((page) => {
+            if (destroyed || mine !== pages) {
+                return;
+            }
+            newer = 'idle';
+            const added = toEntries((page?.messages ?? []).filter(message => !entries.some(entry => sameId(entry, message.id))));
+            entries = [...entries, ...added];
+            list.append(...added.map(entry => entry.item));
+            if (!page?.hasNewer || added.length === 0) {
+                // The latest messages keep their own entries, since a running answer still writes into one of them.
+                const kept = new Set(latest.entries.map(serverId).filter(id => id !== null));
+                for (const entry of entries.filter(other => kept.has(serverId(other)))) {
+                    entry.item.remove();
+                }
+                entries = [...entries.filter(entry => !kept.has(serverId(entry))), ...latest.entries];
+                list.append(...latest.entries.map(entry => entry.item));
+                latest = null;
+            }
+            showEdges();
+        }, (error) => {
+            if (destroyed || mine !== pages) {
+                return;
+            }
+            newer = 'failed';
+            showEdges();
+            say(label('newerFailed', reasonOf(error)));
+        });
+    };
+
+    // Scrolls a message to the middle of the view, lights it up briefly, and gives it the focus.
+    const highlight = (entry) => {
+        view.clearTimeout(foundTimer);
+        list.querySelector('.chat__message--found')?.classList.remove('chat__message--found');
+        const frame = log.getBoundingClientRect();
+        const at = entry.item.getBoundingClientRect();
+        log.scrollTop += at.top - frame.top - Math.max(0, (frame.height - at.height) / 2);
+        following = !latest && atBottom();
+        jump.hidden = following;
+        entry.item.classList.add('chat__message--found');
+        entry.item.setAttribute('tabindex', '-1');
+        entry.item.focus({ preventScroll: true });
+        foundTimer = view.setTimeout(() => entry.item.classList.remove('chat__message--found'), FOUND_MS);
+        say(label('shown', authorOf(entry.message), formatTime(entry.message['created-at'])));
+    };
+    /**
+     * Put one message among the messages on show: a loaded one stays, another one comes with its own page.
+     * @param {string} id message id
+     * @returns {Promise<object|undefined>} the entry of the message, or `undefined` when the source does not return it
+     */
+    const locate = (id) => {
+        const shown = entries.find(entry => sameId(entry, id));
+        if (shown) {
+            return Promise.resolve(shown);
+        }
+        if (latest?.entries.some(entry => sameId(entry, id))) {
+            rejoinLatest();
+            showOnly(list);
+            return Promise.resolve(entries.find(entry => sameId(entry, id)));
+        }
+        if (!canJump) {
+            return Promise.resolve(undefined);
+        }
+        pages += 1;
+        older = 'idle';
+        newer = 'idle';
+        showEdges();
+        const mine = pages;
+        return Promise.resolve().then(() => source.loadAround(id)).then((page) => {
+            if (destroyed || mine !== pages) {
+                return undefined;
+            }
+            const current = latest ?? { entries, hasOlder };
+            const loaded = toEntries(page?.messages ?? []);
+            if (page?.hasNewer) {
+                latest = current;
+                entries = loaded;
+            }
+            else {
+                // The page reaches the latest messages, which keep their own entries.
+                const kept = new Set(current.entries.map(serverId).filter(other => other !== null));
+                entries = [...loaded.filter(entry => !kept.has(serverId(entry))), ...current.entries];
+                latest = null;
+            }
+            hasOlder = Boolean(page?.hasOlder);
+            list.replaceChildren(...entries.map(entry => entry.item));
+            showOnly(entries.length ? list : empty);
+            return entries.find(entry => sameId(entry, id));
+        });
+    };
+
+    // Search: the header button opens a field in place of the chat; typing searches after a short pause.
+    const plainOf = message => String(message.text ?? '').replace(/```\w*|[*`]|^\s*(?:#+|>|[-+] )\s*/gm, '').replace(/\s+/g, ' ').trim();
+    // A short excerpt around the first match, with the found text marked; without a literal match, the start of the text.
+    const excerptOf = (text, query) => {
+        const at = text.toLowerCase().indexOf(query.toLowerCase());
+        if (at < 0) {
+            const cut = text.length > EXCERPT_BEFORE + EXCERPT_AFTER ? text.lastIndexOf(' ', EXCERPT_BEFORE + EXCERPT_AFTER) : -1;
+            return el('span', { className: 'chat__excerpt', text: cut > 0 ? `${text.slice(0, cut)} …` : text });
+        }
+        const start = at <= EXCERPT_BEFORE ? 0 : Math.max(0, text.lastIndexOf(' ', at - EXCERPT_BEFORE));
+        const cut = text.indexOf(' ', at + query.length + EXCERPT_AFTER);
+        const end = cut < 0 ? text.length : cut;
+        return el('span', { className: 'chat__excerpt' },
+            `${start > 0 ? '… ' : ''}${text.slice(start, at).trimStart()}`,
+            el('mark', { text: text.slice(at, at + query.length) }),
+            `${text.slice(at + query.length, end)}${end < text.length ? ' …' : ''}`);
+    };
+    const resultItem = (message, query) => el('li', {},
+        el('button', { className: 'chat__result', attributes: { type: 'button' }, dataset: { id: String(message.id) } },
+            el('span', { className: 'chat__meta', text: [authorOf(message), formatTime(message['created-at'])].filter(Boolean).join(' · ') }),
+            excerptOf(plainOf(message), query)));
+    const askMatches = (query, before) => Promise.resolve().then(() => source.searchMessages({ query, before, limit: searchPageSize }));
+    const showMatches = (page, query) => {
+        const fresh = page?.messages ?? [];
+        matches.push(...fresh);
+        results.append(...fresh.map(message => resultItem(message, query)));
+        matchesMore = Boolean(page?.hasOlder) && fresh.length > 0;
+    };
+    const searchFailure = (error) => {
+        const text = label('searchFailed', reasonOf(error));
+        resultsEdge.replaceChildren(text, searchRetry);
+        resultsEdge.hidden = false;
+        say(text);
+    };
+    // More matches load near the end of the list, a page at a time.
+    const moreMatches = () => {
+        if (!matchesMore || moreMatchesState !== 'idle' || matches.length === 0) {
+            return;
+        }
+        moreMatchesState = 'loading';
+        resultsEdge.replaceChildren(label('moreMatches'));
+        resultsEdge.hidden = false;
+        const mine = searchRun;
+        const query = searchInput.value.trim();
+        askMatches(query, matches.at(-1).id).then((page) => {
+            if (destroyed || mine !== searchRun) {
+                return;
+            }
+            moreMatchesState = 'idle';
+            resultsEdge.hidden = true;
+            showMatches(page, query);
+            fillResults();
+        }, (error) => {
+            if (destroyed || mine !== searchRun) {
+                return;
+            }
+            moreMatchesState = 'failed';
+            searchFailure(error);
+        });
+    };
+    function fillResults() {
+        if (resultsBox.clientHeight > 0 && resultsBox.scrollHeight - resultsBox.scrollTop - resultsBox.clientHeight < NEAR_EDGE) {
+            moreMatches();
+        }
+    }
+    // A newer search replaces an older one that answers late.
+    const search = () => {
+        const query = searchInput.value.trim();
+        searchRun += 1;
+        const mine = searchRun;
+        view.clearTimeout(searchTimer);
+        results.replaceChildren();
+        resultsEdge.hidden = true;
+        matches = [];
+        matchesMore = false;
+        moreMatchesState = 'idle';
+        if (query.length < searchMinLength) {
+            searchStatus.textContent = label('searchHint', searchMinLength);
+            return;
+        }
+        searchStatus.textContent = label('searching');
+        searchTimer = view.setTimeout(() => {
+            askMatches(query, undefined).then((page) => {
+                if (destroyed || mine !== searchRun) {
+                    return;
+                }
+                showMatches(page, query);
+                const text = matches.length === 0
+                    ? label('noneFound')
+                    : label('found', page?.total ?? matches.length, page?.total === undefined && matchesMore);
+                searchStatus.textContent = text;
+                say(text);
+                fillResults();
+            }, (error) => {
+                if (destroyed || mine !== searchRun) {
+                    return;
+                }
+                searchStatus.textContent = '';
+                searchFailure(error);
+            });
+        }, searchDelay);
+    };
+    const openSearch = () => {
+        confirm.hidden = true;
+        savedScroll = log.scrollTop;
+        element.classList.add('chat--search');
+        searchButton.hidden = true;
+        questionsButton.hidden = true;
+        newButton.hidden = true;
+        back.hidden = false;
+        searchView.hidden = false;
+        title.textContent = label('searchTitle');
+        searchInput.focus();
+        searchInput.select();
+    };
+    // Closing shows the chat where we left it; a chosen match shows that message instead.
+    const closeSearch = (restore = true) => {
+        element.classList.remove('chat--search');
+        searchView.hidden = true;
+        back.hidden = true;
+        searchButton.hidden = !hasSearch;
+        questionsButton.hidden = !hasQuestions;
+        newButton.hidden = !canReset;
+        title.textContent = label('title');
+        autosize(input);
+        if (!restore) {
+            return;
+        }
+        if (following) {
+            toLatest();
+        }
+        else {
+            log.scrollTop = savedScroll;
+        }
+        searchButton.focus();
+    };
+    // Loads the chosen match while the search stays open, then shows it in the chat.
+    const openMatch = (id) => {
+        if (opening) {
+            return;
+        }
+        opening = true;
+        const mine = searchRun;
+        searchStatus.textContent = label('opening');
+        locate(id).then((entry) => {
+            opening = false;
+            if (destroyed || !entry) {
+                return;
+            }
+            if (inSearch()) {
+                closeSearch(false);
+            }
+            highlight(entry);
+        }, (error) => {
+            opening = false;
+            if (!destroyed && mine === searchRun) {
+                const text = label('openFailed', reasonOf(error));
+                searchStatus.textContent = text;
+                say(text);
+            }
+        });
+    };
 
     const setAvailable = (value, reason) => {
         available = Boolean(value);
@@ -837,6 +1279,11 @@ export function attachChat(element, options = {}) {
             if (destroyed) {
                 return;
             }
+            pages += 1;
+            older = 'idle';
+            newer = 'idle';
+            latest = null;
+            hasOlder = false;
             entries = [];
             list.replaceChildren();
             setFailure(null);
@@ -882,9 +1329,61 @@ export function attachChat(element, options = {}) {
         }
     });
     listen(log, 'scroll', () => {
-        following = atBottom();
+        following = !latest && atBottom();
         if (following) {
             jump.hidden = true;
+        }
+        if (latest) {
+            // Far back, Jump to latest stays on offer, and the bottom loads the next newer page.
+            jump.hidden = false;
+            if (log.scrollHeight - log.scrollTop - log.clientHeight < NEAR_EDGE) {
+                loadNewer();
+            }
+        }
+        if (log.scrollTop < NEAR_EDGE) {
+            loadOlder();
+        }
+    });
+    listen(olderRetry, 'click', () => {
+        older = 'idle';
+        log.focus();
+        loadOlder();
+    });
+    listen(newerRetry, 'click', () => {
+        newer = 'idle';
+        log.focus();
+        loadNewer();
+    });
+    listen(searchButton, 'click', openSearch);
+    listen(searchInput, 'input', search);
+    listen(searchRetry, 'click', () => {
+        searchInput.focus();
+        if (moreMatchesState === 'failed') {
+            moreMatchesState = 'idle';
+            moreMatches();
+        }
+        else {
+            search();
+        }
+    });
+    listen(resultsBox, 'scroll', fillResults);
+    listen(results, 'click', (event) => {
+        const row = event.target.closest?.('.chat__result');
+        if (row) {
+            openMatch(row.dataset.id);
+        }
+    });
+    // Arrow keys move from the field into the matches and between them.
+    listen(searchView, 'keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
+            return;
+        }
+        const rows = [...results.querySelectorAll('.chat__result')];
+        const at = rows.indexOf(doc.activeElement);
+        const next = event.key === 'ArrowDown' ? rows[at + 1] : at === 0 ? searchInput : rows[at - 1];
+        if (next && (at >= 0 || event.key === 'ArrowDown')) {
+            event.preventDefault();
+            next.focus();
         }
     });
     // An opened steps part scrolls into view; that of the newest message keeps the chat at its bottom.
@@ -911,7 +1410,7 @@ export function attachChat(element, options = {}) {
         loadMessages();
     });
     listen(questionsButton, 'click', () => showQuestions(null));
-    listen(back, 'click', showChat);
+    listen(back, 'click', () => (inSearch() ? closeSearch() : showChat()));
     listen(questionList, 'click', (event) => {
         const button = event.target.closest?.('button[data-action]');
         if (!button) {
@@ -943,12 +1442,16 @@ export function attachChat(element, options = {}) {
         event.preventDefault();
         sendAnswer(event.target.closest('.chat__answer'));
     });
-    // Escape in an answer box cancels the answer; elsewhere in the list view it goes back to the chat.
+    // Escape closes the search; in an answer box it cancels the answer, elsewhere in the list view it goes back to the chat.
     listen(element, 'keydown', (event) => {
-        if (event.key !== 'Escape' || !inQuestions() || event.defaultPrevented) {
+        if (event.key !== 'Escape' || event.defaultPrevented || !(inQuestions() || inSearch())) {
             return;
         }
         event.preventDefault();
+        if (inSearch()) {
+            closeSearch();
+            return;
+        }
         if (event.target.closest?.('.chat__answer')) {
             closeAnswer(true);
         }
@@ -959,9 +1462,10 @@ export function attachChat(element, options = {}) {
     // The alert and a growing message box shrink the messages area; while we follow, its bottom stays in view.
     const observer = typeof view?.ResizeObserver === 'function'
         ? new view.ResizeObserver(() => {
-            if (following && !inQuestions()) {
+            if (following && !inQuestions() && !inSearch()) {
                 toLatest();
             }
+            fillView();
         })
         : null;
     observer?.observe(log);
@@ -977,7 +1481,21 @@ export function attachChat(element, options = {}) {
         refreshQuestions,
         setAvailable,
         focus() {
-            (inQuestions() ? title : input).focus();
+            (inSearch() ? searchInput : inQuestions() ? title : input).focus();
+        },
+        showMessage(id) {
+            return locate(id).then((entry) => {
+                if (destroyed || !entry) {
+                    return;
+                }
+                if (inSearch()) {
+                    closeSearch(false);
+                }
+                else if (inQuestions()) {
+                    showChat();
+                }
+                highlight(entry);
+            });
         },
         addMessage(message) {
             if (destroyed || !message) {
@@ -1000,6 +1518,8 @@ export function attachChat(element, options = {}) {
             destroyed = true;
             run?.abort.abort();
             run = null;
+            view.clearTimeout(searchTimer);
+            view.clearTimeout(foundTimer);
             observer?.disconnect();
             tooltips.destroy();
             confirmNew?.destroy();

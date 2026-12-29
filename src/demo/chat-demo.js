@@ -25,6 +25,11 @@ const ACTIVITY_MS = 1200;
 const DELTA_MS = 90;
 const PLAIN_ANSWER_MS = 2500;
 const SERVER_MS = 400;
+// A page of older or newer messages and a search take this long, so their loading rows show.
+const PAGE_MS = 500;
+// The scripted history: this many older messages, written over the days before today.
+const HISTORY = 300;
+const TOPICS = ['balance', 'hire-date', 'tax-code', 'address', 'currency'];
 
 /**
  * Build a timestamp of today at a time of day, so the demo's messages read as recent.
@@ -36,6 +41,25 @@ function today(hours, minutes) {
     const date = new Date();
     date.setHours(hours, minutes, 0, 0);
     return date.toISOString();
+}
+
+/**
+ * Build the older messages of the demo: pairs of a question and its answer about one check of one run.
+ * @returns {object[]} messages `h1` to `h300`, oldest first
+ */
+function history() {
+    return Array.from({ length: HISTORY }, (_, index) => {
+        const run = Math.floor(index / 2) + 1;
+        const topic = TOPICS[(run - 1) % TOPICS.length];
+        const date = new Date();
+        // Twelve messages a day, ending yesterday evening.
+        date.setDate(date.getDate() - 1 - Math.floor((HISTORY - 1 - index) / 12));
+        date.setHours(9 + (index % 12), (index * 7) % 60, 0, 0);
+        const base = { id: `h${index + 1}`, 'created-at': date.toISOString() };
+        return index % 2 === 0
+            ? { ...base, role: 'user', text: `Why did the ${topic} check of run ${run} differ?` }
+            : { ...base, role: 'assistant', author: 'AI engineer', state: 'done', text: `Run ${run}: the \`${topic}\` check differs in **${(run % 4) + 1}** rows. The other checks passed.` };
+    });
 }
 
 const LONG_QUESTION = 'The conversion of PAYROLL1 failed twice in the Verify step, both times on the balance check, which differs by two cents in three rows. '
@@ -82,6 +106,7 @@ function startDemo(doc, view) {
     let nextQuestion = 100;
     let loadFails = start === 'error';
     let messages = start === 'empty' ? [] : [
+        ...history(),
         { id: '1', role: 'user', text: 'Why did the PAYROLL1 conversion fail?\nIt ran overnight.', 'created-at': today(10, 2) },
         { id: '2', role: 'assistant', author: 'AI engineer', text: ANSWER.split('\n').slice(0, 6).join('\n'), 'created-at': today(10, 4), state: 'done', activities: ACTIVITIES },
         { id: '3', role: 'system', author: 'Work manager', text: 'T0412 is waiting for review.', 'created-at': today(10, 5) },
@@ -98,17 +123,62 @@ function startDemo(doc, view) {
         return fails;
     };
 
+    // Fails once when Next page or search fails is checked.
+    const pageFailsNow = () => {
+        const fail = control('page-fail');
+        const fails = fail.checked;
+        fail.checked = false;
+        return fails;
+    };
+    // Answers a page or a search after a short wait, as a server does.
+    const served = answer => new Promise((resolve, reject) => {
+        const fails = pageFailsNow();
+        view.setTimeout(() => (fails ? reject(new Error('the server did not answer')) : resolve(answer())), PAGE_MS);
+    });
+    const indexOf = id => messages.findIndex(message => message.id === String(id));
+
     const source = {
-        loadMessages: () => new Promise((resolve, reject) => {
-            if (start === 'loading') {
-                return;
+        // The latest page comes at once; a page before or after a message comes after a short wait.
+        loadMessages: ({ before, after, limit }) => {
+            if (before !== undefined) {
+                return served(() => {
+                    const end = Math.max(0, indexOf(before));
+                    const from = Math.max(0, end - limit);
+                    return { messages: messages.slice(from, end), hasOlder: from > 0 };
+                });
             }
-            if (loadFails) {
-                loadFails = false;
-                reject(new Error('The server did not answer.'));
-                return;
+            if (after !== undefined) {
+                return served(() => {
+                    const from = indexOf(after) + 1;
+                    return { messages: messages.slice(from, from + limit), hasOlder: from > 0, hasNewer: from + limit < messages.length };
+                });
             }
-            resolve({ messages, hasOlder: false });
+            return new Promise((resolve, reject) => {
+                if (start === 'loading') {
+                    return;
+                }
+                if (loadFails) {
+                    loadFails = false;
+                    reject(new Error('The server did not answer.'));
+                    return;
+                }
+                const from = Math.max(0, messages.length - limit);
+                resolve({ messages: messages.slice(from), hasOlder: from > 0 });
+            });
+        },
+        // Matches come newest first, a page at a time, with the number of all matches.
+        searchMessages: ({ query, before, limit }) => served(() => {
+            const wanted = query.toLowerCase();
+            const all = messages.filter(message => message.text.replace(/[*`]/g, '').toLowerCase().includes(wanted)).reverse();
+            const from = before === undefined ? 0 : all.findIndex(message => message.id === String(before)) + 1;
+            return { messages: all.slice(from, from + limit), hasOlder: from + limit < all.length, total: all.length };
+        }),
+        // The page around one message: about half a page before it and half a page after it.
+        loadAround: id => served(() => {
+            const at = indexOf(id);
+            const from = Math.max(0, at - 25);
+            const end = Math.min(messages.length, at + 25);
+            return { messages: messages.slice(from, end), hasOlder: from > 0, hasNewer: end < messages.length };
         }),
         // Plays the four events: message-start, activity, text-delta, and message-end, or start and end only.
         sendMessage: (text, { onEvent, signal }) => new Promise((resolve, reject) => {

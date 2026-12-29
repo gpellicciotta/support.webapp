@@ -712,6 +712,7 @@ Upgrading an existing app:
 Assistant chat panel ([chat.js](../../src/js/chat.js), [chat.css](../../src/css/components/chat.css)), built for plan and modernize.server.
 - `createChat(doc, options)` builds a `section.chat`; `attachChat(element, options)` fills an existing element. Both return the controller.
 - The controller has `element`, `destroy()`, `reload()`, `focus()`, `setAvailable(available, reason)`, `addMessage(message)`, and `refreshQuestions()`.
+- `showMessage(id)` of the controller jumps to one message, as choosing a search match does.
 - The chat fills the height of its container, such as the side panel or a phone sheet. It never calls `fetch`.
 - Call `setSpriteUrl` of [icon.js](../../src/js/icon.js) first, since the header buttons use sprite icons.
 
@@ -719,8 +720,9 @@ The app passes `options.source`:
 
 ```js
 const source = {
-    // The newest page, its messages oldest first; `before` continues an earlier page.
-    loadMessages: async ({ before, limit }) => ({ messages: [], hasOlder: false }),
+    // The newest page, its messages oldest first. `before` asks the page before that message id.
+    // `after` asks the page after that id, and its answer adds `hasNewer`; only a source with `loadAround` gets it.
+    loadMessages: async ({ before, after, limit }) => ({ messages: [], hasOlder: false }),
     // Resolves with the final answer; calls onEvent while the answer is written.
     sendMessage: async (text, { onEvent, signal }) => message,
     // Optional: asks the server to end the running answer.
@@ -729,7 +731,11 @@ const source = {
     reset: async () => {},
     // Optional: the open questions, and the answer to one of them.
     loadQuestions: async () => [{ id, text, author, 'created-at': createdAt }],
-    answerQuestion: async (id, text) => message
+    answerQuestion: async (id, text) => message,
+    // Optional, together: the matches of a text, newest first, and the page around one message.
+    // `before` is the id of the last match shown; `total` is optional and counts all matches.
+    searchMessages: async ({ query, before, limit }) => ({ messages: [], hasOlder: false, total: 0 }),
+    loadAround: async messageId => ({ messages: [], hasOlder: false, hasNewer: false })
 };
 ```
 
@@ -758,7 +764,8 @@ Events passed to `onEvent`, each with a `type`:
 
 Messages:
 - Assistant text renders through [markdown](#markdown) again as each delta arrives. Our own and system messages stay plain text.
-- Each message starts with who wrote it and when. `options.formatTime` replaces the local time of day.
+- Each message starts with who wrote it and when: the local time of day, with the date for another day.
+  `options.formatTime` replaces that format.
 - A `system` message needs `author` and `created-at`; its text shows small and gray below that heading.
 - `addMessage` adds a message the server sent on its own, or replaces the message with the same `id`.
 - A finished answer lists its `activities` in a closed steps part. A `stopped` or `failed` answer shows a badge.
@@ -784,6 +791,30 @@ Scrolling:
 - The view follows new text while we are at the bottom, also when the alert or a growing box shrinks the messages area.
 - After we scroll up, the view stays and `Jump to latest` shows.
 - Our own send, a failed send, and an opened steps part always scroll into view.
+
+Older messages:
+- Near the top, the chat asks `loadMessages` for the page before the oldest message, one page at a time.
+- `options.pageSize` sets the page size, 50 by default.
+- `Loading older messages` shows above the messages meanwhile. The text in view keeps its place when the page arrives.
+- A failed page shows `Older messages did not load.` with Retry, and nothing loads by itself until Retry.
+- `Start of conversation` shows once the source answers `hasOlder: false`.
+- A page that answers after a reset, a reload, or a jump is dropped.
+
+Search:
+- The header shows a search button only when the source has `searchMessages`. Such a source needs `loadAround` too.
+- Search replaces the messages and the message box, as the questions list does. Back and Escape return to the chat as we left it.
+- Typing searches after `options.searchDelay`, 300 ms by default, from `options.searchMinLength` letters on, 2 by default.
+- A later search always wins: a late answer of an earlier search is dropped.
+- The status line under the field starts where the typed text starts. It reads the hint, `Searching`, or the number found.
+  Screen readers hear the number found, `No messages found`, and a failed search.
+- Each match shows who wrote it and when, and a short excerpt with the found text marked.
+- More matches load near the end of the list, `options.searchPageSize` at a time, 20 by default.
+- Arrow down moves from the field into the matches, and arrow up back. Enter opens a match.
+- A match already on show scrolls into view. Any other match loads with `loadAround` and replaces the messages on show.
+- The found message lights up for 2.4 seconds and takes the focus. Under `prefers-reduced-motion` it stays lit without fading.
+- After a jump far back, scrolling down loads newer pages, and `Jump to latest` returns to the latest messages at once.
+  Messages that arrive meanwhile wait with the latest ones.
+- The draft in the message box survives a search and a jump.
 
 New conversation:
 - The `+` button asks once in place with [inline-confirm](#inline-confirm). New conversation stops a running answer and calls `source.reset()`.

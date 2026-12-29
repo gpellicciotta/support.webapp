@@ -1,6 +1,7 @@
 /*
  * Chat: header with an app slot, the scrolling messages, and the growing message box, in one column that fills its panel.
- * Variants: `.chat--questions` shows the open questions in place of the messages and the message box.
+ * Variants: `.chat--questions` shows the open questions in place of the messages and the message box;
+ * `.chat--search` shows the search in their place.
  * Inline paddings shrink on narrow phones, so 200% text keeps room for whole words.
  */
 .chat {
@@ -76,7 +77,10 @@
 }
 .chat--questions > .chat__log,
 .chat--questions > .chat__error,
-.chat--questions > .chat__composer { display: none; }
+.chat--questions > .chat__composer,
+.chat--search > .chat__log,
+.chat--search > .chat__error,
+.chat--search > .chat__composer { display: none; }
 .chat__log {
     position: relative;
     flex: 1 1 auto;
@@ -358,4 +362,109 @@
     padding: var(--space-2) min(var(--space-3), 3.75vw);
     border-inline-start: var(--border-width-strong) solid var(--color-danger);
     background-color: var(--color-danger-bg);
+}
+
+/* Older and newer pages: a row at an edge of the messages says that a page loads, failed, or that the conversation starts here. */
+.chat__edge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+}
+.chat__edge--end { margin: var(--space-4) 0 0; }
+.chat__edge[hidden] { display: none; }
+/* A found message lights up briefly after a jump; with reduced motion it stays lit for that time instead of fading. */
+.chat__message--found {
+    border-radius: var(--radius-control);
+    animation: chat-found 2400ms ease-out;
+}
+.chat__message--found:focus { outline: none; }
+@keyframes chat-found {
+    from, 40% {
+        background-color: var(--color-surface-selected);
+        box-shadow: 0 0 0 var(--space-1) var(--color-surface-selected);
+    }
+    to {
+        background-color: transparent;
+        box-shadow: 0 0 0 var(--space-1) transparent;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chat__message--found {
+        animation: none;
+        background-color: var(--color-surface-selected);
+        box-shadow: 0 0 0 var(--space-1) var(--color-surface-selected);
+    }
+}
+@media (forced-colors: active) {
+    .chat__message--found {
+        animation: none;
+        outline: var(--border-width-strong) solid Highlight;
+    }
+}
+
+/* Search replaces the messages and the message box in the whole panel: the field, a status line, and the scrolling matches. */
+.chat__search {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+}
+.chat__search[hidden] { display: none; }
+.chat__search-bar { padding: var(--space-3) min(var(--space-3), 3.75vw) var(--space-2); }
+.chat__search-input { inline-size: 100%; }
+/* The status starts where the text typed in the field starts. */
+.chat__search-status {
+    margin: 0;
+    padding-block: 0 var(--space-2);
+    padding-inline: calc(min(var(--space-3), 3.75vw) + var(--field-text-inset)) min(var(--space-3), 3.75vw);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    overflow-wrap: break-word;
+}
+.chat__results-box {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-block-start: var(--border-width) solid var(--color-border);
+}
+.chat__results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.chat__results-box > .chat__edge { margin: var(--space-3) min(var(--space-3), 3.75vw); }
+/* One match: who wrote it and when, then a short excerpt with the found text marked; the whole row is one button. */
+.chat__result {
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--target-min);
+    padding: var(--space-3) min(var(--space-3), 3.75vw);
+    border: 0;
+    border-block-end: var(--border-width) solid var(--color-border);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    overflow-wrap: break-word;
+    cursor: pointer;
+}
+.chat__result:hover { background-color: var(--color-surface-hover); }
+.chat__result:active { background-color: var(--color-surface-active); }
+.chat__result:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset-inset);
+}
+.chat__result > .chat__meta,
+.chat__excerpt { display: block; }
+.chat__excerpt > mark {
+    background-color: var(--color-warning-bg);
+    color: inherit;
+    font-weight: var(--weight-semibold);
 }

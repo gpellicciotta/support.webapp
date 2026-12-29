@@ -515,6 +515,220 @@ describe('open questions', () => {
     });
 });
 
+// Builds a page of plain messages with rising ids.
+const pageOf = (first, count) => Array.from({ length: count }, (_, index) => ({
+    id: String(first + index), role: 'user', text: `Message ${first + index}`, 'created-at': TIME
+}));
+
+// Builds a promise that a test settles by hand.
+function deferred() {
+    let done;
+    let fail;
+    const promise = new Promise((resolve, reject) => {
+        done = resolve;
+        fail = reject;
+    });
+    return { promise, done, fail };
+}
+
+describe('older messages', () => {
+    it('loads the page before the oldest message once at the top, prepends it, and stops at the start', async () => {
+        const loadMessages = vi.fn(async ({ before }) => (before === undefined
+            ? { messages: pageOf(21, 20), hasOlder: true }
+            : { messages: pageOf(1, 20), hasOlder: false }));
+        const { $, $$ } = await openChat({ loadMessages });
+        const log = $('.chat__log');
+        expect($('.chat__edge--older').hidden).toBe(true);
+
+        log.dispatchEvent(new Event('scroll'));
+        log.dispatchEvent(new Event('scroll'));
+        expect($('.chat__edge--older').hidden).toBe(false);
+        expect($('.chat__edge--older').textContent).toBe('Loading older messages');
+        await settle();
+
+        expect(loadMessages).toHaveBeenCalledTimes(2);
+        expect(loadMessages.mock.calls[1][0]).toMatchObject({ before: '21' });
+        expect($$('.chat__message').map(item => item.dataset.id)).toEqual(pageOf(1, 40).map(message => message.id));
+        expect($('.chat__edge--older').textContent).toBe('Start of conversation');
+
+        log.dispatchEvent(new Event('scroll'));
+        await settle();
+        expect(loadMessages).toHaveBeenCalledTimes(2);
+    });
+
+    it('shows Retry after a failed page, loads nothing by itself, and loads on Retry', async () => {
+        let fails = true;
+        const loadMessages = vi.fn(async ({ before }) => {
+            if (before === undefined) {
+                return { messages: pageOf(21, 20), hasOlder: true };
+            }
+            if (fails) {
+                throw new Error('offline');
+            }
+            return { messages: pageOf(1, 20), hasOlder: false };
+        });
+        const { $, $$ } = await openChat({ loadMessages });
+        const log = $('.chat__log');
+        log.dispatchEvent(new Event('scroll'));
+        await settle();
+        const row = $('.chat__edge--older');
+        expect(row.textContent).toContain('Older messages did not load.');
+        log.dispatchEvent(new Event('scroll'));
+        await settle();
+        expect(loadMessages).toHaveBeenCalledTimes(2);
+
+        fails = false;
+        row.querySelector('button').click();
+        await settle();
+        expect($$('.chat__message')).toHaveLength(40);
+    });
+
+    it('drops an older page that answers after a reset', async () => {
+        const late = deferred();
+        const loadMessages = vi.fn(({ before }) => (before === undefined
+            ? Promise.resolve({ messages: pageOf(21, 20), hasOlder: true })
+            : late.promise));
+        const { $, $$ } = await openChat({ loadMessages });
+        $('.chat__log').dispatchEvent(new Event('scroll'));
+        $('.chat__new').click();
+        $('[data-inline-confirm-answer="yes"]').click();
+        await settle();
+        late.done({ messages: pageOf(1, 20), hasOlder: false });
+        await settle();
+        expect($$('.chat__message')).toHaveLength(0);
+        expect($('.chat__empty').hidden).toBe(false);
+        expect($('.chat__edge--older').hidden).toBe(true);
+    });
+});
+
+describe('search', () => {
+    const match = (id, text) => ({ id, role: 'assistant', author: 'AI engineer', text, 'created-at': TIME });
+    const searching = overrides => ({
+        searchMessages: vi.fn(async () => ({ messages: [], hasOlder: false })),
+        loadAround: vi.fn(async () => ({ messages: [], hasOlder: false, hasNewer: false })),
+        ...overrides
+    });
+
+    it('shows no search button without searchMessages', async () => {
+        const plain = await openChat();
+        expect(plain.$('.chat__search-button').hidden).toBe(true);
+        document.body.innerHTML = '';
+        const { $ } = await openChat(searching());
+        expect($('.chat__search-button').hidden).toBe(false);
+        expect($('.chat__search-button').getAttribute('aria-label')).toBe('Search messages');
+    });
+
+    it('opens the search in place of the chat, waits for 2 letters, and closes with Escape', async () => {
+        const source = searching();
+        const { chat, $ } = await openChat(source, { searchDelay: 0 });
+        $('.chat__search-button').click();
+        expect(chat.element.classList.contains('chat--search')).toBe(true);
+        expect($('.chat__title').textContent).toBe('Search messages');
+        expect($('.chat__back').hidden).toBe(false);
+        expect($('.chat__search-status').textContent).toBe('Type at least 2 letters to search this conversation.');
+        type($('.chat__search-input'), 'b');
+        await settle();
+        expect(source.searchMessages).not.toHaveBeenCalled();
+        type($('.chat__search-input'), 'zebra');
+        await settle();
+        expect(source.searchMessages.mock.calls[0][0]).toMatchObject({ query: 'zebra' });
+        expect($('.chat__search-status').textContent).toBe('No messages found');
+        expect($('.chat__status').textContent).toBe('No messages found');
+
+        press($('.chat__search-input'), 'Escape');
+        expect(chat.element.classList.contains('chat--search')).toBe(false);
+        expect($('.chat__title').textContent).toBe('Assistant');
+    });
+
+    it('never lets a late answer of an earlier search replace the results of a later one', async () => {
+        const first = deferred();
+        const second = deferred();
+        const searchMessages = vi.fn(({ query }) => (query === 'balance' ? first.promise : second.promise));
+        const { $, $$ } = await openChat(searching({ searchMessages }), { searchDelay: 0 });
+        $('.chat__search-button').click();
+        type($('.chat__search-input'), 'balance');
+        await settle();
+        type($('.chat__search-input'), 'review');
+        await settle();
+        second.done({ messages: [match('3', 'T0412 is waiting for review.')], hasOlder: false });
+        await settle();
+        first.done({ messages: [match('2', 'The balance differs.'), match('1', 'Check the balance.')], hasOlder: false });
+        await settle();
+
+        expect($$('.chat__result')).toHaveLength(1);
+        expect($('.chat__result mark').textContent).toBe('review');
+        expect($('.chat__search-status').textContent).toBe('1 message found');
+    });
+
+    it('lists matches with author and a marked excerpt, and announces the count', async () => {
+        const searchMessages = vi.fn(async () => ({
+            messages: [match('2', 'Run 42 stopped: `balance` differs by **0.02** in 3 rows.'), match('1', 'Check the Balance.')], hasOlder: true, total: 13
+        }));
+        const { $, $$ } = await openChat(searching({ searchMessages }), { searchDelay: 0 });
+        $('.chat__search-button').click();
+        type($('.chat__search-input'), 'balance');
+        await settle();
+        expect($('.chat__search-status').textContent).toBe('13 messages found');
+        expect($('.chat__status').textContent).toBe('13 messages found');
+        const rows = $$('.chat__result');
+        expect(rows.map(row => row.querySelector('mark').textContent)).toEqual(['balance', 'Balance']);
+        expect(rows[0].querySelector('.chat__meta').textContent).toContain('AI engineer');
+        expect(rows[0].querySelector('.chat__excerpt').textContent).toBe('Run 42 stopped: balance differs by 0.02 in 3 rows.');
+    });
+
+    it('calls loadAround for a chosen result, shows its page, and marks the message', async () => {
+        const loadMessages = vi.fn(async ({ before, after }) => {
+            if (after !== undefined) {
+                return { messages: pageOf(71, 10), hasOlder: true, hasNewer: false };
+            }
+            return before === undefined ? { messages: pageOf(81, 20), hasOlder: true } : { messages: [], hasOlder: false };
+        });
+        const loadAround = vi.fn(async () => ({ messages: pageOf(51, 20), hasOlder: true, hasNewer: true }));
+        const searchMessages = vi.fn(async () => ({ messages: [{ ...pageOf(60, 1)[0] }], hasOlder: false }));
+        const { chat, $, $$ } = await openChat({ loadMessages, loadAround, searchMessages }, { searchDelay: 0 });
+        type($('.chat__input'), 'Half a message');
+        $('.chat__search-button').click();
+        type($('.chat__search-input'), 'Message 60');
+        await settle();
+        $('.chat__result').click();
+        await settle();
+
+        expect(loadAround).toHaveBeenCalledWith('60');
+        expect(chat.element.classList.contains('chat--search')).toBe(false);
+        const found = $('.chat__message--found');
+        expect(found.dataset.id).toBe('60');
+        expect($$('.chat__message').map(item => item.dataset.id)).toEqual(pageOf(51, 20).map(message => message.id));
+        expect($('.chat__jump').hidden).toBe(false);
+        expect($('.chat__input').value).toBe('Half a message');
+
+        // Scrolling down loads the newer page; once it meets the latest messages, those follow it.
+        $('.chat__log').dispatchEvent(new Event('scroll'));
+        await settle();
+        expect(loadMessages.mock.calls.map(call => call[0].after)).toContain('70');
+        expect($$('.chat__message').map(item => item.dataset.id)).toEqual(pageOf(51, 50).map(message => message.id));
+    });
+
+    it('returns to the latest messages at once with Jump to latest', async () => {
+        const loadMessages = vi.fn(async () => ({ messages: pageOf(81, 20), hasOlder: true }));
+        const loadAround = vi.fn(async () => ({ messages: pageOf(1, 20), hasOlder: false, hasNewer: true }));
+        const { chat, $, $$ } = await openChat({ loadMessages, loadAround, searchMessages: async () => ({ messages: [], hasOlder: false }) });
+        await chat.showMessage('5');
+        expect($('.chat__message--found').dataset.id).toBe('5');
+        expect($('.chat__edge--older').textContent).toBe('Start of conversation');
+        chat.addMessage({ id: '101', role: 'system', author: 'Work manager', text: 'A note.', 'created-at': TIME });
+        expect($$('.chat__message')).toHaveLength(20);
+
+        $('.chat__jump').click();
+        expect($$('.chat__message').map(item => item.dataset.id)).toEqual([...pageOf(81, 20).map(message => message.id), '101']);
+        expect($('.chat__jump').hidden).toBe(true);
+    });
+
+    it('refuses searchMessages without loadAround', () => {
+        const { source } = scriptedSource({ searchMessages: async () => ({ messages: [] }) });
+        expect(() => createChat(document, { source })).toThrow(TypeError);
+    });
+});
+
 describe('chat stylesheet and contract', () => {
     it('lists chat in contract.json, imports chat.css, and animates without raw colors', () => {
         const contract = JSON.parse(readFileSync(resolve('src/contract.json'), 'utf8'));
