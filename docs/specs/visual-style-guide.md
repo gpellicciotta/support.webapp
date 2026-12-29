@@ -23,6 +23,7 @@ Principles, token groups, patterns, and the shell of the shared design system, w
 These rules hold for every wireframe, component, demo, and app screen. [layout-rules.spec.js](../../tests/e2e/layout-rules.spec.js) enforces them.
 
 - Buttons of a panel, form, dialog, card, or in-place question sit at its end edge, which is the right edge in left-to-right text.
+  This holds for a single button too, such as the Help page's `Send Feedback` and the release notes' show-more button.
 - `Cancel`, or its counterpart such as `Keep`, comes before the main action, so the main action is last.
 - Text that explains the contents or the effect of what we type or choose in a search or filter field starts where the field text starts.
   This covers the hint, help, status, count, and error lines directly above or below the field.
@@ -33,7 +34,7 @@ These rules hold for every wireframe, component, demo, and app screen. [layout-r
 
 Known exemptions:
 - An empty state centers its actions with its text.
-- Filter chips, pagers, toolbars, and selection bars are not panel buttons; they follow their own sections.
+- Filter chips, pagers, toolbars, selection bars, and the actions of a single row are not panel buttons; they follow their own sections.
 
 **[Decided]** The inline confirmation puts `Keep` before its confirming action and keeps wrapped buttons at the end edge.
 **[Why]** It was the one shared component that put the main action first, which made the chat's question differ from every other.

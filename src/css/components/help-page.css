@@ -41,6 +41,11 @@
   gap: var(--space-2);
 }
 
+/* A section's buttons sit at its end edge; the topic chips stay at the start. */
+.help-page__actions {
+  justify-content: flex-end;
+}
+
 .help-page__sections {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
