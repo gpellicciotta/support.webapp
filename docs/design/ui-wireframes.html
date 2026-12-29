@@ -1239,7 +1239,8 @@
             font-size: var(--text-sm);
         }
         #wf-markdown .wf-markdown-frame {
-            padding: var(--space-4);
+            /* The side padding shrinks on a narrow phone, so a nested list keeps room for its words. */
+            padding: var(--space-4) min(var(--space-4), 3.75vw);
             border: var(--border-width) solid var(--color-border);
             border-radius: var(--radius-card);
             background-color: var(--color-surface);
