@@ -1810,7 +1810,8 @@
         /* The status starts where the text typed in the field starts. */
         #wf-chat .chat__search-status {
             margin: 0;
-            padding: 0 min(var(--space-3), 3.75vw) var(--space-2);
+            padding-block: 0 var(--space-2);
+            padding-inline: calc(min(var(--space-3), 3.75vw) + var(--field-text-inset)) min(var(--space-3), 3.75vw);
             color: var(--color-text-muted);
             font-size: var(--text-sm);
             overflow-wrap: break-word;

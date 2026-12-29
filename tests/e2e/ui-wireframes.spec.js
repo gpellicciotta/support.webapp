@@ -1799,6 +1799,8 @@ test('searches the chat, jumps to a match far back, loads newer messages below i
     await expect(log).toBeHidden();
     await expect(screen.locator('#wf-chat-composer')).toBeHidden();
     await expect(status).toHaveText('Type at least 2 letters to search this conversation.');
+    // The status starts where the text typed in the field starts.
+    expect(Math.abs(await textStart(status) - await controlTextStart(input))).toBeLessThanOrEqual(1);
     // A newer search replaces an older one that answers late.
     await input.fill('currency');
     await input.fill('balance');
@@ -1903,6 +1905,7 @@ test('keeps the chat search and the older messages row inside 320 px with 200% t
             await screen.locator('#wf-chat-search-button').click();
             await screen.locator('#wf-chat-search-input').fill('balance');
             await expect(screen.locator('.chat__result').first()).toBeVisible();
+            expect(Math.abs(await textStart(screen.locator('#wf-chat-search-status')) - await controlTextStart(screen.locator('#wf-chat-search-input')))).toBeLessThanOrEqual(1);
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth), step).toBeLessThanOrEqual(320);
         expect(await frame.evaluate(node => node.scrollWidth - node.clientWidth), step).toBeLessThanOrEqual(0);
