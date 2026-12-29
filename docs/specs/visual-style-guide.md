@@ -27,7 +27,8 @@ These rules hold for every wireframe, component, demo, and app screen. [layout-r
 - Text that explains the contents or the effect of what we type or choose in a search or filter field starts where the field text starts.
   This covers the hint, help, status, count, and error lines directly above or below the field.
   The field's label is not such text: it stays at the outer edge of the field.
-- Buttons in the action bar sit in one `app__action-group` at its end edge, also a single button and view switches.
+- Buttons in the action bar sit in one `app__action-group` at its end edge.
+  This holds for a single button and for view switches too.
 - A screen that deviates states its reason in its specification, and the browser test names the exemption.
 
 Known exemptions:
