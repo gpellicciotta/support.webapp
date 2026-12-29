@@ -639,7 +639,7 @@ if (typeof document !== 'undefined' && document.querySelector('.gallery-main')) 
     }
     const totalsHost = document.querySelector('[data-gallery-totals-table-host]');
     if (totalsHost) {
-        // Generic example work logs, loaded six at a time like plan's Work Logs.
+        // Generic example work logs, loaded six at a time.
         const statuses = ['Done', 'Active', 'Done', 'Done', 'Active', 'Done', 'Done'];
         const logRows = Array.from({ length: 15 }, (_, index) => ({
             task: `T${String(101 + index).padStart(4, '0')}`,

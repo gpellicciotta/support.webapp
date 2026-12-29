@@ -21,7 +21,7 @@ All notable changes to this project are documented here.
 - Components: Moved the Help page's section buttons and the release notes' show-more button to the end edge.
 - Docs: Added the mandatory layout rules for button order and search field text to the visual style guide, with a browser test.
 - Docs: Allowed components a sticky position inside their own scrolling area, never over shell-positioned parts, with a browser test.
-- Docs: Removed references to specific other projects and outdated "proposed" wording from the specs and the wireframes.
+- Docs: Removed references to specific other projects and outdated "proposed" wording from the specs, the wireframes, and the gallery.
 - Docs: Added the chat and DOM patching rows to the component catalog and a Markdown and chat section to the visual style guide.
 - Docs: Clarified that form, card and row actions stay out of the Actions menu, and that only rows with several actions need a ⋯ menu.
 
