@@ -199,7 +199,7 @@ The sortable headers and the table sorting pattern were promoted from an app tha
 - Load more sits below the table with its status text; the last page keeps the button focusable and says why it is disabled.
 
 **[Decided]** The total row, header help, and Load more were promoted from apps that already used them.
-**[Why]** Both apps already ship them, so the shared table must offer them before either app adopts it.
+**[Why]** Those apps already ship them, so the shared table must offer them before an app adopts it.
 
 **[Decided]** Header help sits at the header cell's end edge and follows the column name in Tab order.
 **[Why]** In tables, help buttons aligned on one edge read as a column of controls, as in T0368's settings table.

@@ -547,7 +547,7 @@
         #wf-list-map .wf-list-map-table--cards .table .wf-list-map-value-cell > .list-field,
         #wf-list-map .wf-list-map-table--cards .table .wf-list-map-value-cell > .map-field { min-inline-size: 0; }
 
-        /* Plan's New Task and Edit Task pickers keep the normal stacked field styles. */
+        /* The New Task and Edit Task pickers keep the normal stacked field styles. */
         #wf-list-map .wf-list-map-pickers-note {
             margin: 0;
             color: var(--color-text-muted);
@@ -2004,7 +2004,7 @@
                     <li>A header sorts its first direction, then the other, then the table's default. Text starts A to Z; numbers, sizes and dates start descending.</li>
                     <li>The default column, Started, toggles between its two directions. Missing values (—) stay last. Every sort is announced.</li>
                     <li>Filter sessions and Status stay visible in the toolbar because they narrow the rows beside them, like sorting, matching the Actions menu rule's visible-control exception. A field help toggle explains that the text filter matches Session, Status, and Task (every word must match). Row actions never sort or filter.</li>
-                    <li>View-global screen actions live in the top bar's ⋯ Actions menu before the account menu: Clear filters (shown while a filter is active, above the download separator) and Download CSV (using T0369's <code>downloadAction</code> toasts and server-page progress). Manual Refresh is omitted per ADR-0003; auto-refresh and Retry cover reloads. Pager controls and Retry stay outside the menu because they act on the table's rows and its failed load rather than the whole view. Rows with two or more actions keep a ⋯ menu, destructive last; a row with one action (read-only) shows it as one button.</li>
+                    <li>View-global screen actions live in the top bar's ⋯ Actions menu before the account menu: Clear filters (shown while a filter is active, above the download separator) and Download CSV (using the <code>downloadAction</code> toasts and server-page progress). Manual Refresh is omitted per ADR-0003; auto-refresh and Retry cover reloads. Pager controls and Retry stay outside the menu because they act on the table's rows and its failed load rather than the whole view. Rows with two or more actions keep a ⋯ menu, destructive last; a row with one action (read-only) shows it as one button.</li>
                     <li>Menus copy <code>#wf-actions-menu</code>'s <code>place()</code> and <code>attach()</code> behavior verbatim: 4 px gap, flip above or scroll on the roomier side, toggle on click, type-ahead, and disabled hints. Icon-only buttons show their name in a centered <code>tooltip--label</code> (in the app, <code>attachLabelTooltips</code> with <code>selector</code> set to <code>.icon-button</code> and <code>.account-menu__button</code>, which steps the account button's <code>title</code> aside while the tooltip shows).</li>
                     <li>Started uses the shared Q6 pattern: local time as one tab stop with a 44 px target on phones, opening one wrapping UTC tooltip at a time.</li>
                     <li>Cards replace the table below <code>data-cards-below</code> (48rem by default) or whenever the table would overflow its frame. Card-mode selects use <code>appearance: base-select</code> where supported so chosen options wrap; desktop selects stay native. Sticky <code>thead th</code> cells carry <code>thead</code>'s <code>--color-surface-sunken</code> ground opaquely under <code>--table-sticky-offset</code>.</li>
@@ -3838,7 +3838,7 @@
                         },
                         {
                             key: 'server-embed-origins', kind: 'list', label: 'Embed origins', itemName: 'origin', placeholder: 'https://example.com',
-                            keyOf: item => item.toLowerCase(), empty: 'No origins may embed the pages.', help: 'Origins allowed to show plan pages in a frame.',
+                            keyOf: item => item.toLowerCase(), empty: 'No origins may embed the pages.', help: 'Origins allowed to show the app\'s pages in a frame.',
                             hint: 'Origins compare without case.',
                             validate: item => (/^https?:\/\/[^/?#\s]+$/i.test(item) ? '' : 'Enter an origin such as https://example.com, without a path.'),
                             value: ['https://intranet.example.com:8443']
@@ -3889,7 +3889,7 @@
                                 ...common, keys: setting.keys || AGENTS, keyOf: setting.keys ? undefined : agentOf, keyName: setting.keyName,
                                 keyLabel: setting.keyLabel, valueLabel: setting.valueLabel, valueName: setting.valueName, rowsLabel: setting.label,
                                 defaultValue: setting.defaultValue, suggest: setting.suggest,
-                                unknownNote: (key, locked) => key + ' is not a configured agent; plan keeps its value' + (locked ? '.' : ' until you remove it.')
+                                unknownNote: (key, locked) => key + ' is not a configured agent; its value is kept' + (locked ? '.' : ' until you remove it.')
                             });
                         field.set(empty ? (setting.kind === 'list' ? [] : {}) : setting.value);
                         return field;
@@ -4044,7 +4044,7 @@
                     const serverError = screen.$('#wf-list-map-server-error');
                     serverError.disabled = readOnly;
                     const banner = screen.$('#wf-list-map-form-banner');
-                    // Plan's adapter puts a server error on its row when setError finds one, and in the view banner otherwise.
+                    // An app's adapter puts a server error on its row when setError finds one, and in the view banner otherwise.
                     function serverRejects(settingKey, key, message) {
                         const editor = fields.find(field => field.group === 'form' && field.setting.key === settingKey).editor;
                         const control = key ? editor.setError(key, message) : null;
@@ -4064,7 +4064,7 @@
                      * The task form's pickers, composed from createChipCombo: over http the real module loads, so typing, async lookups,
                      * moves and announcements are live. Opened as a file, a module cannot load, so the same data is drawn instead.
                      */
-                    // Example tasks across projects, standing in for GET /api/projects/{{project-id}}/tasks; plan#T0104 is the task edited here.
+                    // Example tasks across projects, standing in for GET /api/projects/{{project-id}}/tasks; T0104 is the task edited here.
                     const SELF = 'T0104';
                     const PICKER_TASKS = [
                         ['T0101', 'Add a task type'], ['T0102', 'Draw the review queue'], ['T0103', 'Record each turn’s model'],
@@ -6844,7 +6844,7 @@
             <ol class="wf-markdown-uses">
                 <li class="wf-markdown-use">
                     <h3>Help text at reading width</h3>
-                    <p>plan help topic, rendered with headingOffset: 3, so # becomes h4. Example data only.</p>
+                    <p>A help topic of a sample app, rendered with headingOffset: 3, so # becomes h4. Example data only.</p>
                     <div class="wf-markdown-frame">
                         <div class="markdown">
                             <h4>Start the work loop</h4>
