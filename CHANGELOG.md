@@ -10,7 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.1-pre
-- Docs: Narrowed the Markdown wireframe's side padding on phones, so its nested list fits its code words in any monospace font.
+- Docs: Narrowed the Markdown wireframe's side padding on phones, so its nested list fits its code words in wider monospace fonts.
 
 ## v1.1.0 [released: 2026-12-29]
 - Components: Added [markdown.js](src/js/markdown.js), a safe Markdown renderer from plan with tables, quotes, and copyable code blocks.
