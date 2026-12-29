@@ -27,7 +27,7 @@ See Mandatory Layout Rules in the [visual style guide](specs/visual-style-guide.
 The browser suite takes nearly all of that time; no single test is slow.
 - Measured on 2026-12-29: the full check took 13.0 minutes, of which the browser suite took 12.2.
 - 699 browser tests give 1737 runs on four projects, 136 of them skipped.
-- The 3172 unit tests take under 10 seconds.
+- The 3182 unit tests take under 10 seconds.
 
 The same suite took 34 minutes that morning, with 2792 runs at 1.5 s on average. Four changes shortened it:
 - A test runs only on the projects it needs; see the tags below.
