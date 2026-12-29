@@ -9,14 +9,14 @@ test('gallery stores the theme and follows System across reloads', async ({ page
     await page.screenshot({ path: `${artifact}/${process.env.THEME_PROOF_PHASE ?? 'after'}-${testInfo.project.name}.png` });
     await page.locator('input[name="theme"][value="dark"]').check();
     await expect(root).toHaveAttribute('data-theme', 'dark');
-    await reloadPage(page, { waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'load' });
     await expect(root).toHaveAttribute('data-theme', 'dark');
     await expect(page.locator('input[name="theme"][value="dark"]')).toBeChecked();
     await page.locator('input[name="theme"][value="light"]').check();
-    await reloadPage(page, { waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'load' });
     await expect(root).toHaveAttribute('data-theme', 'light');
     await page.locator('input[name="theme"][value="system"]').check();
-    await reloadPage(page, { waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'load' });
     await expect(root).not.toHaveAttribute('data-theme');
     await expect(page.locator('input[name="theme"][value="system"]')).toBeChecked();
     await page.emulateMedia({ colorScheme: 'dark' });

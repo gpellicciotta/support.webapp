@@ -136,7 +136,7 @@ test('view header preserves page title sizing when page-base is opted out', asyn
         </header>
     </main>
 </body>
-</html>`, { waitUntil: 'networkidle' });
+</html>`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
 
     const headingFont = await tokenValue(page, 'font-family', '--font-heading');

@@ -10,7 +10,7 @@ test('admin console status view keeps content during refresh failure, recovers v
     page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
 
-    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'networkidle' });
+    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
 
@@ -77,7 +77,7 @@ test('sampling a refreshing view every 100 ms never sees the loading state after
     page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
 
-    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'networkidle' });
+    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
 
@@ -205,7 +205,7 @@ test('refresh warning <time> shows dotted underline and reaches a 44 px tap targ
     page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
 
-    const response = await page.goto('/demo/shell-admin-console.html#/overview', { waitUntil: 'networkidle' });
+    const response = await page.goto('/demo/shell-admin-console.html#/overview', { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
 

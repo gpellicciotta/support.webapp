@@ -338,10 +338,10 @@ function watchErrors(page) {
 }
 
 async function open(page, path, look, theme) {
-    const response = await page.goto(path, { waitUntil: 'networkidle' });
+    const response = await page.goto(path, { waitUntil: 'load' });
     await selectGalleryLook(page, look);
     await page.locator(`input[name="theme"][value="${theme}"]`).check();
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     return response;
 }
 

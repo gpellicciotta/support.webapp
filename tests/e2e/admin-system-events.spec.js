@@ -16,7 +16,7 @@ async function openSystemEvents(page, hash = '#/system-events') {
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     page.on('requestfailed', (request) => isReloadAbort(page, request) || problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'networkidle' });
+    const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
     return problems;
@@ -79,7 +79,7 @@ test('admin console demo expands and collapses event JSON details, filters, page
     expect(await page.evaluate(() => location.hash)).toBe('#/system-events?severity=error');
     expect(await page.evaluate(() => history.length)).toBe(historyBefore);
 
-    await reloadPage(page, { waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'load' });
     await settleGalleryStyles(page);
     await expect(severitySelect).toHaveValue('error');
     await expect(items).toHaveCount(errorCount);

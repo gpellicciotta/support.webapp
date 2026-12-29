@@ -37,7 +37,7 @@ async function openConsole(page, hash = '') {
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'networkidle' });
+    const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
     return problems;

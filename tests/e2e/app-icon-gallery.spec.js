@@ -21,7 +21,7 @@ test('shows every app icon rendition without broken images or browser errors', a
     await expect(page.getByRole('img', { name: 'hiscores icon', exact: true })).toHaveCount(4);
     await expect(page.locator('img.touch')).toHaveCount(52);
     await expect(page.locator('img.maskable')).toHaveCount(52);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const broken = await page.locator('img').evaluateAll(images => images
         .filter(image => !image.complete || image.naturalWidth === 0)
         .map(image => image.getAttribute('src')));

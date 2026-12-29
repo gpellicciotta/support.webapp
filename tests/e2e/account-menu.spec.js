@@ -98,7 +98,7 @@ test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
     test('account menu opens through popovertarget', async ({ page }) => {
-        await page.goto(GALLERY, { waitUntil: 'networkidle' });
+        await page.goto(GALLERY, { waitUntil: 'load' });
         await page.locator('#account-menu-demo-button').click();
         await expect(page.locator('#account-menu-demo')).toBeVisible();
     });

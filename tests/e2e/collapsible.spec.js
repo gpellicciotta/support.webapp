@@ -60,7 +60,7 @@ test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
     test('collapsed panels stay hidden until found and expanded ones stay readable', async ({ page }) => {
-        await page.goto(GALLERY, { waitUntil: 'networkidle' });
+        await page.goto(GALLERY, { waitUntil: 'load' });
         await expect(page.locator('#collapsible-found-panel')).toHaveAttribute('hidden', 'until-found');
         await expect(page.locator('#collapsible-expanded-panel')).toBeVisible();
     });

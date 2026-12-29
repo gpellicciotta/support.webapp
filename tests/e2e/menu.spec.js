@@ -125,7 +125,7 @@ test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
     test('menu opens through popovertarget', async ({ page }) => {
-        await page.goto(GALLERY, { waitUntil: 'networkidle' });
+        await page.goto(GALLERY, { waitUntil: 'load' });
         const trigger = page.locator('#menu-demo-trigger');
         const menu = page.locator('#menu-demo');
         await expect(menu).toBeHidden();
@@ -214,7 +214,7 @@ for (const width of [1280, 390, 320]) {
         test('the portal Actions menu opens end-aligned under its ⋯ button at the top and bottom of the page', async ({ page }) => {
             const problems = [];
             page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
-            await page.goto('/demo/shell-portal.html', { waitUntil: 'networkidle' });
+            await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });
             const button = page.locator('[popovertarget="screen-actions"]');
             await expect(button).toBeVisible();
             for (const where of ['top', 'bottom']) {
@@ -264,7 +264,7 @@ test.describe('menu placement at 320 px with 200% text', () => {
         expect(await brokenWords(page, '#menu-demo')).toEqual([]);
         await page.keyboard.press('Escape');
 
-        await page.goto('/demo/shell-portal.html', { waitUntil: 'networkidle' });
+        await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });
         await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
         // At 200% text the sticky bars cover Try again, which this check only needs to load the data.
         await page.locator('#sample-view [data-view-retry]').evaluate((button) => button.click());
@@ -282,7 +282,7 @@ test.describe('menu placement at 320 px with 200% text', () => {
 test('hides the label tooltip while an icon-button Actions menu is open', async ({ page }) => {
     const problems = [];
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
-    await page.goto('/demo/shell-portal.html', { waitUntil: 'networkidle' });
+    await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });
     const button = page.locator('[popovertarget="screen-actions"]');
     const menu = page.locator('#screen-actions');
     const tip = page.locator('.tooltip--label');

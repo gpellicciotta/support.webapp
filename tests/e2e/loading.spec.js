@@ -13,7 +13,7 @@ test('loading status and slow-list placeholders render across looks and motion p
             const sheet = document.getElementById('look-stylesheet').sheet;
             return sheet?.href.endsWith(`/looks/${selectedLook}/index.css`) && sheet.cssRules.length > 0;
         }, look);
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         await page.evaluate(() => document.fonts.ready.then(() => true));
         for (const reducedMotion of ['no-preference', 'reduce']) {
             await page.emulateMedia({ reducedMotion });

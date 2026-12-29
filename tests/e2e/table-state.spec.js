@@ -10,7 +10,7 @@ test('admin console demo persists filters and page in the hash without history e
     page.on('requestfailed', (request) => isReloadAbort(page, request) || problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
 
-    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'networkidle' });
+    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
 
@@ -55,7 +55,7 @@ test('admin console demo persists filters and page in the hash without history e
     expect(await page.evaluate(() => history.length)).toBe(historyBefore);
 
     // Reloading the page restores the filter, page size, and page 2 rows from the hash query.
-    await reloadPage(page, { waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'load' });
     await settleGalleryStyles(page);
     await expect(page.locator('#admin-status')).toHaveValue('active');
     await expect(page.locator('#admin-size')).toHaveValue('2');
@@ -64,7 +64,7 @@ test('admin console demo persists filters and page in the hash without history e
     await expect(page.locator('.table__frame tbody th[scope="row"]').first()).toHaveText('Taylor Brooks');
 
     // A shared link with an out-of-range page clamps to available pages and drops page=1 from the hash.
-    await page.goto('/demo/shell-admin-console.html#?q=alex&page=99', { waitUntil: 'networkidle' });
+    await page.goto('/demo/shell-admin-console.html#?q=alex&page=99', { waitUntil: 'load' });
     await settleGalleryStyles(page);
     await expect(page.locator('#admin-filter')).toHaveValue('alex');
     await expect(rows).toHaveCount(1);

@@ -16,7 +16,7 @@ async function openChangelog(page, hash = '#/changelog') {
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     page.on('requestfailed', (request) => isReloadAbort(page, request) || problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'networkidle' });
+    const response = await page.goto(`/demo/shell-admin-console.html${hash}`, { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
     return problems;
@@ -118,7 +118,7 @@ test('admin changelog filters by version and text, persists across reload and ba
     await expect(page).toHaveURL(/#\/changelog\?.*version=2\.4\.0/);
 
     // Reload restores both filters and filtered result.
-    await reloadPage(page, { waitUntil: 'networkidle' });
+    await reloadPage(page, { waitUntil: 'load' });
     await settleGalleryStyles(page);
     await expect(search).toHaveValue('broadcasts');
     await expect(versionSelect).toHaveValue('2.4.0');

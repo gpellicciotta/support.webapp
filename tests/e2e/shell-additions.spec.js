@@ -15,7 +15,7 @@ async function openDemo(page, path) {
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto(path, { waitUntil: 'networkidle' });
+    const response = await page.goto(path, { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
     return problems;

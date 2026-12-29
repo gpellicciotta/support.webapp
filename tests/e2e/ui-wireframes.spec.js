@@ -65,7 +65,7 @@ for (const [origin, url] of Object.entries(origins)) {
         test(`shows every screen in the ${theme} theme over ${origin}`, async ({ page }, testInfo) => {
             const errors = trackErrors(page);
             await page.goto(`${url()}?theme=${theme}`);
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
             await expect(page.locator('#wireframe-theme')).toHaveValue(theme);
             await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -89,7 +89,7 @@ for (const width of [1280, 390, 320]) {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`${origins.http()}#wf-chip-combo`);
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         await enlargeText(page);
         const screen = page.locator('#wf-chip-combo');
         await expect(screen.locator('.chip-combo__message--refusal')).toHaveText('T0105 Draw the review queue is already chosen.');
@@ -151,7 +151,7 @@ for (const width of [390, 320]) {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of [TEXT_200, TEXT_SPACING]) {
             await page.addStyleTag({ content });
             const broken = [];
@@ -170,7 +170,7 @@ for (const width of [390, 320]) {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(origins.http());
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             for (const content of styles) {
                 await page.addStyleTag({ content });
             }
@@ -191,7 +191,7 @@ for (const [origin, url] of Object.entries(origins)) {
                 const errors = trackErrors(page);
                 await page.setViewportSize({ width, height: 900 });
                 await page.goto(url());
-                await page.waitForLoadState('networkidle');
+                await page.waitForLoadState('load');
                 for (const content of styles) {
                     await page.addStyleTag({ content });
                 }
@@ -220,7 +220,7 @@ for (const width of [390, 320]) {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(origins.http());
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             for (const content of styles) {
                 await page.addStyleTag({ content });
             }
@@ -244,7 +244,7 @@ for (const start of ['readonly', 'empty']) {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(`${origins.http()}?start=${start}`);
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             for (const content of [TEXT_200, TEXT_SPACING]) {
                 await page.addStyleTag({ content });
             }
@@ -262,7 +262,7 @@ for (const width of [390, 320]) {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(`${origins.http()}?start=readonly`);
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             for (const content of styles) {
                 await page.addStyleTag({ content });
             }
@@ -284,7 +284,7 @@ for (const [origin, url] of Object.entries(origins)) {
         const errors = trackErrors(page);
         for (const start of ['filled', 'readonly']) {
             await page.goto(`${url()}?start=${start}`);
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             const result = await page.locator('#wf-list-map').evaluate(root => {
                 const lists = [...root.querySelectorAll('ul, ol')].filter(node => getComputedStyle(node).listStyleType === 'none'
                     && node.getAttribute('role') !== 'listbox');
@@ -302,7 +302,7 @@ for (const [origin, url] of Object.entries(origins)) {
 test('gives every read-only map value its label in the accessibility tree', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}?start=readonly`);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const values = page.locator('#wf-list-map .map-field__value-text');
     expect(await values.count()).toBe(13);
     const missing = await values.evaluateAll(nodes => nodes.flatMap(node => {
@@ -330,7 +330,7 @@ test('keeps version numbers and decimals whole across break chances at 320 px wi
     await page.setViewportSize({ width: 320, height: 900 });
     for (const start of ['readonly', 'filled']) {
         await page.goto(`${origins.http()}?start=${start}`);
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of [TEXT_200, TEXT_SPACING]) {
             await page.addStyleTag({ content });
         }
@@ -397,7 +397,7 @@ for (const [width, height, name, styles] of [
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of styles) {
             await page.addStyleTag({ content });
         }
@@ -447,7 +447,7 @@ for (const [width, height, name, styles] of [
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of styles) {
             await page.addStyleTag({ content });
         }
@@ -500,7 +500,7 @@ test('keeps a side label column on the 1280 px settings form, so its help opens 
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(origins.http());
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const sided = await page.locator('#wf-list-map-form > .field').evaluateAll(fields => fields.filter(field => {
         const label = field.querySelector(':scope > .field__label').getBoundingClientRect();
         const editor = field.querySelector(':scope > :is(.list-field, .map-field)').getBoundingClientRect();
@@ -518,7 +518,7 @@ for (const [width, height, name, styles] of [
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of styles) {
             await page.addStyleTag({ content });
         }
@@ -550,7 +550,7 @@ for (const width of [390, 320]) {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(origins.file());
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             for (const content of styles) {
                 await page.addStyleTag({ content });
             }
@@ -569,7 +569,7 @@ for (const width of [390, 320]) {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of [TEXT_200, TEXT_SPACING]) {
             await page.addStyleTag({ content });
         }
@@ -587,7 +587,7 @@ for (const width of [1280, 390]) {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         await page.addStyleTag({ content: TEXT_200 });
         await expect(page.locator('#wf-list-map .wf-list-map-table--cards')).toHaveCount(1);
         const heights = () => page.locator('#wf-list-map-table .field__help').evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect().height));
@@ -607,7 +607,7 @@ for (const width of [1280, 390]) {
 test('shows a server error without a row in the banner while another row is invalid', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const form = page.locator('#wf-list-map-form');
     // An earlier row turns invalid first, so setError must return the matched row's input, not the first invalid one.
     const antigravity = form.getByRole('textbox', { name: 'Usage limit for antigravity' });
@@ -647,7 +647,7 @@ for (const [width, name, styles] of [[390, 'normal text', []], [600, 'normal tex
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of styles) {
             await page.addStyleTag({ content });
         }
@@ -673,7 +673,7 @@ for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text sp
         const errors = trackErrors(page);
         await page.setViewportSize({ width: 320, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of styles) {
             await page.addStyleTag({ content });
         }
@@ -697,7 +697,7 @@ for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text sp
 test('keeps a map row error and the form data in step when Escape restores a value', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const form = page.locator('#wf-list-map-form');
     const stored = () => form.evaluate(node => JSON.parse(new FormData(node).get('work-agent-max-usage')));
     // A valid row: Escape brings back its value, the form data, and the harness panel.
@@ -727,7 +727,7 @@ test('keeps a map row error and the form data in step when Escape restores a val
 test('keeps a list add error shown when Escape restores the invalid text it had on focus', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const add = page.locator('#wf-list-map-form-server-embed-origins-add');
     const line = page.locator('#wf-list-map-form-server-embed-origins-add-error');
     // A pending item reported on Save stays reported when Escape brings it back.
@@ -768,7 +768,7 @@ test('keeps a list add error shown when Escape restores the invalid text it had 
 test('clears a list duplicate error once the matching item is removed, and keeps Escape from restoring it', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const add = page.locator('#wf-list-map-form-server-embed-origins-add');
     const line = page.locator('#wf-list-map-form-server-embed-origins-add-error');
     const remove = page.locator('#wf-list-map-form').getByRole('button', { name: 'Remove https://intranet.example.com:8443' });
@@ -804,7 +804,7 @@ for (const [width, name, styles] of [[390, 'normal text', []], [320, 'normal tex
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of styles) {
             await page.addStyleTag({ content });
         }
@@ -820,7 +820,7 @@ test('ends map row notes where their row ends, as errors do, below 16rem at 320 
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(origins.http());
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     for (const content of [TEXT_200, TEXT_SPACING]) {
         await page.addStyleTag({ content });
     }
@@ -842,7 +842,7 @@ for (const [width, name, styles] of [[1280, 'normal text', []], [320, '200% text
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         for (const content of styles) {
             await page.addStyleTag({ content });
         }
@@ -869,7 +869,7 @@ for (const width of [1280, 390]) {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load');
         const last = page.locator('#wf-list-map-table > tbody').last();
         const borders = await last.evaluate(tbody => {
             const settingRow = tbody.querySelector('tr');
@@ -885,7 +885,7 @@ async function openListMap(page, origin, { width = 1280, height = 900, styles = 
     await page.setViewportSize({ width, height });
     const url = origins[origin]();
     await page.goto(start ? `${url}?start=${start}` : url);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     for (const content of styles) {
         await page.addStyleTag({ content });
     }
@@ -1277,7 +1277,7 @@ test('draws the Actions menu more icon as vertical dots matching icon-more', asy
 test('offers no Refresh item in any Actions menu on the page', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const checkMenus = async (context) => {
         let checked = 0;
         for (const trigger of await page.locator('button[aria-haspopup="menu"]').all()) {
@@ -1314,7 +1314,7 @@ test('offers no Refresh item in any Actions menu on the page', async ({ page }) 
 test('keeps Load earlier and Load more out of every Actions menu and below the lists they page', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-actions-menu`);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const screen = page.locator('#wf-actions-menu');
     const checkMenus = async (context) => {
         let checked = 0;

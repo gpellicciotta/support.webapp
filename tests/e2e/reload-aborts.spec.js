@@ -9,7 +9,7 @@ test('a reload that aborts an in-flight icon sprite request is not a problem, bu
     const failures = [];
     page.on('requestfailed', (request) => failures.push(request.failure()?.errorText));
     page.on('requestfailed', (request) => isReloadAbort(page, request) || problems.push(`request failed: ${request.url()} ${request.failure()?.errorText}`));
-    await page.goto('/demo/shell-admin-console.html', { waitUntil: 'networkidle' });
+    await page.goto('/demo/shell-admin-console.html', { waitUntil: 'load' });
     const pager = page.locator('[data-table-state-pager]');
 
     // Send the next sprite request to a server that never answers, so the reload is sure to abort it in flight.
@@ -23,7 +23,7 @@ test('a reload that aborts an in-flight icon sprite request is not a problem, bu
         await page.route('**/icons.svg', (route) => route.continue({ url: `http://127.0.0.1:${stalled.address().port}/icons.svg` }), { times: 1 });
         await pager.locator('[data-table-state-action="next"]').click();
         await sprite;
-        await reloadPage(page, { waitUntil: 'networkidle' });
+        await reloadPage(page, { waitUntil: 'load' });
     }
     finally {
         stalled.closeAllConnections();

@@ -19,7 +19,7 @@ async function openDemo(page, query = '') {
     page.on('pageerror', error => problems.push(`page: ${error.message}`));
     page.on('requestfailed', request => problems.push(`failed: ${request.url()}`));
     page.on('response', response => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto(`/demo/chat.html${query}`, { waitUntil: 'networkidle' });
+    const response = await page.goto(`/demo/chat.html${query}`, { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await expect(page.locator('.chat__input')).toBeVisible();
     return problems;
@@ -572,7 +572,7 @@ test('keeps the search and the older messages row inside 320 px with 200% text',
 });
 
 test('gives the steps summary and the Show the question link a 44 px target, with the link on a one-line text row', async ({ page }) => {
-    await page.goto('/demo/visual-style-gallery.html', { waitUntil: 'networkidle' });
+    await page.goto('/demo/visual-style-gallery.html', { waitUntil: 'load' });
     const chat = page.locator('.chat', { has: page.locator('.chat__link') }).first();
     const sizes = await chat.evaluate((node) => {
         const link = node.querySelector('.chat__link');

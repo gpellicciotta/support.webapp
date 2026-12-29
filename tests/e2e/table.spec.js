@@ -162,7 +162,7 @@ test('sortable and filterable gallery table supports keyboard sorting, filtering
     expect(await page.evaluate(() => location.hash)).toContain('q=running+t0031');
 
     // Reload restores filter and sort from hash.
-    await page.reload({ waitUntil: 'networkidle' });
+    await page.reload({ waitUntil: 'load' });
     const reloaded = page.locator('#table [data-gallery-sortable-table]');
     await expect(reloaded.locator('[data-table-state-filter="q"]')).toHaveValue('running t0031');
     await expect(reloaded.locator('tbody tr')).toHaveCount(1);

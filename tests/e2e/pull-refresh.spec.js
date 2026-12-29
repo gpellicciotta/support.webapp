@@ -32,7 +32,7 @@ async function openPortal(page, installed) {
     if (installed) {
         await page.addInitScript(standalone);
     }
-    const response = await page.goto('/demo/shell-portal.html', { waitUntil: 'networkidle' });
+    const response = await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     return problems;
 }

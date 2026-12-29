@@ -18,7 +18,7 @@ async function openDemo(page) {
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto(DEMO, { waitUntil: 'networkidle' });
+    const response = await page.goto(DEMO, { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     return problems;
 }
@@ -63,7 +63,7 @@ test.describe('resizable sidebar and side panel', () => {
         expect(await areaWidth(page, 'sidebar')).toBeCloseTo(SIDEBAR.initial + 80, 0);
         const main = await page.locator('body > .app__main').boundingBox();
         expect(main.x).toBeCloseTo(SIDEBAR.initial + 80, 0);
-        await page.reload({ waitUntil: 'networkidle' });
+        await page.reload({ waitUntil: 'load' });
         expect(await areaWidth(page, 'sidebar')).toBeCloseTo(SIDEBAR.initial + 80, 0);
         await expect(handle).toHaveAttribute('aria-valuenow', String(SIDEBAR.initial + 80));
         await drag(page, handle, 1000);
@@ -86,7 +86,7 @@ test.describe('resizable sidebar and side panel', () => {
         await page.keyboard.press('ArrowRight');
         await page.keyboard.press('ArrowRight');
         expect(await areaWidth(page, 'sidebar')).toBeCloseTo(SIDEBAR.initial + 32, 0);
-        await page.reload({ waitUntil: 'networkidle' });
+        await page.reload({ waitUntil: 'load' });
         expect(await areaWidth(page, 'sidebar')).toBeCloseTo(SIDEBAR.initial + 32, 0);
         await handle.focus();
         await page.keyboard.press('Home');
@@ -110,7 +110,7 @@ test.describe('resizable sidebar and side panel', () => {
         await handle.focus();
         await page.keyboard.press('ArrowRight');
         expect(await areaWidth(page, 'side-panel')).toBeCloseTo(SIDE_PANEL.initial + 84, 0);
-        await page.reload({ waitUntil: 'networkidle' });
+        await page.reload({ waitUntil: 'load' });
         await page.locator('[data-demo-panel-open]').first().click();
         expect(await areaWidth(page, 'side-panel')).toBeCloseTo(SIDE_PANEL.initial + 84, 0);
         await page.locator('[data-demo-panel-close]').click();

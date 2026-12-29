@@ -11,7 +11,7 @@ async function openPortal(page) {
     page.on('console', (message) => message.type() === 'error' && !message.text().includes('Failed to load resource') && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto('/demo/shell-portal.html', { waitUntil: 'networkidle' });
+    const response = await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     return problems;
 }

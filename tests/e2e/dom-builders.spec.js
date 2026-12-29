@@ -10,7 +10,7 @@ test('admin console demo filters rows and renders builder empty state, facts, an
     page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
 
-    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'networkidle' });
+    const response = await page.goto('/demo/shell-admin-console.html', { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await settleGalleryStyles(page);
 

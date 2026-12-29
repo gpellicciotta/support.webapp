@@ -71,7 +71,7 @@ test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
     test('popover opens through popovertarget', async ({ page }) => {
-        await page.goto(GALLERY, { waitUntil: 'networkidle' });
+        await page.goto(GALLERY, { waitUntil: 'load' });
         const trigger = page.locator('#popover-demo-trigger');
         const panel = page.locator('#popover-demo');
         await expect(panel).toBeHidden();

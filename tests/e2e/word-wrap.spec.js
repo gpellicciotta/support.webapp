@@ -200,7 +200,7 @@ for (const width of [390, 320]) {
             page.on('pageerror', (error) => errors.push(String(error)));
             await page.setViewportSize({ width, height: 900 });
             await page.goto('/demo/help-page.html');
-            await page.waitForLoadState('networkidle');
+            await page.waitForLoadState('load');
             for (const content of styles) {
                 await page.addStyleTag({ content });
             }
@@ -216,7 +216,7 @@ test('the help page keeps expanded FAQ and release notes words whole at 320 px w
     page.on('pageerror', (error) => errors.push(String(error)));
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto('/demo/help-page.html');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     await page.locator('[data-help-page-faq-toggle]').click();
     await page.locator('[data-release-notes-filter="all"]').click();
     while (await page.locator('[data-help-page-release-notes] button[aria-expanded="false"]').count() > 0) {
@@ -411,7 +411,7 @@ for (const width of [390, 320]) {
             const errors = [];
             page.on('pageerror', (error) => errors.push(String(error)));
             await page.setViewportSize({ width, height: 900 });
-            await page.goto('/demo/shell-portal.html', { waitUntil: 'networkidle' });
+            await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });
             await page.locator('#sample-inbox [data-selection-item]').first().check();
             for (const content of styles) {
                 await page.addStyleTag({ content });

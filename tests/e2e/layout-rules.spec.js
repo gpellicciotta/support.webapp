@@ -26,7 +26,7 @@ async function open(page, url) {
     page.on('console', message => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', error => problems.push(`page: ${error.message}`));
     page.on('requestfailed', request => problems.push(`failed: ${request.url()}`));
-    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.goto(url, { waitUntil: 'load' });
     return problems;
 }
 

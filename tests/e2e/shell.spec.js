@@ -39,7 +39,7 @@ async function openDemo(page, path) {
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     page.on('response', (response) => response.status() >= 400 && problems.push(`HTTP ${response.status()}: ${response.url()}`));
-    const response = await page.goto(path, { waitUntil: 'networkidle' });
+    const response = await page.goto(path, { waitUntil: 'load' });
     expect(response.status()).toBe(200);
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
     return problems;
@@ -607,7 +607,7 @@ for (const bar of ['top-bar', 'action-bar']) {
 }
 
 test('the gallery links to every shell demo page', async ({ page }, testInfo) => {
-    await page.goto(GALLERY, { waitUntil: 'networkidle' });
+    await page.goto(GALLERY, { waitUntil: 'load' });
     if (process.env.T0048_BEFORE) {
         await page.locator('#shell').screenshot({ path: `${process.env.T0048_BEFORE}/before-shell-${testInfo.project.name}.png` });
     }
@@ -645,7 +645,7 @@ test('only shell.css sets fixed positions, a component uses sticky only as liste
 
 for (const [file, { path, root, reveal }] of Object.entries(CONTAINED_STICKY)) {
     test(`keeps the sticky parts of ${file} inside the component's own scrolling area`, async ({ page }) => {
-        await page.goto(path, { waitUntil: 'networkidle' });
+        await page.goto(path, { waitUntil: 'load' });
         const component = page.locator(root).first();
         await expect(component).toBeVisible();
         // Scrolls every scrolling area of the component up, so parts that stick at an edge can show.

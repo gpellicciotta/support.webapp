@@ -72,7 +72,7 @@ async function openBareLook(page, look, theme) {
         <div id="until-found-panel" hidden="until-found"><p>Findable hidden panel</p></div>
     </main>
 </body>
-</html>`, { waitUntil: 'networkidle' });
+</html>`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await settleGalleryStyles(page);
     return errors;

@@ -5,7 +5,7 @@ test('warm seasons preserve source accents on roots and specimen wrappers', asyn
     const errors = await openGallery(page);
     page.on('requestfailed', request => errors.push(request.url()));
     await page.locator('#look-select').selectOption('warm');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
     const dark = testInfo.project.use.colorScheme === 'dark';
     const colors = {
         spring: dark ? 'rgb(143, 194, 122)' : 'rgb(94, 140, 74)',
@@ -15,7 +15,7 @@ test('warm seasons preserve source accents on roots and specimen wrappers', asyn
     };
     for (const [season, color] of Object.entries(colors)) {
         await page.locator('#accent-select').selectOption(season);
-        // The look stylesheet loads asynchronously, and networkidle has already fired once, so poll the token.
+        // The look stylesheet loads asynchronously, after the load event has fired once, so poll the token.
         await expect.poll(() => tokenColor(page, '--color-accent')).toBe(color);
         await expect(page.locator(`.season[data-accent="${season}"]`)).toHaveCSS('border-top-color', color);
     }
