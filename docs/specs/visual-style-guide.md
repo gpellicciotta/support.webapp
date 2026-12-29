@@ -874,7 +874,15 @@ Resize handles:
 - A 44 px touch target: rejected, because handles show only in the wide, pointer-driven layout and would cover content.
 - Handles as children of the panes: rejected, because the panes scroll, and the handle would scroll away.
 
-`shell.css` is the only package stylesheet with fixed or sticky positions; it also pins the toast region and pull indicator.
+`shell.css` is the only package stylesheet with fixed positions; it also pins the toast region and pull indicator.
+A component may use a sticky position only inside its own area: the part sticks within a scrolling area that the component itself owns.
+Such a part never leaves that area and never overlaps a part that the shell positions, such as the bars and the sidebar.
+[shell.spec.js](../../tests/e2e/shell.spec.js) lists each component that does so and measures both conditions in the browser.
+The chat is the one case today: `Jump to latest` sticks to the bottom of the chat's own message list.
+
+**[Decided]** on 2026-12-29: components may use sticky inside their own area; fixed positions stay with the shell.
+**[Why]** A part that sticks inside a component's own scrolling list cannot cover the shell, which is what the earlier ban protected.
+**[Alternatives]** We rejected rebuilding `Jump to latest` with an absolute position in an extra wrapper, since it adds structure for the same look.
 The `.skip-link` sits above the top edge until focused, keeping its 44 px target.
 
 **[Decided]** The width options center the top bar, banners, and action bar with the main area, so their content lines up.
@@ -1001,7 +1009,7 @@ Use the [selection specimen](../../src/demo/visual-style-gallery.html#selection)
 Use [selection.js](../../src/js/selection.js) to enhance the [catalog skeleton](components.md#selection).
 **[Decided]** Native labeled checkboxes preserve ordinary Tab and Space behavior; Shift adds optional range selection.
 The count remains outside the hidden bulk bar so clearing selection announces zero.
-Keep bulk actions in document flow; the shell owns any sticky placement.
+Keep bulk actions in document flow; the shell owns any placement that sticks to the page.
 Use unique values, localize counts with `formatCount`, and refresh after replacing or hiding rows.
 The host handles `selection:action`, clears selection after success, and offers Undo after moving items to the bin.
 Use ordinary navigation lists when people cannot select multiple records.

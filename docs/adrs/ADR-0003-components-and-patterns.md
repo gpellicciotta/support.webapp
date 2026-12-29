@@ -44,7 +44,8 @@ First set, by category; the catalog holds the detail:
 - State lives in native states and ARIA attributes, such as `:disabled`, `[aria-pressed]`, `[aria-invalid]`, and `[aria-busy]`.
   JavaScript never sets a class to show state.
 - The classes `.is-hover`, `.is-active`, and `.is-focus` mirror pseudo-classes for gallery specimens only.
-- Components hold no fixed or sticky positions; the shell of [ADR-0004](ADR-0004-app-shell.md) owns them.
+- Components hold no fixed positions; the shell of [ADR-0004](ADR-0004-app-shell.md) owns them.
+  A component may use a sticky position inside a scrolling area it owns itself, never overlapping a part the shell positions.
 - One global `:focus-visible` glow marks focus, with danger and inset variants.
   The glow is a solid contour in `--color-focus` plus a soft halo, both drawn with `box-shadow`.
   Forced colors mode sets `box-shadow` to none ([MDN][mdn-forced-colors]), so a transparent outline stays for it.
@@ -104,6 +105,8 @@ The rules of [ADR-0001](ADR-0001-layer-model-and-token-contract.md) apply to com
 - **[Decided]** on 2026-12-28: the Markdown renderer moved in from plan as [markdown.js](../../src/js/markdown.js) and [markdown.css](../../src/css/components/markdown.css).
   It gained tables, strikethrough, quotes, and copyable code blocks, and shows raw HTML and refused links as inline code.
   **[Why]** plan's help texts and the chat of T0404 must render answers the same way, safely, with no third-party parser.
+- **[Decided]** on 2026-12-29: components may use sticky positions restricted to their own area; fixed positions stay with the shell.
+  **[Why]** The chat's `Jump to latest` sticks inside the chat's own message list, where it cannot cover the shell's bars.
 - **[Decided]** on 2026-12-29: the assistant chat starts in the package as [chat.js](../../src/js/chat.js) and [chat.css](../../src/css/components/chat.css), with no app-local stage.
   It reaches its app only through a source object, so it holds no route and no server protocol.
   **[Why]** plan and modernize.server both need the same chat now, so a second app already exists.

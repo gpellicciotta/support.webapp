@@ -623,15 +623,63 @@ test('the gallery links to every shell demo page', async ({ page }, testInfo) =>
     }
 });
 
-test('only shell.css sets fixed or sticky positions and pads bars with safe-area insets', () => {
+// Components that use sticky inside their own scrolling area, with the page and the root that the browser test below checks.
+const CONTAINED_STICKY = {
+    // Jump to latest shows once a message arrives while we read further up.
+    'components/chat.css': { path: '/demo/chat.html', root: '.chat', reveal: page => page.locator('#chat-demo-note').click() }
+};
+
+test('only shell.css sets fixed positions, a component uses sticky only as listed, and bars pad with safe-area insets', () => {
     const root = fileURLToPath(new URL('../../src/css/', import.meta.url));
     const files = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? files(join(dir, name)) : [join(dir, name)]));
-    const offenders = files(root).filter((path) => path.endsWith('.css') && !path.endsWith('shell.css'))
-        .filter((path) => /position:\s*(fixed|sticky)/.test(readFileSync(path, 'utf8')));
-    expect(offenders).toEqual([]);
+    const others = files(root).filter((path) => path.endsWith('.css') && !path.endsWith('shell.css'));
+    expect(others.filter((path) => /position:\s*fixed/.test(readFileSync(path, 'utf8')))).toEqual([]);
+    const sticky = others.filter((path) => /position:\s*sticky/.test(readFileSync(path, 'utf8'))).map((path) => path.slice(root.length).replaceAll('\\', '/'));
+    expect(sticky.sort()).toEqual(Object.keys(CONTAINED_STICKY).sort());
     const shell = readFileSync(join(root, 'shell.css'), 'utf8');
     for (const edge of ['top', 'bottom', 'left', 'right']) {
         expect(shell, edge).toContain(`env(safe-area-inset-${edge})`);
     }
     expect(readFileSync(join(root, 'style.css'), 'utf8')).toContain("@import url('shell.css');");
 });
+
+for (const [file, { path, root, reveal }] of Object.entries(CONTAINED_STICKY)) {
+    test(`keeps the sticky parts of ${file} inside the component's own scrolling area`, async ({ page }) => {
+        await page.goto(path, { waitUntil: 'networkidle' });
+        const component = page.locator(root).first();
+        await expect(component).toBeVisible();
+        // Scrolls every scrolling area of the component up, so parts that stick at an edge can show.
+        await component.evaluate((node) => {
+            for (const area of [...node.querySelectorAll('*')].filter(element => /(auto|scroll)/.test(getComputedStyle(element).overflowY))) {
+                area.scrollTop = Math.max(0, area.scrollHeight - area.clientHeight - 600);
+            }
+        });
+        await reveal(page);
+        const parts = await component.evaluate(async (node) => {
+            const scrolls = element => /(auto|scroll)/.test(getComputedStyle(element).overflowY);
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const shell = [...document.querySelectorAll('.app__top-bar, .app__action-bar, .app__bottom-nav, .app__sidebar')].map(bar => bar.getBoundingClientRect());
+            return [...node.querySelectorAll('*')].filter(element => getComputedStyle(element).position === 'sticky').map((element) => {
+                let area = element.parentElement;
+                while (area && area !== node && !scrolls(area)) {
+                    area = area.parentElement;
+                }
+                const box = element.getBoundingClientRect();
+                const frame = area.getBoundingClientRect();
+                return {
+                    name: element.className,
+                    // The nearest scrolling ancestor lies inside the component, so the part cannot stick to the page.
+                    ownArea: scrolls(area) && node.contains(area),
+                    shown: box.width > 0,
+                    inside: box.width === 0 || (box.top >= frame.top - 1 && box.bottom <= frame.bottom + 1 && box.left >= frame.left - 1 && box.right <= frame.right + 1),
+                    overShell: shell.some(bar => bar.width > 0 && box.width > 0 && box.left < bar.right && box.right > bar.left && box.top < bar.bottom && box.bottom > bar.top)
+                };
+            });
+        });
+        expect(parts.length).toBeGreaterThan(0);
+        expect(parts.some(part => part.shown), 'a sticky part shows').toBe(true);
+        for (const part of parts) {
+            expect(part, part.name).toMatchObject({ ownArea: true, inside: true, overShell: false });
+        }
+    });
+}
