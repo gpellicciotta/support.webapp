@@ -875,8 +875,9 @@ Resize handles:
 - Handles as children of the panes: rejected, because the panes scroll, and the handle would scroll away.
 
 `shell.css` is the only package stylesheet with fixed positions; it also pins the toast region and pull indicator.
-A component may use a sticky position only inside its own area: the part sticks within a scrolling area that the component itself owns.
-Such a part never leaves that area and never overlaps a part that the shell positions, such as the bars and the sidebar.
+A component may use a sticky position only inside a scrolling area that it owns itself.
+Such a part never leaves that area.
+It never overlaps a part that the shell positions, such as a bar or the sidebar.
 [shell.spec.js](../../tests/e2e/shell.spec.js) lists each component that does so and measures both conditions in the browser.
 The chat is the one case today: `Jump to latest` sticks to the bottom of the chat's own message list.
 

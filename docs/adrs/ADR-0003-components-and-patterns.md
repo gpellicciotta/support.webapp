@@ -45,7 +45,8 @@ First set, by category; the catalog holds the detail:
   JavaScript never sets a class to show state.
 - The classes `.is-hover`, `.is-active`, and `.is-focus` mirror pseudo-classes for gallery specimens only.
 - Components hold no fixed positions; the shell of [ADR-0004](ADR-0004-app-shell.md) owns them.
-  A component may use a sticky position inside a scrolling area it owns itself, never overlapping a part the shell positions.
+  A component may use a sticky position inside a scrolling area it owns itself.
+  Such a part never overlaps a part that the shell positions.
 - One global `:focus-visible` glow marks focus, with danger and inset variants.
   The glow is a solid contour in `--color-focus` plus a soft halo, both drawn with `box-shadow`.
   Forced colors mode sets `box-shadow` to none ([MDN][mdn-forced-colors]), so a transparent outline stays for it.
