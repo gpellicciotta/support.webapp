@@ -1751,6 +1751,112 @@
             background-color: var(--color-danger-bg);
         }
 
+        /* Older and newer pages: a row at an edge of the messages says that a page loads, failed, or that the conversation starts here. */
+        #wf-chat .chat__edge {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            margin: 0 0 var(--space-4);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            text-align: center;
+        }
+        #wf-chat .chat__edge--end { margin: var(--space-4) 0 0; }
+        /* A found message lights up briefly after a jump; with reduced motion it stays lit for that time instead of fading. */
+        #wf-chat .chat__message--found {
+            border-radius: var(--radius-control);
+            animation: wf-chat-found 2400ms ease-out;
+        }
+        #wf-chat .chat__message--found:focus { outline: none; }
+        @keyframes wf-chat-found {
+            from, 40% {
+                background-color: var(--color-surface-selected);
+                box-shadow: 0 0 0 var(--space-1) var(--color-surface-selected);
+            }
+            to {
+                background-color: transparent;
+                box-shadow: 0 0 0 var(--space-1) transparent;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #wf-chat .chat__message--found {
+                animation: none;
+                background-color: var(--color-surface-selected);
+                box-shadow: 0 0 0 var(--space-1) var(--color-surface-selected);
+            }
+        }
+        @media (forced-colors: active) {
+            #wf-chat .chat__message--found {
+                animation: none;
+                outline: var(--border-width-strong) solid Highlight;
+            }
+        }
+
+        /* Search replaces the messages and the message box in the whole panel: the field, a status line, and the scrolling matches. */
+        #wf-chat .chat.is-search > .chat__log,
+        #wf-chat .chat.is-search > .chat__error,
+        #wf-chat .chat.is-search > .chat__composer { display: none; }
+        #wf-chat .chat__search {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-block-size: 0;
+        }
+        #wf-chat .chat__search[hidden] { display: none; }
+        #wf-chat .chat__search-bar { padding: var(--space-3) min(var(--space-3), 3.75vw) var(--space-2); }
+        #wf-chat .chat__search-input { inline-size: 100%; }
+        /* The status starts where the text typed in the field starts. */
+        #wf-chat .chat__search-status {
+            margin: 0;
+            padding: 0 min(var(--space-3), 3.75vw) var(--space-2);
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            overflow-wrap: break-word;
+        }
+        #wf-chat .chat__results-box {
+            flex: 1 1 auto;
+            min-block-size: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            border-block-start: var(--border-width) solid var(--color-border);
+        }
+        #wf-chat .chat__results {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        #wf-chat .chat__results-box > .chat__edge { margin: var(--space-3) min(var(--space-3), 3.75vw); }
+        /* One match: who wrote it and when, then a short excerpt with the found text marked; the whole row is one button. */
+        #wf-chat .chat__result {
+            display: block;
+            inline-size: 100%;
+            min-block-size: var(--target-min);
+            padding: var(--space-3) min(var(--space-3), 3.75vw);
+            border: 0;
+            border-block-end: var(--border-width) solid var(--color-border);
+            background-color: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: start;
+            overflow-wrap: break-word;
+            cursor: pointer;
+        }
+        #wf-chat .chat__result:hover { background-color: var(--color-surface-hover); }
+        #wf-chat .chat__result:active { background-color: var(--color-surface-active); }
+        #wf-chat .chat__result:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: var(--focus-ring-offset-inset);
+        }
+        #wf-chat .chat__result > .chat__meta,
+        #wf-chat .chat__excerpt { display: block; }
+        #wf-chat .chat__excerpt > mark {
+            background-color: var(--color-warning-bg);
+            color: inherit;
+            font-weight: var(--weight-semibold);
+        }
+
         /* The whole-screen layout stands in for the chat as it opens on a phone: it covers the page until Close. */
         #wf-chat .wf-chat-frame.is-whole-screen {
             position: fixed;
@@ -6903,7 +7009,10 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                 The view follows new text at the bottom, and shows an opened steps part in full; after we scroll up, Jump to latest brings us back.
                 New conversation, the + button, asks once in place, with Cancel before New conversation at the right, then empties the chat.
                 The ? button shows the number of open questions and opens their list in place of the chat; Back returns to the chat as we left it.
-                Each question has its own Answer box, and a sent answer shows in the chat with its question. Header icon buttons show their name in a tooltip. Example data only.
+                Each question has its own Answer box, and a sent answer shows in the chat with its question.
+                Scrolling up loads older messages page by page while the text in view keeps its place, down to Start of conversation.
+                The magnifier button opens a search of the conversation: matches list who wrote them, when, and an excerpt with the found text marked.
+                Choosing a match shows that message in the chat and lights it up briefly; scrolling down loads newer messages again, and Jump to latest returns at once. Header icon buttons show their name in a tooltip. Example data only.
             </p>
             <div class="wireframe-controls" role="group" aria-label="Chat simulation">
                 <label class="checkbox">
@@ -6917,6 +7026,10 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                 <label class="checkbox">
                     <input class="checkbox__control" type="checkbox" id="wf-chat-fail">
                     <span class="checkbox__label">Next send fails</span>
+                </label>
+                <label class="checkbox">
+                    <input class="checkbox__control" type="checkbox" id="wf-chat-page-fail">
+                    <span class="checkbox__label">Next page or search fails</span>
                 </label>
                 <button class="button button--secondary button--small" type="button" id="wf-chat-note">Server note</button>
                 <button class="button button--secondary button--small" type="button" id="wf-chat-ask">New question</button>
@@ -6934,6 +7047,7 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                 <symbol id="wf-chat-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
                 <symbol id="wf-chat-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
                 <symbol id="wf-chat-icon-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+                <symbol id="wf-chat-icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
                 <symbol id="wf-chat-icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 16.5h.01"/></symbol>
             </svg>
 
@@ -6944,6 +7058,9 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-chat-icon-back"/></svg>
                         </button>
                         <h3 class="chat__title" id="wf-chat-heading" tabindex="-1">Assistant</h3>
+                        <button class="icon-button" id="wf-chat-search-button" type="button" aria-label="Search messages" title="Search messages">
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-chat-icon-search"/></svg>
+                        </button>
                         <button class="icon-button chat__questions-button" id="wf-chat-questions-button" type="button" aria-label="5 open questions" title="5 open questions">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-chat-icon-question"/></svg>
                             <span class="badge badge--count chat__questions-count" id="wf-chat-questions-count" aria-hidden="true">5</span>
@@ -6970,8 +7087,20 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                             <p class="empty-state__text">Questions from the assistant show here.</p>
                         </div>
                     </div>
+                    <div class="chat__search" id="wf-chat-search" role="search" aria-label="Search messages" hidden>
+                        <div class="chat__search-bar">
+                            <input class="field__control chat__search-input" id="wf-chat-search-input" type="search" autocomplete="off" aria-label="Search messages" aria-describedby="wf-chat-search-status" placeholder="Search messages">
+                        </div>
+                        <p class="chat__search-status" id="wf-chat-search-status">Type at least 2 letters to search this conversation.</p>
+                        <div class="chat__results-box" id="wf-chat-results-box">
+                            <ol class="chat__results" id="wf-chat-results" aria-label="Messages found"></ol>
+                            <p class="chat__edge" id="wf-chat-results-edge" hidden></p>
+                        </div>
+                    </div>
                     <div class="chat__log" id="wf-chat-log" role="region" aria-label="Messages" tabindex="0">
+                        <p class="chat__edge" id="wf-chat-older" hidden></p>
                         <ol class="chat__messages" id="wf-chat-messages"></ol>
+                        <p class="chat__edge chat__edge--end" id="wf-chat-newer" hidden>Loading newer messages</p>
                         <section class="loading" id="wf-chat-loading" aria-label="Messages" hidden>
                             <p class="loading__status" role="status" aria-live="polite" aria-atomic="true">Loading the messages</p>
                             <div class="loading__content" aria-busy="true">
@@ -7028,6 +7157,9 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                     let available = true;
                     let failed = false;
                     let nextId = 10;
+                    // Older pages: `away` holds the part of the history on show after a jump, while `stash` keeps the latest messages we left.
+                    const stash = document.createDocumentFragment();
+                    let away = null;
 
                     // Renders the inline subset the example answers use: **bold** and `code`; everything else stays text.
                     const inline = (text) => text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map((part) => {
@@ -7109,6 +7241,12 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                     const atBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < 8;
 
                     const toLatest = () => {
+                        if (away) {
+                            dropPages();
+                            list.replaceChildren(stash);
+                            away = null;
+                            showOlderRow();
+                        }
                         log.scrollTop = log.scrollHeight;
                         following = true;
                         jump.hidden = true;
@@ -7173,7 +7311,8 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                     const append = (message) => {
                         showOnly('list');
                         const item = messageItem(message);
-                        list.append(item);
+                        // A message that arrives while we read far back joins the latest messages we left.
+                        (away ? stash : list).append(item);
                         grew();
                         return item;
                     };
@@ -7403,7 +7542,11 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                             if (running) {
                                 finish('stopped');
                             }
+                            toLatest();
+                            dropPages();
+                            historyOn = false;
                             list.replaceChildren();
+                            showOlderRow();
                             setFailed(false);
                             showOnly('empty');
                             say('Started a new conversation.');
@@ -7603,7 +7746,7 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                             savedScroll = log.scrollTop;
                         }
                         chat.classList.add('is-questions');
-                        for (const part of [questionsButton, newButton]) {
+                        for (const part of [searchButton, questionsButton, newButton]) {
                             part.hidden = true;
                         }
                         back.hidden = false;
@@ -7626,7 +7769,7 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                         chat.classList.remove('is-questions');
                         questionsView.hidden = true;
                         back.hidden = true;
-                        for (const part of [questionsButton, newButton]) {
+                        for (const part of [searchButton, questionsButton, newButton]) {
                             part.hidden = false;
                         }
                         title.textContent = 'Assistant';
@@ -7642,7 +7785,7 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                     };
 
                     questionsButton.addEventListener('click', () => showQuestions(null));
-                    back.addEventListener('click', showChat);
+                    back.addEventListener('click', () => (chat.classList.contains('is-search') ? closeSearch() : showChat()));
                     log.addEventListener('click', (event) => {
                         const link = event.target.closest('[data-question]');
                         if (link) {
@@ -7811,9 +7954,345 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
                         { id: '5', role: 'assistant', author: 'AI engineer', time: '10:07', state: 'stopped', blocks: [{ p: 'Starting the rerun of the **Verify** step for' }] }
                     ];
 
+                    // Example history: 60 older messages in pages of 20, so scrolling up and searching have something to find.
+                    const topics = ['balance', 'hire-date', 'tax-code', 'address', 'currency'];
+                    const older = Array.from({ length: 60 }, (_, index) => {
+                        const run = Math.floor(index / 2) + 1;
+                        const topic = topics[run % topics.length];
+                        const time = `Dec ${25 + Math.floor(index / 20)}, ${String(9 + Math.floor((index % 20) / 4)).padStart(2, '0')}:${String(10 + (index % 4) * 12)}`;
+                        return index % 2 === 0
+                            ? { id: `h${index + 1}`, role: 'user', author: 'You', time, text: `Why did the ${topic} check of run ${run} differ?` }
+                            : { id: `h${index + 1}`, role: 'assistant', author: 'AI engineer', time, state: 'done', blocks: [{ p: `Run ${run} stopped on the **${topic}** check: the old and the new value differ in ${run % 7 + 1} rows.` }] };
+                    });
+                    const base = [...older, ...earlier];
+                    const PAGE = 20;
+                    const NEAR_EDGE = 80;
+                    const olderRow = screen.$('#wf-chat-older');
+                    const newerRow = screen.$('#wf-chat-newer');
+                    const pageFail = screen.$('#wf-chat-page-fail');
+                    let historyOn = wireframe.start !== 'empty';
+                    let from = base.length - earlier.length;
+                    let loadingOlder = false;
+                    let olderFailed = false;
+                    let loadingNewer = false;
+                    let generation = 0;
+
+                    const windowFrom = () => (away ? away.from : from);
+                    // Changes above the text in view keep that text where it is: its distance from the bottom stays the same.
+                    const keepPlace = (change) => {
+                        const rest = log.scrollHeight - log.scrollTop;
+                        change();
+                        log.scrollTop = log.scrollHeight - rest;
+                    };
+                    const olderRetry = element('button', { className: 'button button--secondary button--small', type: 'button', textContent: 'Retry' });
+                    // The row at the top: a page loads, a page failed with Retry, or the conversation starts here.
+                    function showOlderRow() {
+                        keepPlace(() => {
+                            const atStart = historyOn && windowFrom() === 0;
+                            olderRow.hidden = !(loadingOlder || olderFailed || atStart);
+                            if (olderFailed) {
+                                olderRow.replaceChildren('Older messages did not load.', olderRetry);
+                            }
+                            else {
+                                olderRow.replaceChildren(loadingOlder ? 'Loading older messages' : 'Start of conversation');
+                            }
+                        });
+                    }
+                    // A page that answers after a reset or a jump is dropped.
+                    function dropPages() {
+                        generation += 1;
+                        loadingOlder = false;
+                        olderFailed = false;
+                        loadingNewer = false;
+                        newerRow.hidden = true;
+                    }
+                    // Only one older page loads at a time; a failed page waits for Retry and loads nothing by itself.
+                    const loadOlder = () => {
+                        if (loadingOlder || olderFailed || !historyOn || windowFrom() === 0 || list.hidden || log.clientHeight === 0) {
+                            return;
+                        }
+                        loadingOlder = true;
+                        showOlderRow();
+                        const mine = generation;
+                        setTimeout(() => {
+                            if (mine !== generation) {
+                                return;
+                            }
+                            loadingOlder = false;
+                            if (pageFail.checked) {
+                                pageFail.checked = false;
+                                olderFailed = true;
+                                showOlderRow();
+                                say('Older messages did not load.');
+                                return;
+                            }
+                            const start = Math.max(0, windowFrom() - PAGE);
+                            const items = base.slice(start, windowFrom()).map(messageItem);
+                            keepPlace(() => list.prepend(...items));
+                            if (away) {
+                                away.from = start;
+                            }
+                            else {
+                                from = start;
+                            }
+                            showOlderRow();
+                            if (log.scrollTop < NEAR_EDGE) {
+                                loadOlder();
+                            }
+                        }, 700);
+                    };
+                    olderRetry.addEventListener('click', () => {
+                        olderFailed = false;
+                        log.focus();
+                        loadOlder();
+                    });
+                    // After a jump, scrolling down loads newer pages until they meet the latest messages we left.
+                    const loadNewer = () => {
+                        if (!away || loadingNewer) {
+                            return;
+                        }
+                        loadingNewer = true;
+                        newerRow.hidden = false;
+                        const mine = generation;
+                        setTimeout(() => {
+                            if (mine !== generation) {
+                                return;
+                            }
+                            loadingNewer = false;
+                            newerRow.hidden = true;
+                            const end = Math.min(from, away.to + PAGE);
+                            list.append(...base.slice(away.to, end).map(messageItem));
+                            away.to = end;
+                            if (end === from) {
+                                from = away.from;
+                                away = null;
+                                list.append(stash);
+                            }
+                        }, 700);
+                    };
+                    // A view too short to scroll, such as the whole screen of a desktop, loads older pages until it can.
+                    new ResizeObserver(() => {
+                        if (log.scrollTop < NEAR_EDGE) {
+                            loadOlder();
+                        }
+                    }).observe(log);
+                    log.addEventListener('scroll', () => {
+                        if (away) {
+                            following = false;
+                            jump.hidden = false;
+                            if (log.scrollHeight - log.scrollTop - log.clientHeight < NEAR_EDGE) {
+                                loadNewer();
+                            }
+                        }
+                        if (log.scrollTop < NEAR_EDGE) {
+                            loadOlder();
+                        }
+                    });
+
+                    // Shows one message of the history: near the loaded ones it joins them, far back its own page replaces them.
+                    const jumpTo = (index) => {
+                        toLatest();
+                        dropPages();
+                        const half = PAGE / 2;
+                        if (index < from - half) {
+                            stash.append(...list.children);
+                            away = { from: Math.max(0, index - half), to: index + half };
+                            list.replaceChildren(...base.slice(away.from, away.to).map(messageItem));
+                        }
+                        else if (index < from) {
+                            const start = Math.max(0, index - half);
+                            list.prepend(...base.slice(start, from).map(messageItem));
+                            from = start;
+                        }
+                        showOnly('list');
+                        showOlderRow();
+                        const item = list.querySelector(`.chat__message[data-id="${base[index].id}"]`);
+                        const view = log.getBoundingClientRect();
+                        const at = item.getBoundingClientRect();
+                        log.scrollTop += at.top - view.top - Math.max(0, (view.height - at.height) / 2);
+                        following = atBottom();
+                        jump.hidden = following && !away;
+                        item.classList.add('chat__message--found');
+                        item.tabIndex = -1;
+                        item.focus({ preventScroll: true });
+                        setTimeout(() => item.classList.remove('chat__message--found'), 2400);
+                    };
+
+                    // Search: the header button opens a field in place of the chat; typing searches after a short pause.
+                    const searchButton = screen.$('#wf-chat-search-button');
+                    const searchView = screen.$('#wf-chat-search');
+                    const searchInput = screen.$('#wf-chat-search-input');
+                    const searchStatus = screen.$('#wf-chat-search-status');
+                    const resultsBox = screen.$('#wf-chat-results-box');
+                    const results = screen.$('#wf-chat-results');
+                    const resultsEdge = screen.$('#wf-chat-results-edge');
+                    const searchHint = searchStatus.textContent;
+                    const RESULTS = 10;
+                    let searchRun = 0;
+                    let searchTimer = null;
+                    let matches = [];
+                    let shown = 0;
+                    let loadingResults = false;
+
+                    const plain = message => (message.text ?? message.blocks.map(block => block.p ?? block.code ?? block.ul.join(' ')).join(' ')).replace(/\*\*|`/g, '');
+                    // A short excerpt around the first match, with the found text marked.
+                    const excerpt = (text, query) => {
+                        const at = text.toLowerCase().indexOf(query.toLowerCase());
+                        const start = Math.max(0, text.lastIndexOf(' ', Math.max(0, at - 30)));
+                        const cut = text.indexOf(' ', at + query.length + 50);
+                        const end = cut < 0 ? text.length : cut;
+                        return element('span', { className: 'chat__excerpt' },
+                            `${start > 0 ? '… ' : ''}${text.slice(start, at).trimStart()}`,
+                            element('mark', { textContent: text.slice(at, at + query.length) }),
+                            `${text.slice(at + query.length, end)}${end < text.length ? ' …' : ''}`);
+                    };
+                    const resultItem = (index, query) => element('li', {},
+                        element('button', { className: 'chat__result', type: 'button', dataset: { index: String(index) } },
+                            element('span', { className: 'chat__meta', textContent: `${base[index].author} · ${base[index].time}` }),
+                            excerpt(plain(base[index]), query)));
+                    // Matches show newest first, a page at a time; more load near the end of the list.
+                    const moreResults = () => {
+                        const query = searchInput.value.trim();
+                        do {
+                            const next = matches.slice(shown, shown + RESULTS);
+                            results.append(...next.map(index => resultItem(index, query)));
+                            shown += next.length;
+                        } while (shown < matches.length && resultsBox.scrollHeight <= resultsBox.clientHeight);
+                    };
+                    const searchRetry = element('button', { className: 'button button--secondary button--small', type: 'button', textContent: 'Retry' });
+                    // A newer search replaces an older one that answers late.
+                    const search = () => {
+                        const query = searchInput.value.trim();
+                        searchRun += 1;
+                        const mine = searchRun;
+                        clearTimeout(searchTimer);
+                        results.replaceChildren();
+                        resultsEdge.hidden = true;
+                        matches = [];
+                        shown = 0;
+                        loadingResults = false;
+                        if (query.length < 2) {
+                            searchStatus.textContent = searchHint;
+                            return;
+                        }
+                        searchStatus.textContent = 'Searching';
+                        searchTimer = setTimeout(() => {
+                            if (mine !== searchRun) {
+                                return;
+                            }
+                            if (pageFail.checked) {
+                                pageFail.checked = false;
+                                searchStatus.textContent = '';
+                                resultsEdge.replaceChildren('The search failed: the server did not answer.', searchRetry);
+                                resultsEdge.hidden = false;
+                                say('The search failed.');
+                                return;
+                            }
+                            const found = historyOn ? base.map((message, index) => index).filter(index => plain(base[index]).toLowerCase().includes(query.toLowerCase())) : [];
+                            matches = found.reverse();
+                            const text = matches.length === 0 ? 'No messages found' : `${matches.length} message${matches.length === 1 ? '' : 's'} found`;
+                            searchStatus.textContent = text;
+                            say(text);
+                            moreResults();
+                        }, 800);
+                    };
+                    searchInput.addEventListener('input', search);
+                    searchRetry.addEventListener('click', () => {
+                        searchInput.focus();
+                        search();
+                    });
+                    resultsBox.addEventListener('scroll', () => {
+                        if (loadingResults || shown >= matches.length || resultsBox.scrollHeight - resultsBox.scrollTop - resultsBox.clientHeight > NEAR_EDGE) {
+                            return;
+                        }
+                        loadingResults = true;
+                        resultsEdge.replaceChildren('Loading more matches');
+                        resultsEdge.hidden = false;
+                        const mine = searchRun;
+                        setTimeout(() => {
+                            if (mine !== searchRun) {
+                                return;
+                            }
+                            loadingResults = false;
+                            resultsEdge.hidden = true;
+                            moreResults();
+                        }, 500);
+                    });
+
+                    const openSearch = () => {
+                        confirm.hidden = true;
+                        savedScroll = log.scrollTop;
+                        chat.classList.add('is-search');
+                        for (const part of [searchButton, questionsButton, newButton]) {
+                            part.hidden = true;
+                        }
+                        back.hidden = false;
+                        searchView.hidden = false;
+                        title.textContent = 'Search messages';
+                        searchInput.focus();
+                        searchInput.select();
+                        screen.say('Search replaces the chat; Back or Escape returns to it.');
+                    };
+                    // Closing shows the chat where we left it; choosing a match shows that message instead.
+                    function closeSearch(restore = true) {
+                        chat.classList.remove('is-search');
+                        searchView.hidden = true;
+                        back.hidden = true;
+                        for (const part of [searchButton, questionsButton, newButton]) {
+                            part.hidden = false;
+                        }
+                        title.textContent = 'Assistant';
+                        autosize();
+                        if (!restore) {
+                            return;
+                        }
+                        if (following && !away) {
+                            toLatest();
+                        }
+                        else {
+                            log.scrollTop = savedScroll;
+                        }
+                        searchButton.focus();
+                    }
+                    searchButton.addEventListener('click', openSearch);
+                    results.addEventListener('click', (event) => {
+                        const row = event.target.closest('.chat__result');
+                        if (!row) {
+                            return;
+                        }
+                        const index = Number(row.dataset.index);
+                        closeSearch(false);
+                        jumpTo(index);
+                        say(`Showing the message of ${base[index].author}, ${base[index].time}.`);
+                    });
+                    // Arrow keys move from the field into the matches and between them; Escape closes the search.
+                    searchView.addEventListener('keydown', (event) => {
+                        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
+                            return;
+                        }
+                        const rows = [...results.querySelectorAll('.chat__result')];
+                        const at = rows.indexOf(document.activeElement);
+                        const next = event.key === 'ArrowDown' ? rows[at + 1] : at <= 0 ? searchInput : rows[at - 1];
+                        if (next && (at >= 0 || event.key === 'ArrowDown')) {
+                            event.preventDefault();
+                            next.focus();
+                        }
+                    });
+                    chat.addEventListener('keydown', (event) => {
+                        if (event.key === 'Escape' && chat.classList.contains('is-search')) {
+                            event.preventDefault();
+                            closeSearch();
+                        }
+                    });
+
                     const fill = () => {
+                        dropPages();
+                        stash.replaceChildren();
+                        away = null;
+                        from = base.length - earlier.length;
                         list.replaceChildren(...earlier.map(messageItem));
                         showOnly('list');
+                        showOlderRow();
                         toLatest();
                     };
 

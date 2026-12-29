@@ -1474,10 +1474,10 @@ test('streams a chat answer with the view following, and offers Jump to latest a
     await screen.locator('#wf-chat-input').press('Enter');
     await expect(screen.locator('.chat__progress-text')).toHaveText('Read the conversion report of iteration 6');
     await log.evaluate((node) => {
-        node.scrollTop = 0;
+        node.scrollTop = 120;
     });
     await expect(screen.locator('#wf-chat-jump')).toBeVisible();
-    expect(await log.evaluate(node => node.scrollTop)).toBe(0);
+    expect(await log.evaluate(node => node.scrollTop)).toBe(120);
     await screen.locator('#wf-chat-jump').click();
     await expect(screen.locator('#wf-chat-jump')).toBeHidden();
     await expect(screen.locator('.chat__message--assistant').last().locator('.markdown__code')).toBeVisible({ timeout: 15000 });
@@ -1512,7 +1512,7 @@ test('opens the open questions in place of the chat from a numbered header butto
     await expect(screen.locator('.chat__slot')).toHaveCount(0);
     await screen.locator('#wf-chat-input').fill('Half a message');
     await log.evaluate((node) => {
-        node.scrollTop = 0;
+        node.scrollTop = 120;
     });
     await button.click();
     await expect(screen.locator('#wf-chat-heading')).toHaveText('Open questions');
@@ -1554,12 +1554,12 @@ test('opens the open questions in place of the chat from a numbered header butto
     await expect(button).toBeFocused();
     // Without a new answer, Back returns to the place we left.
     await log.evaluate((node) => {
-        node.scrollTop = 0;
+        node.scrollTop = 120;
     });
     await expect(screen.locator('#wf-chat-jump')).toBeHidden();
     await button.click();
     await screen.locator('#wf-chat-back').click();
-    expect(await log.evaluate(node => node.scrollTop)).toBe(0);
+    expect(await log.evaluate(node => node.scrollTop)).toBe(120);
     expect(errors).toEqual([]);
 });
 
@@ -1728,6 +1728,190 @@ test('keeps the open questions and the whole-screen chat inside 320 px with 200%
 });
 
 // The text baseline of a one-line message box and of a button label, from their fonts and boxes.
+// Top of one message relative to the scrolling messages area, in px.
+const placeOf = (log, id) => log.evaluate((node, messageId) => {
+    const item = node.querySelector(`.chat__message[data-id="${messageId}"]`);
+    return item.getBoundingClientRect().top - node.getBoundingClientRect().top;
+}, id);
+
+test('loads older chat messages near the top while the message in view keeps its place, down to Start of conversation', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const log = screen.locator('#wf-chat-log');
+    const row = screen.locator('#wf-chat-older');
+    await expect(row).toBeHidden();
+    await expect(screen.locator('.chat__message')).toHaveCount(5);
+    // Scroll near the top in steps, as a wheel does; the first message must not move when the page lands above it.
+    await log.evaluate((node) => {
+        node.scrollTop = 40;
+    });
+    await expect(row).toHaveText('Loading older messages');
+    const before = await placeOf(log, '1');
+    await expect(screen.locator('.chat__message')).toHaveCount(25);
+    expect(Math.abs(await placeOf(log, '1') - before)).toBeLessThanOrEqual(1);
+    await expect(row).toBeHidden();
+    // Only one page loads at a time.
+    await log.evaluate((node) => {
+        node.scrollTop = 40;
+        node.scrollTop = 30;
+        node.scrollTop = 20;
+    });
+    await expect(screen.locator('.chat__message')).toHaveCount(45);
+    // A failed page shows Retry and loads nothing further by itself.
+    await screen.locator('#wf-chat-page-fail').check();
+    await log.evaluate((node) => {
+        node.scrollTop = 40;
+    });
+    await expect(row).toContainText('Older messages did not load.');
+    await log.evaluate((node) => {
+        node.scrollTop = 10;
+        node.scrollTop = 40;
+    });
+    await page.waitForTimeout(1000);
+    await expect(screen.locator('.chat__message')).toHaveCount(45);
+    await row.getByRole('button', { name: 'Retry' }).click();
+    await expect(row).toHaveText('Loading older messages');
+    const kept = await placeOf(log, 'h21');
+    await expect(screen.locator('.chat__message')).toHaveCount(65);
+    expect(Math.abs(await placeOf(log, 'h21') - kept)).toBeLessThanOrEqual(1);
+    await expect(row).toHaveText('Start of conversation');
+    await log.evaluate((node) => {
+        node.scrollTop = 0;
+    });
+    await page.waitForTimeout(1000);
+    await expect(screen.locator('.chat__message')).toHaveCount(65);
+    await expect(row).toBeInViewport();
+    expect(errors).toEqual([]);
+});
+
+test('searches the chat, jumps to a match far back, loads newer messages below it, and returns with Jump to latest', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const log = screen.locator('#wf-chat-log');
+    const input = screen.locator('#wf-chat-search-input');
+    const status = screen.locator('#wf-chat-search-status');
+    await screen.locator('#wf-chat-input').fill('Half a message');
+    await screen.locator('#wf-chat-search-button').click();
+    await expect(screen.locator('#wf-chat-heading')).toHaveText('Search messages');
+    await expect(input).toBeFocused();
+    await expect(log).toBeHidden();
+    await expect(screen.locator('#wf-chat-composer')).toBeHidden();
+    await expect(status).toHaveText('Type at least 2 letters to search this conversation.');
+    // A newer search replaces an older one that answers late.
+    await input.fill('currency');
+    await input.fill('balance');
+    await expect(status).toHaveText('13 messages found');
+    await expect(screen.locator('#wf-chat-status')).toHaveText('13 messages found');
+    const rows = screen.locator('.chat__result');
+    await expect(rows).toHaveCount(10);
+    await expect(rows.first().locator('mark')).toHaveText('balance');
+    expect(await rows.evaluateAll(nodes => nodes.every(node => /balance/i.test(node.textContent)))).toBe(true);
+    await expect(rows.first().locator('.chat__meta')).toContainText('AI engineer');
+    // More matches load near the end of the list; the oldest match is the last one.
+    const box = screen.locator('#wf-chat-results-box');
+    await box.evaluate((node) => {
+        node.scrollTop = node.scrollHeight;
+    });
+    await expect(screen.locator('#wf-chat-results-edge')).toHaveText('Loading more matches');
+    await expect(rows).toHaveCount(13);
+    await expect(rows.last().locator('.chat__meta')).toContainText('Dec 25');
+    await rows.last().click();
+    await expect(screen.locator('#wf-chat-heading')).toHaveText('Assistant');
+    const found = screen.locator('.chat__message--found');
+    await expect(found).toBeVisible();
+    await expect(found).toBeInViewport({ ratio: 1 });
+    await expect(found).toContainText('balance');
+    await expect(found).toBeFocused();
+    await expect(screen.locator('.chat__message[data-id="5"]')).toHaveCount(0);
+    await expect(screen.locator('#wf-chat-jump')).toBeVisible();
+    await expect(screen.locator('#wf-chat-input')).toHaveValue('Half a message');
+    await expect(found).toHaveCount(0, { timeout: 4000 });
+    // Scrolling down loads the newer page below.
+    const shown = await screen.locator('.chat__message').count();
+    await log.evaluate((node) => {
+        node.scrollTop = node.scrollHeight;
+    });
+    await expect(screen.locator('#wf-chat-newer')).toBeVisible();
+    await expect.poll(() => screen.locator('.chat__message').count()).toBeGreaterThan(shown);
+    await screen.locator('#wf-chat-jump').click();
+    await expect(screen.locator('#wf-chat-jump')).toBeHidden();
+    await expect(screen.locator('.chat__message').last()).toHaveAttribute('data-id', '5');
+    await expect(screen.locator('.chat__message')).toHaveCount(5);
+    expect(await log.evaluate(node => node.scrollHeight - node.scrollTop - node.clientHeight)).toBeLessThan(8);
+    expect(errors).toEqual([]);
+});
+
+test('uses the chat search by keyboard only, shows No messages found and a failed search, and closes with Escape', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`${origins.http()}#wf-chat`);
+    const screen = page.locator('#wf-chat');
+    const button = screen.locator('#wf-chat-search-button');
+    const input = screen.locator('#wf-chat-search-input');
+    const status = screen.locator('#wf-chat-search-status');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(input).toBeFocused();
+    await page.keyboard.type('zebra');
+    await expect(status).toHaveText('No messages found');
+    await expect(screen.locator('.chat__result')).toHaveCount(0);
+    await screen.locator('#wf-chat-page-fail').check();
+    await input.focus();
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.type('review');
+    const edge = screen.locator('#wf-chat-results-edge');
+    await expect(edge).toContainText('The search failed');
+    await page.keyboard.press('Tab');
+    await expect(edge.getByRole('button', { name: 'Retry' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(status).toHaveText('1 message found');
+    await page.keyboard.press('ArrowDown');
+    await expect(screen.locator('.chat__result').first()).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(input).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    const found = screen.locator('.chat__message--found');
+    await expect(found).toContainText('T0412 is waiting for review.');
+    await expect(found).toBeFocused();
+    // Search opens again with the last query, and Escape returns to the conversation.
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(input).toHaveValue('review');
+    await page.keyboard.press('Escape');
+    await expect(screen.locator('#wf-chat-heading')).toHaveText('Assistant');
+    await expect(button).toBeFocused();
+    await expect(screen.locator('#wf-chat-log')).toBeVisible();
+    expect(errors).toEqual([]);
+});
+
+test('keeps the chat search and the older messages row inside 320 px with 200% text', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(`${origins.http()}#wf-chat`);
+    await page.addStyleTag({ content: TEXT_200 });
+    const screen = page.locator('#wf-chat');
+    const frame = page.locator('#wf-chat-frame');
+    await screen.locator('#wf-chat-page-fail').check();
+    await screen.locator('#wf-chat-log').evaluate((node) => {
+        node.scrollTop = 40;
+    });
+    await expect(screen.locator('#wf-chat-older')).toContainText('Older messages did not load.');
+    for (const step of ['older', 'search']) {
+        if (step === 'search') {
+            await screen.locator('#wf-chat-search-button').click();
+            await screen.locator('#wf-chat-search-input').fill('balance');
+            await expect(screen.locator('.chat__result').first()).toBeVisible();
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), step).toBeLessThanOrEqual(320);
+        expect(await frame.evaluate(node => node.scrollWidth - node.clientWidth), step).toBeLessThanOrEqual(0);
+        expect(await midWordBreaks(screen), step).toEqual([]);
+        expect(await escapingText(screen), step).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+});
+
 const baselines = screen => screen.evaluate((root) => {
     const metrics = (node) => {
         const context = document.createElement('canvas').getContext('2d');
