@@ -9,7 +9,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## v1.1.1-pre
+## v1.1.1 [released: 2026-12-29]
 - Docs: Narrowed the Markdown wireframe's side padding on phones, so its nested list fits its code words in wider monospace fonts.
 
 ## v1.1.0 [released: 2026-12-29]
