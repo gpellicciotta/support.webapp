@@ -19,6 +19,8 @@ All notable changes to this project are documented here.
 - Components: Changed the chat's default time format to show the date for messages of another day.
 - Components: Changed the inline confirmation to show `Keep` before the confirming action, with wrapped buttons at the end edge.
 - Docs: Added the mandatory layout rules for button order and search field text to the visual style guide, with a browser test.
+- Docs: Removed references to specific other projects and outdated "proposed" wording from the specs and the wireframes.
+- Docs: Added the chat and DOM patching rows to the component catalog and a Markdown and chat section to the visual style guide.
 - Docs: Clarified that form, card and row actions stay out of the Actions menu, and that only rows with several actions need a ⋯ menu.
 
 ## v1.0.0 [released: 2026-12-24]

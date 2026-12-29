@@ -101,8 +101,8 @@
     </style>
     <style data-screen="wf-table">
         /*
-         * Screen styles of #wf-table: draft .table-view and .table__sort rules, drawn from modernize.server's
-         * webapp/css/app.css at e1f28122 and the package tokens, inside a sample app frame matching #wf-actions-menu.
+         * Screen styles of #wf-table: the .table-view and .table__sort rules, built on the package tokens,
+         * inside a sample app frame matching #wf-actions-menu.
          */
         #wf-table {
             padding-inline: min(var(--space-4), 3vw);
@@ -133,7 +133,7 @@
             max-inline-size: 100%;
             overflow-wrap: break-word;
         }
-        /* Sample app frame: top bar holds the screen Actions menu before the account menu, as T0369's guide requires.
+        /* Sample app frame: top bar holds the screen Actions menu before the account menu.
            overflow: clip keeps rounded corners on the bar without breaking position: sticky on table headers. */
         #wf-table .wf-table-frame {
             margin-block-start: var(--space-4);
@@ -451,7 +451,7 @@
             overflow-wrap: break-word;
         }
 
-        /* Plan's settings table cell rules, copied so the editors are shown where plan puts them; help rows wrap, as plan's .app__row-help does. */
+        /* Settings table cell rules of a sample app, so the editors are shown inside table cells; help rows wrap. */
         #wf-list-map .wf-list-map-table th,
         #wf-list-map .wf-list-map-table td {
             white-space: nowrap;
@@ -466,10 +466,10 @@
         #wf-list-map .wf-list-map-table tbody:last-child > tr:last-child > th,
         #wf-list-map .wf-list-map-table tbody:last-child > tr:last-child > td { border-block-end: 0; }
         /*
-         * T0397's help: each help button sits in the setting's name cell, with no Help column; a tooltip previews the help
+         * Help: each help button sits in the setting's name cell, with no Help column; a tooltip previews the help
          * on hover or focus, and the button opens it inline right under the name, starting where the name starts.
          * In the table, the buttons end at the Name column's end edge, so they line up as a column of controls.
-         * Open help wraps in the name column's width, which it never widens, as plan's .app__row-help wraps its text.
+         * Open help wraps in the name column's width, which it never widens.
          */
         #wf-list-map .wf-list-map-name {
             display: flex;
@@ -495,7 +495,7 @@
         #wf-list-map .wf-list-map-table .wf-list-map-value-cell > .map-field { min-inline-size: var(--width-text-min); }
         #wf-list-map .wf-list-map-table td[data-label='Context'] > .field__control { inline-size: auto; }
         /*
-         * Cards, T0367's pattern at a7003b6: below 40rem of frame width, or when the table would overflow, each setting tbody is a card.
+         * Cards: below 40rem of frame width, or when the table would overflow, each setting tbody is a card.
          * The name and its help button take the first line; open help sits right under them, above Value and Context, each captioned by its data-label.
          * The Value caption takes its own line, so the editor gets the full card width.
          */
@@ -567,7 +567,7 @@
         #wf-list-map .wf-list-map-form--headings > .field > .field__label { font-weight: var(--weight-semibold); }
 
         /*
-         * Proposed list field: an add row ending in Add, then one row per item in the order added, so the add row stays put as the list grows.
+         * List field: an add row ending in Add, then one row per item in the order added, so the add row stays put as the list grows.
          * A reorderable list ends each row with Move up and Move down before remove.
          * Item text breaks between path parts, and inside a part only when it is wider than the row, so it never widens the page.
          * Rows start their text where a control's text starts, so a column label stays level with the first row.
@@ -675,7 +675,7 @@
         }
 
         /*
-         * Proposed map field: one row per key, with a key select, a value input, a remove button, and note and error lines.
+         * Map field: one row per key, with a key select, a value input, a remove button, and note and error lines.
          * Rows share their column widths; below 30rem of field width, the key and remove share a line and the value takes the next.
          * Notes and errors follow the value in the markup, and remove ends the row, so the narrowest layout keeps that order.
          */
@@ -752,9 +752,9 @@
     </style>
 
     <style data-screen="wf-actions-menu">
-        /* Screen styles of #wf-actions-menu: a sample plan frame with anchored Actions menus and download states. */
+        /* Screen styles of #wf-actions-menu: a sample app frame with anchored Actions menus and download states. */
         #wf-actions-menu .wf-actions-menu-sprite { display: none; }
-        /* Words wrap only between words; a token wider than its line breaks rather than overflow. T0382 makes this the library rule. */
+        /* Words wrap only between words; a token wider than its line breaks rather than overflow. This is the library rule. */
         #wf-actions-menu .tabs__panel,
         #wf-actions-menu .tooltip,
         #wf-actions-menu .wf-actions-menu-log { overflow-wrap: break-word; }
@@ -914,7 +914,7 @@
         #wf-actions-menu th[aria-sort='ascending'] > .wf-actions-menu-sort-button::after { content: '▲' / ''; color: var(--color-primary); }
         #wf-actions-menu th[aria-sort='descending'] > .wf-actions-menu-sort-button::after { content: '▼' / ''; color: var(--color-primary); }
         #wf-actions-menu .wf-actions-menu-sort { display: none; margin-block-end: var(--space-3); max-inline-size: 20rem; }
-        /* Proposed for T0367: where the browser offers a customizable select, the chosen option wraps between words
+        /* Where the browser offers a customizable select, the chosen option wraps between words
            instead of clipping at 320 px with 200% text. Other browsers keep the native select. */
         @supports (appearance: base-select) {
             #wf-actions-menu .wf-actions-menu-sort select,
@@ -982,11 +982,11 @@
         #wf-actions-menu .wf-actions-menu-file { display: inline-block; max-inline-size: 100%; }
         #wf-actions-menu .wf-actions-menu-file > span { white-space: nowrap; }
         #wf-actions-menu .wf-actions-menu-file-end { white-space: nowrap; }
-        /* Proposed: while toasts show, the page reserves their height at its end, so nothing stays covered. */
+        /* While toasts show, the page reserves their height at its end, so nothing stays covered. */
         #wf-actions-menu { padding-block-end: calc(var(--space-6) + var(--wf-actions-menu-toast-room, 0px)); }
 
 
-        /* Portal place: the library's shell portal sample view, with the proposed action bar at the frame's end. */
+        /* Portal place: the library's shell portal sample view, with the screen action bar at the frame's end. */
         #wf-actions-menu .wf-actions-menu-views { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-end: var(--space-3); }
         #wf-actions-menu .wf-actions-menu-views > [aria-current='page'] { border-color: var(--color-primary); }
         #wf-actions-menu .wf-actions-menu-registered { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
@@ -999,7 +999,7 @@
     </style>
 
     <style data-screen="wf-steady-refresh">
-        /* Screen styles of #wf-steady-refresh: a sample plan shell around a task detail that refreshes in place. */
+        /* Screen styles of #wf-steady-refresh: a sample app shell around a task detail that refreshes in place. */
         #wf-steady-refresh .wf-steady-refresh-app {
             margin-block-start: var(--space-4);
             border: var(--border-width) solid var(--color-border);
@@ -1049,7 +1049,7 @@
             margin: 0;
             font-size: var(--text-xl);
         }
-        /* plan's tabs: links that wrap, the current one underlined. */
+        /* The sample app's tabs: links that wrap, the current one underlined. */
         #wf-steady-refresh .wf-steady-refresh-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -1170,7 +1170,7 @@
             align-items: center;
             gap: var(--space-2);
         }
-        /* On phones the sample app fills the screen's width, as plan fills a phone, and nested insets shrink,
+        /* On phones the sample app fills the screen's width, and nested insets shrink,
            so 200% text on a 320 px phone keeps lines at least half the viewport wide and words whole. */
         @media (max-width: 30rem) {
             #wf-steady-refresh .wf-steady-refresh-app {
@@ -1221,7 +1221,7 @@
     </style>
     <style data-screen="wf-markdown">
         /*
-         * Screen styles of #wf-markdown: draft .markdown rules for the package's markdown.css, with semantic tokens only,
+         * Screen styles of #wf-markdown: the .markdown rules of the package's markdown.css, with semantic tokens only,
          * and the example uses at reading width and at side panel width.
          */
         #wf-markdown .wf-markdown-uses {
@@ -1261,7 +1261,7 @@
         }
         #wf-markdown .wireframe-log { overflow-wrap: break-word; }
 
-        /* Draft markdown.css: blocks stack with one gap, and nothing widens the page. */
+        /* As in markdown.css: blocks stack with one gap, and nothing widens the page. */
         #wf-markdown .markdown {
             min-inline-size: 0;
             line-height: var(--leading-relaxed);
@@ -1373,7 +1373,7 @@
     </style>
     <style data-screen="wf-chat">
         /*
-         * Screen styles of #wf-chat: draft .chat rules for the package's chat.css, with semantic tokens only,
+         * Screen styles of #wf-chat: the .chat rules of the package's chat.css, with semantic tokens only,
          * and the frame that stands in for the side panel or the phone sheet.
          */
         #wf-chat .wf-chat-frame {
@@ -1391,7 +1391,7 @@
         #wf-chat .wf-chat-sprite { display: none; }
 
         /*
-         * Draft chat.css: header, app slot, the scrolling messages, and the message box, in one column.
+         * As in chat.css: header, app slot, the scrolling messages, and the message box, in one column.
          * Inline paddings shrink on narrow phones, so 200% text keeps room for whole words.
          */
         #wf-chat .chat {
@@ -1996,9 +1996,8 @@
             </svg>
             <div class="wf-table-intro">
                 <p>
-                    Proposed table view: filter toolbar, sortable headers from modernize.<wbr>server <code>webapp/dom.js</code>
-                    and <code>webapp/css/app.css</code> at <code>e1f28122</code>, Actions menus, and cards on narrow screens.
-                    Generic example data, independent of plan's Sessions screen in <code>#wf-actions-menu</code>, chosen to
+                    Table view: filter toolbar, sortable headers, Actions menus, and cards on narrow screens.
+                    Generic example data, independent of the Sessions screen in <code>#wf-actions-menu</code>, chosen to
                     exercise text, date, byte-size, missing-value, and destructive-action columns.
                 </p>
                 <ul>
@@ -2244,7 +2243,7 @@
                     }
                     const separator = () => element('div', { className: 'menu__separator', attributes: { role: 'separator' } });
 
-                    // Placement: copied verbatim from #wf-actions-menu (T0369).
+                    // Placement: copied verbatim from #wf-actions-menu.
                     // 4 px under the button, above it when only that side fits, otherwise on the roomier
                     // side, scrolling; 4 px inside every viewport edge; data-menu-align picks the aligned edge.
                     function place(menu, button, align = button.dataset.menuAlign ?? 'start') {
@@ -2272,7 +2271,7 @@
                         menu.style.left = `${Math.max(GAP, Math.min(start, innerWidth - size.width - GAP))}px`;
                     }
 
-                    // Menu behavior: copied verbatim from #wf-actions-menu (T0369).
+                    // Menu behavior: copied verbatim from #wf-actions-menu.
                     // One owner per trigger, focus on open, arrows, Home, End, type-ahead over every item
                     // including disabled ones, Tab and Escape close, selection skips disabled.
                     function attach(button, menu, build) {
@@ -2926,7 +2925,7 @@
                         syncLayout();
                     }
 
-                    // Toasts: copied from #wf-actions-menu (T0369), one per running download, at most three, 8 s expiry.
+                    // Toasts: copied from #wf-actions-menu, one per running download, at most three, 8 s expiry.
                     const region = $('.wf-table-toasts');
                     function reserve() {
                         root.style.setProperty('--wf-table-toast-room', `${region.offsetHeight}px`);
@@ -2967,7 +2966,7 @@
                         return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
                     }
 
-                    // Download CSV writes every filtered row in the shown order, across pages, using T0369's download toasts.
+                    // Download CSV writes every filtered row in the shown order, across pages, using the download toasts.
                     function buildCsv() {
                         const rows = found();
                         const dataColumns = visibleColumns().filter(column => column.sortable !== false);
@@ -3214,8 +3213,8 @@
 
         <section id="wf-list-map" class="wireframe-screen" aria-labelledby="wf-list-map-title">
             <h2 id="wf-list-map-title">List and map editor fields</h2>
-            <p>List and map editor fields, promoted from the modernize.<wbr>server profile view, commit <code>ba7a8ae9</code>.
-                The settings, agent names and aliases follow plan's configuration; paths, origins, programs and <code>old-agent</code> are examples.</p>
+            <p>List and map editor fields, shown in the forms and tables that use them.
+                The settings, agent names, aliases, paths, origins, programs, and <code>old-agent</code> are examples.</p>
             <svg class="wf-list-map-sprite" aria-hidden="true" focusable="false">
                 <symbol id="wf-list-map-icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
                 <symbol id="wf-list-map-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -3232,9 +3231,9 @@
                 <button class="button button--secondary" type="button" id="wf-list-map-server-banner">Server error without a row</button>
             </div>
 
-            <h3 id="wf-list-map-form-title">In plan's settings, as a label-column form</h3>
+            <h3 id="wf-list-map-form-title">In a settings form with a label column</h3>
             <p>Each list field keeps its input and Add on its first row, and the items follow; Project roots is reorderable, so its items move up and down.
-                A help button previews its help in a tooltip on hover or focus, and opens it right under the label on click, wrapping inside the label column, as T0397 specifies.
+                A help button previews its help in a tooltip on hover or focus, and opens it right under the label on click, wrapping inside the label column.
                 Below 40rem of form width, as on phones, each label becomes a heading above its editor.</p>
             <div class="banner banner--danger" id="wf-list-map-form-banner" role="alert" tabindex="-1" hidden>
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#wf-list-map-icon-alert"/></svg>
@@ -3242,16 +3241,16 @@
             </div>
             <form class="form form--columns" id="wf-list-map-form" aria-labelledby="wf-list-map-form-title" novalidate></form>
 
-            <h3 id="wf-list-map-pickers-title">In plan's New Task and Edit Task pickers</h3>
-            <p>The Needs, Agents, and Agent models pickers of plan#T0926, composed from the chip combo box of <code>src/js/chip-combo.js</code>.
-                Clicking or tapping an input opens its full list, and typing narrows it. Needs loads tasks with their titles; this example edits <code>plan#T0104</code>.
-                Agents stacks its chips one per row, in order of preference, with Move up and Move down buttons, as T0398 specifies.
+            <h3 id="wf-list-map-pickers-title">In the pickers of New Task and Edit Task forms</h3>
+            <p>The Needs, Agents, and Agent models pickers of a task form, composed from the chip combo box of <code>src/js/chip-combo.js</code>.
+                Clicking or tapping an input opens its full list, and typing narrows it. Needs loads tasks with their titles; this example edits task <code>T0104</code>.
+                Agents stacks its chips one per row, in order of preference, with Move up and Move down buttons.
                 Agent models emit one map, one model per agent, like a map field.</p>
             <form class="form" id="wf-list-map-pickers" aria-labelledby="wf-list-map-pickers-title" novalidate>
                 <p class="wf-list-map-pickers-note"></p>
             </form>
 
-            <h3 id="wf-list-map-table-title">In plan's settings table</h3>
+            <h3 id="wf-list-map-table-title">In a settings table</h3>
             <p>Each help button sits at the end edge of the Name column, so the buttons line up; it opens the help right under the name, starting where the name starts.
                 In a card, the help button follows the name.</p>
             <div class="table__frame wf-list-map-table" role="region" aria-labelledby="wf-list-map-table-title" tabindex="0">
@@ -3262,7 +3261,7 @@
                 </table>
             </div>
 
-            <h3 id="wf-list-map-modernize-title">In the modernize.server profile form</h3>
+            <h3 id="wf-list-map-modernize-title">In a stacked profile form</h3>
             <form class="form" id="wf-list-map-modernize-form" aria-labelledby="wf-list-map-modernize-title" novalidate></form>
 
             <h3>Emitted values</h3>
@@ -3746,8 +3745,8 @@
                         };
                     }
 
-                    // Plan's agents, as /api/agents lists them, and the aliases plan resolves in any case.
-                    // /api/agents returns no aliases today, so plan's adapter needs them added before it can pass keyOf.
+                    // The sample agents, as the server lists them, and the aliases it resolves in any case.
+                    // The agents list carries no aliases, so an app's adapter adds them before it passes keyOf.
                     const AGENTS = ['claude-code', 'antigravity', 'codex', 'copilot', 'dummy'];
                     const AGENT_ALIASES = {
                         claude: 'claude-code', 'claude-code': 'claude-code', antigravity: 'antigravity', agy: 'antigravity', gemini: 'antigravity',
@@ -3760,7 +3759,7 @@
                     };
                     const agentOf = name => AGENT_ALIASES[name.trim().toLowerCase()] || name;
 
-                    // The browser copy of plan's parse_quota_limits: bare percents or <window>=<percent> items, separated by commas.
+                    // The browser copy of the server's quota parser: bare percents or <window>=<percent> items, separated by commas.
                     const WINDOW_ALIASES = { block: '5h', week: '7d', weekly: '7d', day: '1d', daily: '1d' };
                     const UNIT_MINUTES = { m: 1, h: 60, d: 1440, w: 10080 };
                     function percentProblem(raw, window) {
@@ -3775,7 +3774,7 @@
                         }
                         return '';
                     }
-                    // Python's round() rounds halves to even, so 0.5m is 0 minutes in plan and here.
+                    // Python's round() rounds halves to even, so 0.5m is 0 minutes on the server and here.
                     function roundHalfEven(number) {
                         const floor = Math.floor(number);
                         const rest = number - floor;
@@ -3897,7 +3896,7 @@
                     }
 
                     /*
-                     * T0397's help button: hover or focus previews the closed help in a tooltip, flush below the button with a 4 px gap,
+                     * Help button: hover or focus previews the closed help in a tooltip, flush below the button with a 4 px gap,
                      * the --space-1 token, or above it without room; a click opens the help inline and closes the preview.
                      * As the library's attachTooltip: one tooltip shows at a time, it follows scroll and resize, Escape closes it,
                      * and it stays while the pointer moves onto it.
@@ -4062,7 +4061,7 @@
                         "Invalid work_agent_max_usage entry for 'copilot': empty quota limit");
 
                     /*
-                     * Plan#T0926's pickers, composed from createChipCombo: over http the real module loads, so typing, async lookups,
+                     * The task form's pickers, composed from createChipCombo: over http the real module loads, so typing, async lookups,
                      * moves and announcements are live. Opened as a file, a module cannot load, so the same data is drawn instead.
                      */
                     // Example tasks across projects, standing in for GET /api/projects/{{project-id}}/tasks; plan#T0104 is the task edited here.
@@ -4233,7 +4232,7 @@
                                 el('td', { 'data-label': 'Context' }, context))));
                         tableFields.push({ setting, editor });
                     }
-                    // Cards below 40rem of frame width, as T0367 measures them, and also whenever the table would overflow its frame.
+                    // Cards below 40rem of frame width, and also whenever the table would overflow its frame.
                     const frame = screen.$('.wf-list-map-table');
                     function syncLayout() {
                         const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -4322,12 +4321,11 @@
                 <symbol id="wf-actions-menu-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
                 <symbol id="wf-actions-menu-icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
             </svg>
-            <p class="wf-actions-menu-intro">Plan's web UI after plan#T0934, with its Sessions page, a session's log page, and a task's Execution Log tab.
-                The Portal place draws the library's shell portal sample view with the proposed screen action bar.
+            <p class="wf-actions-menu-intro">A sample app with a Sessions page, a session's log page, and a task's Execution Log tab.
+                The Portal place draws the library's shell portal sample view with the screen action bar.
                 Every view-global action stays in its Actions menu; a bar button only repeats one with a stated reason.
                 Paging controls sit below the list they page, never in the Actions menu.
-                Every Actions menu opens 4 px under its ⋯ button, end edges aligned; the project switcher aligns start edges.
-                Promoted from the modernize.<wbr>server Actions menu, commit <code>4bf44532</code>.</p>
+                Every Actions menu opens 4 px under its ⋯ button, end edges aligned; the project switcher aligns start edges.</p>
             <div class="wireframe-controls wf-actions-menu-controls" role="group" aria-label="Actions menu wireframe controls">
                 <fieldset class="segmented">
                     <legend class="segmented__legend">Place</legend>
@@ -4809,7 +4807,7 @@
                         }));
                     }
 
-                    // The screen's Actions menu: rebuilt for each place, as plan rebuilds its View actions menu per route.
+                    // The screen's Actions menu: rebuilt for each place, as an app rebuilds its view's actions menu per route.
                     const actionsButton = $('[popovertarget="wf-actions-menu-actions"]');
                     function screenItems() {
                         const place = choice('place');
@@ -4871,7 +4869,7 @@
                         ];
                     }
 
-                    // Portal place: the shell portal's routed views and the actions they register, as the proposed
+                    // Portal place: the shell portal's routed views and the actions they register, as
                     // attachScreenActionBar sorts them. Only visible: true with a visible-reason renders as a bar button;
                     // every other action goes to the Actions menu, and visible: true without a reason warns in the console.
                     const PORTAL = {
@@ -5191,7 +5189,7 @@
                         event.preventDefault();
                         say('Added the log entry.');
                     });
-                    // Execution Log entries render as plan renders them: time, bold tag, text.
+                    // Execution Log entries render as time, bold tag, text.
                     $('.wf-actions-menu-entries').replaceChildren(...ENTRIES.map(entry => el('li', {}, timeNode(entry.time), el('strong', {}, entry.tag), ` ${entry.text}`)));
                     $('.wf-actions-menu-log-lede').replaceChildren('Example data. The agent session of task T0123, started ', timeNode('2026-12-22T10:30:00Z'));
                     for (const control of $$('[data-tip]')) {
@@ -5212,7 +5210,7 @@
         <section id="wf-steady-refresh" class="wireframe-screen" aria-labelledby="wf-steady-refresh-title">
             <h2 id="wf-steady-refresh-title">View that refreshes in place</h2>
             <p>
-                A plan task detail that keeps its content while it refreshes, and patches changed data in place.
+                A task detail that keeps its content while it refreshes, and patches changed data in place.
                 The loading line shows on the first load only, after 300 ms; a failed refresh warns above the kept content.
                 A 401 pauses every refresh until sign‑in, and the sign‑in page never polls.
                 Times are local; hover, focus or tap one for UTC. Example data.
@@ -5300,7 +5298,7 @@
                     const LOADING_DELAY = 300;
                     slow.checked = params.get('speed') === 'slow' || start === 'loading';
 
-                    // Proposed dom-patch.js, part 1: plan-style el() takes attributes only, and listen() records
+                    // As in dom-patch.js, part 1: el() takes attributes only, and listen() records
                     // each listener it adds, so a patch can move the current listeners onto a reused node.
                     const LISTENERS = new WeakMap();
                     function listen(node, type, handler) {
@@ -5332,7 +5330,7 @@
                         return svg;
                     }
 
-                    // Proposed dom-patch.js, part 2: patchChildren reuses nodes matched by data-key, else by position
+                    // As in dom-patch.js, part 2: patchChildren reuses nodes matched by data-key, else by position
                     // and tag. Attributes are copied; the browser's own dirty-value rule then keeps a value or check
                     // the user changed. A [data-patch-keep] subtree belongs to a nested loader and is left alone.
                     const keyOf = node => (node.nodeType === 1 ? node.getAttribute('data-key') : null);
@@ -5409,7 +5407,7 @@
                             }
                         });
                     }
-                    // The proposed functions, reachable for probes of this drawing only.
+                    // The functions, reachable for probes of this drawing only.
                     screen.root.steadyRefresh = Object.freeze({ el, listen, patchChildren });
 
                     // Example times, in UTC as a server sends them: today's entries start 40 minutes before the page opened,
@@ -5746,7 +5744,7 @@
                         }
                     });
 
-                    // Proposed data loader: mounts an empty polite status once beside the busy host; first load sets
+                    // The data loader: mounts an empty polite status once beside the busy host; first load sets
                     // its text after 300 ms; refreshes keep content, patch changed data, and warn above it on failure.
                     const loaders = new Set();
                     function createLoader({
@@ -6492,7 +6490,7 @@
                         say('Sign-in page: no polling.');
                     }
 
-                    // Shell menus, as T0369 draws them: 4 px under the button, above it when only that side fits,
+                    // Shell menus, as #wf-actions-menu draws them: 4 px under the button, above it when only that side fits,
                     // otherwise on the roomier side, scrolling; 4 px inside every viewport edge; data-menu-align picks
                     // the aligned edge. Keys: arrows, Home, End and type-ahead move focus; Escape and Tab close.
                     // A refresh patches items in place, so an open menu and its focused item stay.
@@ -6599,7 +6597,7 @@
                                 return;
                             }
                             if (action === 'download') {
-                                say('Download formatted: download progress and completion toasts are owned by #wf-actions-menu (T0369).');
+                                say('Download formatted: download progress and completion toasts are owned by #wf-actions-menu.');
                                 return;
                             }
                             if (item.getAttribute('role') === 'menuitemradio') {
@@ -6703,7 +6701,7 @@
                     // Example data only: invented tasks, agents, models, and folders.
                     const uses = [
                         {
-                            id: 'needs', title: 'Needs', source: 'plan New Task and Edit Task',
+                            id: 'needs', title: 'Needs', source: 'New Task and Edit Task forms',
                             note: 'Async candidates from every project; the label adds the task title to the project#Txxxx value. '
                                 + 'A same-project label already starts with its ID, so the option shows the ID once.',
                             placeholder: 'Add a task by ID or title…', query: 'T03', popup: true,
@@ -6716,13 +6714,13 @@
                             more: 'And 9 more. Type more to narrow the list.'
                         },
                         {
-                            id: 'agents', title: 'Agents', source: 'plan New Task and Edit Task', reorderable: true,
+                            id: 'agents', title: 'Agents', source: 'New Task and Edit Task forms', reorderable: true,
                             note: 'Order is preference, so chips stack one per row and move with the Move up and Move down buttons or a mouse drag.',
                             placeholder: 'Add an agent…',
                             chips: [['claude-code', 'claude-code'], ['codex', 'codex'], ['gemini', 'gemini']]
                         },
                         {
-                            id: 'refused', title: 'Needs', source: 'plan New Task and Edit Task, refused choice',
+                            id: 'refused', title: 'Needs', source: 'New Task and Edit Task forms, refused choice',
                             note: 'The typed T0105 is already a chip, so the message line says so; Enter announces it and adds nothing.',
                             placeholder: 'Add a task by ID or title…', query: 'T0105', popup: true,
                             refusal: 'T0105 Draw the review queue is already chosen.',
@@ -6730,13 +6728,13 @@
                             options: []
                         },
                         {
-                            id: 'models', title: 'Agent models', source: 'plan New Task and Edit Task',
+                            id: 'models', title: 'Agent models', source: 'New Task and Edit Task forms',
                             note: 'Each value pairs an agent with a model; an agent with a model leaves the list through exclude.',
                             placeholder: 'Add an agent and model…',
                             chips: [['claude=opus', 'claude · opus'], ['codex=gpt-5', 'codex · gpt-5']]
                         },
                         {
-                            id: 'folders', title: 'Copybook libraries', source: 'modernize.server profile view',
+                            id: 'folders', title: 'Copybook libraries', source: 'A profile view',
                             note: 'Suggested folders, plus allowNew for any typed folder.',
                             placeholder: 'Add a folder…',
                             chips: [['copylib', 'copylib'], ['src/main/cobol/copy-books-from-the-old-mainframe', 'src/main/cobol/copy-books-from-the-old-mainframe']]
@@ -6915,7 +6913,7 @@ plan work --section "Next Milestone" --max-usage 85
                 </li>
                 <li class="wf-markdown-use">
                     <h3>Assistant answer at side panel width</h3>
-                    <p>The chat of T0404 renders each answer this way. The wide table and the long command scroll inside their boxes. Example data only.</p>
+                    <p>The chat renders each answer this way. The wide table and the long command scroll inside their boxes. Example data only.</p>
                     <div class="wf-markdown-frame wf-markdown-frame--panel">
                         <div class="markdown">
                             <p>The slowest step is the <strong>Verify</strong> run. These are the last two runs:</p>
@@ -7003,7 +7001,7 @@ See [the intranet page](https://intranet.example/x) for details.</pre>
         <section id="wf-chat" class="wireframe-screen" aria-labelledby="wf-chat-title">
             <h2 id="wf-chat-title">Assistant chat</h2>
             <p>
-                One chat panel for plan and modernize.<wbr>server, at side panel width and as a phone sheet.
+                One chat panel for any app, at side panel width and as a phone sheet.
                 Answers render as Markdown while they are written; a line under a running answer says what the assistant does, and a bar moves over the full width.
                 The message box grows with its text up to 8 lines; Enter sends and Shift+Enter adds a line.
                 While an answer runs, Send becomes Stop, and the box stays usable for drafting. After a failed send, Send becomes Retry until the text changes.

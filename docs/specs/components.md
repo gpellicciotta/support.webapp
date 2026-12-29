@@ -64,6 +64,7 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | `release-notes` | Release notes | `release-notes.js`: `createReleaseNotes`, `attachReleaseNotes`, using `collapsible.js`, `icon.js` | collapsibles or open blocks; filters, area groups, status, paging   | filter group `aria-pressed`; `role="list"`; findable panels |
 | `help-page`     | Help page     | `help-page.js`: `createHelpPage`, `attachHelpPage`, `buildFeedbackMailto`, `parseHelpQuery`       | search, topic chips, FAQ collapsibles, no-results, release notes    | labeled search; `aria-pressed` chips; findable FAQ panels   |
 | `markdown`      | Markdown      | `markdown.js`: `renderMarkdown`, `parseBlocks`, `parseInline`, `safeHref`, using `live-region.js` | tables, nested lists, quotes, code with Copy; unsafe input as code  | scrolling boxes take focus; `th scope`; copy announced      |
+| `chat`          | Chat          | `chat.js`: `createChat`, `attachChat`, using `markdown.js`, `inline-confirm.js`, `tooltip.js`     | streaming, Stop, Retry, questions, older messages, search           | labeled messages and search; found message takes focus      |
 | `list`          | List          | none                                                                                              | simple list, definition rows, bordered facts, compact facts         | native `ul`, `ol`, or `dl`                                  |
 | `view-header`   | View header   | none                                                                                              | title with optional muted summary; empty summary collapses          | heading level set by the app; `role="status"` when live     |
 | `toolbar`       | Toolbar       | none                                                                                              | wrapping filter fields and actions aligned to the bottom edge       | `role="search"` landmark; labeled native controls           |
@@ -110,6 +111,7 @@ A generated app ([ADR-0006](../adrs/ADR-0006-generator.md)) needs at least these
 | `screen-action-bar`   | Screen action bar     | `screen-action-bar.js`: `attachScreenActionBar`                                                                                                                  | Actions menu, reasoned buttons, hints, empty removal    | native `disabled` on buttons; `aria-disabled` on links            |
 | `action-registry`     | Action registry       | `action-registry.js`: `createActionRegistry`, `attachActionRegistry`                                                                                             | enabled, disabled with reason, scoped lookup, events    | blocks disabled and `aria-disabled` `[data-action]` triggers      |
 | `dom-builders`        | DOM builders          | `dom-builders.js`: `createDomBuilders`, `h`, `setChildren`, and catalog builders                                                                                 | buttons, selects, checkboxes, facts, tables, confirm    | emits catalog ARIA skeletons; text nodes only, no `innerHTML`     |
+| `dom-patch`           | DOM patching          | `dom-patch.js`: `listen`, `patchNode`, `patchChildren`                                                                                                           | keyed and positional child patching                     | keeps focus, typed text, checks, and scroll                       |
 | `admin-console`       | Admin console frame   | `admin-console.js`: `createAdminConsole`, `attachAdminConsole`, `parseRoute`, `displayName`, using `account-menu.js`, `app-nav.js`, `dom-builders.js`, `icon.js` | shell with side panel, hash router, gates, signed-out   | skip link focuses `#main`; `aria-current="page"`; single `<main>` |
 | `admin-overview`      | Admin Overview screen | `admin-overview.js`: `createAdminOverview`, `attachAdminOverview`, `createAdminOverviewScreen`, using `auto-refresh.js`, `data-loader.js`, `dom-builders.js`     | server facts, visible 30 s reload, disconnected alert   | polite status line; `role="alert"` banners; `data-*` hooks        |
 | `admin-logs`          | Admin Logs screen     | `admin-logs.js`: `createAdminLogs`, `attachAdminLogs`, `createAdminLogsScreen`, using `data-loader.js`, `dom-builders.js`, `icon.js`, `table-state.js`           | entry cards, level/text filters, URL paging, empty      | labeled `<search>` and `role="list"`; `<time>`; `data-*` hooks    |
@@ -203,7 +205,7 @@ Keyboard blur validates at once; calling `validate`, `clear`, or `setError` drop
 ```
 
 Upgrading an existing app:
-- Drop local pointer-blur wrappers such as Auth's `validatedField`; `attachField` and `createField` handle pointer releases directly.
+- Drop local pointer-blur wrappers such as a `validatedField` helper; `attachField` and `createField` handle pointer releases directly.
 - Re-enable initial field autofocus where apps removed it to avoid lost button clicks on blur.
 
 ### checkbox
@@ -250,7 +252,7 @@ Status chips pair a distinct icon shape with a word; warning and danger color th
 ```
 
 ### chip-combo
-Chip combo box: a field for several values from a known set, promoted from modernize.server's profile view picker.
+Chip combo box: a field for several values from a known set.
 `createChipCombo(doc, options)` builds it on `attachField`, so the help toggle and validation states match other fields.
 The input is a WAI-ARIA combobox; focus stays in it while `aria-activedescendant` names the active option.
 The list opens in the top layer as a manual popover, under the input and as wide as it.
@@ -318,7 +320,7 @@ While the page scrolls, the list only follows its input.
 ```
 
 ### list-field
-List field: edits a list setting one item at a time, promoted from modernize.server `ba7a8ae9` (`chipPicker` in `views/profile.js`).
+List field: edits a list setting one item at a time.
 `createListField(doc, options)` returns `{element, editor, control, get, set, report, destroy}`.
 With a `label`, `element` is a `.field` holding a `span.field__label`, an optional help toggle, the editor, and a hint.
 Without one, `element` is the editor alone, named by `labelledBy` and described by `describedBy`, as in a table cell.
@@ -368,7 +370,7 @@ Without one, `element` is the editor alone, named by `labelledBy` and described 
 ```
 
 ### map-field
-Map field: edits a per-key setting as rows of a key select and a value input, promoted from modernize.server `ba7a8ae9`.
+Map field: edits a per-key setting as rows of a key select and a value input.
 `createMapField(doc, options)` returns `{element, editor, get, set, report, setError, destroy}`, with the same shell as the list field.
 
 - Each row has a key select, a value input, an optional note, an error line, and a remove button last.
@@ -667,7 +669,7 @@ Upgrading an existing app:
 - See the [Help page section](../../src/demo/visual-style-gallery.html#help-page) of the gallery and the standalone [help-page.html](../../src/demo/help-page.html) demo.
 
 ### markdown
-Markdown renderer ([markdown.js](../../src/js/markdown.js), [markdown.css](../../src/css/components/markdown.css)), moved in from plan.
+Markdown renderer ([markdown.js](../../src/js/markdown.js), [markdown.css](../../src/css/components/markdown.css)).
 - `renderMarkdown(markdown, options)` returns block elements built with `createElement`; append them inside `.markdown`.
 - Supports headings, paragraphs, bold, italic, strikethrough, inline code, links, nested lists, quotes, rules, tables, and fenced code.
 - Never inserts HTML: raw HTML and every refused link show as written, as inline code. No option switches that off.
@@ -704,12 +706,12 @@ Markdown renderer ([markdown.js](../../src/js/markdown.js), [markdown.css](../..
 ```
 
 Upgrading an existing app:
-- Replace plan's `markdown.js` and its `app__help-code` and `app__help-quote` styles with `renderMarkdown` and `.markdown`.
+- Replace an app's own Markdown renderer and its code and quote styles with `renderMarkdown` and `.markdown`.
 - Pass `link` to route app paths, since the package has no app router.
 - See the [Markdown section](../../src/demo/visual-style-gallery.html#markdown) of the gallery.
 
 ### chat
-Assistant chat panel ([chat.js](../../src/js/chat.js), [chat.css](../../src/css/components/chat.css)), built for plan and modernize.server.
+Assistant chat panel ([chat.js](../../src/js/chat.js), [chat.css](../../src/css/components/chat.css)), for any app with an assistant.
 - `createChat(doc, options)` builds a `section.chat`; `attachChat(element, options)` fills an existing element. Both return the controller.
 - The controller has `element`, `destroy()`, `reload()`, `focus()`, `setAvailable(available, reason)`, `addMessage(message)`, and `refreshQuestions()`.
 - `showMessage(id)` of the controller jumps to one message, as choosing a search match does.
@@ -953,7 +955,7 @@ Toolbar. Filter fields and optional actions in one wrapping row above a table or
 ```
 
 ### table
-Data table ([table.css](../../src/css/components/table.css), [table.js](../../src/js/table.js)), promoted from `modernize.server` (`webapp/dom.js` and `webapp/css/app.css` at `e1f28122`) and built on [table-state.js](../../src/js/table-state.js), [menu.js](../../src/js/menu.js), [tooltip.js](../../src/js/tooltip.js), [field.js](../../src/js/field.js), and [live-region.js](../../src/js/live-region.js).
+Data table ([table.css](../../src/css/components/table.css), [table.js](../../src/js/table.js)) built on [table-state.js](../../src/js/table-state.js), [menu.js](../../src/js/menu.js), [tooltip.js](../../src/js/tooltip.js), [field.js](../../src/js/field.js), and [live-region.js](../../src/js/live-region.js).
 - Preserve native table display, captions, column headers, and row headers.
 - Use `.table__numeric` for numeric alignment and tabular figures, and `.table__nowrap` for unbreakable cells in table mode.
 - Use `.table--dense` for reduced cell padding; nested controls keep their normal touch targets.
@@ -1439,8 +1441,8 @@ Hands the viewer a JSON value or `Blob` as a named file through a temporary hidd
   The returned dismiss function's `update(message)` rewrites the toast's text without announcing it again.
 
 Upgrading an existing app:
-- Replace local helpers such as Auth admin's `saveJson` with `downloadJson`, `downloadBlob`, or `downloadFile` from [file-download.js](../../src/js/file-download.js).
-- Replace manual `urlsByNoteId` maps and notification-delete cleanup in Auth and counters account exports with `toast.js` `download` actions.
+- Replace local helpers such as a `saveJson` function with `downloadJson`, `downloadBlob`, or `downloadFile` from [file-download.js](../../src/js/file-download.js).
+- Replace manual `urlsByNoteId` maps and notification-delete cleanup in account exports with `toast.js` `download` actions.
 - See the [File download section](../../src/demo/visual-style-gallery.html#file-download) of the gallery.
 
 ### screen-action-bar
@@ -1475,7 +1477,7 @@ Reasoned visible actions also show as buttons in the shell's `.app__action-bar`.
 - Listening on `ACTION_STATE_CHANGED_EVENT` (`action-state-changed`) redraws on state changes; DOM construction escapes every text and attribute value.
 
 Upgrading an existing app:
-- Replace Auth shell `setScreenActions` and `renderActionBar` methods or counters' local `app-action-bar.mjs` with `attachScreenActionBar` from [screen-action-bar.js](../../src/js/screen-action-bar.js).
+- Replace a shell's own `setScreenActions` and `renderActionBar` methods, or a local action bar module, with `attachScreenActionBar` from [screen-action-bar.js](../../src/js/screen-action-bar.js).
 - Mark the sibling that follows the bar with `data-screen-action-bar-before`, or pass `before`, and bind `app.setScreenActions = bar.setScreenActions`.
 - Add the ⋯ Actions button and its `[data-screen-actions-menu]` to the top bar, before the account menu.
 - Mark each action that must stay visible with `visible: true` and a `visible-reason`; every other action moves to the menu.
@@ -1498,7 +1500,7 @@ Stores app and routed-view actions with enabled state, disabled reasons, state e
 - Delegated clicks on `[data-action]` pass dataset values to `runAction`, and block disabled actions and `aria-disabled="true"` controls.
 
 Upgrading an existing app:
-- Replace the action map, state methods, and `[data-action]` click handler in Auth's or counters' `App` with `createActionRegistry` or `attachActionRegistry` from [action-registry.js](../../src/js/action-registry.js).
+- Replace the action map, state methods, and `[data-action]` click handler in an app's `App` class with `createActionRegistry` or `attachActionRegistry` from [action-registry.js](../../src/js/action-registry.js).
 - Pass initial `APP_ACTIONS` in `options.actions`, wire `getScope: () => this.activeView?.id`, and pass `onNavigate: (href) => this.activateView(href, {}, 'navigate action')`.
 - Pair it with [screen-action-bar.js](../../src/js/screen-action-bar.js) and [view.js](../../src/js/view.js), as shown in the [portal shell demo](../../src/demo/shell-portal.html).
 
@@ -1531,7 +1533,7 @@ Errors and warnings stay in `.app__banners` (at most three); other notices becom
 - Placeholder entries guard against duplicate toasts when overflow removes an older toast during `show()`.
 
 Upgrading an existing app:
-- Replace Auth's `app-notices.mjs` and `App` notification store, or counters' `app-notification-bar.mjs` and `toast-manager.mjs`, with [notices.js](../../src/js/notices.js).
+- Replace a local notices module, notification store, notification bar, and toast manager with [notices.js](../../src/js/notices.js).
 - Pass `onDiscardInbox`, `loadInbox`, `isSignedIn`, and `onNavigate` callbacks so API and routing stay app-local.
 - See the [portal shell demo](../../src/demo/shell-portal.html) for live error, warning, info, action, and sticky inbox notices.
 
@@ -1592,7 +1594,7 @@ Uses [selection.js](../../src/js/selection.js), [notices.js](../../src/js/notice
 - Pure helpers exported: `isUnread`, `inboxTypeBadge`, `formatUnreadCount`, `formatUnreadLabel`, and `formatInboxSummary`.
 
 Upgrading an existing app:
-- Replace Auth's `notifications-view.mjs` rendering and `app.css` inbox and unread button styles, or counters' `notifications-view.mjs`, with [inbox.js](../../src/js/inbox.js).
+- Replace a local notifications view with its inbox and unread button styles with [inbox.js](../../src/js/inbox.js).
 - Wire `attachUnreadButton` and `attachInbox` to your [notices.js](../../src/js/notices.js) store and handle `inbox:action` with your API client.
 - See the [Notifications inbox section](../../src/demo/visual-style-gallery.html#inbox) and the interactive [portal shell demo](../../src/demo/shell-portal.html#sample-inbox-title).
 
@@ -1637,7 +1639,7 @@ const slot = dom.inlineConfirm(
 - `severityChip` pairs distinct sprite icons with text; call `setSpriteUrl` first, or pass `{ icons }` overrides.
 
 Upgrading an existing app:
-- Replace local `h`, `setChildren`, and component builders in Auth's and ToDo's `admin/js/ui.mjs` with [dom-builders.js](../../src/js/dom-builders.js).
+- Replace local `h`, `setChildren`, and component builders in an admin console's `ui.mjs` with [dom-builders.js](../../src/js/dom-builders.js).
 - Remove legacy `.facts`, `.table-wrap`, `.data-table`, `.chip--sev`, `.muted`, and `.confirm-slot` rules; builders emit package skeletons directly.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live builder usage.
 
@@ -1671,7 +1673,7 @@ await loader.reload();
 - On 401, `onUnauthorized(error)` keeps content, clears warnings, and disables Retry; without `onUnauthorized`, a danger banner offers Sign in (`data-data-loader-action="sign-in"`).
 
 Upgrading an existing app:
-- Replace local `loadInto` in Auth's and ToDo's `admin/js/ui.mjs` with [data-loader.js](../../src/js/data-loader.js); call `setSpriteUrl` before banners render.
+- Replace a local `loadInto` in an admin console's `ui.mjs` with [data-loader.js](../../src/js/data-loader.js); call `setSpriteUrl` before banners render.
 - Pass `onUnauthorized` to pause [auto-refresh.js](../../src/js/auto-refresh.js) and keep content on 401, or pass `onSignIn` for a Sign in banner.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for Retry, 401, and steady refresh.
 
@@ -1708,8 +1710,8 @@ table.updatePager({ cut, shown: sorted.length, loaded: allRows.length, noun: 'us
 - Same-route `hashchange` events reload state and sync controls; different route prefixes are ignored, and `destroy()` cleans up listeners.
 
 Upgrading an existing app:
-- Replace `readFilters`, `filterQuery`, `saveFilters`, `pageOf`, and `pager` in Auth's `admin/js/ui.mjs` with [table-state.js](../../src/js/table-state.js).
-- Replace `readFilters`, `saveFilters`, `pageParams`, and pager wiring in ToDo's `admin/js/ui.mjs` with `createTableState({ mode: 'server' })` or `attachTableState`.
+- Replace `readFilters`, `filterQuery`, `saveFilters`, `pageOf`, and `pager` helpers that filter in the browser with [table-state.js](../../src/js/table-state.js).
+- Replace `readFilters`, `saveFilters`, `pageParams`, and pager wiring that pages on the server with `createTableState({ mode: 'server' })` or `attachTableState`.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live reload-safe filtering and paging.
 
 ### admin-console
@@ -1722,7 +1724,7 @@ import { createAdminConsole } from './admin-console.js';
 const consoleFrame = createAdminConsole(document.getElementById('app'), {
     title: 'Admin Console',
     brandLogo: '/app-icon.png',
-    backLink: { href: '/', label: 'Back to Auth' },
+    backLink: { href: '/', label: 'Back to the app' },
     screens: [
         { name: 'overview', title: 'Overview', icon: 'lists', mount: mountOverview },
         { name: 'users', title: 'Users', icon: 'people', mount: mountUsers }
@@ -1754,7 +1756,7 @@ Upgrading an existing app:
   Omit the option for a text-only brand. Gate pages have no top bar.
 - With `attachAdminConsole`, add the `app__brand-logo` image before the title span in your existing brand link.
   Reserve the shield for links and buttons that open the console.
-- Replace local router, shell builder, account menu wiring, and gate helpers in Auth's and ToDo's `admin/js/main.mjs` with [admin-console.js](../../src/js/admin-console.js).
+- Replace local router, shell builder, account menu wiring, and gate helpers in an admin console's `main.mjs` with [admin-console.js](../../src/js/admin-console.js).
 - Remove app-local `.gate` and `.gate__actions` CSS rules; [shell.css](../../src/css/shell.css) styles `.app__gate` and `.app__gate-actions`.
 - Pass session lookup, account check, sign-in, and sign-out callbacks in options, and keep `ctx.editor` or `ctx.panel` for detail panels.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for hash routing and gate previews.
@@ -1780,7 +1782,7 @@ const consoleFrame = createAdminConsole(root, {
 - `createAdminOverviewScreen(options)` returns an [admin-console.js](../../src/js/admin-console.js) screen descriptor with default icon `overview`, reusing `ctx.dom`, `ctx.signIn`, and `ctx.screenSignal`.
 - `attachAdminOverview(root, options)` mounts into an existing element; `createAdminOverview(doc, options)` builds a root for an injected document.
 - Controller methods: `refresh({ quiet })`, `getStatus()`, `dispose()`, and `destroy()` (alias of `dispose()`).
-- `options.adapter.fetchStatus({ signal })` supplies server status; both Auth's `extra-info` and ToDo's flat payloads normalize automatically.
+- `options.adapter.fetchStatus({ signal })` supplies server status; both payloads with `extra-info` and flat payloads normalize automatically.
 - `options.interval` defaults to `30_000` ms (`DEFAULT_RELOAD_INTERVAL`), stops while hidden, and refreshes on tab return after one interval.
 - Passing `0`, `null`, or `false` as `interval` disables polling and omits the refresh cadence from the status line.
 - Disconnected repositories render a danger banner (`[data-admin-overview-banner="repository"]`) with Retry above the Server facts.
@@ -1789,7 +1791,7 @@ const consoleFrame = createAdminConsole(root, {
 - Pure helpers exported: `normalizeServerStatus`, `buildServerFacts`, and `formatTimestamp`; hooks use `data-admin-overview-*` and `data-fact` only.
 
 Upgrading an existing app:
-- Replace `overview-view.mjs` in Auth's and ToDo's admin consoles with `createAdminOverviewScreen` from [admin-overview.js](../../src/js/admin-overview.js).
+- Replace a local overview view with `createAdminOverviewScreen` from [admin-overview.js](../../src/js/admin-overview.js).
 - Pass `{ adapter: { fetchStatus: ({ signal }) => api.get('/server', { signal }) } }` so each app keeps its own endpoint.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html#/overview) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live states.
 
@@ -1814,7 +1816,7 @@ const consoleFrame = createAdminConsole(root, {
 - `createAdminLogsScreen(options)` returns an [admin-console.js](../../src/js/admin-console.js) screen descriptor with default icon `logs`, reusing `ctx.dom`, `ctx.signIn`, and `ctx.screenSignal`.
 - `attachAdminLogs(root, options)` mounts into an existing container; `createAdminLogs(doc, options)` builds a root for an injected document.
 - Controller methods: `refresh({ quiet })`, `getEntries()`, `getFilteredEntries()`, `getState()`, `resetFilters()`, `tableState`, `dispose()`, and `destroy()`.
-- `options.adapter.fetchLogs({ signal })` supplies entries; Auth's `log-entries`, ToDo's `elements`, and plain arrays normalize automatically.
+- `options.adapter.fetchLogs({ signal })` supplies entries; `log-entries`, `elements`, and plain arrays normalize automatically.
 - `stripIndent(message)` removes shared leading indent and trailing whitespace while keeping line breaks and stack-frame indentation intact.
 - Filters (`q`, `level`), page size (`size`), and page number (`page`) persist in the URL hash via [table-state.js](../../src/js/table-state.js).
 - Dotted logger names insert `<wbr>` after each dot inside `.entry-list__code`, so long class names wrap on phones.
@@ -1823,7 +1825,7 @@ const consoleFrame = createAdminConsole(root, {
 - Extension hooks `extraChips`, `renderCard`, and `filterText` customize entry rendering and matching; hooks use `data-admin-logs-*` only.
 
 Upgrading an existing app:
-- Replace `logs-view.mjs` in Auth's and ToDo's admin consoles with `createAdminLogsScreen` from [admin-logs.js](../../src/js/admin-logs.js).
+- Replace a local logs view with `createAdminLogsScreen` from [admin-logs.js](../../src/js/admin-logs.js).
 - Pass `{ adapter: { fetchLogs: ({ signal }) => api.get('/logs', { signal }) } }` so each app keeps its own endpoint.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html#/logs) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live states.
 
@@ -1851,7 +1853,7 @@ const consoleFrame = createAdminConsole(root, {
 - `createAdminSystemEventsScreen(options)` returns an [admin-console.js](../../src/js/admin-console.js) screen descriptor with default icon `events`, reusing `ctx.dom`, `ctx.signIn`, and `ctx.screenSignal`.
 - `attachAdminSystemEvents(root, options)` mounts into an existing container; `createAdminSystemEvents(doc, options)` builds a root for an injected document.
 - Controller methods: `refresh({ quiet })`, `getEvents()`, `getFilteredEvents()`, `getState()`, `resetFilters()`, `tableState`, `dispose()`, and `destroy()`.
-- `options.adapter.fetchEvents({ eventType, severity, limit, offset, params, signal })` supplies records; Auth arrays and ToDo envelopes normalize automatically.
+- `options.adapter.fetchEvents({ eventType, severity, limit, offset, params, signal })` supplies records; plain arrays and envelopes normalize automatically.
 - Optional `options.adapter.fetchUsers({ signal })` resolves actor IDs once and falls back cleanly to `User #{{id}}` on failure.
 - Event type, severity, limit, and offset go to the adapter; Search filters loaded rows in memory without re-fetching.
 - Active filters (`q`, `event-type`, `severity`) and non-default row limits (`limit`) persist in the URL hash via [table-state.js](../../src/js/table-state.js).
@@ -1860,7 +1862,7 @@ const consoleFrame = createAdminConsole(root, {
 - Extension hooks `extraChips`, `renderCard`, `formatActor`, `formatTime`, and `filterText` customize card rendering, actor labels, and search matching.
 
 Upgrading an existing app:
-- Replace `system-events-view.mjs` in Auth's and ToDo's admin consoles with `createAdminSystemEventsScreen` from [admin-system-events.js](../../src/js/admin-system-events.js).
+- Replace a local system events view with `createAdminSystemEventsScreen` from [admin-system-events.js](../../src/js/admin-system-events.js).
 - Pass `adapter.fetchEvents` (and optional `adapter.fetchUsers`) so each app keeps its own endpoints and severity or actor shapes.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html#/system-events) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live states.
 
@@ -1894,13 +1896,14 @@ const consoleFrame = createAdminConsole(root, {
 - Non-banner drafts preview as `.inbox__item` rows; checking the banner option also previews a `.banner` with `bannerVariant` and `bannerRole`.
 - Preview links pass through `safeUrl` from [notices.js](../../src/js/notices.js), dropping unsafe URL schemes before setting `href`.
 - Selecting `specific-users` lazily loads active accounts via `adapter.fetchUsers` into a searchable [selection.js](../../src/js/selection.js) checklist.
-- `normalizeBroadcastHistory` accepts Auth `broadcast-published`/`broadcast-retracted` events (`buildBroadcastHistory`) and ToDo direct broadcast lists.
+- `normalizeBroadcastHistory` accepts `broadcast-published`/`broadcast-retracted` events (`buildBroadcastHistory`) and direct broadcast lists.
 - History filters (`q`, `type`, `status`) persist in the URL hash via [table-state.js](../../src/js/table-state.js) with `Show more` paging.
 - Retraction asks through `dom.inlineConfirm`, calls `adapter.retract(id, entry)`, announces status, and reloads history quietly; hooks use `data-admin-broadcasts-*`.
 
 Upgrading an existing app:
-- Replace `broadcasts-view.mjs` in Auth's and ToDo's admin consoles with `createAdminBroadcastsScreen` from [admin-broadcasts.js](../../src/js/admin-broadcasts.js).
-- Pass `adapter.fetchHistory`, `adapter.publish`, `adapter.retract`, and optional `adapter.fetchUsers`; ToDo passes `payloadFormat: 'audience'`, `defaultBanner: true`, and `showExpires: false`.
+- Replace a local broadcasts view with `createAdminBroadcastsScreen` from [admin-broadcasts.js](../../src/js/admin-broadcasts.js).
+- Pass `adapter.fetchHistory`, `adapter.publish`, `adapter.retract`, and optional `adapter.fetchUsers`.
+- An API that takes an audience payload passes `payloadFormat: 'audience'`, `defaultBanner: true`, and `showExpires: false`.
 - Remove app-local `.split`, `.preview`, `.recipients`, and `.selection__scroll` rules replaced by `.app__split`, `.app__section`, and `.app__scroll-list`.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html#/broadcasts) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live states.
 
@@ -1940,9 +1943,9 @@ const consoleFrame = createAdminConsole(root, {
 - Hooks use `data-admin-users-*` only; row selection uses `aria-selected`, and closing the panel returns focus to the opener.
 
 Upgrading an existing app:
-- Replace `users-view.mjs` in Auth's and ToDo's admin consoles with `createAdminUsersScreen` from [admin-users.js](../../src/js/admin-users.js).
-- Wire Auth's password, linked credentials, and application access sections through `extraSections`, loading their data inside `adapter.fetchUser`.
-- Pass `mode: 'server'`, `showRealms: false`, and `extraFacts` in ToDo's console, omitting `adapter.createUser`.
+- Replace a local users view with `createAdminUsersScreen` from [admin-users.js](../../src/js/admin-users.js).
+- Wire extra sections, such as password, linked credentials, and application access, through `extraSections`, loading their data inside `adapter.fetchUser`.
+- Pass `mode: 'server'`, `showRealms: false`, and `extraFacts` for a console that pages on the server and creates no users, omitting `adapter.createUser`.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html#/users) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live states.
 
 ### admin-sessions
@@ -1979,9 +1982,9 @@ const consoleFrame = createAdminConsole(root, {
 - Pure helpers exported: `isTokenExpired`, `isOwnToken`, `tokenUserName`, `tokenUserEmail`, `formatSessionTime`, and `normalizeTokensResult`; hooks use `data-admin-sessions-*`.
 
 Upgrading an existing app:
-- Replace `sessions-view.mjs` in Auth and `tokens-view.mjs` in ToDo with `createAdminSessionsScreen` from [admin-sessions.js](../../src/js/admin-sessions.js).
+- Replace a local sessions or tokens view with `createAdminSessionsScreen` from [admin-sessions.js](../../src/js/admin-sessions.js).
 - Remove app-local `.selection--table` and `.selection__count` rules replaced by [selection.css](../../src/css/components/selection.css).
-- Pass `mode: 'server'`, `showTypeFilter: false`, and `showStateFilter: false` in ToDo, omitting `adapter.revokeExpired`.
+- Pass `mode: 'server'`, `showTypeFilter: false`, and `showStateFilter: false` for a server-paged list without those filters, omitting `adapter.revokeExpired`.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html#/sessions) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live states.
 
 ### admin-changelog
@@ -2015,9 +2018,9 @@ const consoleFrame = createAdminConsole(root, {
 
 Upgrading an existing app:
 - Apps already using `admin-changelog` get the version and text search toolbar automatically when they upgrade; pass `showToolbar: false` to opt out.
-- Replace `changelog-view.mjs` in Auth and ToDo with `createAdminChangelogScreen` from [admin-changelog.js](../../src/js/admin-changelog.js).
-- In Auth, pass `fetchReleases` that fetches `/CHANGELOG.md` and parses it with `parseChangelog`.
-- In ToDo, pass `fetchReleases: ({ signal }) => api.get('/changelog', { signal })`; `{ releases }` normalizes automatically.
+- Replace a local changelog view with `createAdminChangelogScreen` from [admin-changelog.js](../../src/js/admin-changelog.js).
+- For a served `CHANGELOG.md`, pass `fetchReleases` that fetches `/CHANGELOG.md` and parses it with `parseChangelog`.
+- For a changelog API, pass `fetchReleases: ({ signal }) => api.get('/changelog', { signal })`; `{ releases }` normalizes automatically.
 - See the [admin console shell demo](../../src/demo/shell-admin-console.html#/changelog) and [shell-admin-console.js](../../src/demo/shell-admin-console.js) for live states.
 
 ### view-router
@@ -2048,7 +2051,7 @@ Registers routed views and a fallback, enforces sign-in guards, manages history,
 - Shell title updates `[data-view-router-title]` and `document.title`; route marks sync `aria-current="page"` and optional `accountMenu.setRoute`.
 
 Upgrading an existing app:
-- Replace view lists, `findViewForRoute`, `activateView`, `popstate`, and `openOutsideSpa` in Auth's and counters' `App` with [view-router.js](../../src/js/view-router.js).
+- Replace view lists, `findViewForRoute`, `activateView`, `popstate`, and `openOutsideSpa` in an app's `App` class with [view-router.js](../../src/js/view-router.js).
 - Wire `isSignedIn`, `outsidePrefixes`, and `resolveOutsideRoute` in options, and forward [action-registry.js](../../src/js/action-registry.js) `onNavigate` to `router.activateView`.
 - Replace app-local shell `markRoute` and `setTitle` hooks with `data-view-router-nav`, `data-view-router-title`, and `data-view-router-outlet`.
 - See the [portal shell demo](../../src/demo/shell-portal.html) and [shell-demo.js](../../src/demo/shell-demo.js) for routed views with links and browser history.

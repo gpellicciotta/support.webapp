@@ -173,7 +173,7 @@ The ⋯ hides while the screen has no actions; if it had focus, focus moves to `
 
 ### Data table
 Use the [Data table section](../../src/demo/visual-style-gallery.html#table) for structured records that users scan, sort, or filter.
-The sortable headers and table sorting pattern are promoted from `modernize.server` (`src/modernize_server/webapp/dom.js` and `webapp/css/app.css` at commit `e1f28122`).
+The sortable headers and the table sorting pattern were promoted from an app that already used them.
 - Use native `table.table` markup with a `caption`, `<th scope="col">` column headers, and `<th scope="row">` row headers.
 - Wrap tables in `.table__scroll` or `.table__frame`; use `.table__view` for sortable, filterable, card-responsive views.
 - Import `createTable`, `attachTable`, `createTimeCell`, `attachTimeTooltips`, `populateSortSelect`, and `formatTableCsv` from [table.js](../../src/js/table.js).
@@ -198,7 +198,7 @@ The sortable headers and table sorting pattern are promoted from `modernize.serv
 - A non-sortable data column keeps its card label and help; only an Actions column takes the card's action slot.
 - Load more sits below the table with its status text; the last page keeps the button focusable and says why it is disabled.
 
-**[Decided]** The total row and header help come from modernize.server, and Load more from plan's Work Logs.
+**[Decided]** The total row, header help, and Load more were promoted from apps that already used them.
 **[Why]** Both apps already ship them, so the shared table must offer them before either app adopts it.
 
 **[Decided]** Header help sits at the header cell's end edge and follows the column name in Tab order.
@@ -329,7 +329,7 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
 **[Decided]** with the user on 2026-11-23: the core list adds `icon-refresh`, one clockwise arrowed arc, for pull-to-refresh.
 - `icon-sync-syncing`: rejected, because its two arrows mean a sync in progress, not a refresh.
 
-**[Decided]** The core list adds seven admin console screen icons promoted from Auth.
+**[Decided]** The core list adds seven admin console screen icons promoted from an app's admin console.
 - `icon-overview`: dial gauge for the Overview screen.
 - `icon-people`: two figures for the Users screen.
 - `icon-sessions`: key for the Sessions screen.
@@ -652,9 +652,21 @@ Use existing loading, banner, and empty-state patterns for request outcomes.
 
 **[Decided]** Tables share row tokens while retaining native table layout, because flex rows would break column alignment.
 **[Decided]** A focusable, named scroll wrapper makes wide data keyboard accessible without converting cells into widgets.
-**[Decided]** with the user on 2026-11-23: log lines and events use entry list cards, as in Auth's Admin Console.
+**[Decided]** with the user on 2026-11-23: log lines and events use entry list cards, as in an existing Admin Console.
 **[Decided]** Filter toolbars use `role="search"` instead of `role="toolbar"`, because roving arrow keys would hijack text inputs and selects.
 **[Decided]** Selected rows pair `--color-surface-selected` with a primary inline-start edge and a forced-colors `Highlight` border, avoiding color-only state.
+
+### Markdown and chat
+Use [markdown.js](../../src/js/markdown.js) for text that people or an assistant write in Markdown, such as help topics and answers.
+- Render through `renderMarkdown` only; it builds elements itself and shows unsafe input as written.
+- Wide tables and long code lines scroll inside their own boxes, so the page never scrolls sideways.
+- See the [Markdown section](../../src/demo/visual-style-gallery.html#markdown) and the [component entry](components.md#markdown).
+
+Use the chat for a conversation with an assistant in a side panel or a phone sheet.
+- The app supplies a source object; the chat never calls the server itself.
+- Offer search only when the server can search and can return the page around a message.
+- Do not use the chat for a list of notifications; use the [inbox](components.md#inbox) for that.
+- See the [Chat section](../../src/demo/visual-style-gallery.html#chat), the [chat demo](../../src/demo/chat.html), and the [component entry](components.md#chat).
 
 ### Collapsible
 Use [the collapsible](../../src/demo/visual-style-gallery.html#collapsible) to show and hide a secondary group, such as done tasks.
