@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.2-pre
+- DevEx: Split the browser tests over four parallel jobs in the GitHub checks, which the publish workflow now calls.
 - DevEx: Raised the browser tests' parallel workers from two to four; `PW_WORKERS` still overrides the count.
 - DevEx: Made the browser tests wait for the load event instead of network idle when they open a page.
 

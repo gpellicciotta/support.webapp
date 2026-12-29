@@ -1,9 +1,17 @@
 name: Checks
-on: [push, pull_request]
+
+# Other workflows call these jobs too, so a publication runs the same checks.
+on:
+  push:
+  pull_request:
+  workflow_call:
+
 permissions:
   contents: read
+
 jobs:
-  check:
+  # Everything of `devops.py check` except the browser tests.
+  static:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +24,30 @@ jobs:
           python-version: '3.15'
       - run: python -m pip install -r scripts/requirements.txt
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: python scripts/devops.py lint
       - run: python scripts/devops.py tests
-      - run: python scripts/devops.py check
+      - run: npm run test:integration
+        env:
+          SUPPORT_WEBAPP_PYTHON: python
+      - run: npm pack --dry-run
+
+  # The browser tests, split over four runners; a failing part does not stop the others.
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: python scripts/devops.py tests --slow -- --shard=${{ matrix.shard }}/4

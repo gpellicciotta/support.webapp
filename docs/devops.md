@@ -136,7 +136,15 @@ Review `python scripts/devops.py help --verbose` before releasing; publishing re
 
 ### Publishing the Package
 Publishing the GitHub release triggers [publish.yml](../.github/workflows/publish.yml), as [ADR-0005](adrs/ADR-0005-distribution-and-versioning.md) decides.
-The workflow reruns `check`, then publishes `@gpellicciotta/support.webapp` to GitHub Packages.
+The workflow calls the jobs of [ci.yml](../.github/workflows/ci.yml), then publishes `@gpellicciotta/support.webapp` to GitHub Packages.
+Those jobs cover all of `check`: one runs lint, the fast tests, the integration tests, and the pack dry run.
+Four more run the browser tests in parallel, each a quarter of the suite:
+
+```bash
+python scripts/devops.py tests --slow -- --shard={{part}}/4
+```
+
+A failing part does not stop the others, so one run shows every failure.
 It fails when the release tag differs from `v` plus the `version` of [package.json](../package.json).
 The workflow's own `GITHUB_TOKEN` authenticates the upload, so no publish secret exists.
 A manual run from the Actions tab only rehearses the upload with `npm publish --dry-run`.

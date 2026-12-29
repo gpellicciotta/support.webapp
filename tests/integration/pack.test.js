@@ -50,6 +50,22 @@ it('publishes to GitHub Packages from a published GitHub Release only', () => {
     expect(workflow).toMatch(/npm publish --dry-run/);
 });
 
+it('splits the browser suite over four parallel jobs, and publishes only after every check job', () => {
+    const checks = read('.github/workflows/ci.yml');
+    // Other workflows can call the checks, so the publication runs the same jobs.
+    expect(checks).toMatch(/^ {2}workflow_call:/m);
+    expect(checks).toMatch(/shard: \[1, 2, 3, 4\]/);
+    expect(checks).toMatch(/fail-fast: false/);
+    expect(checks).toMatch(/devops\.py tests --slow -- --shard=\$\{\{ matrix\.shard \}\}\/4/);
+    // The jobs beside the shards run what the shards leave out of `check`.
+    for (const step of ['devops.py lint', 'devops.py tests\n', 'npm run test:integration', 'npm pack --dry-run']) {
+        expect(checks, step).toContain(step);
+    }
+    const publish = read('.github/workflows/publish.yml');
+    expect(publish).toMatch(/uses: \.\/\.github\/workflows\/ci\.yml/);
+    expect(publish).toMatch(/publish-to-github-packages:\s*\n\s*needs: check/);
+});
+
 it('declares the changelog areas of ADR-0005 in the changelog header', () => {
     const header = read('CHANGELOG.md').split(/^## /m)[0];
     for (const area of ['Tokens', 'Looks', 'Components', 'Shell', 'Modules', 'CLI', 'Template']) {
