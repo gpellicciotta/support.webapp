@@ -61,6 +61,8 @@ it('splits the browser suite over four parallel jobs, and publishes only after e
     for (const step of ['devops.py lint', 'devops.py tests\n', 'npm run test:integration', 'npm pack --dry-run']) {
         expect(checks, step).toContain(step);
     }
+    // Both jobs install a browser: the integration tests run the smoke tests of the apps they generate.
+    expect(checks.match(/npx playwright install --with-deps chromium/g)).toHaveLength(2);
     const publish = read('.github/workflows/publish.yml');
     expect(publish).toMatch(/uses: \.\/\.github\/workflows\/ci\.yml/);
     expect(publish).toMatch(/publish-to-github-packages:\s*\n\s*needs: check/);
