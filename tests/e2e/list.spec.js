@@ -80,7 +80,7 @@ for (const look of ['neutral', 'warm', 'bright']) {
     });
 }
 
-test('ordered lists preserve visible sequence markers', async ({ page }) => {
+test('ordered lists preserve visible sequence markers', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const ordered = page.locator('#list').getByRole('list', { name: 'Preparation steps' });
     await expect(ordered).toBeVisible({ timeout: 1000 });

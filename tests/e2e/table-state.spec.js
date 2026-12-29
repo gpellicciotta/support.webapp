@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { isReloadAbort, reloadPage, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
 
-test('admin console demo persists filters and page in the hash without history entries and survives reload', async ({ page }) => {
+test('admin console demo persists filters and page in the hash without history entries and survives reload', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width < 1024, 'admin console demo targets desktop widths');
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));

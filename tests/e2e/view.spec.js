@@ -17,7 +17,7 @@ async function openPortal(page) {
 }
 
 test.describe('sample view', () => {
-    test('shows the error page after a failed load, and Try again loads the data', async ({ page }) => {
+    test('shows the error page after a failed load, and Try again loads the data', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const view = page.locator('#sample-view');
         const error = view.locator('[data-view-error]');
@@ -33,7 +33,7 @@ test.describe('sample view', () => {
         expect(problems).toEqual([]);
     });
 
-    test('draws the error page with the look icon and no wait status for a fast load', async ({ page }) => {
+    test('draws the error page with the look icon and no wait status for a fast load', { tag: '@any-theme' }, async ({ page }) => {
         await openPortal(page);
         const view = page.locator('#sample-view');
         await expect(view).toHaveAttribute('data-view-state', 'error');

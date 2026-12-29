@@ -81,7 +81,7 @@ for (const look of ['neutral', 'warm', 'bright']) {
     });
 }
 
-test('dense tables reduce cell padding while preserving native headers', async ({ page }) => {
+test('dense tables reduce cell padding while preserving native headers', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const dense = page.locator('#table').getByRole('table', { name: 'Summary totals' });
     await expect(dense).toBeVisible({ timeout: 1000 });
@@ -426,7 +426,7 @@ test('gallery totals table puts header help on the end edge, after the label, an
     expect(problems).toEqual([]);
 });
 
-test('gallery totals cards show column help beside its label in the first card only, opening under the label', async ({ page }) => {
+test('gallery totals cards show column help beside its label in the first card only, opening under the label', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width >= 768, 'Table mode shows column help in the headers.');
     const problems = await openGallery(page);
     const view = page.locator('#table [data-gallery-totals-table]');
@@ -489,7 +489,7 @@ test('gallery totals cards show column help beside its label in the first card o
     expect(problems).toEqual([]);
 });
 
-test('card labels give short links full targets, label the first card title, and wrap under 200% text with spacing', async ({ page }) => {
+test('card labels give short links full targets, label the first card title, and wrap under 200% text with spacing', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width >= 768, 'Table mode shows column help in the headers.');
     const problems = await openGallery(page);
     await page.evaluate(async () => {
@@ -573,7 +573,7 @@ test('card labels give short links full targets, label the first card title, and
     expect(problems).toEqual([]);
 });
 
-test('non-sortable data columns keep card labels and help without overlapping the row actions', async ({ page }) => {
+test('non-sortable data columns keep card labels and help without overlapping the row actions', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width >= 768, 'Table mode shows column help in the headers.');
     const problems = await openGallery(page);
     await page.evaluate(async () => {
@@ -640,7 +640,7 @@ test('non-sortable data columns keep card labels and help without overlapping th
     expect(problems).toEqual([]);
 });
 
-test('short numeric header label links end where their column numbers end, and numeric inline help ends there too', async ({ page }) => {
+test('short numeric header label links end where their column numbers end, and numeric inline help ends there too', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width < 768, 'Card mode hides the column headers.');
     const problems = await openGallery(page);
     await page.evaluate(async () => {
@@ -692,7 +692,7 @@ test('short numeric header label links end where their column numbers end, and n
     expect(problems).toEqual([]);
 });
 
-test('downloads the gallery sortable table CSV matching visible column labels with Actions excluded, row-header column 0 kept, and array rows unshifted', async ({ page }) => {
+test('downloads the gallery sortable table CSV matching visible column labels with Actions excluded, row-header column 0 kept, and array rows unshifted', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const view = page.locator('#table [data-gallery-sortable-table]');
     await expect(view).toBeVisible();

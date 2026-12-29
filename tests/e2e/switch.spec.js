@@ -34,7 +34,7 @@ test('native switch supports pointer, keyboard, forms, reset, and disabled state
     expect(problems).toEqual([]);
 });
 
-test('switch targets, thumb position, invalid state, and RTL remain visible', async ({ page }) => {
+test('switch targets, thumb position, invalid state, and RTL remain visible', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     page.on('requestfailed', request => problems.push(request.url()));
     const targets = await smallTargets(page, '#switch input');

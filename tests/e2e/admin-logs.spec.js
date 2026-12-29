@@ -21,7 +21,7 @@ async function openLogs(page, hash = '#/logs') {
     return problems;
 }
 
-test('admin console demo filters log entry cards by level, survives reload, pages cards, and handles empty and failure states', async ({ page }) => {
+test('admin console demo filters log entry cards by level, survives reload, pages cards, and handles empty and failure states', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openLogs(page);
     const historyBefore = await page.evaluate(() => history.length);
 

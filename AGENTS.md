@@ -17,7 +17,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - Run the browser tests a task adds or affects: `python scripts/devops.py tests --slow {{spec-file}} ...`.
 - Start the server: `python scripts/devops.py serve --port 4173`.
 - In task work and review rounds, run only the fast tests and the affected browser tests.
-  The full browser suite takes about 40 minutes and slows every project sharing the machine.
+  The full check takes about 13 minutes and slows every project sharing the machine.
 - Run all checks only before a release, at milestone promotion, and in the manager's check-ins:
   ```bash
   python scripts/devops.py check

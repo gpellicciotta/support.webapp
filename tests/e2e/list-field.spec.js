@@ -118,7 +118,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('a list field adds, refuses duplicates, removes, and reorders, emitting a JSON array', async ({ page }) => {
+        test('a list field adds, refuses duplicates, removes, and reorders, emitting a JSON array', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { problems, lists } = await open(page, width);
             const roots = field(lists, 'Project roots');
             const input = roots.getByRole('textbox', { name: 'New project root' });
@@ -163,7 +163,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('a choices list adds back a removed stored item, and an origins list refuses a case variant', async ({ page }) => {
+        test('a choices list adds back a removed stored item, and an origins list refuses a case variant', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { problems, lists } = await open(page, width);
             const libraries = field(lists, 'Copybook libraries');
             const select = libraries.getByRole('combobox', { name: 'New copybook library' });
@@ -187,7 +187,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('a map field adds the first unused key, validates changed values, and shows server errors, emitting a JSON object', async ({ page }) => {
+        test('a map field adds the first unused key, validates changed values, and shows server errors, emitting a JSON object', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { problems, maps } = await open(page, width);
             const limits = field(maps, 'Agent usage limits');
             const status = maps.locator('[data-map-field-result]');
@@ -223,7 +223,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('rows share their columns, and value text fits inside its input', async ({ page }) => {
+        test('rows share their columns, and value text fits inside its input', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { problems, maps } = await open(page, width);
             const models = field(maps, 'Agent default models');
             const fits = await models.locator(':is(select, input).field__control').evaluateAll((controls) => controls
@@ -242,7 +242,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('a settings form keeps its label column from 40rem and shows labels as headings above editors below it', async ({ page }) => {
+        test('a settings form keeps its label column from 40rem and shows labels as headings above editors below it', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { problems, lists, maps } = await open(page, width);
             for (const section of [lists, maps]) {
                 const form = section.locator('form');
@@ -264,7 +264,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('the help toggle previews help in a tooltip and opens it under its label', async ({ page }) => {
+        test('the help toggle previews help in a tooltip and opens it under its label', { tag: '@any-theme' }, async ({ page }) => {
             const { problems, lists } = await open(page, width);
             const roots = field(lists, 'Project roots');
             const toggle = roots.getByRole('button', { name: 'Help for Project roots' });
@@ -294,7 +294,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('a help toggle at the bottom edge scrolls its opened help into view', async ({ page }) => {
+        test('a help toggle at the bottom edge scrolls its opened help into view', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { problems, lists } = await open(page, width);
             await page.setViewportSize({ width, height: 640 });
             const roots = field(lists, 'Project roots');
@@ -308,7 +308,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('table cells keep editors at their minimum width and wrap their text', async ({ page }) => {
+        test('table cells keep editors at their minimum width and wrap their text', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { problems, maps } = await open(page, width);
             const table = maps.locator('.list-map-table');
             const sizes = await table.locator(':is(.list-field, .map-field)').evaluateAll((editors) => editors.map((editor) => ({
@@ -327,7 +327,7 @@ for (const width of WIDTHS) {
     });
 }
 
-test('the label of a column form field is level with the first line of its editor', async ({ page }) => {
+test('the label of a column form field is level with the first line of its editor', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const { problems, lists, maps } = await open(page, 1280);
     for (const [section, label, control] of [[lists, 'Project roots', '.list-field__input'], [maps, 'Agent default models', 'select.map-field__key']]) {
         const root = field(section, label);

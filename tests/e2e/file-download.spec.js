@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { openGallery } from './gallery-helpers.js';
 
 test.describe('file download', () => {
-    test('downloads formatted JSON with the given file name from a gallery button', async ({ page }) => {
+    test('downloads formatted JSON with the given file name from a gallery button', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openGallery(page);
         const section = page.locator('#file-download');
         await section.scrollIntoViewIfNeeded();
@@ -32,7 +32,7 @@ test.describe('file download', () => {
         expect(problems).toEqual([]);
     });
 
-    test('offers a persistent download toast action that downloads the named file and dismisses on Escape', async ({ page }) => {
+    test('offers a persistent download toast action that downloads the named file and dismisses on Escape', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openGallery(page);
         const section = page.locator('#file-download');
         const region = section.locator('[data-file-download-region]');

@@ -17,7 +17,7 @@ async function openPortal(page) {
 }
 
 test.describe('notifications inbox and unread button', () => {
-    test('selecting two rows and choosing Mark Read updates the inbox summary and top-bar unread count', async ({ page }) => {
+    test('selecting two rows and choosing Mark Read updates the inbox summary and top-bar unread count', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const button = page.locator('[data-inbox-button]');
         const badge = button.locator('[data-inbox-count]');
@@ -55,7 +55,7 @@ test.describe('notifications inbox and unread button', () => {
         expect(problems).toEqual([]);
     });
 
-    test('row Discard and Discard All empty the inbox and hide the unread count badge', async ({ page }) => {
+    test('row Discard and Discard All empty the inbox and hide the unread count badge', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const button = page.locator('[data-inbox-button]');
         const badge = button.locator('[data-inbox-count]');

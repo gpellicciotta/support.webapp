@@ -117,13 +117,13 @@ function misalignedSearchText(page) {
 
 for (const url of PAGES) {
     const name = url.split('/').at(-1);
-    test(`puts Cancel before the main action, both at the end edge, on ${name}`, async ({ page }) => {
+    test(`puts Cancel before the main action, both at the end edge, on ${name}`, { tag: '@any-theme' }, async ({ page }) => {
         const problems = await open(page, url);
         expect(await brokenActionGroups(page)).toEqual([]);
         expect(problems).toEqual([]);
     });
 
-    test(`starts the text at a search field where the field text starts on ${name}`, async ({ page }) => {
+    test(`starts the text at a search field where the field text starts on ${name}`, { tag: '@any-theme' }, async ({ page }) => {
         const problems = await open(page, url);
         // Opens every closed help line of a search field, and types so that status lines show.
         for (const toggle of await page.locator('.field:has(input[type="search"], [id*="filter"], [id*="search"]) .field__help-toggle[aria-expanded="false"]:visible').all()) {
@@ -139,7 +139,7 @@ for (const url of PAGES) {
     });
 }
 
-test('opens the chat search and the inline question, and checks both rules on what shows', async ({ page }) => {
+test('opens the chat search and the inline question, and checks both rules on what shows', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await open(page, '/demo/chat.html');
     const chat = page.locator('.chat');
     await chat.locator('.chat__new').click();
@@ -153,7 +153,7 @@ test('opens the chat search and the inline question, and checks both rules on wh
     expect(problems).toEqual([]);
 });
 
-test('opens the gallery\'s inline confirmation, and finds Keep before Delete at the end edge', async ({ page }) => {
+test('opens the gallery\'s inline confirmation, and finds Keep before Delete at the end edge', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await open(page, '/demo/visual-style-gallery.html');
     const row = page.locator('#inline-confirm [data-inline-confirm-row]');
     await row.locator('[data-inline-confirm-trigger]').click();
@@ -164,7 +164,7 @@ test('opens the gallery\'s inline confirmation, and finds Keep before Delete at 
 });
 
 for (const name of ['shell-single-screen.html', 'shell-list-editor.html', 'shell-toolbar.html', 'shell-portal.html']) {
-    test(`keeps the action bar's buttons at its end edge on ${name}`, async ({ page }) => {
+    test(`keeps the action bar's buttons at its end edge on ${name}`, { tag: '@any-theme' }, async ({ page }) => {
         const problems = await open(page, `/demo/${name}`);
         const gaps = await page.locator('.app__action-bar').evaluate((bar) => {
             const buttons = [...bar.querySelectorAll('button')].filter(button => button.getBoundingClientRect().width > 0);
@@ -180,7 +180,7 @@ for (const name of ['shell-single-screen.html', 'shell-list-editor.html', 'shell
     });
 }
 
-test('checks the wireframe screens that only their controls show: the chat question, answer box, and search', async ({ page }) => {
+test('checks the wireframe screens that only their controls show: the chat question, answer box, and search', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await open(page, WIREFRAMES);
     const chat = page.locator('#wf-chat .chat');
     await chat.scrollIntoViewIfNeeded();
@@ -205,7 +205,7 @@ test('checks the wireframe screens that only their controls show: the chat quest
     expect(problems).toEqual([]);
 });
 
-test('checks the wireframe table\'s filter with its help open and a filter typed', async ({ page }) => {
+test('checks the wireframe table\'s filter with its help open and a filter typed', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await open(page, WIREFRAMES);
     const filter = page.locator('#wf-table-filter');
     await filter.scrollIntoViewIfNeeded();
@@ -219,7 +219,7 @@ test('checks the wireframe table\'s filter with its help open and a filter typed
 });
 
 // The checks themselves: each must report a planted break, so a passing page means something.
-test('reports a planted single button at the start edge, a planted filter select, and a planted status line', async ({ page }) => {
+test('reports a planted single button at the start edge, a planted filter select, and a planted status line', { tag: '@any-theme' }, async ({ page }) => {
     await open(page, '/demo/visual-style-gallery.html');
     await page.evaluate(() => {
         const host = document.querySelector('main');

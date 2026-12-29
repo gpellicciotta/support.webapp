@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { createServer } from 'node:http';
 import { isReloadAbort, reloadPage } from './gallery-helpers.js';
 
-test('a reload that aborts an in-flight icon sprite request is not a problem, but an abort outside a reload is', async ({ page }) => {
+test('a reload that aborts an in-flight icon sprite request is not a problem, but an abort outside a reload is', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width < 1024, 'admin console demo targets desktop widths');
     const problems = [];
     const failures = [];

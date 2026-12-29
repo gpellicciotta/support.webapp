@@ -92,7 +92,7 @@ test('the indicator follows a pull, arms past the threshold, and a release refre
     expect(problems).toEqual([]);
 });
 
-test('a short pull lets the indicator go without refreshing', async ({ page }) => {
+test('a short pull lets the indicator go without refreshing', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openPortal(page, true);
     await pull(page, 80);
     await expect(page.locator('.app__pull-indicator')).toBeHidden();
@@ -101,7 +101,7 @@ test('a short pull lets the indicator go without refreshing', async ({ page }) =
     expect(problems).toEqual([]);
 });
 
-test('in a browser tab the gesture stays off, leaving the browser its own pull-to-refresh', async ({ page }) => {
+test('in a browser tab the gesture stays off, leaving the browser its own pull-to-refresh', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openPortal(page, false);
     await expect(page.locator('html')).not.toHaveAttribute('data-pull-refresh');
     await expect(page.locator('html')).toHaveCSS('overscroll-behavior-y', 'auto');
@@ -112,7 +112,7 @@ test('in a browser tab the gesture stays off, leaving the browser its own pull-t
     expect(problems).toEqual([]);
 });
 
-test('the installed page keeps the browser from its native overscroll reload', async ({ page }) => {
+test('the installed page keeps the browser from its native overscroll reload', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openPortal(page, true);
     await expect(page.locator('html')).toHaveCSS('overscroll-behavior-y', 'contain');
     expect(problems).toEqual([]);

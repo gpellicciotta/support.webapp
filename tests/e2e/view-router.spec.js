@@ -17,7 +17,7 @@ async function openPortal(page) {
 }
 
 test.describe('view router', () => {
-    test('moves between two routed views with links and the browser back and forward buttons', async ({ page }) => {
+    test('moves between two routed views with links and the browser back and forward buttons', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const nav = page.locator('nav[data-view-router-nav]');
         const sampleLink = nav.locator('a[href="/demo/shell-portal.html"]');

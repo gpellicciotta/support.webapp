@@ -17,7 +17,7 @@ async function openPortal(page) {
 }
 
 test.describe('action registry', () => {
-    test('registers routed view actions, blocks disabled actions with reasons, and delegates data-action clicks', async ({ page }) => {
+    test('registers routed view actions, blocks disabled actions with reasons, and delegates data-action clicks', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const bar = page.locator('body > .app__action-bar[data-screen-action-bar]');
         await expect(bar).toHaveCount(1);

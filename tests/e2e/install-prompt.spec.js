@@ -55,7 +55,7 @@ function fireInstallPrompt(page, outcome = 'accepted') {
 }
 
 test.describe('install prompt', () => {
-    test('stays hidden until beforeinstallprompt arrives, then prompts and hides on click', async ({ page }) => {
+    test('stays hidden until beforeinstallprompt arrives, then prompts and hides on click', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const action = page.locator('[data-install-prompt-action]');
         await expect(action).toBeHidden();
@@ -71,7 +71,7 @@ test.describe('install prompt', () => {
         expect(problems).toEqual([]);
     });
 
-    test('reports a dismissed choice and shows the action again on a new beforeinstallprompt', async ({ page }) => {
+    test('reports a dismissed choice and shows the action again on a new beforeinstallprompt', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const action = page.locator('[data-install-prompt-action]');
         await fireInstallPrompt(page, 'dismissed');
@@ -86,7 +86,7 @@ test.describe('install prompt', () => {
         expect(problems).toEqual([]);
     });
 
-    test('hides the install action when appinstalled fires', async ({ page }) => {
+    test('hides the install action when appinstalled fires', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const action = page.locator('[data-install-prompt-action]');
         await fireInstallPrompt(page, 'accepted');
@@ -97,7 +97,7 @@ test.describe('install prompt', () => {
         expect(problems).toEqual([]);
     });
 
-    test('stays hidden when running in standalone display mode', async ({ page }) => {
+    test('stays hidden when running in standalone display mode', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page, true);
         const action = page.locator('[data-install-prompt-action]');
         await expect(action).toHaveCount(1);

@@ -94,7 +94,7 @@ test('admin console demo shows two pages of releases from a fake adapter and han
     expect(problems).toEqual([]);
 });
 
-test('admin changelog filters by version and text, persists across reload and back, and clears via keyboard', async ({ page }) => {
+test('admin changelog filters by version and text, persists across reload and back, and clears via keyboard', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openChangelog(page);
     const screen = page.locator('[data-admin-changelog]');
     const toolbar = screen.locator('[data-admin-changelog-toolbar]');

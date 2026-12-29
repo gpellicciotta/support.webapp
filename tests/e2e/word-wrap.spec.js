@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { TEXT_200, TEXT_SPACING, escapingText, midWordBreaks, openGallery } from './gallery-helpers.js';
 
 for (const width of [390, 320]) {
-    test(`gallery text wraps only between words at ${width} px with 200% text`, async ({ page }) => {
+    test(`gallery text wraps only between words at ${width} px with 200% text`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         const problems = await openGallery(page);
         await page.addStyleTag({ content: TEXT_200 });
@@ -12,7 +12,7 @@ for (const width of [390, 320]) {
     });
 
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`gallery text stays inside its boxes at ${width} px with ${name}`, async ({ page }) => {
+        test(`gallery text stays inside its boxes at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 });
             const problems = await openGallery(page);
             for (const content of styles) {
@@ -25,7 +25,7 @@ for (const width of [390, 320]) {
 }
 
 for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-    test(`the gallery controls stay inside a 320 px viewport with ${name}`, async ({ page }) => {
+    test(`the gallery controls stay inside a 320 px viewport with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         await page.setViewportSize({ width: 320, height: 900 });
         const problems = await openGallery(page);
         for (const content of styles) {
@@ -44,7 +44,7 @@ for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text sp
     });
 }
 
-test('the gallery controls keep menu-wide selects on one row at 1280 px with 100% text', async ({ page }) => {
+test('the gallery controls keep menu-wide selects on one row at 1280 px with 100% text', { tag: '@any-width' }, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     const problems = await openGallery(page);
     const layout = await page.locator('.gallery-controls').evaluate((form) => {
@@ -57,7 +57,7 @@ test('the gallery controls keep menu-wide selects on one row at 1280 px with 100
     expect(problems).toEqual([]);
 });
 
-test('the escaping text probe flags text past its row and text clipped without an ellipsis', async ({ page }) => {
+test('the escaping text probe flags text past its row and text clipped without an ellipsis', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
     await page.locator('#card').evaluate((section) => {
@@ -76,7 +76,7 @@ test('the escaping text probe flags text past its row and text clipped without a
     expect(problems).toEqual([]);
 });
 
-test('a card keeps its button labels whole and stacks the buttons when they do not fit', async ({ page }) => {
+test('a card keeps its button labels whole and stacks the buttons when they do not fit', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
     await page.addStyleTag({ content: TEXT_200 });
@@ -104,7 +104,7 @@ test('a card keeps its button labels whole and stacks the buttons when they do n
     expect(problems).toEqual([]);
 });
 
-test('a button keeps its label whole inside a container that breaks anywhere', async ({ page }) => {
+test('a button keeps its label whole inside a container that breaks anywhere', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
     await page.addStyleTag({ content: TEXT_200 });
@@ -128,7 +128,7 @@ test('a button keeps its label whole inside a container that breaks anywhere', a
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`form, field, field-group, segmented, and switch keep text and help buttons inside at ${width} px with ${name}`, async ({ page }) => {
+        test(`form, field, field-group, segmented, and switch keep text and help buttons inside at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 });
             const problems = await openGallery(page);
             for (const content of styles) {
@@ -173,7 +173,7 @@ for (const width of [390, 320]) {
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`selection rows, chips, and entry-list chips keep their text inside at ${width} px with ${name}`, async ({ page }) => {
+        test(`selection rows, chips, and entry-list chips keep their text inside at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 });
             const problems = await openGallery(page);
             for (const content of styles) {
@@ -195,7 +195,7 @@ for (const width of [390, 320]) {
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`the help page keeps its text inside its boxes at ${width} px with ${name}`, async ({ page }) => {
+        test(`the help page keeps its text inside its boxes at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = [];
             page.on('pageerror', (error) => errors.push(String(error)));
             await page.setViewportSize({ width, height: 900 });
@@ -211,7 +211,7 @@ for (const width of [390, 320]) {
     }
 }
 
-test('the help page keeps expanded FAQ and release notes words whole at 320 px with 200% text and text spacing', async ({ page }) => {
+test('the help page keeps expanded FAQ and release notes words whole at 320 px with 200% text and text spacing', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(String(error)));
     await page.setViewportSize({ width: 320, height: 900 });
@@ -229,7 +229,7 @@ test('the help page keeps expanded FAQ and release notes words whole at 320 px w
     expect(errors).toEqual([]);
 });
 
-test('a field stacks its help toggle below its label at 320 px with 200% text and text spacing so words stay whole', async ({ page }) => {
+test('a field stacks its help toggle below its label at 320 px with 200% text and text spacing so words stay whole', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
     await page.locator('#field').evaluate((section) => {
@@ -265,7 +265,7 @@ test('a field stacks its help toggle below its label at 320 px with 200% text an
     expect(problems).toEqual([]);
 });
 
-test('a nested card eases its padding below a narrow container width so its words stay whole', async ({ page }) => {
+test('a nested card eases its padding below a narrow container width so its words stay whole', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
     await page.addStyleTag({ content: TEXT_200 });
@@ -287,7 +287,7 @@ test('a nested card eases its padding below a narrow container width so its word
 });
 
 for (const width of [1280, 390]) {
-    test(`chip-combo chips keep their buttons beside a wrapped label at ${width} px with 100% text`, async ({ page }) => {
+    test(`chip-combo chips keep their buttons beside a wrapped label at ${width} px with 100% text`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         const problems = await openGallery(page);
         const dropped = await page.locator('#chip-combo').evaluate((section) => [...section.querySelectorAll('.chip-combo__chip')].flatMap((chip) => {
@@ -305,7 +305,7 @@ for (const width of [1280, 390]) {
     });
 }
 
-test('a hidden entry-list chip stays hidden', async ({ page }) => {
+test('a hidden entry-list chip stays hidden', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const display = await page.locator('#entry-list .entry-list__meta').first().evaluate((meta) => {
         const chip = document.createElement('span');
@@ -321,7 +321,7 @@ test('a hidden entry-list chip stays hidden', async ({ page }) => {
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`open menu, popover, tooltip, toast, account menu, and detail panel keep text inside at ${width} px with ${name}`, async ({ page }) => {
+        test(`open menu, popover, tooltip, toast, account menu, and detail panel keep text inside at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 });
             const problems = await openGallery(page);
             for (const content of styles) {
@@ -389,7 +389,7 @@ for (const width of [390, 320]) {
             expect(problems).toEqual([]);
         });
 
-        test(`inbox and expanded release notes keep their text inside at ${width} px with ${name}`, async ({ page }) => {
+        test(`inbox and expanded release notes keep their text inside at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 });
             const problems = await openGallery(page);
             await page.locator('#release-notes [data-release-notes-filter="all"]').click();
@@ -407,7 +407,7 @@ for (const width of [390, 320]) {
             expect(problems).toEqual([]);
         });
 
-        test(`the portal inbox keeps its text inside at ${width} px with ${name}`, async ({ page }) => {
+        test(`the portal inbox keeps its text inside at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = [];
             page.on('pageerror', (error) => errors.push(String(error)));
             await page.setViewportSize({ width, height: 900 });
@@ -423,7 +423,7 @@ for (const width of [390, 320]) {
     }
 }
 
-test('hidden inbox and release-notes chips stay hidden', async ({ page }) => {
+test('hidden inbox and release-notes chips stay hidden', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const hiddenDisplays = await page.evaluate(() => {
         const inboxMeta = document.querySelector('#inbox .inbox__meta');

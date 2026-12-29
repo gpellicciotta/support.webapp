@@ -47,7 +47,7 @@ async function expectEndListAtBottom(page, label) {
     expect(metrics.overflowX, `${label}: no horizontal overflow`).toBeLessThanOrEqual(0);
 }
 
-test('admin-console pins its end list to the sidebar bottom in open, icon rail, and drawer states', async ({ page }) => {
+test('admin-console pins its end list to the sidebar bottom in open, icon rail, and drawer states', { tag: '@any-theme' }, async ({ page }) => {
     const { width } = page.viewportSize();
     const problems = await openDemo(page, '/demo/shell-admin-console.html');
     const toggle = page.locator('.app__nav-toggle');
@@ -77,7 +77,7 @@ test('admin-console pins its end list to the sidebar bottom in open, icon rail, 
     expect(problems).toEqual([]);
 });
 
-test('nav entry badge sits at the entry end and stays in the entry accessible name', async ({ page }) => {
+test('nav entry badge sits at the entry end and stays in the entry accessible name', { tag: '@any-theme' }, async ({ page }) => {
     const { width } = page.viewportSize();
     const problems = await openDemo(page, '/demo/shell-admin-console.html');
     const toggle = page.locator('.app__nav-toggle');
@@ -114,7 +114,7 @@ test('nav entry badge sits at the entry end and stays in the entry accessible na
     expect(problems).toEqual([]);
 });
 
-test('hidden top bar parts are not displayed despite their shell display rules', async ({ page }) => {
+test('hidden top bar parts are not displayed despite their shell display rules', { tag: '@any-theme' }, async ({ page }) => {
     // Serve an empty page.css so shell.css itself must hide hidden top bar parts despite their own display rules.
     await page.route('**/css/page.css', (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
     const problems = await openDemo(page, '/demo/shell-admin-console.html');
@@ -143,7 +143,7 @@ test('hidden top bar parts are not displayed despite their shell display rules',
     expect(problems).toEqual([]);
 });
 
-test('portal brand logo renders at --space-7 with --space-2 gap and banner dismiss sits at the end', async ({ page }) => {
+test('portal brand logo renders at --space-7 with --space-2 gap and banner dismiss sits at the end', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openDemo(page, '/demo/shell-portal.html');
     const brand = page.locator('.app__top-bar .app__brand');
     const logo = brand.locator('.app__brand-logo');

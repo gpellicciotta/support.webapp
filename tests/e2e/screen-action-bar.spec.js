@@ -17,7 +17,7 @@ async function openPortal(page) {
 }
 
 test.describe('screen action bar', () => {
-    test('lists every routed view action in the Actions menu and keeps the footer and Publish in the bar', async ({ page }) => {
+    test('lists every routed view action in the Actions menu and keeps the footer and Publish in the bar', { tag: '@any-theme' }, async ({ page }) => {
         const warnings = [];
         page.on('console', (message) => message.type() === 'warning' && warnings.push(message.text()));
         const problems = await openPortal(page);
@@ -77,7 +77,7 @@ test.describe('screen action bar', () => {
         expect(problems).toEqual([]);
     });
 
-    test('keeps the footer at the start and Publish at the end edge of the bar', async ({ page }) => {
+    test('keeps the footer at the start and Publish at the end edge of the bar', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const bar = page.locator('body > .app__action-bar');
         const [barBox, footer, group] = await Promise.all([

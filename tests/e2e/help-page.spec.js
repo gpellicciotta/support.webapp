@@ -122,7 +122,7 @@ test.describe('help page pattern', () => {
         expect([...problems, ...failures]).toEqual([]);
     });
 
-    test('applies ?topic= and ?q= query parameters on load', async ({ page }) => {
+    test('applies ?topic= and ?q= query parameters on load', { tag: '@any-theme' }, async ({ page }) => {
         if (baseline && evidence) {
             return;
         }
@@ -138,7 +138,7 @@ test.describe('help page pattern', () => {
         expect(problems).toEqual([]);
     });
 
-    test('renders the help-page gallery section cleanly without overflow', async ({ page }) => {
+    test('renders the help-page gallery section cleanly without overflow', { tag: '@any-theme' }, async ({ page }) => {
         if (baseline && evidence) {
             return;
         }

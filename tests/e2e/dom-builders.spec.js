@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { selectGalleryLook, settleGalleryStyles, smallTargets } from './gallery-helpers.js';
 
-test('admin console demo filters rows and renders builder empty state, facts, and inline confirm without errors', async ({ page }) => {
+test('admin console demo filters rows and renders builder empty state, facts, and inline confirm without errors', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width < 1024, 'admin console demo targets desktop widths');
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));

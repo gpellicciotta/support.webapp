@@ -78,7 +78,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('chip buttons and options are 44 px targets with names', async ({ page }) => {
+        test('chip buttons and options are 44 px targets with names', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { agents } = await open(page, width);
             const { count, small } = await smallTargets(page, '#chip-combo .chip-combo__chip button, #chip-combo .chip-combo__option');
             expect(count).toBeGreaterThanOrEqual(8);
@@ -90,7 +90,7 @@ for (const width of WIDTHS) {
             await expect(agents.getByRole('list', { name: 'Agents chosen' })).toBeVisible();
         });
 
-        test('typing narrows the list, Enter adds a chip, and Backspace removes it, with announcements', async ({ page }) => {
+        test('typing narrows the list, Enter adds a chip, and Backspace removes it, with announcements', { tag: '@any-theme' }, async ({ page }) => {
             const { agents, problems } = await open(page, width);
             const input = agents.getByRole('combobox', { name: 'Agents' });
             await input.click();
@@ -121,7 +121,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('a click on an option adds it and keeps focus in the input', async ({ page }) => {
+        test('a click on an option adds it and keeps focus in the input', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { agents } = await open(page, width);
             const input = agents.getByRole('combobox', { name: 'Agents' });
             await input.click();
@@ -131,7 +131,7 @@ for (const width of WIDTHS) {
             await expect(input).toBeFocused();
         });
 
-        test('async choices show loading, then labeled results', async ({ page }) => {
+        test('async choices show loading, then labeled results', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { needs } = await open(page, width);
             const input = needs.getByRole('combobox', { name: 'Needs' });
             await input.click();
@@ -164,7 +164,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('at 200% text, a refused choice shows and announces its reason in whole words', async ({ page }) => {
+        test('at 200% text, a refused choice shows and announces its reason in whole words', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { needs, folders, problems } = await open(page, width);
             await enlargeText(page);
             const input = needs.getByRole('combobox', { name: 'Needs' });
@@ -200,7 +200,7 @@ for (const width of WIDTHS) {
         });
 
         for (const big of [false, true]) {
-            test(`an open list stays in the viewport and next to its input, near the bottom too${big ? ', at 200% text' : ''}`, async ({ page }) => {
+            test(`an open list stays in the viewport and next to its input, near the bottom too${big ? ', at 200% text' : ''}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
                 const { problems } = await open(page, width);
                 if (big) {
                     await enlargeText(page);
@@ -231,7 +231,7 @@ for (const width of WIDTHS) {
             });
         }
 
-        test('chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below', async ({ page }) => {
+        test('chip buttons keep 44 px targets in a narrow field, read-only chips stay compact, and wrapped buttons sit close below', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { agents, problems } = await open(page, width);
             const section = page.locator('#chip-combo');
             const readonly = section.locator('[data-gallery-chip-combo="readonly"] .chip-combo__chip').first();
@@ -349,7 +349,7 @@ for (const width of WIDTHS) {
             expect(problems).toEqual([]);
         });
 
-        test('Move up and Move down reorder chips from the keyboard and keep focus, announcing the new position', async ({ page }) => {
+        test('Move up and Move down reorder chips from the keyboard and keep focus, announcing the new position', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const { agents } = await open(page, width);
             const down = agents.getByRole('button', { name: 'Move claude down' });
             await down.focus();
@@ -368,7 +368,7 @@ for (const width of WIDTHS) {
     });
 }
 
-test('a mouse drag moves a chip into the place of the chip it lands on', async ({ page }, testInfo) => {
+test('a mouse drag moves a chip into the place of the chip it lands on', { tag: '@any-theme' }, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name.startsWith('mobile'), 'Dragging is a desktop pointer feature.');
     const { agents } = await open(page, 1280);
     const input = agents.getByRole('combobox', { name: 'Agents' });
@@ -381,7 +381,7 @@ test('a mouse drag moves a chip into the place of the chip it lands on', async (
     await expect(live(page)).toHaveText('Moved gemini to position 1 of 3.');
 });
 
-test('allowNew adds typed folders, and the open list escapes a clipping container', async ({ page }) => {
+test('allowNew adds typed folders, and the open list escapes a clipping container', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const { folders } = await open(page, 390);
     const input = folders.getByRole('combobox', { name: 'Copybook libraries' });
     await input.click();
@@ -394,7 +394,7 @@ test('allowNew adds typed folders, and the open list escapes a clipping containe
     await expectOnTop(folders.getByRole('option').first());
 });
 
-test('a same-project option whose label starts with its ID shows the ID once', async ({ page }) => {
+test('a same-project option whose label starts with its ID shows the ID once', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const { needs, problems } = await open(page, 390);
     const input = needs.getByRole('combobox', { name: 'Needs' });
     await input.click();
@@ -405,7 +405,7 @@ test('a same-project option whose label starts with its ID shows the ID once', a
     expect(problems).toEqual([]);
 });
 
-test('agent models hide the other models of an agent that has one', async ({ page }) => {
+test('agent models hide the other models of an agent that has one', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const { problems } = await open(page, 390);
     const models = page.locator('#chip-combo [data-gallery-chip-combo="models"] .chip-combo');
     const input = models.getByRole('combobox', { name: 'Agent models' });
@@ -421,7 +421,7 @@ test('agent models hide the other models of an agent that has one', async ({ pag
 
 // 256 px is the reflow height of WCAG 1.4.10, the shortest viewport the list must fit.
 for (const [width, height] of [[320, 568], [1280, 256], [320, 256], [1280, 220]]) {
-    test(`at ${width} by ${height} px with 200% text, the open list stays in the viewport, keeping its message inside and an option in view`, async ({ page }) => {
+    test(`at ${width} by ${height} px with 200% text, the open list stays in the viewport, keeping its message inside and an option in view`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         await page.setViewportSize({ width, height });
         const problems = await openGallery(page);
         await enlargeText(page);
@@ -462,14 +462,14 @@ for (const [width, height] of [[320, 568], [1280, 256], [320, 256], [1280, 220]]
     });
 }
 
-test('the gallery pairs its refusal line with the chosen chip it refers to', async ({ page }) => {
+test('the gallery pairs its refusal line with the chosen chip it refers to', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await open(page, 1280);
     const refused = page.locator('#chip-combo').locator('.chip-combo-specimen').filter({ has: page.locator('.chip-combo__message--refusal') });
     await expect(refused.locator('.chip-combo__input')).toHaveValue('T0105');
     await expect(refused.locator('.chip-combo__chip-label')).toHaveText('T0105 Draw the review queue');
 });
 
-test('every chosen-chip list in the gallery has role="list" and exposes list semantics', async ({ page }) => {
+test('every chosen-chip list in the gallery has role="list" and exposes list semantics', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const { problems } = await open(page, 1280);
     const lists = page.locator('.chip-combo__chips');
     const count = await lists.count();
@@ -491,7 +491,7 @@ test('every chosen-chip list in the gallery has role="list" and exposes list sem
     expect(problems).toEqual([]);
 });
 
-test('at 320 by 256 px with 200% text, scrolling up with the list open moves the page instead of snapping back', async ({ page }) => {
+test('at 320 by 256 px with 200% text, scrolling up with the list open moves the page instead of snapping back', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 256 });
     const problems = await openGallery(page);
     await enlargeText(page);
@@ -514,7 +514,7 @@ test('at 320 by 256 px with 200% text, scrolling up with the list open moves the
 test.describe('touch tap at 390 px', () => {
     test.use({ hasTouch: true });
 
-    test('a tap on the input opens the listbox with every option, and tapping an option adds it', async ({ page }) => {
+    test('a tap on the input opens the listbox with every option, and tapping an option adds it', { tag: '@any-theme' }, async ({ page }) => {
         const { agents, problems } = await open(page, 390);
         const input = agents.getByRole('combobox', { name: 'Agents' });
         const listbox = page.getByRole('listbox', { name: 'Agents' });
@@ -534,7 +534,7 @@ test.describe('touch tap at 390 px', () => {
         expect(problems).toEqual([]);
     });
 
-    test('typing after tapping the input filters the list, and stray text still validates on blur', async ({ page }) => {
+    test('typing after tapping the input filters the list, and stray text still validates on blur', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const { problems } = await open(page, 390);
         const models = page.locator('#chip-combo [data-gallery-chip-combo="models"] .chip-combo');
         const input = models.getByRole('combobox', { name: 'Agent models' });

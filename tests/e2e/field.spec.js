@@ -38,7 +38,7 @@ test('the field section shows every field state with its icon, text, and color',
     expect(problems).toEqual([]);
 });
 
-test('mouse hover previews field help without changing the inline toggle', async ({ page }) => {
+test('mouse hover previews field help without changing the inline toggle', { tag: '@any-theme' }, async ({ page }) => {
     const failures = [];
     page.on('requestfailed', request => failures.push(request.url()));
     const problems = await openGallery(page);
@@ -64,7 +64,7 @@ test('mouse hover previews field help without changing the inline toggle', async
     expect([...problems, ...failures]).toEqual([]);
 });
 
-test('the help preview opens a gap below its button, inside the viewport, and leaves the description once expanded', async ({ page }) => {
+test('the help preview opens a gap below its button, inside the viewport, and leaves the description once expanded', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const viewport = page.viewportSize();
     for (const id of ['field-live', 'form-name', 'form-columns-title-input']) {
@@ -110,7 +110,7 @@ test('the help preview opens a gap below its button, inside the viewport, and le
 test.describe('on a touch screen', () => {
     test.use({ hasTouch: true, isMobile: true });
 
-    test('tapping the help button toggles inline help and never shows the preview', async ({ page }) => {
+    test('tapping the help button toggles inline help and never shows the preview', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openGallery(page);
         for (const id of ['field-live', 'form-name', 'form-columns-title-input']) {
             const field = page.locator(`.field[data-field]:has(> #${id})`);
@@ -155,7 +155,7 @@ test('the help toggle previews on keyboard focus, closes on Escape, and toggles 
     expect(problems).toEqual([]);
 });
 
-test('a live field announces its error on blur and clears it once fixed', async ({ page }) => {
+test('a live field announces its error on blur and clears it once fixed', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const field = page.locator('#field .field[data-field]').first();
     const control = field.locator('.field__control');
@@ -198,7 +198,7 @@ test('checkboxes and radios use the primary accent, show focus, and keep 44 px r
     expect(problems).toEqual([]);
 });
 
-test('field groups are fieldsets with legends, and the field sections never overflow', async ({ page }) => {
+test('field groups are fieldsets with legends, and the field sections never overflow', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const groups = page.locator('#field-group fieldset.field-group');
     expect(await groups.count()).toBeGreaterThanOrEqual(3);
@@ -212,7 +212,7 @@ test('field groups are fieldsets with legends, and the field sections never over
     }
 });
 
-test('clicking submit from an empty required field still submits and then shows the error', async ({ page }) => {
+test('clicking submit from an empty required field still submits and then shows the error', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const form = page.locator('#form form[data-form]');
     const name = form.locator('#form-name');
@@ -238,7 +238,7 @@ test('clicking submit from an empty required field still submits and then shows 
 });
 
 for (const width of [390, 1440]) {
-    test(`an error line outside a field wrapper starts with the control text at ${width} px`, async ({ page }) => {
+    test(`an error line outside a field wrapper starts with the control text at ${width} px`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await openGallery(page);
         const specimen = page.locator('#field-outside');

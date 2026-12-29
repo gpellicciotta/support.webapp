@@ -30,11 +30,13 @@ export default defineConfig({
     retries: 0,
     timeout: 120_000,
     use: { baseURL, browserName: 'chromium' },
+    // A test tagged @any-theme reads no theme, so the dark projects skip it; one tagged @any-width sets its own viewport.
+    // scripts/tag-browser-tests.mjs derives the tags.
     projects: [
         { name: 'desktop-light', use: { viewport: { width: 1440, height: 900 }, colorScheme: 'light' } },
-        { name: 'desktop-dark', use: { viewport: { width: 1440, height: 900 }, colorScheme: 'dark' } },
-        { name: 'mobile-light', use: { viewport: { width: 390, height: 844 }, colorScheme: 'light' } },
-        { name: 'mobile-dark', use: { viewport: { width: 390, height: 844 }, colorScheme: 'dark' } }
+        { name: 'desktop-dark', grepInvert: /@any-theme/, use: { viewport: { width: 1440, height: 900 }, colorScheme: 'dark' } },
+        { name: 'mobile-light', grepInvert: /@any-width/, use: { viewport: { width: 390, height: 844 }, colorScheme: 'light' } },
+        { name: 'mobile-dark', grepInvert: /@any-theme|@any-width/, use: { viewport: { width: 390, height: 844 }, colorScheme: 'dark' } }
     ],
     webServer: {
         command: `node scripts/serve.mjs --port ${port}`,

@@ -124,7 +124,7 @@ test('menu light dismiss and top layer', async ({ page }) => {
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('menu opens through popovertarget', async ({ page }) => {
+    test('menu opens through popovertarget', { tag: '@any-theme' }, async ({ page }) => {
         await page.goto(GALLERY, { waitUntil: 'load' });
         const trigger = page.locator('#menu-demo-trigger');
         const menu = page.locator('#menu-demo');
@@ -211,7 +211,7 @@ for (const width of [1280, 390, 320]) {
     test.describe(`menu placement at ${width} px`, () => {
         test.use({ viewport: { width, height: 720 } });
 
-        test('the portal Actions menu opens end-aligned under its ⋯ button at the top and bottom of the page', async ({ page }) => {
+        test('the portal Actions menu opens end-aligned under its ⋯ button at the top and bottom of the page', { tag: '@any-theme' }, async ({ page }) => {
             const problems = [];
             page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
             await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });
@@ -227,7 +227,7 @@ for (const width of [1280, 390, 320]) {
             expect(problems).toEqual([]);
         });
 
-        test('a start-aligned menu opens below its trigger near the top and flips above near the bottom', async ({ page }) => {
+        test('a start-aligned menu opens below its trigger near the top and flips above near the bottom', { tag: '@any-theme' }, async ({ page }) => {
             const problems = await openGallery(page);
             for (const side of ['below', 'above']) {
                 await page.evaluate((side) => {
@@ -248,7 +248,7 @@ for (const width of [1280, 390, 320]) {
 test.describe('menu placement at 320 px with 200% text', () => {
     test.use({ viewport: { width: 320, height: 720 } });
 
-    test('menus stay inside the viewport and break no words', async ({ page }) => {
+    test('menus stay inside the viewport and break no words', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openGallery(page);
         await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
         await page.locator('#menu').scrollIntoViewIfNeeded();
@@ -279,7 +279,7 @@ test.describe('menu placement at 320 px with 200% text', () => {
     });
 });
 
-test('hides the label tooltip while an icon-button Actions menu is open', async ({ page }) => {
+test('hides the label tooltip while an icon-button Actions menu is open', { tag: '@any-theme' }, async ({ page }) => {
     const problems = [];
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
     await page.goto('/demo/shell-portal.html', { waitUntil: 'load' });

@@ -57,7 +57,7 @@ test('badges show labeled tones without adding keyboard stops', async ({ page },
     expect(problems).toEqual([]);
 });
 
-test('badges use small text, a low box, and corners at least as round as controls in every look', async ({ page }) => {
+test('badges use small text, a low box, and corners at least as round as controls in every look', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     for (const look of looks) {
         await selectGalleryLook(page, look);

@@ -22,7 +22,7 @@ async function openSystemEvents(page, hash = '#/system-events') {
     return problems;
 }
 
-test('admin console demo expands and collapses event JSON details, filters, pages, and handles empty and failure states', async ({ page }) => {
+test('admin console demo expands and collapses event JSON details, filters, pages, and handles empty and failure states', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openSystemEvents(page);
     const historyBefore = await page.evaluate(() => history.length);
 

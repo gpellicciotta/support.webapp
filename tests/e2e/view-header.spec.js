@@ -114,7 +114,7 @@ for (const look of looks) {
     });
 }
 
-test('view header preserves page title sizing when page-base is opted out', async ({ page }) => {
+test('view header preserves page title sizing when page-base is opted out', { tag: '@any-theme' }, async ({ page }) => {
     const errors = [];
     page.on('console', (message) => message.type() === 'error' && errors.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => errors.push(`page: ${error.message}`));

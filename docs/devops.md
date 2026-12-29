@@ -32,6 +32,8 @@ python scripts/devops.py serve --port 4173
 ```
 
 `tests` runs pytest and Vitest; `test --slow` runs Playwright in desktop/mobile viewports and light/dark modes.
+A browser test tagged `@any-theme` skips the dark projects, and one tagged `@any-width` skips the mobile projects.
+Run `node scripts/tag-browser-tests.mjs --write` after adding or changing a browser test; a unit test fails on stale tags.
 Without a selection, `test --slow` also runs the pack and pack-and-vendor integration tests, `npm run test:integration`.
 `check` runs Markdown lint, Ruff, ESLint, the unit, browser, and integration tests, and `npm pack --dry-run`.
 Task work and reviews run `tests` plus `tests --slow` with the affected spec files; `check` runs before releases.

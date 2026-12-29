@@ -38,7 +38,7 @@ test('tabs switch by pointer and keyboard with accessible states', async ({ page
 
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
-    test('all panel content remains readable', async ({ page }) => {
+    test('all panel content remains readable', { tag: '@any-theme' }, async ({ page }) => {
         await page.goto('/demo/visual-style-gallery.html');
         await expect(page.locator('#tabs-general-panel')).toBeVisible();
         await expect(page.locator('#tabs-sharing-panel')).toBeVisible();

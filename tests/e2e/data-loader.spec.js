@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { settleGalleryStyles, smallTargets } from './gallery-helpers.js';
 
-test('admin console status view keeps content during refresh failure, recovers via Retry, and handles 401', async ({ page }) => {
+test('admin console status view keeps content during refresh failure, recovers via Retry, and handles 401', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(page.viewportSize().width < 1024, 'admin console demo targets desktop widths');
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
@@ -70,7 +70,7 @@ test('admin console status view keeps content during refresh failure, recovers v
     expect(problems).toEqual([]);
 });
 
-test('sampling a refreshing view every 100 ms never sees the loading state after first load and keeps focus and checks', async ({ page }) => {
+test('sampling a refreshing view every 100 ms never sees the loading state after first load and keeps focus and checks', { tag: '@any-theme' }, async ({ page }) => {
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
@@ -198,7 +198,7 @@ test('sampling a refreshing view every 100 ms never sees the loading state after
     expect(problems).toEqual([]);
 });
 
-test('refresh warning <time> shows dotted underline and reaches a 44 px tap target on phones', async ({ page }) => {
+test('refresh warning <time> shows dotted underline and reaches a 44 px tap target on phones', { tag: '@any-theme' }, async ({ page }) => {
     const problems = [];
     page.on('console', (message) => message.type() === 'error' && problems.push(`console: ${message.text()}`));
     page.on('pageerror', (error) => problems.push(`page: ${error.message}`));

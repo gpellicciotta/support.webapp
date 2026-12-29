@@ -4,7 +4,7 @@ import { openGallery } from './gallery-helpers.js';
 
 const command = 'npx playwright test --last-failed --workers=4 --reporter=line tests/e2e/example.spec.js';
 
-test('copies a code block with its Copy button and announces the copy', async ({ page, context }) => {
+test('copies a code block with its Copy button and announces the copy', { tag: '@any-theme' }, async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const problems = await openGallery(page);
     const answer = page.locator('[data-markdown-demo="answer"]');
@@ -20,7 +20,7 @@ test('copies a code block with its Copy button and announces the copy', async ({
     expect(problems).toEqual([]);
 });
 
-test('scrolls wide tables and code inside their own box at 320 px, never the page', async ({ page }) => {
+test('scrolls wide tables and code inside their own box at 320 px, never the page', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     const problems = await openGallery(page);
     const answer = page.locator('[data-markdown-demo="answer"]');
@@ -38,7 +38,7 @@ test('scrolls wide tables and code inside their own box at 320 px, never the pag
     expect(problems).toEqual([]);
 });
 
-test('shows unsafe input as written, as inline code, and builds no element from it', async ({ page }) => {
+test('shows unsafe input as written, as inline code, and builds no element from it', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const unsafe = page.locator('[data-markdown-demo="unsafe"]');
     await expect(unsafe.locator('code')).toHaveText([
@@ -51,7 +51,7 @@ test('shows unsafe input as written, as inline code, and builds no element from 
     expect(problems).toEqual([]);
 });
 
-test('keeps disc bullets and open circles for nested bullets, even inside a host list', async ({ page }) => {
+test('keeps disc bullets and open circles for nested bullets, even inside a host list', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const styles = await page.evaluate(async () => {
         const { renderMarkdown } = await import('/js/markdown.js');

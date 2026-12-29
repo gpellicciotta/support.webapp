@@ -5,7 +5,7 @@ const PLAIN = '.icon-button:not(.icon-button--danger, [aria-pressed="true"])';
 const PRESSED = '.icon-button[aria-pressed="true"]';
 const DANGER = '.icon-button--danger';
 
-test('the icon button section shows the plain, pressed, and danger buttons in every state', async ({ page }) => {
+test('the icon button section shows the plain, pressed, and danger buttons in every state', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     await expect(page.locator('#icon-button h2')).toHaveText('Icon button');
     for (const [variant, selector] of Object.entries({ plain: PLAIN, danger: DANGER })) {
@@ -20,7 +20,7 @@ test('the icon button section shows the plain, pressed, and danger buttons in ev
     expect(problems).toEqual([]);
 });
 
-test('every icon button has a label, one decorative icon, and a 44 px square target', async ({ page }) => {
+test('every icon button has a label, one decorative icon, and a 44 px square target', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const buttons = page.locator('#icon-button .icon-button');
     for (const button of await buttons.all()) {
@@ -67,7 +67,7 @@ test('danger icon buttons use the danger color and the danger focus ring', async
     expectRing(await forcedRing(page.locator(`#icon-button ${PLAIN}.is-focus`).first()), focus, 'plain specimen');
 });
 
-test('an edge-end icon button aligns its glyph, not its box, with the card content edge', async ({ page }) => {
+test('an edge-end icon button aligns its glyph, not its box, with the card content edge', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const card = page.locator('#icon-button-edge-card');
     await expect(card).toHaveCount(1);
@@ -90,7 +90,7 @@ test('an edge-end icon button aligns its glyph, not its box, with the card conte
     expect(margin).toBeCloseTo(-token, 1);
 });
 
-test('an edge-start icon button reverses the pull in right-to-left text', async ({ page }) => {
+test('an edge-start icon button reverses the pull in right-to-left text', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const result = await page.evaluate(() => {
         const button = document.createElement('button');

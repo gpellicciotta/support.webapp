@@ -22,7 +22,7 @@ async function openSessions(page, hash = '#/sessions') {
     return problems;
 }
 
-test('admin console demo protects own session, bulk revokes two sessions, revokes single and expired tokens, filters, and pages', async ({ page }) => {
+test('admin console demo protects own session, bulk revokes two sessions, revokes single and expired tokens, filters, and pages', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openSessions(page);
 
     const screen = page.locator('[data-admin-sessions]');

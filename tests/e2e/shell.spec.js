@@ -106,7 +106,7 @@ function makeTall(page) {
 
 for (const demo of demos) {
     test.describe(`${demo.name} shell demo`, () => {
-        test('renders its areas and drops the absent ones', async ({ page }) => {
+        test('renders its areas and drops the absent ones', { tag: '@any-theme' }, async ({ page }) => {
             test.skip(Boolean(demo.desktopOnly) && page.viewportSize().width < BREAKPOINT, 'admin-console targets desktop widths');
             const problems = await openDemo(page, demo.path);
             await expect(page).toHaveTitle(`${demo.title} shell demo · support.webapp`);
@@ -162,7 +162,7 @@ for (const demo of demos) {
             expect(problems).toEqual([]);
         });
 
-        test(`scrolls the ${demo.scroll === 'main' ? 'main area' : 'page'} and keeps the bars in place`, async ({ page }) => {
+        test(`scrolls the ${demo.scroll === 'main' ? 'main area' : 'page'} and keeps the bars in place`, { tag: '@any-theme' }, async ({ page }) => {
             test.skip(Boolean(demo.desktopOnly) && page.viewportSize().width < BREAKPOINT, 'admin-console targets desktop widths');
             const problems = await openDemo(page, demo.path);
             const { height } = page.viewportSize();
@@ -195,7 +195,7 @@ for (const demo of demos) {
             expect(problems).toEqual([]);
         });
 
-        test('puts the toast region in the overlay layer above the bottom bars', async ({ page }) => {
+        test('puts the toast region in the overlay layer above the bottom bars', { tag: '@any-theme' }, async ({ page }) => {
             test.skip(Boolean(demo.desktopOnly) && page.viewportSize().width < BREAKPOINT, 'admin-console targets desktop widths');
             const problems = await openDemo(page, demo.path);
             const region = page.locator('body > .app__overlays > .toast-region');
@@ -210,7 +210,7 @@ for (const demo of demos) {
             expect(problems).toEqual([]);
         });
 
-        test('leads the first Tab to a skip link that moves focus to the main area', async ({ page }) => {
+        test('leads the first Tab to a skip link that moves focus to the main area', { tag: '@any-theme' }, async ({ page }) => {
             test.skip(Boolean(demo.desktopOnly) && page.viewportSize().width < BREAKPOINT, 'admin-console targets desktop widths');
             const problems = await openDemo(page, demo.path);
             const skip = page.locator('body > .skip-link');
@@ -225,7 +225,7 @@ for (const demo of demos) {
             expect(problems).toEqual([]);
         });
 
-        test('marks one current entry in each navigation', async ({ page }) => {
+        test('marks one current entry in each navigation', { tag: '@any-theme' }, async ({ page }) => {
             test.skip(Boolean(demo.desktopOnly) && page.viewportSize().width < BREAKPOINT, 'admin-console targets desktop widths');
             const problems = await openDemo(page, demo.path);
             for (const nav of await page.locator('nav').all()) {
@@ -236,7 +236,7 @@ for (const demo of demos) {
             expect(problems).toEqual([]);
         });
 
-        test('aligns the top bar edge text and glyphs with the content column', async ({ page }) => {
+        test('aligns the top bar edge text and glyphs with the content column', { tag: '@any-theme' }, async ({ page }) => {
             test.skip(Boolean(demo.desktopOnly) && page.viewportSize().width < BREAKPOINT, 'admin-console targets desktop widths');
             const problems = await openDemo(page, demo.path);
             const edges = await topBarEdges(page);
@@ -247,7 +247,7 @@ for (const demo of demos) {
     });
 }
 
-test('single-screen centers its main column at the narrow width', async ({ page }) => {
+test('single-screen centers its main column at the narrow width', { tag: '@any-theme' }, async ({ page }) => {
     await openDemo(page, demos[2].path);
     const { width } = page.viewportSize();
     const column = await page.locator('.app__main > section:not([hidden])').first().boundingBox();
@@ -261,7 +261,7 @@ test('single-screen centers its main column at the narrow width', async ({ page 
     }
 });
 
-test('single-screen hides its banners area while every banner is hidden', async ({ page }) => {
+test('single-screen hides its banners area while every banner is hidden', { tag: '@any-theme' }, async ({ page }) => {
     await openDemo(page, demos[2].path);
     expect(await areaBox(page, 'banners')).toBeNull();
     await page.locator('.app__banners > .banner').evaluate((banner) => {
@@ -271,7 +271,7 @@ test('single-screen hides its banners area while every banner is hidden', async 
     expect(banners.height).toBeGreaterThan(0);
 });
 
-test('single-screen switches between generic start, details, and settings views', async ({ page }) => {
+test('single-screen switches between generic start, details, and settings views', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openDemo(page, demos[2].path);
     const details = page.getByRole('button', { name: 'Details', exact: true });
     await expect(details).toHaveCount(1);
@@ -283,7 +283,7 @@ test('single-screen switches between generic start, details, and settings views'
     expect(problems).toEqual([]);
 });
 
-test('list-editor opens its side panel beside the main column or as a full-window sheet', async ({ page }) => {
+test('list-editor opens its side panel beside the main column or as a full-window sheet', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openDemo(page, demos[0].path);
     const { width, height } = page.viewportSize();
     const panel = page.locator('.app__side-panel');
@@ -310,7 +310,7 @@ test('list-editor opens its side panel beside the main column or as a full-windo
     expect(problems).toEqual([]);
 });
 
-test('a shell without a scroll modifier scrolls the main area, as the default app--scroll-main does', async ({ page }) => {
+test('a shell without a scroll modifier scrolls the main area, as the default app--scroll-main does', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openDemo(page, demos[0].path);
     const { width, height } = page.viewportSize();
     await page.evaluate(() => document.body.classList.remove('app--scroll-main'));
@@ -336,7 +336,7 @@ test('a shell without a scroll modifier scrolls the main area, as the default ap
     expect(problems).toEqual([]);
 });
 
-test('the page scroll mode keeps the sidebar and side panel in view between the bars on wide screens', async ({ page }) => {
+test('the page scroll mode keeps the sidebar and side panel in view between the bars on wide screens', { tag: '@any-theme' }, async ({ page }) => {
     const { width, height } = page.viewportSize();
     test.skip(width < BREAKPOINT, 'the sidebar and the side panel column exist only in the wide layout');
     const problems = await openDemo(page, demos[0].path);
@@ -395,7 +395,7 @@ for (const scroll of ['page', 'main']) {
 }
 
 for (const demo of demos.filter(({ areas }) => areas.includes('sidebar'))) {
-    test(`${demo.name} cycles its sidebar through open, rail, and hidden from the nav toggle`, async ({ page }) => {
+    test(`${demo.name} cycles its sidebar through open, rail, and hidden from the nav toggle`, { tag: '@any-theme' }, async ({ page }) => {
         const { width } = page.viewportSize();
         test.skip(width < BREAKPOINT, 'the sidebar states exist only in the wide layout');
         const problems = await openDemo(page, demo.path);
@@ -441,7 +441,7 @@ for (const demo of demos.filter(({ areas }) => areas.includes('sidebar'))) {
     });
 }
 
-test('admin-console names its icon controls and rail entries with label tooltips on wide screens', async ({ page }) => {
+test('admin-console names its icon controls and rail entries with label tooltips on wide screens', { tag: '@any-theme' }, async ({ page }) => {
     const { width } = page.viewportSize();
     test.skip(width < BREAKPOINT, 'hover tooltips and the rail exist only in the wide layout');
     const problems = await openDemo(page, demos[4].path);
@@ -487,7 +487,7 @@ test('admin-console names its icon controls and rail entries with label tooltips
     expect(problems).toEqual([]);
 });
 
-test('list-editor hides its nav toggle below 64rem, where the bottom bar holds the navigation', async ({ page }) => {
+test('list-editor hides its nav toggle below 64rem, where the bottom bar holds the navigation', { tag: '@any-theme' }, async ({ page }) => {
     const { width } = page.viewportSize();
     test.skip(width >= BREAKPOINT, 'the toggle shows in the wide layout');
     const problems = await openDemo(page, demos[0].path);
@@ -554,7 +554,7 @@ test('admin-console opens its navigation as a drawer under the bar below 64rem',
 });
 
 for (const width of [320, 390]) {
-    test(`admin-console drawer glyphs line up with the nav toggle at ${width} px with 200% text`, async ({ page }) => {
+    test(`admin-console drawer glyphs line up with the nav toggle at ${width} px with 200% text`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         await page.setViewportSize({ width, height: 844 });
         const problems = await openDemo(page, demos[4].path);
         await page.locator('[data-demo-panel-close]').click();
@@ -570,7 +570,7 @@ for (const width of [320, 390]) {
     });
 }
 
-test('the toolbar overflow button sits at the bar end and opens its sample menu', async ({ page }) => {
+test('the toolbar overflow button sits at the bar end and opens its sample menu', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openDemo(page, demos[1].path);
     const button = page.locator('.app__top-bar > .app__top-actions > .icon-button');
     const menu = page.locator('#toolbar-menu');
@@ -591,7 +591,7 @@ test('the toolbar overflow button sits at the bar end and opens its sample menu'
 });
 
 for (const bar of ['top-bar', 'action-bar']) {
-    test(`the ${bar.replace('-', ' ')} pads both sides with the main column formula and their own safe-area insets`, () => {
+    test(`the ${bar.replace('-', ' ')} pads both sides with the main column formula and their own safe-area insets`, { tag: '@any-theme' }, () => {
         const shell = readFileSync(fileURLToPath(new URL('../../src/css/shell.css', import.meta.url)), 'utf8');
         const rule = shell.match(new RegExp(`\\.app__${bar} \\{[^}]*\\}`))[0];
         const padding = rule.match(/padding-inline:([^;]*);/)[1];
@@ -629,7 +629,7 @@ const CONTAINED_STICKY = {
     'components/chat.css': { path: '/demo/chat.html', root: '.chat', reveal: page => page.locator('#chat-demo-note').click() }
 };
 
-test('only shell.css sets fixed positions, a component uses sticky only as listed, and bars pad with safe-area insets', () => {
+test('only shell.css sets fixed positions, a component uses sticky only as listed, and bars pad with safe-area insets', { tag: '@any-theme' }, () => {
     const root = fileURLToPath(new URL('../../src/css/', import.meta.url));
     const files = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? files(join(dir, name)) : [join(dir, name)]));
     const others = files(root).filter((path) => path.endsWith('.css') && !path.endsWith('shell.css'));
@@ -644,7 +644,7 @@ test('only shell.css sets fixed positions, a component uses sticky only as liste
 });
 
 for (const [file, { path, root, reveal }] of Object.entries(CONTAINED_STICKY)) {
-    test(`keeps the sticky parts of ${file} inside the component's own scrolling area`, async ({ page }) => {
+    test(`keeps the sticky parts of ${file} inside the component's own scrolling area`, { tag: '@any-theme' }, async ({ page }) => {
         await page.goto(path, { waitUntil: 'load' });
         const component = page.locator(root).first();
         await expect(component).toBeVisible();

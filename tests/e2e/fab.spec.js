@@ -27,7 +27,7 @@ test('fab specimens expose every state, labels, targets, and a keyboard focus ri
     expect(problems).toEqual([]);
 });
 
-test('the shell keeps the overlay fab visible above navigation while content scrolls', async ({ page }) => {
+test('the shell keeps the overlay fab visible above navigation while content scrolls', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     await page.goto('/demo/shell-list-editor.html', { waitUntil: 'load' });
     const button = page.locator('.app__overlays > .fab');

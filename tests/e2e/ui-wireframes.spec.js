@@ -147,7 +147,7 @@ for (const width of [1280, 390, 320]) {
 }
 
 for (const width of [390, 320]) {
-    test(`wraps every screen's text only between words at ${width} px with 200% text and text spacing`, async ({ page }) => {
+    test(`wraps every screen's text only between words at ${width} px with 200% text and text spacing`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
@@ -166,7 +166,7 @@ for (const width of [390, 320]) {
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`keeps every screen's text inside its boxes at ${width} px with ${name}`, async ({ page }) => {
+        test(`keeps every screen's text inside its boxes at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(origins.http());
@@ -187,7 +187,7 @@ for (const width of [390, 320]) {
 for (const [origin, url] of Object.entries(origins)) {
     for (const width of [390, 320]) {
         for (const [name, styles] of [['normal text', []], ['200% text', [TEXT_200]]]) {
-            test(`keeps list and map form labels whole, beside or above their editors, at ${width} px with ${name} over ${origin}`, async ({ page }) => {
+            test(`keeps list and map form labels whole, beside or above their editors, at ${width} px with ${name} over ${origin}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
                 const errors = trackErrors(page);
                 await page.setViewportSize({ width, height: 900 });
                 await page.goto(url());
@@ -216,7 +216,7 @@ const LONG_ROOT = '/srv/example-team/repositories/modernization-reference-softwa
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`keeps list errors inside their boxes and the page at ${width} px with ${name}`, async ({ page }) => {
+        test(`keeps list errors inside their boxes and the page at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(origins.http());
@@ -240,7 +240,7 @@ for (const width of [390, 320]) {
 
 for (const start of ['readonly', 'empty']) {
     for (const width of [390, 320]) {
-        test(`keeps the ${start} list and map screen whole and inside its boxes at ${width} px with 200% text and text spacing`, async ({ page }) => {
+        test(`keeps the ${start} list and map screen whole and inside its boxes at ${width} px with 200% text and text spacing`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(`${origins.http()}?start=${start}`);
@@ -258,7 +258,7 @@ for (const start of ['readonly', 'empty']) {
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`wraps every read-only map value without clipping at ${width} px with ${name}`, async ({ page }) => {
+        test(`wraps every read-only map value without clipping at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(`${origins.http()}?start=readonly`);
@@ -280,7 +280,7 @@ for (const width of [390, 320]) {
 }
 
 for (const [origin, url] of Object.entries(origins)) {
-    test(`gives every markerless list on the list and map screen role="list" over ${origin}`, async ({ page }) => {
+    test(`gives every markerless list on the list and map screen role="list" over ${origin}`, { tag: '@any-theme' }, async ({ page }) => {
         const errors = trackErrors(page);
         for (const start of ['filled', 'readonly']) {
             await page.goto(`${url()}?start=${start}`);
@@ -299,7 +299,7 @@ for (const [origin, url] of Object.entries(origins)) {
     });
 }
 
-test('gives every read-only map value its label in the accessibility tree', async ({ page }) => {
+test('gives every read-only map value its label in the accessibility tree', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}?start=readonly`);
     await page.waitForLoadState('load');
@@ -325,7 +325,7 @@ test('gives every read-only map value its label in the accessibility tree', asyn
     expect(errors).toEqual([]);
 });
 
-test('keeps version numbers and decimals whole across break chances at 320 px with 200% text and text spacing', async ({ page }) => {
+test('keeps version numbers and decimals whole across break chances at 320 px with 200% text and text spacing', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 320, height: 900 });
     for (const start of ['readonly', 'filled']) {
@@ -393,7 +393,7 @@ for (const [width, height, name, styles] of [
     [390, 844, '200% text', [TEXT_200]],
     [320, 640, '200% text and text spacing', [TEXT_200, TEXT_SPACING]]
 ]) {
-    test(`opens table and card help inside the viewport, and right under the name line in cards, at ${width} px with ${name}`, async ({ page }) => {
+    test(`opens table and card help inside the viewport, and right under the name line in cards, at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height });
         await page.goto(origins.http());
@@ -443,7 +443,7 @@ for (const [width, height, name, styles] of [
     [390, 844, 'normal text', []],
     [390, 844, '200% text', [TEXT_200]]
 ]) {
-    test(`opens form help right under its label, inside a side label column, at ${width} px with ${name}`, async ({ page }) => {
+    test(`opens form help right under its label, inside a side label column, at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height });
         await page.goto(origins.http());
@@ -496,7 +496,7 @@ for (const [width, height, name, styles] of [
     });
 }
 
-test('keeps a side label column on the 1280 px settings form, so its help opens inside that column', async ({ page }) => {
+test('keeps a side label column on the 1280 px settings form, so its help opens inside that column', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(origins.http());
@@ -514,7 +514,7 @@ for (const [width, height, name, styles] of [
     [1280, 900, '200% text', [TEXT_200]],
     [320, 640, '200% text and text spacing', [TEXT_200, TEXT_SPACING]]
 ]) {
-    test(`scrolls opened form help into view from the bottom edge at ${width} px with ${name}`, async ({ page }) => {
+    test(`scrolls opened form help into view from the bottom edge at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height });
         await page.goto(origins.http());
@@ -546,7 +546,7 @@ for (const [width, height, name, styles] of [
 
 for (const width of [390, 320]) {
     for (const [name, styles] of [['normal text', []], ['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-        test(`keeps file:// drawn picker chips whole with grouped buttons at ${width} px with ${name}`, async ({ page }) => {
+        test(`keeps file:// drawn picker chips whole with grouped buttons at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = trackErrors(page);
             await page.setViewportSize({ width, height: 900 });
             await page.goto(origins.file());
@@ -565,7 +565,7 @@ for (const width of [390, 320]) {
 }
 
 for (const width of [390, 320]) {
-    test(`keeps hint and help tokens whole without mid-word breaks at ${width} px with 200% text and text spacing`, async ({ page }) => {
+    test(`keeps hint and help tokens whole without mid-word breaks at ${width} px with 200% text and text spacing`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
@@ -583,7 +583,7 @@ for (const width of [390, 320]) {
 }
 
 for (const width of [1280, 390]) {
-    test(`hides table help until its Help button opens it at ${width} px with 200% text`, async ({ page }) => {
+    test(`hides table help until its Help button opens it at ${width} px with 200% text`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
@@ -604,7 +604,7 @@ for (const width of [1280, 390]) {
     });
 }
 
-test('shows a server error without a row in the banner while another row is invalid', async ({ page }) => {
+test('shows a server error without a row in the banner while another row is invalid', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
     await page.waitForLoadState('load');
@@ -643,7 +643,7 @@ function controlTextStart(locator) {
 }
 
 for (const [width, name, styles] of [[390, 'normal text', []], [600, 'normal text', []], [1280, '200% text', [TEXT_200]]]) {
-    test(`starts opened card help where its setting name starts at ${width} px with ${name}`, async ({ page }) => {
+    test(`starts opened card help where its setting name starts at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
@@ -669,7 +669,7 @@ for (const [width, name, styles] of [[390, 'normal text', []], [600, 'normal tex
 }
 
 for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text spacing', [TEXT_200, TEXT_SPACING]]]) {
-    test(`keeps map row error words whole in the form and the cards at 320 px with ${name}`, async ({ page }) => {
+    test(`keeps map row error words whole in the form and the cards at 320 px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width: 320, height: 900 });
         await page.goto(origins.http());
@@ -694,7 +694,7 @@ for (const [name, styles] of [['200% text', [TEXT_200]], ['200% text and text sp
     });
 }
 
-test('keeps a map row error and the form data in step when Escape restores a value', async ({ page }) => {
+test('keeps a map row error and the form data in step when Escape restores a value', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
     await page.waitForLoadState('load');
@@ -724,7 +724,7 @@ test('keeps a map row error and the form data in step when Escape restores a val
     expect(errors).toEqual([]);
 });
 
-test('keeps a list add error shown when Escape restores the invalid text it had on focus', async ({ page }) => {
+test('keeps a list add error shown when Escape restores the invalid text it had on focus', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
     await page.waitForLoadState('load');
@@ -765,7 +765,7 @@ test('keeps a list add error shown when Escape restores the invalid text it had 
     expect(errors).toEqual([]);
 });
 
-test('clears a list duplicate error once the matching item is removed, and keeps Escape from restoring it', async ({ page }) => {
+test('clears a list duplicate error once the matching item is removed, and keeps Escape from restoring it', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
     await page.waitForLoadState('load');
@@ -800,7 +800,7 @@ test('clears a list duplicate error once the matching item is removed, and keeps
 });
 
 for (const [width, name, styles] of [[390, 'normal text', []], [320, 'normal text', []], [390, '200% text', [TEXT_200]], [320, '200% text', [TEXT_200]]]) {
-    test(`keeps every hidden list and map part out of the layout at ${width} px with ${name}`, async ({ page }) => {
+    test(`keeps every hidden list and map part out of the layout at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
@@ -816,7 +816,7 @@ for (const [width, name, styles] of [[390, 'normal text', []], [320, 'normal tex
     });
 }
 
-test('ends map row notes where their row ends, as errors do, below 16rem at 320 px with 200% text and text spacing', async ({ page }) => {
+test('ends map row notes where their row ends, as errors do, below 16rem at 320 px with 200% text and text spacing', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(origins.http());
@@ -838,7 +838,7 @@ test('ends map row notes where their row ends, as errors do, below 16rem at 320 
 });
 
 for (const [width, name, styles] of [[1280, 'normal text', []], [320, '200% text', [TEXT_200]]]) {
-    test(`starts list and map error lines where their control text starts at ${width} px with ${name}`, async ({ page }) => {
+    test(`starts list and map error lines where their control text starts at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
@@ -865,7 +865,7 @@ for (const [width, name, styles] of [[1280, 'normal text', []], [320, '200% text
 }
 
 for (const width of [1280, 390]) {
-    test(`draws no row border above the table frame's own edge with help closed at ${width} px`, async ({ page }) => {
+    test(`draws no row border above the table frame's own edge with help closed at ${width} px`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await page.setViewportSize({ width, height: 900 });
         await page.goto(origins.http());
@@ -897,7 +897,7 @@ function emitted(page, name) {
 
 for (const origin of Object.keys(origins)) {
     for (const width of [1280, 390]) {
-        test(`puts every list field's add row above its items at ${width} px over ${origin}`, async ({ page }) => {
+        test(`puts every list field's add row above its items at ${width} px over ${origin}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
             const errors = trackErrors(page);
             await openListMap(page, origin, { width });
             const lists = page.locator('#wf-list-map .list-field');
@@ -912,7 +912,7 @@ for (const origin of Object.keys(origins)) {
     }
 }
 
-test('keeps each list add input on its label line in the label-column form at 1280 px', async ({ page }) => {
+test('keeps each list add input on its label line in the label-column form at 1280 px', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await openListMap(page, 'http');
     const fields = page.locator('#wf-list-map-form > .field:has(> .list-field)');
@@ -933,7 +933,7 @@ test('keeps each list add input on its label line in the label-column form at 12
     expect(errors).toEqual([]);
 });
 
-test('opens every live picker with all its options before any typing', async ({ page }) => {
+test('opens every live picker with all its options before any typing', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await openListMap(page, 'http');
     // Needs offers every task but the edited one and the chosen one; Agents its unchosen agents; Agent models the pairs Agents allows.
@@ -949,7 +949,7 @@ test('opens every live picker with all its options before any typing', async ({ 
     expect(errors).toEqual([]);
 });
 
-test('draws the file:// Needs picker open with every option and no typed text', async ({ page }) => {
+test('draws the file:// Needs picker open with every option and no typed text', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await openListMap(page, 'file');
     const input = page.locator('#wf-list-map-pickers-needs');
@@ -960,7 +960,7 @@ test('draws the file:// Needs picker open with every option and no typed text', 
 });
 
 for (const origin of Object.keys(origins)) {
-    test(`shows opened list and map help without a background, in the hint color, over ${origin}`, async ({ page }) => {
+    test(`shows opened list and map help without a background, in the hint color, over ${origin}`, { tag: '@any-width' }, async ({ page }) => {
         const errors = trackErrors(page);
         await openListMap(page, origin);
         for (const toggle of await page.locator('#wf-list-map button[aria-label^="Help for"]').all()) {
@@ -979,7 +979,7 @@ for (const origin of Object.keys(origins)) {
 }
 
 for (const [width, stacked] of [[1280, false], [390, true], [320, true]]) {
-    test(`shows label-column form labels ${stacked ? 'as headings above' : 'beside'} their editors at ${width} px`, async ({ page }) => {
+    test(`shows label-column form labels ${stacked ? 'as headings above' : 'beside'} their editors at ${width} px`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await openListMap(page, 'http', { width });
         const fields = page.locator('#wf-list-map-form > .field');
@@ -1002,7 +1002,7 @@ for (const [width, stacked] of [[1280, false], [390, true], [320, true]]) {
 }
 
 for (const origin of Object.keys(origins)) {
-    test(`stacks Agents chips one per row with Move up and Move down buttons over ${origin}`, async ({ page }) => {
+    test(`stacks Agents chips one per row with Move up and Move down buttons over ${origin}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await openListMap(page, origin, { width: 390 });
         const combo = page.locator('#wf-list-map-pickers .chip-combo').filter({ has: page.locator('#wf-list-map-pickers-agents') });
@@ -1037,7 +1037,7 @@ for (const origin of Object.keys(origins)) {
 
 // Round 13 decision of 2026-12-23: table help buttons align on the Name column's end edge; card help buttons follow the name.
 for (const [width, name, styles, layout] of [[1280, 'normal text', [], 'table'], [1280, '200% text', [TEXT_200], 'cards'], [390, 'normal text', [], 'cards']]) {
-    test(`puts each settings table help button in its name cell, with no Help column, at ${width} px with ${name}`, async ({ page }) => {
+    test(`puts each settings table help button in its name cell, with no Help column, at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await openListMap(page, 'http', { width, styles });
         await expect(page.locator('#wf-list-map-table thead th')).toHaveText(['Name', 'Value', 'Context']);
@@ -1073,7 +1073,7 @@ for (const [width, name, styles, layout] of [[1280, 'normal text', [], 'table'],
 }
 
 for (const [width, name, styles] of [[1280, 'normal text', []], [390, 'normal text', []], [320, '200% text', [TEXT_200]]]) {
-    test(`opens settings table help inline right under the setting name, keeping the name column width, at ${width} px with ${name}`, async ({ page }) => {
+    test(`opens settings table help inline right under the setting name, keeping the name column width, at ${width} px with ${name}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await openListMap(page, 'http', { width, styles });
         for (const [index, setting] of (await page.locator('#wf-list-map-table > tbody').all()).entries()) {
@@ -1098,7 +1098,7 @@ for (const [width, name, styles] of [[1280, 'normal text', []], [390, 'normal te
 }
 
 for (const [origin, width, styles] of [['file', 1280, []], ['http', 1280, []], ['http', 390, []], ['http', 320, [TEXT_200]]]) {
-    test(`previews help in a tooltip on hover and focus before opening it inline at ${width} px${styles.length ? ' with 200% text' : ''} over ${origin}`, async ({ page }) => {
+    test(`previews help in a tooltip on hover and focus before opening it inline at ${width} px${styles.length ? ' with 200% text' : ''} over ${origin}`, { tag: '@any-theme' }, async ({ page }) => {
         const errors = trackErrors(page);
         await openListMap(page, origin, { width, styles });
         const toggles = page.locator('#wf-list-map-form .field__help-toggle, #wf-list-map-table th[scope="row"] button[aria-expanded]');
@@ -1129,7 +1129,7 @@ for (const [origin, width, styles] of [['file', 1280, []], ['http', 1280, []], [
 }
 
 for (const origin of Object.keys(origins)) {
-    test(`moves Project roots and Copybook libraries items up and down, and keeps Embed origins unordered, over ${origin}`, async ({ page }) => {
+    test(`moves Project roots and Copybook libraries items up and down, and keeps Embed origins unordered, over ${origin}`, { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
         const errors = trackErrors(page);
         await openListMap(page, origin);
         const roots = page.locator('#wf-list-map-form .list-field').first();
@@ -1154,14 +1154,14 @@ for (const origin of Object.keys(origins)) {
     });
 }
 
-test('shows no move buttons on read-only lists', async ({ page }) => {
+test('shows no move buttons on read-only lists', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await openListMap(page, 'http', { start: 'readonly' });
     await expect(page.locator('#wf-list-map .list-field').getByRole('button')).toHaveCount(0);
     expect(errors).toEqual([]);
 });
 
-test('never lets the list and map screen text break anywhere inside a word', async () => {
+test('never lets the list and map screen text break anywhere inside a word', { tag: '@any-theme' }, async () => {
     const page = await readFile(pagePath, 'utf8');
     const styles = page.match(/<style data-screen="wf-list-map">[\s\S]*?<\/style>/u)[0].replace(/\/\*[\s\S]*?\*\//gu, '');
     expect(styles).not.toMatch(/overflow-wrap\s*:\s*anywhere|word-break\s*:\s*break-all/u);
@@ -1192,7 +1192,7 @@ test('follows the system theme without a theme parameter', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('reloads into the chosen start state and keeps the screen anchor', async ({ page }) => {
+test('reloads into the chosen start state and keeps the screen anchor', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-actions-menu`);
     await expect(page.locator('html')).toHaveAttribute('data-wireframe-start', 'filled');
@@ -1208,7 +1208,7 @@ test('reloads into the chosen start state and keeps the screen anchor', async ({
     expect(errors).toEqual([]);
 });
 
-test('scopes the shared screen helpers to one section', async ({ page }) => {
+test('scopes the shared screen helpers to one section', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
     const result = await page.evaluate(() => {
@@ -1250,7 +1250,7 @@ test('scopes the shared screen helpers to one section', async ({ page }) => {
     expect(errors).toEqual([]);
 });
 
-test('draws the Actions menu more icon as vertical dots matching icon-more', async ({ page }) => {
+test('draws the Actions menu more icon as vertical dots matching icon-more', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-actions-menu`);
     const dots = await page.locator('#wf-actions-menu-icon-more circle').evaluateAll(circles => circles.map(circle => ({
@@ -1274,7 +1274,7 @@ test('draws the Actions menu more icon as vertical dots matching icon-more', asy
     expect(errors).toEqual([]);
 });
 
-test('offers no Refresh item in any Actions menu on the page', async ({ page }) => {
+test('offers no Refresh item in any Actions menu on the page', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(origins.http());
     await page.waitForLoadState('load');
@@ -1311,7 +1311,7 @@ test('offers no Refresh item in any Actions menu on the page', async ({ page }) 
     expect(errors).toEqual([]);
 });
 
-test('keeps Load earlier and Load more out of every Actions menu and below the lists they page', async ({ page }) => {
+test('keeps Load earlier and Load more out of every Actions menu and below the lists they page', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-actions-menu`);
     await page.waitForLoadState('load');
@@ -1438,7 +1438,7 @@ test('keeps Load earlier and Load more out of every Actions menu and below the l
     expect(errors).toEqual([]);
 });
 
-test('grows the chat message box with its text, sends on Enter, and keeps Shift+Enter as a new line', async ({ page }) => {
+test('grows the chat message box with its text, sends on Enter, and keeps Shift+Enter as a new line', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1465,7 +1465,7 @@ test('grows the chat message box with its text, sends on Enter, and keeps Shift+
     expect(errors).toEqual([]);
 });
 
-test('streams a chat answer with the view following, and offers Jump to latest after scrolling up', async ({ page }) => {
+test('streams a chat answer with the view following, and offers Jump to latest after scrolling up', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1486,7 +1486,7 @@ test('streams a chat answer with the view following, and offers Jump to latest a
     expect(errors).toEqual([]);
 });
 
-test('keeps the chat screen inside 320 px with 200% text', async ({ page }) => {
+test('keeps the chat screen inside 320 px with 200% text', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(`${origins.http()}#wf-chat`);
@@ -1500,7 +1500,7 @@ test('keeps the chat screen inside 320 px with 200% text', async ({ page }) => {
     expect(errors).toEqual([]);
 });
 
-test('opens the open questions in place of the chat from a numbered header button, and returns to the chat as we left it', async ({ page }) => {
+test('opens the open questions in place of the chat from a numbered header button, and returns to the chat as we left it', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1563,7 +1563,7 @@ test('opens the open questions in place of the chat from a numbered header butto
     expect(errors).toEqual([]);
 });
 
-test('turns Send answer into Retry after a failed answer, and shows No open questions without a button after the last one', async ({ page }) => {
+test('turns Send answer into Retry after a failed answer, and shows No open questions without a button after the last one', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1601,7 +1601,7 @@ test('turns Send answer into Retry after a failed answer, and shows No open ques
     expect(errors).toEqual([]);
 });
 
-test('links a new question from its chat line, and keeps an open answer box when another question is answered elsewhere', async ({ page }) => {
+test('links a new question from its chat line, and keeps an open answer box when another question is answered elsewhere', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1630,7 +1630,7 @@ test('links a new question from its chat line, and keeps an open answer box when
     expect(errors).toEqual([]);
 });
 
-test('reads the open questions with Answer disabled when read-only, and shows no number without open questions', async ({ page }) => {
+test('reads the open questions with Answer disabled when read-only, and shows no number without open questions', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}?start=readonly#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1645,7 +1645,7 @@ test('reads the open questions with Answer disabled when read-only, and shows no
     expect(errors).toEqual([]);
 });
 
-test('names every chat header icon button in a tooltip, asks Cancel or New conversation, and hints Ask a question', async ({ page }) => {
+test('names every chat header icon button in a tooltip, asks Cancel or New conversation, and hints Ask a question', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1695,7 +1695,7 @@ test('names every chat header icon button in a tooltip, asks Cancel or New conve
     expect(errors).toEqual([]);
 });
 
-test('fills the whole phone screen with the chat, and Close returns to the side panel', async ({ page }) => {
+test('fills the whole phone screen with the chat, and Close returns to the side panel', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${origins.http()}#wf-chat`);
@@ -1709,7 +1709,7 @@ test('fills the whole phone screen with the chat, and Close returns to the side 
     expect(errors).toEqual([]);
 });
 
-test('keeps the open questions and the whole-screen chat inside 320 px with 200% text', async ({ page }) => {
+test('keeps the open questions and the whole-screen chat inside 320 px with 200% text', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(`${origins.http()}#wf-chat`);
@@ -1734,7 +1734,7 @@ const placeOf = (log, id) => log.evaluate((node, messageId) => {
     return item.getBoundingClientRect().top - node.getBoundingClientRect().top;
 }, id);
 
-test('loads older chat messages near the top while the message in view keeps its place, down to Start of conversation', async ({ page }) => {
+test('loads older chat messages near the top while the message in view keeps its place, down to Start of conversation', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1785,7 +1785,7 @@ test('loads older chat messages near the top while the message in view keeps its
     expect(errors).toEqual([]);
 });
 
-test('searches the chat, jumps to a match far back, loads newer messages below it, and returns with Jump to latest', async ({ page }) => {
+test('searches the chat, jumps to a match far back, loads newer messages below it, and returns with Jump to latest', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1845,7 +1845,7 @@ test('searches the chat, jumps to a match far back, loads newer messages below i
     expect(errors).toEqual([]);
 });
 
-test('uses the chat search by keyboard only, shows No messages found and a failed search, and closes with Escape', async ({ page }) => {
+test('uses the chat search by keyboard only, shows No messages found and a failed search, and closes with Escape', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1888,7 +1888,7 @@ test('uses the chat search by keyboard only, shows No messages found and a faile
     expect(errors).toEqual([]);
 });
 
-test('keeps the chat search and the older messages row inside 320 px with 200% text', async ({ page }) => {
+test('keeps the chat search and the older messages row inside 320 px with 200% text', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(`${origins.http()}#wf-chat`);
@@ -1936,7 +1936,7 @@ const baselines = screen => screen.evaluate((root) => {
 });
 
 for (const large of [false, true]) {
-    test(`aligns the chat hint with the typed text, and the text with the Send label${large ? ' at 200% text' : ''}`, async ({ page }) => {
+    test(`aligns the chat hint with the typed text, and the text with the Send label${large ? ' at 200% text' : ''}`, { tag: '@any-theme' }, async ({ page }) => {
         await page.goto(`${origins.http()}#wf-chat`);
         if (large) {
             await page.addStyleTag({ content: TEXT_200 });
@@ -1951,7 +1951,7 @@ for (const large of [false, true]) {
     });
 }
 
-test('turns Send into Retry after a failed send, without a button in the alert, and keeps the newest message in view', async ({ page }) => {
+test('turns Send into Retry after a failed send, without a button in the alert, and keeps the newest message in view', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
@@ -1982,7 +1982,7 @@ test('turns Send into Retry after a failed send, without a button in the alert, 
     expect(errors).toEqual([]);
 });
 
-test('scrolls the chat so an expanded steps part is in view', async ({ page }) => {
+test('scrolls the chat so an expanded steps part is in view', { tag: '@any-theme' }, async ({ page }) => {
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
     const log = screen.locator('#wf-chat-log');
@@ -2069,7 +2069,7 @@ test('lets a ray of light pass over Thinking, brightens it in place with reduced
     expect((await look()).color).not.toBe('rgba(0, 0, 0, 0)');
 });
 
-test('heads server notes and new questions with who and when, small and gray at the start edge', async ({ page }) => {
+test('heads server notes and new questions with who and when, small and gray at the start edge', { tag: '@any-theme' }, async ({ page }) => {
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');
     const note = screen.locator('.chat__message--system').first();
@@ -2090,7 +2090,7 @@ test('heads server notes and new questions with who and when, small and gray at 
     }
 });
 
-test('puts who asks above each question, buttons at the right, and the sent answer in the chat', async ({ page }) => {
+test('puts who asks above each question, buttons at the right, and the sent answer in the chat', { tag: '@any-theme' }, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`${origins.http()}#wf-chat`);
     const screen = page.locator('#wf-chat');

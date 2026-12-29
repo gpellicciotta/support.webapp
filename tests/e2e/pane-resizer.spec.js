@@ -51,7 +51,7 @@ async function drag(page, handle, distance) {
 }
 
 test.describe('resizable sidebar and side panel', () => {
-    test('drags the sidebar, keeps the width after a reload, and resets on double-click', async ({ page }) => {
+    test('drags the sidebar, keeps the width after a reload, and resets on double-click', { tag: '@any-theme' }, async ({ page }) => {
         test.skip(page.viewportSize().width < BREAKPOINT, 'the handles exist in the wide layout only');
         const problems = await openDemo(page);
         const handle = page.locator('body > .app__resizer--sidebar');
@@ -76,7 +76,7 @@ test.describe('resizable sidebar and side panel', () => {
         expect(problems).toEqual([]);
     });
 
-    test('resizes the sidebar by keyboard and keeps the width after a reload', async ({ page }) => {
+    test('resizes the sidebar by keyboard and keeps the width after a reload', { tag: '@any-theme' }, async ({ page }) => {
         test.skip(page.viewportSize().width < BREAKPOINT, 'the handles exist in the wide layout only');
         const problems = await openDemo(page);
         await page.locator('body > .app__sidebar .app__nav-item').last().focus();
@@ -96,7 +96,7 @@ test.describe('resizable sidebar and side panel', () => {
         expect(problems).toEqual([]);
     });
 
-    test('drags the side panel wider toward the main column and keeps the width after a reload', async ({ page }) => {
+    test('drags the side panel wider toward the main column and keeps the width after a reload', { tag: '@any-theme' }, async ({ page }) => {
         test.skip(page.viewportSize().width < BREAKPOINT, 'the handles exist in the wide layout only');
         const problems = await openDemo(page);
         const handle = page.locator('body > .app__resizer--side-panel');
@@ -118,7 +118,7 @@ test.describe('resizable sidebar and side panel', () => {
         expect(problems).toEqual([]);
     });
 
-    test('hides the sidebar handle in the icon rail and while the sidebar is hidden', async ({ page }) => {
+    test('hides the sidebar handle in the icon rail and while the sidebar is hidden', { tag: '@any-theme' }, async ({ page }) => {
         test.skip(page.viewportSize().width < BREAKPOINT, 'the handles exist in the wide layout only');
         const problems = await openDemo(page);
         const handle = page.locator('body > .app__resizer--sidebar');
@@ -135,7 +135,7 @@ test.describe('resizable sidebar and side panel', () => {
         expect(problems).toEqual([]);
     });
 
-    test('keeps the phone layout without handles, even with stored widths', async ({ page }) => {
+    test('keeps the phone layout without handles, even with stored widths', { tag: '@any-theme' }, async ({ page }) => {
         test.skip(page.viewportSize().width >= BREAKPOINT, 'the phone layout applies below 64rem');
         await page.addInitScript(() => {
             localStorage.setItem('support-webapp-demo.sidebar-width', '384');

@@ -64,7 +64,7 @@ test('link buttons keep 44 px targets, including short labels, and the global fo
     expect(problems).toEqual([]);
 });
 
-test('link buttons pad their label on both sides, so the focus glow never touches the text', async ({ page }) => {
+test('link buttons pad their label on both sides, so the focus glow never touches the text', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const padding = await tokenLength(page, '--space-2');
     for (const button of await page.locator('#link-button .link-button').all()) {

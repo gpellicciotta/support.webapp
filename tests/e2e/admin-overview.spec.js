@@ -20,7 +20,7 @@ async function openOverview(page) {
     return problems;
 }
 
-test('admin console demo renders Overview server facts from a fake adapter and handles failure and repository states', async ({ page }) => {
+test('admin console demo renders Overview server facts from a fake adapter and handles failure and repository states', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openOverview(page);
 
     const overview = page.locator('[data-admin-overview]');

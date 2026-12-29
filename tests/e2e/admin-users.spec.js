@@ -23,7 +23,7 @@ async function openUsers(page, hash = '#/users') {
     return problems;
 }
 
-test('admin console demo filters, pages, opens user detail panel, creates a user, and deletes with inline confirmations', async ({ page }) => {
+test('admin console demo filters, pages, opens user detail panel, creates a user, and deletes with inline confirmations', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openUsers(page);
 
     const screen = page.locator('[data-admin-users]');

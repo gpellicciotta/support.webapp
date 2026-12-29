@@ -102,7 +102,7 @@ for (const missing of ['showPopover', 'hidePopover', 'both']) {
 }
 
 for (const kind of ['label', 'description']) {
-    test(`${kind} tooltip shows when a keyboard-closed popover returns focus to its trigger`, async ({ page }) => {
+    test(`${kind} tooltip shows when a keyboard-closed popover returns focus to its trigger`, { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openGallery(page);
         await page.evaluate(async tooltipKind => {
             const { attachPopover } = await import('/js/popover.js');
@@ -135,7 +135,7 @@ for (const kind of ['label', 'description']) {
 
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
-    test('authored description remains readable', async ({ page }) => {
+    test('authored description remains readable', { tag: '@any-theme' }, async ({ page }) => {
         const response = await page.goto('/demo/visual-style-gallery.html');
         expect(response.status()).toBe(200);
         await expect(page.locator('#tooltip-demo')).toBeVisible();

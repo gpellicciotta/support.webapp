@@ -59,7 +59,7 @@ test('read-only fields drop their border but keep the focus border', async ({ pa
     expect(problems).toEqual([]);
 });
 
-test('status and error lines sit one small step below the control', async ({ page }) => {
+test('status and error lines sit one small step below the control', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const step = px(await tokenLength(page, '--space-1'));
     for (const [control, part] of [['#field-valid', '#field-valid-status'], ['#field-invalid', '#field-invalid-error'], ['#field-pending', '#field-pending-status']]) {
@@ -70,7 +70,7 @@ test('status and error lines sit one small step below the control', async ({ pag
     expect(problems).toEqual([]);
 });
 
-test('help, hint, counter, status, and error text align with the text inside the control', async ({ page }) => {
+test('help, hint, counter, status, and error text align with the text inside the control', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     await page.locator('#field .field[data-field]').first().locator('.field__help-toggle').click();
     await page.locator('#form [aria-controls="form-name-help"]').click();
@@ -112,7 +112,7 @@ test('help, hint, counter, status, and error text align with the text inside the
     expect(problems).toEqual([]);
 });
 
-test('field group content is indented from its legend', async ({ page }) => {
+test('field group content is indented from its legend', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const indent = px(await tokenLength(page, '--space-4'));
     const groups = await page.locator('#field-group fieldset.field-group, #radio fieldset.field-group').evaluateAll((fieldsets) => fieldsets.map((fieldset) => {
@@ -173,7 +173,7 @@ test('forced colors restore the native select arrow, since they drop gradient ba
     expect(problems).toEqual([]);
 });
 
-test('the select section shows every select state', async ({ page }) => {
+test('the select section shows every select state', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     await expect(page.locator('#select h2')).toHaveText('Select');
     await expect(page.locator('.gallery-nav a[href="#select"], nav a[href="#select"]').first()).toHaveText('Select');
@@ -192,7 +192,7 @@ test('the select section shows every select state', async ({ page }) => {
     expect(problems).toEqual([]);
 });
 
-test('pertaining messages under buttons, checkboxes, and switches align with the control text start', async ({ page }) => {
+test('pertaining messages under buttons, checkboxes, and switches align with the control text start', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const pairs = [
         ['#switch .state:has(#switch-error) label.switch', '.switch__label', '#switch-error'],

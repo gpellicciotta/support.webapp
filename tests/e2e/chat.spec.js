@@ -243,7 +243,7 @@ test('asks once before New conversation, then shows the empty chat', async ({ pa
     expect(problems).toEqual([]);
 });
 
-test('names each header icon button in a tooltip next to it', async ({ page }) => {
+test('names each header icon button in a tooltip next to it', { tag: '@any-theme' }, async ({ page }) => {
     test.skip(test.info().project.name.startsWith('mobile'), 'Label tooltips show on mouse hover.');
     const problems = await openDemo(page);
     const chat = page.locator('.chat');
@@ -571,7 +571,7 @@ test('keeps the search and the older messages row inside 320 px with 200% text',
     expect(problems).toEqual([]);
 });
 
-test('gives the steps summary and the Show the question link a 44 px target, with the link on a one-line text row', async ({ page }) => {
+test('gives the steps summary and the Show the question link a 44 px target, with the link on a one-line text row', { tag: '@any-theme' }, async ({ page }) => {
     await page.goto('/demo/visual-style-gallery.html', { waitUntil: 'load' });
     const chat = page.locator('.chat', { has: page.locator('.chat__link') }).first();
     const sizes = await chat.evaluate((node) => {

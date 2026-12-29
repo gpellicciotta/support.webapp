@@ -48,7 +48,7 @@ function firstBaseline(locator) {
     });
 }
 
-test('banner icons align with the first text line across widths, looks, text zoom, and spacing', async ({ page }) => {
+test('banner icons align with the first text line across widths, looks, text zoom, and spacing', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const banners = page.locator('#banner .banner').filter({ has: page.locator('> .icon') });
     expect(await banners.count()).toBeGreaterThanOrEqual(5);
@@ -124,7 +124,7 @@ test('banner icons align with the first text line across widths, looks, text zoo
     expect(problems).toEqual([]);
 });
 
-test('banner buttons keep the same space above, below, and after them', async ({ page }, testInfo) => {
+test('banner buttons keep the same space above, below, and after them', { tag: '@any-theme' }, async ({ page }, testInfo) => {
     const problems = await openGallery(page);
     const stack = page.locator('#banner .stack');
     const banners = page.locator('#banner .banner').filter({ has: page.locator('.button') });
@@ -176,7 +176,7 @@ test('banner buttons keep the same space above, below, and after them', async ({
 });
 
 for (const look of ['neutral', 'warm']) {
-    test(`${look} row button labels sit on the row text's first baseline`, async ({ page }) => {
+    test(`${look} row button labels sit on the row text's first baseline`, { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openGallery(page);
         await selectGalleryLook(page, look);
         const lists = page.locator('#row .row__list, #list .row__list');
@@ -203,7 +203,7 @@ for (const look of ['neutral', 'warm']) {
     });
 }
 
-test('row actions end at the row end edge', async ({ page }) => {
+test('row actions end at the row end edge', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const rows = page.locator('#row .row, #list .row').filter({ has: page.locator('.row__actions') });
     expect(await rows.count()).toBeGreaterThan(2);
@@ -215,7 +215,7 @@ test('row actions end at the row end edge', async ({ page }) => {
     expect(problems).toEqual([]);
 });
 
-test('form and card buttons flow to the end edge', async ({ page }) => {
+test('form and card buttons flow to the end edge', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     // The section holds a stacked form and a column form; each ends its actions at its own end edge.
     const forms = page.locator('#form form.form');
@@ -237,7 +237,7 @@ test('form and card buttons flow to the end edge', async ({ page }) => {
     expect(problems).toEqual([]);
 });
 
-test('message text aligns with the control content inside its border and padding', async ({ page }) => {
+test('message text aligns with the control content inside its border and padding', { tag: '@any-theme' }, async ({ page }) => {
     await page.setContent('<input style="border: 3px solid; padding: 7px"><p style="padding-left: 10px">Hint</p>');
     const hint = page.locator('p');
     const field = page.locator('input');

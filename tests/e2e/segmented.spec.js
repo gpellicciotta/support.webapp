@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { expectRing, forcedRing, openGallery, shadowLayers, smallTargets, styles, tokenColor, tokenLength } from './gallery-helpers.js';
 
-test('the segmented section shows fieldsets of native radios with legends and every state', async ({ page }) => {
+test('the segmented section shows fieldsets of native radios with legends and every state', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     await expect(page.locator('#segmented h2')).toHaveText('Segmented control');
     const groups = page.locator('#segmented fieldset.segmented');
@@ -22,7 +22,7 @@ test('the segmented section shows fieldsets of native radios with legends and ev
     expect(problems).toEqual([]);
 });
 
-test('every segmented option is at least 44 by 44 px', async ({ page }) => {
+test('every segmented option is at least 44 by 44 px', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const { count, small } = await smallTargets(page, '#segmented input[type="radio"]');
     expect(count).toBeGreaterThanOrEqual(9);
@@ -89,7 +89,7 @@ test('the forced state specimens and the disabled group render their states', as
     }
 });
 
-test('options wrap inside the section without horizontal overflow', async ({ page }) => {
+test('options wrap inside the section without horizontal overflow', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const overflow = await page.locator('#segmented').evaluate((section) => section.scrollWidth - section.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);

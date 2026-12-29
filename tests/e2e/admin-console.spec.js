@@ -6,7 +6,7 @@ import { selectGalleryLook, settleGalleryStyles, smallTargets } from './gallery-
 
 const BREAKPOINT = 1024;
 
-test('admin console brand aligns the loaded app icon before its title', async ({ page }) => {
+test('admin console brand aligns the loaded app icon before its title', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openConsole(page);
     if (page.viewportSize().width < BREAKPOINT) {
         await page.locator('[data-demo-panel-close]').click();
@@ -64,7 +64,7 @@ async function clickNav(page, screen) {
     await page.locator(`[data-admin-console-nav="${screen}"]`).click();
 }
 
-test('admin console demo moves between screens by hash and back button, updates marks and titles, and preserves route on skip link', async ({ page }) => {
+test('admin console demo moves between screens by hash and back button, updates marks and titles, and preserves route on skip link', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openConsole(page);
     const { width } = page.viewportSize();
 
@@ -126,7 +126,7 @@ test('admin console demo moves between screens by hash and back button, updates 
     expect(problems).toEqual([]);
 });
 
-test('admin console demo shows the forbidden gate, transitions to signed-out shell, and returns cleanly', async ({ page }) => {
+test('admin console demo shows the forbidden gate, transitions to signed-out shell, and returns cleanly', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openConsole(page, '#/overview');
 
     // Trigger the forbidden gate from the Overview screen.

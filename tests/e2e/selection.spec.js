@@ -43,7 +43,7 @@ test('selection supports pointer ranges, keyboard, bulk bin action and Undo', as
 
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
-    test('native labeled rows remain selectable', async ({ page }) => {
+    test('native labeled rows remain selectable', { tag: '@any-theme' }, async ({ page }) => {
         await page.goto('/demo/visual-style-gallery.html');
         const first = page.locator('#selection [data-selection-item]').first();
         await first.check();

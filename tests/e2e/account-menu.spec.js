@@ -57,7 +57,7 @@ test('account menu opens by pointer at the end of the top bar and marks the curr
     expect(problems).toEqual([]);
 });
 
-test('account menu works by keyboard and signs out to the person icon', async ({ page }) => {
+test('account menu works by keyboard and signs out to the person icon', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const button = page.locator('#account-menu-demo-button');
     const menu = page.locator('#account-menu-demo');
@@ -97,7 +97,7 @@ test('account menu works by keyboard and signs out to the person icon', async ({
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('account menu opens through popovertarget', async ({ page }) => {
+    test('account menu opens through popovertarget', { tag: '@any-theme' }, async ({ page }) => {
         await page.goto(GALLERY, { waitUntil: 'load' });
         await page.locator('#account-menu-demo-button').click();
         await expect(page.locator('#account-menu-demo')).toBeVisible();

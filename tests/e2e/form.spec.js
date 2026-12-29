@@ -35,7 +35,7 @@ test('a failed submit by Enter fills the error summary, announces it, and focuse
     expect(problems).toEqual([]);
 });
 
-test('each summary link moves focus to its field', async ({ page }) => {
+test('each summary link moves focus to its field', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const form = page.locator('#form form[data-form]');
     await form.getByRole('button', { name: 'Save' }).click();
@@ -49,7 +49,7 @@ test('each summary link moves focus to its field', async ({ page }) => {
     expect(problems).toEqual([]);
 });
 
-test('an async check shows the pending state, then its error', async ({ page }) => {
+test('an async check shows the pending state, then its error', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openPausedGallery(page);
     const form = page.locator('#form form[data-form]');
     const field = form.locator('.field:has(#form-name)');
@@ -70,7 +70,7 @@ test('an async check shows the pending state, then its error', async ({ page }) 
     expect(problems).toEqual([]);
 });
 
-test('a valid submit sets the busy state, then confirms the save', async ({ page }) => {
+test('a valid submit sets the busy state, then confirms the save', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openPausedGallery(page);
     const form = page.locator('#form form[data-form]');
     const polite = page.locator('[data-live-region="polite"]');
@@ -97,7 +97,7 @@ test('a valid submit sets the busy state, then confirms the save', async ({ page
     expect(problems).toEqual([]);
 });
 
-test('the error summary section shows a filled summary with links to fields', async ({ page }) => {
+test('the error summary section shows a filled summary with links to fields', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const summary = page.locator('#error-summary .error-summary');
     await expect(summary).toBeVisible();
@@ -108,7 +108,7 @@ test('the error summary section shows a filled summary with links to fields', as
     }
 });
 
-test('an edit during a pending check discards the old result and checks the new value', async ({ page }) => {
+test('an edit during a pending check discards the old result and checks the new value', { tag: '@any-theme' }, async ({ page }) => {
     // The paused clock keeps a slow run from settling the 600 ms check before the edit.
     const problems = await openPausedGallery(page);
     const form = page.locator('#form form[data-form]');
@@ -134,7 +134,7 @@ test('an edit during a pending check discards the old result and checks the new 
     expect(problems).toEqual([]);
 });
 
-test('clearing the address while the name check runs during submit blocks the send', async ({ page }) => {
+test('clearing the address while the name check runs during submit blocks the send', { tag: '@any-theme' }, async ({ page }) => {
     // The paused clock holds the 600 ms check open, so the address is cleared before the submit can send.
     const problems = await openPausedGallery(page);
     const form = page.locator('#form form[data-form]');
@@ -156,7 +156,7 @@ test('clearing the address while the name check runs during submit blocks the se
     expect(problems).toEqual([]);
 });
 
-test('column form layout aligns labels with the first text line and starts every control in one column', async ({ page }) => {
+test('column form layout aligns labels with the first text line and starts every control in one column', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const form = page.locator('#form .form--columns');
     await expect(form).toBeVisible();
@@ -294,7 +294,7 @@ test('column form layout aligns labels with the first text line and starts every
     expect(problems).toEqual([]);
 });
 
-test('column form keeps hint and error tight below the control under a tall label', async ({ page }) => {
+test('column form keeps hint and error tight below the control under a tall label', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const form = page.locator('#form .form--columns');
     const step = Number.parseFloat(await tokenLength(page, '--space-1'));
@@ -318,7 +318,7 @@ test('column form keeps hint and error tight below the control under a tall labe
     expect(problems).toEqual([]);
 });
 
-test('column form opens help right under its label, wrapping inside the label column', async ({ page }) => {
+test('column form opens help right under its label, wrapping inside the label column', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const problems = await openGallery(page);
     const form = page.locator('#form .form--columns');
     const step = Number.parseFloat(await tokenLength(page, '--space-1'));
@@ -442,7 +442,7 @@ function measureColumnLabels(form) {
     }));
 }
 
-test('column form labels wrap only between words and stack when a word does not fit, at 320 to 390 px', async ({ page }) => {
+test('column form labels wrap only between words and stack when a word does not fit, at 320 to 390 px', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const problems = await openGallery(page);
     const form = page.locator('#form .form--columns');
@@ -469,7 +469,7 @@ test('column form labels wrap only between words and stack when a word does not 
     expect(problems).toEqual([]);
 });
 
-test('form help toggle sits directly after its label text in stacked and column forms', async ({ page }) => {
+test('form help toggle sits directly after its label text in stacked and column forms', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const fields = page.locator('#form .field:has(> .field__help-toggle)');
     expect(await fields.count()).toBeGreaterThanOrEqual(3);
@@ -489,7 +489,7 @@ test('form help toggle sits directly after its label text in stacked and column 
     expect(problems).toEqual([]);
 });
 
-test('column form help field keeps a long hint clear of a wide counter', async ({ page }) => {
+test('column form help field keeps a long hint clear of a wide counter', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
     const problems = await openGallery(page);
     const field = page.locator('#form .form--columns .field:has(> .field__help-toggle):has(> .field__counter)');
     const others = page.locator('#form .form--columns .field:not(.field--stacked):not(:has(> .field__help-toggle)) > .field__control');
@@ -517,7 +517,7 @@ test('column form help field keeps a long hint clear of a wide counter', async (
     expect(problems).toEqual([]);
 });
 
-test('column form help toggle collapses on click and previews its help on hover', async ({ page }) => {
+test('column form help toggle collapses on click and previews its help on hover', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const field = page.locator('#form .form--columns .field[data-field]').first();
     const toggle = field.locator('.field__help-toggle');

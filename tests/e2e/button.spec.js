@@ -11,7 +11,7 @@ const VARIANTS = {
     small: '.button--small'
 };
 
-test('the button section shows every variant in every state', async ({ page }) => {
+test('the button section shows every variant in every state', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     await expect(page.locator('#button h2')).toHaveText('Button');
     for (const [variant, selector] of Object.entries(VARIANTS)) {
@@ -62,7 +62,7 @@ test('danger buttons fill or outline in the danger color', async ({ page }) => {
     expect(primary['background-color']).toBe(await tokenColor(page, '--color-primary'));
 });
 
-test('buttons take the button radius role', async ({ page }) => {
+test('buttons take the button radius role', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const radius = await tokenLength(page, '--radius-button');
     for (const selector of Object.values(VARIANTS)) {
@@ -70,7 +70,7 @@ test('buttons take the button radius role', async ({ page }) => {
     }
 });
 
-test('every button, including the small variant, is at least 44 by 44 px', async ({ page }) => {
+test('every button, including the small variant, is at least 44 by 44 px', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const { count, small } = await smallTargets(page, '#button .button');
     expect(count).toBeGreaterThanOrEqual(35);

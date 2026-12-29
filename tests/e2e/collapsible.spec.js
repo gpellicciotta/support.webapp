@@ -44,7 +44,7 @@ test('collapsible opens and closes by pointer and keyboard', async ({ page }, te
     expect(problems).toEqual([]);
 });
 
-test('find in page reveals a collapsed panel hidden until found', async ({ page }) => {
+test('find in page reveals a collapsed panel hidden until found', { tag: '@any-theme' }, async ({ page }) => {
     const problems = await openGallery(page);
     const toggle = page.locator('#collapsible-found-toggle');
     const panel = page.locator('#collapsible-found-panel');
@@ -59,7 +59,7 @@ test('find in page reveals a collapsed panel hidden until found', async ({ page 
 test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('collapsed panels stay hidden until found and expanded ones stay readable', async ({ page }) => {
+    test('collapsed panels stay hidden until found and expanded ones stay readable', { tag: '@any-theme' }, async ({ page }) => {
         await page.goto(GALLERY, { waitUntil: 'load' });
         await expect(page.locator('#collapsible-found-panel')).toHaveAttribute('hidden', 'until-found');
         await expect(page.locator('#collapsible-expanded-panel')).toBeVisible();

@@ -24,7 +24,7 @@ test('the chip section shows static, overdue, status, removable, and filter chip
     expect(problems).toEqual([]);
 });
 
-test('static chips are not focusable, and interactive chip parts are 44 px targets', async ({ page }) => {
+test('static chips are not focusable, and interactive chip parts are 44 px targets', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const statics = page.locator('#chip span.chip');
     expect(await statics.count()).toBeGreaterThanOrEqual(4);
@@ -41,7 +41,7 @@ test('static chips are not focusable, and interactive chip parts are 44 px targe
     }
 });
 
-test('chips take the chip radius role', async ({ page }) => {
+test('chips take the chip radius role', { tag: '@any-theme' }, async ({ page }) => {
     await openGallery(page);
     const radius = await tokenLength(page, '--radius-chip');
     for (const selector of ['span.chip', FILTER, '.chip__remove']) {

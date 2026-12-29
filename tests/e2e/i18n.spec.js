@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('translates scoped markup and switches catalogs safely', async ({ page }) => {
+test('translates scoped markup and switches catalogs safely', { tag: '@any-theme' }, async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {

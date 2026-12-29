@@ -17,7 +17,7 @@ async function openPortal(page) {
 }
 
 test.describe('notices', () => {
-    test('routes an error notice to a banner and an info notice to a toast, and dismissal removes both', async ({ page }) => {
+    test('routes an error notice to a banner and an info notice to a toast, and dismissal removes both', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const banners = page.locator('body > .app__banners');
         const toastRegion = page.locator('body > .app__overlays > .toast-region');
@@ -62,7 +62,7 @@ test.describe('notices', () => {
         expect(problems).toEqual([]);
     });
 
-    test('caps visible app banners at three and reveals waiting banners on dismissal', async ({ page }) => {
+    test('caps visible app banners at three and reveals waiting banners on dismissal', { tag: '@any-theme' }, async ({ page }) => {
         const problems = await openPortal(page);
         const appBanners = page.locator('body > .app__banners [data-notices-banner][data-notices-source="app"]');
         const errorButton = page.locator('[data-demo-notice-error]');
