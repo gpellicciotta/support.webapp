@@ -138,8 +138,9 @@
     color: var(--color-text-muted);
     font-size: var(--text-sm);
 }
+/* The summary line is a touch target, so its padding fills it up to the minimum target size. */
 .chat__activities > summary {
-    padding-block: var(--space-1);
+    padding-block: calc((var(--target-min) - 1lh) / 2);
     cursor: pointer;
 }
 .chat__activities > ul {
@@ -296,8 +297,9 @@
 }
 
 /* A new question shows as a heading and one line in the chat, with a link that opens the list at that question. */
+/* The link keeps the full target height; equal negative margins let it overhang, so its text line stays one line high. */
 .chat__link {
-    min-block-size: 0;
+    margin-block: calc((1lh - var(--target-min)) / 2);
     padding-inline: var(--space-1);
     font-size: inherit;
 }

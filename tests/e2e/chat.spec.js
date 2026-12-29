@@ -570,3 +570,22 @@ test('keeps the search and the older messages row inside 320 px with 200% text',
     }
     expect(problems).toEqual([]);
 });
+
+test('gives the steps summary and the Show the question link a 44 px target, with the link on a one-line text row', async ({ page }) => {
+    await page.goto('/demo/visual-style-gallery.html', { waitUntil: 'networkidle' });
+    const chat = page.locator('.chat', { has: page.locator('.chat__link') }).first();
+    const sizes = await chat.evaluate((node) => {
+        const link = node.querySelector('.chat__link');
+        const row = link.closest('p');
+        return {
+            summary: node.querySelector('.chat__activities > summary').getBoundingClientRect().height,
+            link: link.getBoundingClientRect().height,
+            row: row.getBoundingClientRect().height,
+            line: parseFloat(getComputedStyle(row).lineHeight)
+        };
+    });
+    expect(sizes.summary).toBeGreaterThanOrEqual(43.5);
+    expect(sizes.link).toBeGreaterThanOrEqual(43.5);
+    // The link overhangs its row, so the row stays one text line high.
+    expect(Math.abs(sizes.row - sizes.line)).toBeLessThanOrEqual(1);
+});
