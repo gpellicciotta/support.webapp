@@ -9,6 +9,7 @@ Principles, token groups, patterns, and the shell of the shared design system, w
 ---
 
 ## Principles
+- Start each sentence on a new line in all short UI text, including hints, messages and questions.
 - One system serves multiple apps; apps vendor it instead of copying files ([ADR-0005](../adrs/ADR-0005-distribution-and-versioning.md)).
 - Components and pages use semantic role tokens only; primitives stay private to their look.
 - Light and dark themes redefine semantic tokens only; `data-theme` overrides the system preference.

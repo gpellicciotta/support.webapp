@@ -617,6 +617,60 @@ Upgrading an existing app:
 - Pass parsed releases from `parseChangelog` or a server changelog endpoint; use `groupByArea`, `showStatus`, and `pageSize` for admin consoles.
 - See the [Release notes section](../../src/demo/visual-style-gallery.html#release-notes) of the gallery.
 
+### issue-report
+Proposed [Report an Issue wireframe](../design/ui-wireframes.html#wf-actions-menu-report). The package does not export these functions yet.
+The header icon, Help page button and view’s Actions menu item open the same panel.
+We keep the header icon on phones. Its tooltip and accessible name are “Report an issue”.
+The [Help page](#help-page) keeps its existing email option.
+
+#### Construction and ownership
+- `createIssueReport(document, { context, onSubmit, labels })` builds the root.
+- `attachIssueReport(root, options)` enhances an existing root with the same options.
+- Both return `{ element, open, close, destroy }`. We mount `element` once and call `open(trigger)` from any entry.
+- `close()` follows the same discard rules as Cancel. `destroy()` removes listeners and releases the draft.
+- `labels` optionally overrides visible and accessible strings by name, including status, error and confirmation text.
+- Only the app delivers or persists reports. The component uses no network, browser storage or telemetry.
+
+#### Fields and payload
+We stack [fields](#field) in reading order. Title is optional and accepts up to 100 characters.
+The required multiline field asks “What went wrong or could be better?” Enter inserts a line break.
+We disable Send for blank or whitespace-only text.
+
+We call `onSubmit({ title, text, context })` once per attempt.
+We trim the title and preserve report text, including line breaks.
+An omitted title becomes an empty string.
+The promise resolves to `{ id }` or rejects with a message.
+The app returns a nonempty string without the leading `#`. We display it as plain text.
+
+#### Context and privacy
+We snapshot context on open so the preview matches the submitted details.
+The app supplies `context` with `screen`, `version`, optional `lastError` and optional `extra` label/value pairs.
+We add the safe screen address, browser name, window dimensions, theme and timestamp.
+We list the last displayed error when available. App pairs can identify the project.
+Show context details starts collapsed. The separate Include context switch starts on.
+We pass the displayed list as ordered `{ label, value }` strings, or an empty array when switched off.
+
+We strip credentials, query and fragment from addresses and omit paths containing secrets.
+The app supplies only allowlisted, sanitized values, including error messages. We omit unsafe or uncertain details before preview.
+We never collect access tokens, form contents, clipboard data or hidden page state as context.
+
+#### Gallery states and dismissal
+We use a right side panel from 64rem and a full-height [dialog](#dialog) below that width.
+We focus the description on open, contain focus in the phone dialog and restore focus to the trigger on close.
+For a menu item, focus returns to its Actions button.
+
+- **Empty** shows blank fields, collapsed details and disabled Send.
+- **Filled** enables Send. Cancel sits left of Send, right-aligned inside the form.
+- **Sending** announces progress and locks editing, duplicate submission and dismissal until settlement.
+- **Sent** clears the draft and closes the panel. We announce a persistent [toast](#toast) without a link.
+  It reads “The issue has been reported with ID #{{id}}.” It stays until the person selects Close.
+- **Failed** announces the rejection in an alert. We retain all fields and choices for editing and Retry.
+- **Read-only** applies when the app omits `onSubmit`. We allow inspection and Close without editing or sending.
+
+Cancel, Escape and host dismissal ask “Discard your report?” when either text field contains unsent input.
+We use a red confirmation border, preserving saturation and lightness from `--color-danger` in both themes.
+Keep editing or Escape dismisses the question without losing changes. Discard clears the draft and closes the panel.
+
 ### help-page
 Help page pattern ([help-page.js](../../src/js/help-page.js), [help-page.css](../../src/css/components/help-page.css)).
 Uses [collapsible.js](../../src/js/collapsible.js), [release-notes.js](../../src/js/release-notes.js), and [icon.js](../../src/js/icon.js).

@@ -752,6 +752,75 @@
     </style>
 
     <style data-screen="wf-actions-menu">
+        #wf-actions-menu #wf-actions-menu-report { margin-block-start: var(--space-6); }
+        #wf-actions-menu #wf-actions-menu-report .wireframe-controls label { flex-wrap: wrap; }
+        #wf-actions-menu .wf-actions-menu-stage {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            margin-block-start: var(--space-4);
+            background: var(--color-surface-sunken);
+            border: var(--border-width) solid var(--color-border);
+            overflow-wrap: anywhere;
+        }
+        #wf-actions-menu .wf-actions-menu-stage > * { padding: var(--space-4); min-inline-size: 0; }
+        #wf-actions-menu .wf-actions-menu-stage h4,
+        #wf-actions-menu .wf-actions-menu-stage p,
+        #wf-actions-menu .wf-actions-menu-stage dl,
+        #wf-actions-menu .wf-actions-menu-stage dd { margin: 0; }
+        #wf-actions-menu .wf-actions-menu-stage aside:not([hidden]),
+        #wf-actions-menu .wf-actions-menu-stage form:not([hidden]),
+        #wf-actions-menu .wf-actions-menu-stage article:not([hidden]) {
+            display: grid;
+            align-content: start;
+            gap: var(--space-4);
+            grid-template-columns: minmax(0, 1fr);
+        }
+        #wf-actions-menu .wf-actions-menu-stage aside {
+            min-block-size: 100dvh;
+            background: var(--color-surface);
+        }
+        #wf-actions-menu .wf-actions-menu-stage:has(aside:not([hidden])) article { display: none; }
+        @media (min-width: 64rem) {
+            #wf-actions-menu .wf-actions-menu-stage:has(aside:not([hidden])) {
+                grid-template-columns: minmax(0, 1fr) 30rem;
+            }
+            #wf-actions-menu .wf-actions-menu-stage:has(aside:not([hidden])) article { display: grid; }
+            #wf-actions-menu .wf-actions-menu-stage aside {
+                min-block-size: 38rem;
+                border-inline-start: var(--border-width) solid var(--color-border);
+            }
+        }
+        #wf-actions-menu .wf-actions-menu-stage summary { cursor: pointer; padding-block: var(--space-3); }
+        #wf-actions-menu .wf-actions-menu-stage dt { color: var(--color-text-muted); font-size: var(--text-sm); }
+        #wf-actions-menu .wf-actions-menu-stage dd { margin-block-end: var(--space-2); }
+        #wf-actions-menu .wf-actions-menu-stage details { border-block: var(--border-width) solid var(--color-border); }
+        #wf-actions-menu .wf-actions-menu-stage [hidden] { display: none; }
+        #wf-actions-menu .wf-actions-menu-stage .card { display: grid; gap: var(--space-3); justify-items: start; }
+        #wf-actions-menu .wf-actions-menu-stage .card__title { margin: 0; }
+        #wf-actions-menu .wf-actions-menu-stage h4 { font-size: var(--text-lg); }
+        #wf-actions-menu .wf-actions-menu-stage header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-block-end: var(--border-width) solid var(--color-border);
+        }
+        #wf-actions-menu .wf-actions-menu-stage [data-result] { position: static; }
+        #wf-actions-menu .wf-actions-menu-stage [data-confirm] {
+            border: var(--border-width) solid var(--color-danger);
+            border-color: hsl(from var(--color-danger) 0 s l);
+            border-radius: var(--radius-card);
+            padding: var(--space-3);
+        }
+        #wf-actions-menu .wf-actions-menu-stage [data-confirm] p { margin-block-end: var(--space-2); }
+        @media (max-width: 63.99rem) {
+            #wf-actions-menu .wf-actions-menu-stage { margin-inline: calc(-1 * var(--space-4)); }
+        }
+        #wf-actions-menu .wf-actions-menu-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+            justify-content: end;
+        }
         /* Screen styles of #wf-actions-menu: a sample app frame with anchored Actions menus and download states. */
         #wf-actions-menu .wf-actions-menu-sprite { display: none; }
         /* Words wrap only between words; a token wider than its line breaks rather than overflow. This is the library rule. */
@@ -4317,6 +4386,7 @@
 
         <section id="wf-actions-menu" class="wireframe-screen" aria-labelledby="wf-actions-menu-title">
             <h2 id="wf-actions-menu-title">Anchored Actions menu</h2>
+            <a href="#wf-actions-menu-report">Report an Issue</a>
             <svg class="wf-actions-menu-sprite" aria-hidden="true" focusable="false">
                 <symbol id="wf-actions-menu-icon-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
                 <symbol id="wf-actions-menu-icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -4471,6 +4541,97 @@
             </div>
             <div class="toast-region wf-actions-menu-toasts" role="region" aria-label="Notifications"></div>
             <p class="wireframe-log" role="status"></p>
+            <section id="wf-actions-menu-report">
+                <h3>Report an Issue</h3>
+                <div class="wireframe-controls">
+                    <label>Example state
+                        <select id="wf-actions-menu-state">
+                            <option>Empty</option><option>Filled</option><option>Sending</option>
+                            <option>Sent</option><option>Failed</option><option>Read-only</option>
+                        </select>
+                    </label>
+                    <button class="button button--secondary" type="button" data-entry>Show entry points</button>
+                </div>
+                <div class="wf-actions-menu-stage">
+                    <article>
+                        <header>
+                            <h4>Help</h4>
+                            <button class="icon-button" type="button" data-open-report title="Report an issue" aria-label="Report an issue">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2Z"/>
+                                    <path d="M12 7v4m0 3h.01"/>
+                                </svg>
+                            </button>
+                        </header>
+                        <details>
+                            <summary>Actions</summary>
+                            <button class="button button--quiet" type="button" data-open-report>Report an Issue</button>
+                        </details>
+                        <p>Enter a topic in the search box.</p>
+                        <div class="card" id="wf-actions-menu-help">
+                            <h5 class="card__title">Still need help?</h5>
+                            <p class="card__text">Tell us what happened or suggest a change.</p>
+                            <button class="button button--secondary" type="button" data-open-report>Report an Issue</button>
+                        </div>
+                        <div class="toast-region" data-result hidden>
+                            <div class="toast">
+                                <p class="toast__text" role="status">The issue has been reported with ID #124.</p>
+                                <button class="button button--quiet" type="button">Close</button>
+                            </div>
+                        </div>
+                    </article>
+                    <aside role="dialog" aria-labelledby="wf-actions-menu-heading">
+                        <h4 id="wf-actions-menu-heading" tabindex="-1">Report an Issue</h4>
+                        <p role="status" hidden></p>
+                        <form>
+                            <div class="field">
+                                <label class="field__label" for="wf-actions-menu-subject">Title (optional)</label>
+                                <input class="field__control" id="wf-actions-menu-subject" name="subject" maxlength="100">
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="wf-actions-menu-message">What went wrong or could be better?</label>
+                                <textarea class="field__control" id="wf-actions-menu-message" name="message" rows="4" required></textarea>
+                                <p class="field__hint">Required.<br>Leave out passwords and access tokens.</p>
+                            </div>
+                            <div>
+                                <label class="switch">
+                                    <input class="switch__control" type="checkbox" role="switch" checked>
+                                    <span class="switch__label">Include context</span>
+                                </label>
+                                <details>
+                                    <summary>Show context details</summary>
+                                    <dl>
+                                        <dt>Screen</dt><dd>Help</dd>
+                                        <dt>Address</dt><dd>/help</dd>
+                                        <dt>App version</dt><dd>1.1.1</dd>
+                                        <dt>Browser</dt><dd data-browser></dd>
+                                        <dt>Window size</dt><dd data-size></dd>
+                                        <dt>Theme</dt><dd data-theme-name></dd>
+                                        <dt>Time</dt><dd data-time></dd>
+                                        <dt>Last error</dt><dd>Search timed out.</dd>
+                                        <dt>Project</dt><dd>Customer portal</dd>
+                                    </dl>
+                                </details>
+                            </div>
+                            <p class="field__error" role="alert" hidden>Could not connect.<br>Check your connection and try again.</p>
+                            <div class="wf-actions-menu-buttons">
+                                <button class="button button--secondary" type="button" data-cancel>Cancel</button>
+                                <button class="button" type="submit">Send</button>
+                            </div>
+                        </form>
+                        <div data-confirm hidden>
+                            <p>Discard your report?</p>
+                            <div class="wf-actions-menu-buttons">
+                                <button class="button button--secondary" type="button" data-keep>Keep editing</button>
+                                <button class="button button--danger" type="button" data-discard>Discard</button>
+                            </div>
+                        </div>
+                        <div class="wf-actions-menu-buttons" data-close hidden>
+                            <button class="button button--secondary" type="button">Close</button>
+                        </div>
+                    </aside>
+                </div>
+            </section>
             <script>
                 // Screen script of #wf-actions-menu, in its own scope.
                 (() => {
@@ -5204,6 +5365,125 @@
                     syncLogPaging();
                     drawPortal();
                     applyRealm();
+                    setupReport();
+
+                    function setupReport() {
+                        const report = $('#wf-actions-menu-report');
+                        const find = selector => report.querySelector(selector);
+                        const state = find('select');
+                        const panel = find('aside');
+                        const form = find('form');
+                        const { subject, message } = form.elements;
+                        const send = find('[type=submit]');
+                        const cancel = find('[data-cancel]');
+                        const confirm = find('[data-confirm]');
+                        const status = find('aside [role=status]');
+                        const result = find('[data-result]');
+                        let opener;
+                        let timer;
+
+                        function update() {
+                            send.disabled = !message.value.trim() || message.disabled;
+                        }
+
+                        function show(name, reset = false) {
+                            clearTimeout(timer);
+                            state.value = name;
+                            panel.hidden = name === 'Sent';
+                            confirm.hidden = true;
+                            const busy = name === 'Sending';
+                            const locked = name === 'Read-only';
+                            const sent = name === 'Sent';
+                            if (reset) {
+                                form.reset();
+                                find('form details').open = false;
+                                if (!sent && name !== 'Empty') {
+                                    subject.value = 'Help search times out';
+                                    message.value = 'I searched Help for “account settings”.\nThe search timed out twice.';
+                                }
+                                find('[data-size]').textContent = innerWidth + ' × ' + innerHeight;
+                                find('[data-time]').textContent = new Date().toLocaleString();
+                                find('[data-browser]').textContent = navigator.userAgent.match(/Firefox|Chrome|Safari/)?.[0] || 'Unknown';
+                                find('[data-theme-name]').textContent = wireframe.theme;
+                            }
+                            for (const control of form.elements) {
+                                control.disabled = busy || locked;
+                            }
+                            form.hidden = sent;
+                            result.hidden = !sent;
+                            if (sent) {
+                                form.reset();
+                                (opener || find('article summary')).focus();
+                            }
+                            find('[data-close]').hidden = !locked;
+                            find('form .wf-actions-menu-buttons').hidden = locked;
+                            find('[role=alert]').hidden = name !== 'Failed';
+                            status.textContent = { Sending: 'Sending report…', 'Read-only': 'This report is read-only.' }[name] || '';
+                            status.hidden = !status.textContent;
+                            send.textContent = name === 'Failed' ? 'Retry' : 'Send';
+                            update();
+                        }
+
+                        function close() {
+                            clearTimeout(timer);
+                            panel.hidden = true;
+                            result.hidden = true;
+                            form.reset();
+                            (opener || find('article summary')).focus();
+                        }
+
+                        function dismiss() {
+                            if (state.value === 'Sending') {
+                                return;
+                            }
+                            if (!confirm.hidden) {
+                                confirm.hidden = true;
+                                cancel.focus();
+                            }
+                            else if (!form.hidden && !message.disabled && (subject.value || message.value)) {
+                                confirm.hidden = false;
+                                find('[data-keep]').focus();
+                            }
+                            else {
+                                close();
+                            }
+                        }
+
+                        for (const button of report.querySelectorAll('[data-open-report]')) {
+                            button.onclick = () => {
+                                opener = button.closest('details')?.querySelector('summary') || button;
+                                find('article details').open = false;
+                                show('Empty', true);
+                                message.focus();
+                            };
+                        }
+                        find('[data-entry]').onclick = () => {
+                            close();
+                            find('article details').open = true;
+                        };
+                        state.onchange = () => show(state.value, true);
+                        form.oninput = update;
+                        form.onsubmit = event => {
+                            event.preventDefault();
+                            if (!send.disabled) {
+                                show('Sending');
+                                timer = setTimeout(() => {
+                                    show('Sent');
+                                }, 1200);
+                            }
+                        };
+                        find('[data-result] button').onclick = close;
+                        cancel.onclick = dismiss;
+                        find('[data-close] button').onclick = close;
+                        find('[data-keep]').onclick = dismiss;
+                        find('[data-discard]').onclick = close;
+                        panel.onkeydown = event => {
+                            if (event.key === 'Escape') {
+                                dismiss();
+                            }
+                        };
+                        show({ empty: 'Empty', loading: 'Sending', error: 'Failed', readonly: 'Read-only' }[wireframe.start] || 'Filled', true);
+                    }
                 })();
             </script>
         </section>

@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.2-pre
+- Docs: Designed Report an Issue with a header shortcut, optional context and a persistent confirmation showing the report ID.
 - DevEx: Tagged each browser test with the projects it does not need; with the changes below, the full check takes 13 minutes instead of 34.
 - DevEx: Split the browser tests over four parallel jobs in the GitHub checks, which the publish workflow now calls.
 - DevEx: Raised the browser tests' parallel workers from two to four; `PW_WORKERS` still overrides the count.
