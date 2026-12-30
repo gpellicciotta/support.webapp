@@ -2,6 +2,78 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { openGallery, selectGalleryLook, ring, expectRing, tokenColor, tokenLength, expectAnchored, smallTargets, styles, TEXT_200, TEXT_SPACING, escapingText } from './gallery-helpers.js';
 
+test('card toolbar centers selected text and paints the full focus ring', async ({ page }) => {
+    const failures = [];
+    page.on('requestfailed', request => failures.push(request.url()));
+    const width = page.viewportSize().width === 390 ? 390 : 820;
+    await page.setViewportSize({ width, height: 900 });
+    const problems = await openGallery(page);
+    const focus = await tokenColor(page, '--color-focus');
+    const view = page.locator('#table [data-gallery-sortable-table]');
+    const sort = view.locator('[data-table-state-sort]');
+    await view.evaluate(root => {
+        root.dataset.tableCardsBelow = '64rem';
+        const toolbar = root.querySelector('.table__toolbar');
+        toolbar.replaceChildren(toolbar.querySelector('[data-table-state-sort]').closest('.field'));
+        toolbar.style.margin = '0';
+        toolbar.style.paddingBlockEnd = '0';
+        root.querySelector('.table__frame').style.position = 'relative';
+        toolbar.after(root.querySelector('.table__frame'));
+        window.dispatchEvent(new Event('resize'));
+    });
+    await expect(sort).toBeVisible();
+    await page.keyboard.press('Tab');
+    await sort.focus();
+    for (const dense of [false, true]) {
+        // Match the consuming app's compact fields above its 40rem breakpoint.
+        await sort.evaluate((select, compact) => {
+            document.documentElement.style.fontSize = compact ? '0.8125rem' : '1rem';
+            if (innerWidth >= 640) {
+                select.style.minBlockSize = '2.125rem';
+                select.style.paddingBlock = '0';
+            }
+        }, dense);
+        for (const wrapped of [false, true]) {
+            await sort.evaluate((select, multiline) => {
+                select.selectedOptions[0].textContent = multiline ? 'Status '.repeat(22) : 'Status';
+                select.scrollIntoView({ block: 'center' });
+            }, wrapped);
+            const box = await sort.boundingBox();
+            const clip = { x: Math.round(box.x) - 6, y: Math.round(box.y) - 6, width: Math.round(box.width) + 12, height: Math.round(box.height) + 12 };
+            const path = process.env.TABLE_PROOF && `${process.env.TABLE_PROOF}-${width}-${await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')}-${dense}-${wrapped}.png`;
+            const png = await page.screenshot({ clip, path, animations: 'disabled' });
+            const { offset, edges, height } = await page.evaluate(async bytes => {
+                const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }));
+                const { width: w, height: h } = bitmap;
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(bitmap, 0, 0);
+                const pixel = (x, y) => [...ctx.getImageData(Math.floor(x), Math.floor(y), 1, 1).data];
+                const edges = [[w / 2, 5], [w / 2, h - 6], [5, h / 2], [w - 6, h / 2]].map(([x, y]) => pixel(x, y));
+                const ground = pixel(12, 10);
+                const rows = [];
+                for (let y = 10; y < h - 10; y++) {
+                    for (let x = 14; x < w - 45; x++) {
+                        if (pixel(x, y).some((value, i) => Math.abs(value - ground[i]) > 80)) {
+                            rows.push(y);
+                            break;
+                        }
+                    }
+                }
+                return { offset: (rows[0] + rows.at(-1) + 1 - h) / 2, edges, height: rows.at(-1) - rows[0] };
+            }, [...png]);
+            expect.soft(Math.abs(offset)).toBeLessThanOrEqual(1);
+            expect.soft(height > 20).toBe(wrapped);
+            for (const edge of edges) {
+                expect.soft(`rgb(${edge.slice(0, 3).join(', ')})`).toBe(focus);
+            }
+        }
+    }
+    expect([...problems, ...failures]).toEqual([]);
+});
+
 for (const look of ['neutral', 'warm', 'bright']) {
     test(`${look} tables preserve headers and captions with keyboard scroll containment`, async ({ page }, testInfo) => {
         const failures = [];

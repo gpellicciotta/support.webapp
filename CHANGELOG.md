@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.2-pre
+- Components: Centered selected text in card table toolbars and kept the full focus ring visible above adjacent cards.
 - Components: Added Report an Issue with app-approved paths, optional context, retry, discard confirmation and a persistent confirmation showing the issue ID.
 - Components: Enlarged the report expand mark, aligned context in a two-column card and clarified the confirmation.
 - Components: Stacked report context values below labels when enlarged text leaves insufficient column space.

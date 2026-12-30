@@ -47,7 +47,14 @@
   }
 
   .table__view[data-table-cards] .table__toolbar select {
+    align-items: center;
     white-space: normal;
+  }
+
+  /* Keep the outer focus glow above the following table frame. */
+  .table__view[data-table-cards] .table__toolbar select:focus {
+    position: relative;
+    z-index: 1;
   }
 
   .table__view[data-table-cards] .table__toolbar select::picker-icon {

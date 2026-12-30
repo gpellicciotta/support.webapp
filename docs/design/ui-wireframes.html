@@ -187,7 +187,14 @@
         @supports (appearance: base-select) {
             #wf-table .table-view--cards .toolbar select,
             #wf-table .table-view--cards .toolbar select::picker(select) { appearance: base-select; }
-            #wf-table .table-view--cards .toolbar select { white-space: normal; }
+            #wf-table .table-view--cards .toolbar select {
+                align-items: center;
+                white-space: normal;
+            }
+            #wf-table .table-view--cards .toolbar select:focus {
+                position: relative;
+                z-index: 1;
+            }
             #wf-table .table-view--cards .toolbar select::picker-icon { display: none; }
             #wf-table .table-view--cards .toolbar select::picker(select) {
                 max-inline-size: calc(100vw - 2 * 4px);
