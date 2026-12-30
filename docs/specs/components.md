@@ -618,7 +618,8 @@ Upgrading an existing app:
 - See the [Release notes section](../../src/demo/visual-style-gallery.html#release-notes) of the gallery.
 
 ### issue-report
-Proposed [Report an Issue wireframe](../design/ui-wireframes.html#wf-actions-menu-report). The package does not export these functions yet.
+[Report an Issue](../../src/js/issue-report.js) follows the [approved wireframe](../design/ui-wireframes.html#wf-actions-menu-report).
+The [gallery demo](../../src/demo/issue-report.html) shows all three entry points and six states.
 The header icon, Help page button and view’s Actions menu item open the same panel.
 We keep the header icon on phones. Its tooltip and accessible name are “Report an issue”.
 The [Help page](#help-page) keeps its existing email option.
@@ -626,6 +627,9 @@ The [Help page](#help-page) keeps its existing email option.
 #### Construction and ownership
 - `createIssueReport(document, { context, onSubmit, labels })` builds the root.
 - `attachIssueReport(root, options)` enhances an existing root with the same options.
+- We use the dialog markup from `createIssueReport` and mount it before opening so context controls resolve their IDs.
+- For Actions, we pass the menu button to `open` after closing the menu.
+- The `sent` label uses `{{id}}` for the plain-text identifier.
 - Both return `{ element, open, close, destroy }`. We mount `element` once and call `open(trigger)` from any entry.
 - `close()` follows the same discard rules as Cancel. `destroy()` removes listeners and releases the draft.
 - `labels` optionally overrides visible and accessible strings by name, including status, error and confirmation text.
@@ -648,9 +652,14 @@ The app supplies `context` with `screen`, `version`, optional `lastError` and op
 We add the safe screen address, browser name, window dimensions, theme and timestamp.
 We list the last displayed error when available. App pairs can identify the project.
 Show context details starts collapsed. The separate Include context switch starts on.
+The expand mark measures 12 px at the default text size.
+A card aligns each label with its value in two columns. Long values wrap within the second column.
 We pass the displayed list as ordered `{ label, value }` strings, or an empty array when switched off.
 
-We strip credentials, query and fragment from addresses and omit paths containing secrets.
+The app may supply a known-safe path or HTTP(S) URL in `context.address`.
+We keep only the path, dropping credentials, host, query and fragment.
+For example, `/tasks/T0123?token=x#y` becomes `/tasks/T0123`.
+Without an override, we use the current path only for simple route names without sensitive terms or identifiers.
 The app supplies only allowlisted, sanitized values, including error messages. We omit unsafe or uncertain details before preview.
 We never collect access tokens, form contents, clipboard data or hidden page state as context.
 
@@ -663,7 +672,7 @@ For a menu item, focus returns to its Actions button.
 - **Filled** enables Send. Cancel sits left of Send, right-aligned inside the form.
 - **Sending** announces progress and locks editing, duplicate submission and dismissal until settlement.
 - **Sent** clears the draft and closes the panel. We announce a persistent [toast](#toast) without a link.
-  It reads “The issue has been reported with ID #{{id}}.” It stays until the person selects Close.
+  It reads “The issue (with ID #{{id}}) has been reported.” It stays until the person selects Close.
 - **Failed** announces the rejection in an alert. We retain all fields and choices for editing and Retry.
 - **Read-only** applies when the app omits `onSubmit`. We allow inspection and Close without editing or sending.
 

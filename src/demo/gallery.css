@@ -340,6 +340,7 @@
 .token--color-primary-active { --specimen: var(--color-primary-active); }
 .token--color-on-primary { --specimen: var(--color-on-primary); }
 .token--color-danger { --specimen: var(--color-danger); }
+.token--color-discard-border { --specimen: var(--color-discard-border); }
 .token--color-danger-hover { --specimen: var(--color-danger-hover); }
 .token--color-danger-active { --specimen: var(--color-danger-active); }
 .token--color-on-danger { --specimen: var(--color-on-danger); }

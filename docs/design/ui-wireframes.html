@@ -791,8 +791,40 @@
             }
         }
         #wf-actions-menu .wf-actions-menu-stage summary { cursor: pointer; padding-block: var(--space-3); }
-        #wf-actions-menu .wf-actions-menu-stage dt { color: var(--color-text-muted); font-size: var(--text-sm); }
-        #wf-actions-menu .wf-actions-menu-stage dd { margin-block-end: var(--space-2); }
+        #wf-actions-menu .wf-actions-menu-stage form summary {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        #wf-actions-menu .wf-actions-menu-stage form summary::-webkit-details-marker { display: none; }
+        #wf-actions-menu .wf-actions-menu-stage form summary::before {
+            content: "";
+            flex: none;
+            inline-size: var(--space-3);
+            block-size: var(--space-3);
+            background: currentColor;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+        #wf-actions-menu .wf-actions-menu-stage form details[open] summary::before { transform: rotate(90deg); }
+        #wf-actions-menu .wf-actions-menu-stage dl.card {
+            display: grid;
+            grid-template-columns: fit-content(42%) minmax(0, 1fr);
+            align-items: baseline;
+            gap: var(--space-2) var(--space-3);
+            padding: var(--space-3);
+            margin-block-end: var(--space-3);
+            border: var(--border-width) solid var(--color-border);
+            overflow-wrap: anywhere;
+        }
+        #wf-actions-menu .wf-actions-menu-stage form details { container-type: inline-size; }
+        @container (inline-size < 15rem) {
+            #wf-actions-menu .wf-actions-menu-stage dl.card {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 0;
+            }
+            #wf-actions-menu .wf-actions-menu-stage dd + dt { margin-block-start: var(--space-3); }
+        }
+        #wf-actions-menu .wf-actions-menu-stage dt { color: var(--color-text-muted); }
         #wf-actions-menu .wf-actions-menu-stage details { border-block: var(--border-width) solid var(--color-border); }
         #wf-actions-menu .wf-actions-menu-stage [hidden] { display: none; }
         #wf-actions-menu .wf-actions-menu-stage .card { display: grid; gap: var(--space-3); justify-items: start; }
@@ -4575,7 +4607,7 @@
                         </div>
                         <div class="toast-region" data-result hidden>
                             <div class="toast">
-                                <p class="toast__text" role="status">The issue has been reported with ID #124.</p>
+                                <p class="toast__text" role="status">The issue (with ID #124) has been reported.</p>
                                 <button class="button button--quiet" type="button">Close</button>
                             </div>
                         </div>
@@ -4600,7 +4632,7 @@
                                 </label>
                                 <details>
                                     <summary>Show context details</summary>
-                                    <dl>
+                                    <dl class="card">
                                         <dt>Screen</dt><dd>Help</dd>
                                         <dt>Address</dt><dd>/help</dd>
                                         <dt>App version</dt><dd>1.1.1</dd>
@@ -5402,7 +5434,9 @@
                                     message.value = 'I searched Help for “account settings”.\nThe search timed out twice.';
                                 }
                                 find('[data-size]').textContent = innerWidth + ' × ' + innerHeight;
-                                find('[data-time]').textContent = new Date().toLocaleString();
+                                const now = new Date();
+                                const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+                                find('[data-time]').textContent = local.toISOString().slice(0, 16).replace('T', ' ');
                                 find('[data-browser]').textContent = navigator.userAgent.match(/Firefox|Chrome|Safari/)?.[0] || 'Unknown';
                                 find('[data-theme-name]').textContent = wireframe.theme;
                             }

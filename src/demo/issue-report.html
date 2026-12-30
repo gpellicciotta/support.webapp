@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../looks/neutral/index.css">
+    <link rel="stylesheet" href="gallery.css">
+    <title>Report an Issue · support.webapp</title>
+</head>
+<body class="app app--scroll-page">
+    <header class="app__top-bar">
+        <h1 class="app__brand">Help</h1>
+        <div class="app__top-actions">
+            <button type="button" class="icon-button" title="Report an issue" aria-label="Report an issue">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2Z"/>
+                    <path d="M12 7v4m0 3h.01"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main class="app__main">
+        <section class="gallery-section">
+            <a href="visual-style-gallery.html#issue-report">Gallery</a>
+            <h2>Report an Issue</h2>
+            <p>This demo uses example reports. Nothing leaves this page.</p>
+            <label class="field">Example state
+                <select class="field__control">
+                    <option>Choose a state</option><option>Empty</option><option>Filled</option>
+                    <option>Sending</option><option>Sent</option><option>Failed</option><option>Read-only</option>
+                </select>
+            </label>
+            <details>
+                <summary>Actions</summary>
+                <button class="button button--quiet">Report an Issue</button>
+            </details>
+            <div class="card">
+                <h3 class="card__title">Still need help?</h3>
+                <p class="card__text">Tell us what happened or suggest a change.</p>
+                <button class="button button--secondary">Report an Issue</button>
+            </div>
+        </section>
+    </main>
+    <script type="module">
+        import { createIssueReport } from '../js/issue-report.js';
+
+        const context = { screen: 'Help', version: '1.1.1', lastError: 'Search timed out.', extra: { Project: 'Customer portal' } };
+        let attempt;
+        async function onSubmit() {
+            const state = attempt;
+            attempt = '';
+            if (state === 'Failed') {
+                throw new Error('Could not connect. Check your connection and try again.');
+            }
+            if (state !== 'Sent') {
+                await new Promise(resolve => setTimeout(resolve, 1500));
+            }
+            return { id: '124' };
+        }
+        const report = createIssueReport(document, { context, onSubmit });
+        const preview = createIssueReport(document, { context });
+        const select = document.querySelector('select');
+        const menu = document.querySelector('details');
+        for (const button of document.querySelectorAll('button')) {
+            button.onclick = () => {
+                menu.open = false;
+                report.open(menu.contains(button) ? menu.querySelector('summary') : button);
+            };
+        }
+        document.body.append(report.element, preview.element);
+        select.onchange = () => {
+            const state = select.value;
+            if (!select.selectedIndex) {
+                return;
+            }
+            select.selectedIndex = 0;
+            const controller = state === 'Read-only' ? preview : report;
+            controller.open(select);
+            const form = controller.element.querySelector('form');
+            if (state !== 'Empty') {
+                form.querySelector('input').value = 'Help search times out';
+                const text = form.querySelector('textarea');
+                text.value = 'I searched Help for “account settings”.\nThe search timed out twice.';
+                text.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            if (['Sending', 'Sent', 'Failed'].includes(state)) {
+                attempt = state;
+                form.requestSubmit();
+            }
+        };
+    </script>
+</body>
+</html>

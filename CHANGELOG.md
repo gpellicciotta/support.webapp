@@ -10,6 +10,9 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.2-pre
+- Components: Added Report an Issue with app-approved paths, optional context, retry, discard confirmation and a persistent confirmation showing the issue ID.
+- Components: Enlarged the report expand mark, aligned context in a two-column card and clarified the confirmation.
+- Components: Stacked report context values below labels when enlarged text leaves insufficient column space.
 - Docs: Designed Report an Issue with a header shortcut, optional context and a persistent confirmation showing the report ID.
 - DevEx: Tagged each browser test with the projects it does not need; with the changes below, the full check takes 13 minutes instead of 34.
 - DevEx: Split the browser tests over four parallel jobs in the GitHub checks, which the publish workflow now calls.

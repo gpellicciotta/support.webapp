@@ -440,6 +440,13 @@
       "required": true
     },
     {
+      "name": "--color-discard-border",
+      "category": "Danger",
+      "group": "color",
+      "owner": "base",
+      "required": true
+    },
+    {
       "name": "--color-danger-hover",
       "category": "Danger",
       "group": "color",
@@ -1037,6 +1044,7 @@
     "action-registry",
     "notices",
     "inbox",
+    "issue-report",
     "help-page",
     "markdown",
     "chat",

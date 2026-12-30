@@ -1,6 +1,7 @@
 /* Shared space, motion, layers, layout, and theme selection. */
 :root {
   color-scheme: light dark;
+  --color-discard-border: hsl(from var(--color-danger) 0 s l);
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
