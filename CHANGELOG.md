@@ -9,6 +9,8 @@ All notable changes to this project are documented here.
 
 ---
 
+## v1.2.1-pre
+
 ## v1.2.0 [released: 2026-12-31]
 - Components: Widened toasts, so a message keeps to one line wherever the screen has room for it.
 - Components: Added Report an Issue with app-approved paths, context read at each opening, retry and discard confirmation.
