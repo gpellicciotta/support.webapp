@@ -9,7 +9,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## v1.2.0-pre
+## v1.2.0 [released: 2026-12-31]
 - Components: Widened toasts, so a message keeps to one line wherever the screen has room for it.
 - Components: Added Report an Issue with app-approved paths, context read at each opening, retry and discard confirmation.
   A persistent toast shows the issue ID, in the app's own toast region when it passes one. Every look has the header icon.
