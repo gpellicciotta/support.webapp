@@ -98,6 +98,28 @@
             font-size: var(--text-sm);
         }
         .wireframe-log:empty { display: none; }
+        #table-alignment .pager { margin-block-start: var(--space-3); }
+        @media (max-width: 48rem) {
+            #table-alignment #table-history :is(table, tbody) { display: block; }
+            #table-alignment #table-history thead { display: none; }
+            #table-alignment #table-history tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                align-items: start;
+                padding: var(--space-4);
+                gap: var(--space-3);
+            }
+            #table-alignment #table-history :is(td, th) {
+                block-size: auto;
+                padding: 0;
+                border: 0;
+            }
+            #table-alignment #table-history td:last-child {
+                grid-area: 1 / 2;
+                justify-self: end;
+            }
+            #table-alignment #table-history td:nth-child(4) { grid-column: 1 / -1; inline-size: fit-content; }
+        }
     </style>
     <style data-screen="wf-table">
         /*
@@ -2097,6 +2119,72 @@
     </script>
 
     <main>
+        <aside id="table-alignment" class="wireframe-screen" aria-labelledby="table-alignment-title">
+            <h2 id="table-alignment-title">Table alignment</h2>
+            <h3>Data table</h3>
+            <div class="table__scroll" role="region" aria-labelledby="table-readings-caption" tabindex="0">
+                <table class="table">
+                    <caption class="table__caption" id="table-readings-caption">Readings this week</caption>
+                    <thead><tr><th scope="col">Day</th><th scope="col">Meter location</th><th scope="col" class="table__numeric">Energy used</th><th scope="col">Details</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Monday</th><td>Kitchen electricity meter</td><td class="table__numeric">18.50 kWh</td><td><button class="button button--secondary button--row table__row-button" type="button">View Monday</button></td></tr>
+                        <tr><th scope="row">Tuesday</th><td>Kitchen electricity meter</td><td class="table__numeric">9.25 kWh</td><td>Verified</td></tr>
+                        <tr><th scope="row">Wednesday</th><td>Garden workshop meter</td><td class="table__numeric">105.00 kWh</td><td>Verified</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Dense table</h3>
+            <div class="table__scroll" role="region" aria-labelledby="table-summary-caption" tabindex="0">
+                <table class="table table--dense">
+                    <caption class="table__caption" id="table-summary-caption">Summary totals</caption>
+                    <thead><tr><th scope="col">Meter</th><th scope="col" class="table__numeric">Energy used</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Kitchen</th><td class="table__numeric">27.75 kWh</td></tr>
+                        <tr><th scope="row">Workshop</th><td class="table__numeric">105.00 kWh</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Framed table and row states</h3>
+            <div class="table__frame" role="region" aria-labelledby="table-accounts-caption" tabindex="0">
+                <table class="table table--dense">
+                    <caption class="visually-hidden" id="table-accounts-caption">Sample accounts</caption>
+                    <thead><tr><th scope="col" class="table__numeric">ID</th><th scope="col">Account</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+                    <tbody>
+                        <tr><td class="table__numeric">1</td><th scope="row">North hub</th><td><span class="chip">Operator</span></td><td>Active</td><td><button class="button button--secondary button--row table__row-button" type="button">Inspect North hub</button></td></tr>
+                        <tr class="is-hover"><td class="table__numeric">14</td><th scope="row">East sensor</th><td><span class="chip">Reader</span></td><td>Active (hover)</td><td><button class="button button--secondary button--row table__row-button" type="button">Inspect East sensor</button></td></tr>
+                        <tr aria-selected="true"><td class="table__numeric">34</td><th scope="row">South relay</th><td><span class="chip">Admin</span></td><td>Active (selected)</td><td><button class="button button--secondary button--row table__row-button" type="button">Inspect South relay</button></td></tr>
+                        <tr><td class="table__numeric">42</td><th scope="row">West archive</th><td><span class="chip">Reader</span></td><td>Standby</td><td><button class="button button--secondary button--row table__row-button" type="button">Inspect West archive</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3>Example session history</h3>
+            <div class="table__frame" id="table-history">
+                <table class="table" aria-label="Example session history">
+                    <thead>
+                        <tr><th>Session</th><th>Activity</th><th>Status</th><th>Report</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">s-0042</th>
+                            <td>Built package<br>Ran tests<br>Saved report</td>
+                            <td><span class="badge badge--success">Completed</span></td>
+                            <td><button type="button" class="button button--secondary button--row table__row-button">View report</button></td>
+                            <td>
+                                <button type="button" class="icon-button button--row" aria-label="Actions for s-0042">
+                                    <svg class="icon" aria-hidden="true"><use href="#wf-table-icon-more"/></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pager">
+                <p class="pager__text">1 of 8 sessions</p>
+                <div class="pager__buttons table__load-more-buttons">
+                    <button class="button button--secondary" type="button">Load more</button>
+                </div>
+            </div>
+        </aside>
         <section id="wf-table" class="wireframe-screen" aria-labelledby="wf-table-title">
             <h2 id="wf-table-title">Sortable and filterable table</h2>
             <svg class="wf-table-sprite" aria-hidden="true" focusable="false">

@@ -13,6 +13,11 @@
   min-inline-size: 0;
 }
 
+.table__frame:has(> .table--summary) {
+  container-type: inline-size;
+  margin-block-end: var(--space-3);
+}
+
 .table__view [hidden]:not([hidden='until-found' i]) {
   display: none;
 }
@@ -125,6 +130,26 @@
   border-block-end: var(--border-width) solid var(--color-border);
   text-align: start;
   vertical-align: top;
+}
+
+.table tbody :is(th, td) {
+  vertical-align: baseline;
+}
+
+/* Let native column sizing track the longest visible label as rows change. */
+.table td:has(> .table__row-button:only-child) {
+  inline-size: 1%;
+}
+
+.table td > .table__row-button:only-child {
+  inline-size: 100%;
+  white-space: nowrap;
+}
+
+@media (any-pointer: coarse) {
+  .table--dense tr:has(> td > button) {
+    block-size: var(--target-min);
+  }
 }
 
 .table__view .table :is(th, td) {
@@ -376,15 +401,16 @@ a.table__head-label:is(:focus-visible, .is-focus) {
   white-space: nowrap;
 }
 
-.table__view .table th[scope='row'] > a {
+.table th[scope='row'] > a {
   display: inline-block;
   min-inline-size: var(--target-min);
   padding-block: var(--space-3);
   margin-block: calc(-1 * var(--space-3));
 }
 
-.table__view .table td.table__actions > button {
-  margin-block: calc(-1 * var(--space-3));
+.table__view .table td.table__actions > button[aria-haspopup="menu"] {
+  margin-block: calc((1lh - var(--target-min)) / 2);
+  vertical-align: middle;
 }
 
 .table__view .table td.table__actions > button:not([aria-haspopup='menu']) {
@@ -413,6 +439,57 @@ a.table__head-label:is(:focus-visible, .is-focus) {
     min-inline-size: var(--target-min);
     padding-block: var(--space-3);
     margin-block: calc(-1 * var(--space-3));
+  }
+}
+
+/* A static summary card pairs its title with the menu and puts the report below the fields. */
+@media (width < 48rem) {
+  .table--summary,
+  .table--summary tbody {
+    display: block;
+  }
+
+  .table--summary thead {
+    display: none;
+  }
+
+  .table--summary tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .table--summary :is(td, th) {
+    block-size: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table--summary td:last-child {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .table.table--summary td:has(> .table__row-button:only-child) {
+    grid-column: 1 / -1;
+    inline-size: fit-content;
+  }
+}
+
+/* Give enlarged activity and status text a full line each. */
+@container (width < 16em) {
+  .table--summary tr {
+    padding-inline: var(--space-2);
+  }
+
+  .table--summary td:not(:last-child) {
+    grid-column: 1 / -1;
+  }
+
+  .table--summary td > .table__row-button:only-child {
+    white-space: normal;
   }
 }
 
@@ -539,6 +616,12 @@ a.table__head-label:is(:focus-visible, .is-focus) {
 
 .table__view[data-table-cards]:not([data-table-measure]) .table td.table__actions > button {
   margin-block: 0;
+  white-space: normal;
+}
+
+.table__view[data-table-cards]:not([data-table-measure]) .table td:has(> .table__row-button),
+.table__view[data-table-cards]:not([data-table-measure]) .table td > .table__row-button {
+  inline-size: auto;
   white-space: normal;
 }
 

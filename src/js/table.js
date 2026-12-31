@@ -687,6 +687,12 @@ export function attachTable(root, options = {}) {
                 ? options.renderCell(row, column, { document: doc, index })
                 : (row[column.key] ?? '—');
             appendContent(cell, content);
+            for (const button of cell.querySelectorAll(':scope > button:is(.button, .icon-button)')) {
+                button.classList.add('button--row');
+                if (button.classList.contains('button')) {
+                    button.classList.add('table__row-button');
+                }
+            }
             tr.append(cell);
         });
         return tr;

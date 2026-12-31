@@ -2,6 +2,213 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { openGallery, selectGalleryLook, ring, expectRing, tokenColor, tokenLength, expectAnchored, smallTargets, styles, TEXT_200, TEXT_SPACING, escapingText } from './gallery-helpers.js';
 
+test('dense buttons own both visible edges and focus their painted border', async ({ page }) => {
+    const problems = await openGallery(page);
+    const buttons = page.locator('#table .table--dense .table__row-button');
+    expect(await buttons.count()).toBeGreaterThan(1);
+    for (const button of await buttons.all()) {
+        await button.scrollIntoViewIfNeeded();
+        await page.keyboard.press('Tab');
+        await button.focus();
+        const result = await button.evaluate(node => {
+            const box = node.getBoundingClientRect();
+            const face = getComputedStyle(node, '::after');
+            const inset = parseFloat(face.top);
+            const owns = y => document.elementFromPoint(box.x + box.width / 2, y)?.closest('button') === node;
+            return {
+                top: owns(box.top + inset + 1),
+                bottom: owns(box.bottom - inset - 1),
+                focus: face.boxShadow !== 'none' && parseFloat(face.marginTop) === 0
+            };
+        });
+        expect.soft(result).toEqual({ top: true, bottom: true, focus: true });
+    }
+    expect(problems).toEqual([]);
+});
+
+test('dense row focus paints one ring around the unchanged face', async ({ browser, baseURL }, testInfo) => {
+    const { viewport, colorScheme } = testInfo.project.use;
+    for (const hasTouch of [false, true]) {
+        for (const deviceScaleFactor of [1, 2]) {
+            const page = await browser.newPage({ baseURL, viewport, colorScheme, hasTouch, deviceScaleFactor });
+            try {
+                const problems = await openGallery(page);
+                page.on('requestfailed', request => problems.push(request.url()));
+                expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(hasTouch);
+                const button = page.locator('#table .table--dense .table__row-button').first();
+                await page.keyboard.press('Tab');
+                await button.evaluate(node => node.scrollIntoView({ block: 'center', inline: 'center' }));
+                await button.focus();
+                const box = await button.boundingBox();
+                const clip = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
+                const actual = await page.screenshot({ clip });
+                // Compare the entire target and its surroundings with only the face ring painted.
+                const expected = await page.screenshot({ clip, style: `
+                    .button--row:focus-visible { box-shadow: none !important; outline: none !important; }
+                    .button--row:focus-visible::after { margin: 0 !important; box-shadow: var(--focus-glow) !important; }
+                ` });
+                expect.soft(actual.equals(expected), `touch=${hasTouch}, DPR=${deviceScaleFactor}`).toBe(true);
+                await page.emulateMedia({ forcedColors: 'active' });
+                expect.soft(await button.evaluate(node => getComputedStyle(node, '::after').outlineStyle)).toBe('solid');
+                expect(problems).toEqual([]);
+            }
+            finally {
+                await page.close();
+            }
+        }
+    }
+});
+
+test('session history shows the framed row and pager at every width', { tag: '@any-theme' }, async ({ page }) => {
+    const problems = await openGallery(page);
+    const history = page.locator('#table-history');
+    await expect(history).toHaveCount(1, { timeout: 1000 });
+    await expect(history.locator('.table__frame .icon-button.button--row')).toHaveAccessibleName('Actions for s-0042');
+    await expect(history.locator('.pager__text')).toHaveText('1 of 8 sessions');
+    for (const width of [1440, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(history.locator('tr').last()).toHaveCSS('display', width < 768 ? 'grid' : 'table-row');
+        expect(await history.evaluate(el => el.querySelector('.table__frame').scrollWidth <= el.clientWidth)).toBe(true);
+        await expect(history.locator('.pager button')).toHaveText('Load more');
+    }
+    expect(problems).toEqual([]);
+});
+
+test('session cards contain enlarged text and controls', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
+    const problems = await openGallery(page);
+    await page.addStyleTag({ content: `${TEXT_200}\n${TEXT_SPACING}` });
+    const frame = page.locator('#table-history .table__frame');
+    for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect.soft(await frame.evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
+    }
+    expect(problems).toEqual([]);
+});
+
+test('button widths follow sorting, loading, filtering and cards', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const problems = await openGallery(page);
+    await page.evaluate(async () => {
+        const { createTable } = await import(new URL('../js/table.js', location.href).href);
+        const table = createTable(document, {
+            idPrefix: 'widths', caption: 'Reports', noun: ['report', 'reports'], urlState: false,
+            columns: [{ key: 'name', label: 'Name', type: 'text', filter: true },
+                { key: 'report', label: 'Report', type: 'text', sortable: false }],
+            rows: [{ name: 'Alpha', report: 'Open' }, { name: 'Beta', report: 'View report' }],
+            defaultSort: 'name', filters: { q: { default: '', trim: true } }, filterLabel: 'Find reports',
+            hasMore: true,
+            onLoadMore: async () => ({ rows: [{ name: 'Gamma', report: 'View the full report' }], hasMore: false }),
+            renderCell(row, column) {
+                if (column.key === 'name') {
+                    return row.name;
+                }
+                const button = document.createElement('button');
+                button.className = 'button button--secondary';
+                button.textContent = row.report;
+                return button;
+            }
+        });
+        table.element.id = 'widths';
+        document.querySelector('#table').append(table.element);
+    });
+    const view = page.locator('#widths');
+    const buttons = view.locator('tbody .table__row-button');
+    const widths = () => buttons.evaluateAll(nodes => nodes.map(node => node.offsetWidth));
+    await expect(buttons).toHaveCount(2);
+    const [initial] = await widths();
+    expect(await widths()).toEqual([initial, initial]);
+    await view.locator('thead button').first().click();
+    await expect(buttons.first()).toHaveText('View report');
+    expect(await widths()).toEqual([initial, initial]);
+    await view.locator('[data-table-load-more-button]').click();
+    await expect(buttons).toHaveCount(3);
+    const [loaded] = await widths();
+    expect(loaded).toBeGreaterThan(initial);
+    expect(await widths()).toEqual([loaded, loaded, loaded]);
+    const filter = view.locator('input').first();
+    await filter.fill('Alpha');
+    await expect(buttons).toHaveCount(1);
+    const [short] = await widths();
+    expect(short).toBeLessThan(initial);
+    await filter.fill('');
+    await expect(buttons).toHaveCount(3);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(view).toHaveAttribute('data-table-cards', '');
+    expect(await widths()).toEqual([loaded, initial, short]);
+    expect(problems).toEqual([]);
+});
+
+test('table rows share a first baseline and fit their action column', async ({ page }) => {
+    const problems = await openGallery(page);
+    const section = page.locator('#table');
+    if (process.env.TABLE_CAPTURE) {
+        const path = process.env.TABLE_CAPTURE + '-' + page.viewportSize().width + '-' +
+            await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        await section.screenshot({ path: path + '.png' });
+        for (const [index, table] of (await section.locator('table').all()).entries()) {
+            await table.screenshot({ path: path + '-' + index + '.png' });
+        }
+    }
+    const tables = section.locator('table:has(tbody td > .button)');
+    expect(await tables.count()).toBeGreaterThanOrEqual(2);
+    for (const table of await tables.all()) {
+        for (const dense of [false, true]) {
+            if (await table.evaluate(el => getComputedStyle(el.rows[1]).display === 'grid')) {
+                continue;
+            }
+            const metrics = await table.evaluate((element, compact) => {
+                element.classList.toggle('table--dense', compact);
+                return [...element.querySelectorAll('tbody tr:has(td > .button)')].map(row => {
+                    // An empty inline block rests on the text baseline, even at smaller font sizes.
+                    const lines = [...row.cells].filter(cell => !cell.querySelector('.icon-button')).map(cell => {
+                        const label = cell.querySelector('.button, .chip, .badge, a') ?? cell;
+                        const span = document.createElement('span');
+                        const marker = document.createElement('i');
+                        marker.style.display = 'inline-block';
+                        span.append(marker, ...label.childNodes);
+                        label.append(span);
+                        const y = marker.getBoundingClientRect().top;
+                        marker.remove();
+                        span.replaceWith(...span.childNodes);
+                        return y;
+                    });
+                    const box = row.getBoundingClientRect();
+                    const button = row.querySelector('.button');
+                    const action = button.getBoundingClientRect();
+                    const inset = parseFloat(getComputedStyle(button, '::after').top);
+                    return {
+                        target: Math.min(...[...row.querySelectorAll('button, a')].map(control =>
+                            Math.min(control.offsetHeight, control.offsetWidth))),
+                        spread: Math.max(...lines) - Math.min(...lines),
+                        gap: Math.min(action.top - box.top, box.bottom - action.bottom) + inset,
+                        width: action.width
+                    };
+                });
+            }, dense);
+            for (const { spread, gap, width, target } of metrics) {
+                expect.soft(target).toBeGreaterThanOrEqual(44);
+                expect.soft(spread).toBeLessThanOrEqual(1);
+                expect.soft(gap).toBeGreaterThanOrEqual(2);
+                expect.soft(width).toBe(metrics[0].width);
+            }
+        }
+    }
+    expect(problems).toEqual([]);
+});
+
+test('Load more ends at the table edge', { tag: ['@any-theme', '@any-width'] }, async ({ page }) => {
+    const problems = await openGallery(page);
+    const view = page.locator('#table [data-gallery-totals-table]');
+    for (const width of [320, 390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect.poll(() => view.evaluate(element => {
+            const edge = selector => element.querySelector(selector).getBoundingClientRect().right;
+            return Math.abs(edge('table') - edge('[data-table-load-more-button]'));
+        })).toBeLessThanOrEqual(1);
+    }
+    expect(problems).toEqual([]);
+});
+
 test('card toolbar centers selected text and paints the full focus ring', async ({ page }) => {
     const failures = [];
     page.on('requestfailed', request => failures.push(request.url()));

@@ -1020,6 +1020,10 @@ Toolbar. Filter fields and optional actions in one wrapping row above a table or
 ### table
 Data table ([table.css](../../src/css/components/table.css), [table.js](../../src/js/table.js)) built on [table-state.js](../../src/js/table-state.js), [menu.js](../../src/js/menu.js), [tooltip.js](../../src/js/tooltip.js), [field.js](../../src/js/field.js), and [live-region.js](../../src/js/live-region.js).
 - Preserve native table display, captions, column headers, and row headers.
+- Add `.button--row` to text or icon buttons in static rows. `createTable` applies it to direct cell buttons.
+- Use `.table--summary` for static five-column cards with a title, two fields, a report button and a menu.
+- Add `.table__row-button` to each direct text button for equal widths within its column.
+- Use `.pager__buttons.table__load-more-buttons` to keep Load more at the end edge.
 - Use `.table__numeric` for numeric alignment and tabular figures, and `.table__nowrap` for unbreakable cells in table mode.
 - Use `.table--dense` for reduced cell padding; nested controls keep their normal touch targets.
 - Share row spacing, surface, border, and text tokens without applying flex-based `.row` styling to table rows.

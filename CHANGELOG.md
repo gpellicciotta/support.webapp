@@ -10,6 +10,10 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.2-pre
+- DevEx: Checked keyboard focus on the visible face of compact row buttons.
+- Components: Stacked activity and status in narrow table cards to keep enlarged text and controls visible.
+- Components: Kept dense row clicks within their buttons and drew one focus ring without resizing the visible button.
+- Components: Aligned table text and compact row buttons on one baseline and matched button widths within each column.
 - Components: Centered selected text in card table toolbars and kept the full focus ring visible above adjacent cards.
 - Components: Added Report an Issue with app-approved paths, optional context, retry, discard confirmation and a persistent confirmation showing the issue ID.
 - Components: Enlarged the report expand mark, aligned context in a two-column card and clarified the confirmation.

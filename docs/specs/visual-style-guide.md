@@ -177,6 +177,9 @@ The ⋯ hides while the screen has no actions; if it had focus, focus moves to `
 Use the [Data table section](../../src/demo/visual-style-gallery.html#table) for structured records that users scan, sort, or filter.
 The sortable headers and the table sorting pattern were promoted from an app that already used them.
 - Use native `table.table` markup with a `caption`, `<th scope="col">` column headers, and `<th scope="row">` row headers.
+- Align the first lines of short and multiline cells. Keep badges and chips smaller on that baseline.
+- Keep row actions in their row. Use `.button--row` for compact borders and `.table__row-button` for equal widths.
+- Let single card actions use their natural width. Align Load more with the table’s end edge.
 - Wrap tables in `.table__scroll` or `.table__frame`; use `.table__view` for sortable, filterable, card-responsive views.
 - Import `createTable`, `attachTable`, `createTimeCell`, `attachTimeTooltips`, `populateSortSelect`, and `formatTableCsv` from [table.js](../../src/js/table.js).
 - Sortable headers place a full-cell `.table__sort` button inside `<th scope="col">`, setting `aria-sort="ascending"` or `aria-sort="descending"` on the active column only.

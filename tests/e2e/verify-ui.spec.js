@@ -117,12 +117,14 @@ function collect() {
         if (document.activeElement === el) {
             el.blur();
         }
-        const before = getComputedStyle(el).boxShadow;
+        const face = el.classList.contains('button--row') ? '::after' : null;
+        const before = getComputedStyle(el, face).boxShadow;
         el.focus();
-        const focused = getComputedStyle(el);
+        const focused = getComputedStyle(el, face);
         out.focus.push({ where: describe(el), focusVisible: el.matches(':focus-visible'), outlineStyle: focused.outlineStyle,
             outlineWidth: parseFloat(focused.outlineWidth), outlineColor: focused.outlineColor, boxShadow: focused.boxShadow,
-            boxShadowBefore: before, specimen: el.classList.contains('is-focus'), layers: layers(el.parentElement), innerLayers: layers(el) });
+            boxShadowBefore: before, rowFace: Boolean(face), specimen: el.classList.contains('is-focus'),
+            layers: layers(el.parentElement), innerLayers: layers(el) });
         el.blur();
     }
     return out;
@@ -299,6 +301,10 @@ export function focusProblems(records, canvas) {
             // A glow: the first solid layer is the contour, and the next blurred layer is its halo.
             const layers = shadowLayers(record.boxShadow);
             const contour = layers.find((layer) => layer.blur === 0 && layer.spread >= MIN_FOCUS_OUTLINE_PX);
+            if (record.rowFace && !contour) {
+                problems.push(`${record.where}: no visible focus indicator`);
+                continue;
+            }
             const color = contour && parseColor(contour.color);
             if (!color) {
                 continue;
@@ -432,6 +438,9 @@ test('reports injected overflow, contrast, target, and focus violations', async 
             <p id="faint">Faint placeholder text</p>
             <button id="tiny" type="button">x</button>
             <button id="unringed" type="button">Placeholder action</button>
+            <button id="missing" class="button button--row" type="button">Missing ring</button>
+            <button id="thin" class="button button--row" type="button">Thin ring</button>
+            <button id="weak" class="button button--row" type="button">Weak ring</button>
             <button id="faint-glow" type="button">Faint glow action</button>
             <div id="wide">Wide placeholder</div>
             <label id="inactive"><input type="radio" disabled>Inactive placeholder</label></div>`);
@@ -440,7 +449,9 @@ test('reports injected overflow, contrast, target, and focus violations', async 
         Object.assign(document.getElementById('tiny').style, { width: '10px', height: '10px', padding: '0' });
         Object.assign(document.getElementById('unringed').style, { outline: 'none', boxShadow: 'none', minHeight: '3rem', minWidth: '3rem' });
         const faint = document.createElement('style');
-        faint.textContent = `#faint-glow:focus-visible { box-shadow: 0 0 0 2px ${ground}; }`;
+        faint.textContent = `#missing:focus-visible::after { outline: none; box-shadow: none; }
+            #thin:focus-visible::after { box-shadow: 0 0 0 1px black; }
+            #weak:focus-visible::after, #faint-glow:focus-visible { box-shadow: 0 0 0 2px ${ground}; }`;
         document.head.append(faint);
         Object.assign(document.getElementById('wide').style, { width: '300vw' });
         Object.assign(document.getElementById('inactive').style, { color: ground });
@@ -450,6 +461,9 @@ test('reports injected overflow, contrast, target, and focus violations', async 
     expect(problems.some((problem) => problem.startsWith('p#faint') && problem.includes('contrast'))).toBe(true);
     expect(problems.some((problem) => problem.startsWith('button#tiny: target 10x10px'))).toBe(true);
     expect(problems).toContain('button#unringed: no visible focus indicator');
+    expect(problems).toContain('button#missing.button.button--row: no visible focus indicator');
+    expect(problems).toContain('button#thin.button.button--row: no visible focus indicator');
+    expect(problems.some((problem) => problem.startsWith('button#weak.button.button--row: focus contour contrast 1.00'))).toBe(true);
     expect(problems.some((problem) => problem.startsWith('button#faint-glow: focus contour contrast 1.00'))).toBe(true);
     // WCAG exempts the text of inactive controls, so a label of a disabled control is not checked.
     expect(problems.filter((problem) => problem.startsWith('label#inactive'))).toEqual([]);

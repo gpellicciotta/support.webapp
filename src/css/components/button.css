@@ -119,6 +119,66 @@
   font-size: var(--text-sm);
 }
 
+.button.button--row,
+.button--row:not(.button) {
+  position: relative;
+  isolation: isolate;
+  min-block-size: var(--target-min);
+  padding-block: 0;
+  margin-block: min(0px, (1lh - var(--target-min)) / 2);
+  border-width: 0;
+  background-clip: text;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+
+.button--row:not(.button) {
+  vertical-align: middle;
+}
+
+/* Paint the inherited variant inside the full-size interactive box. */
+.button--row::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: max(0px, (var(--target-min) - 1lh) / 2 - var(--border-width));
+  z-index: -1;
+  background-color: inherit;
+  border: inherit;
+  border-width: var(--border-width);
+  border-radius: inherit;
+}
+
+/* Keep mouse hit areas within even the narrowest dense row padding. */
+@media not (any-pointer: coarse) {
+  .button--row {
+    clip-path: inset(max(0px, (var(--target-min) - 1lh) / 2 - var(--space-1)) calc(-1 * var(--focus-ring-width)));
+  }
+}
+
+/* Keep the target invisible and paint focus only around the compact face. */
+.button--row:is(:focus-visible, .is-focus),
+.button--row[class*="button--danger"]:is(:focus-visible, .is-focus) {
+  box-shadow: none;
+  outline: none;
+}
+
+.button--row:is(:focus-visible, .is-focus)::after {
+  box-shadow: var(--focus-glow);
+  clip-path: inset(calc(-1 * var(--focus-ring-width)));
+}
+
+/* Both text and icon variants use the same danger modifier. */
+.button--row[class*="button--danger"]:is(:focus-visible, .is-focus)::after {
+  box-shadow: var(--focus-glow-danger);
+}
+
+@media (forced-colors: active) {
+  .button--row:is(:focus-visible, .is-focus)::after {
+    outline: var(--focus-ring-width) solid Highlight;
+  }
+}
+
 /* Disabled comes last, so no variant or state overrides it. */
 .button:is(:disabled, [aria-disabled='true']) {
   border-color: var(--color-border);
