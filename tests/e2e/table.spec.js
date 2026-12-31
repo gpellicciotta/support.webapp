@@ -138,6 +138,52 @@ test('button widths follow sorting, loading, filtering and cards', { tag: ['@any
     expect(problems).toEqual([]);
 });
 
+test('dense cards with buttons hold their fields on touch screens', { tag: ['@any-theme', '@any-width'] }, async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true });
+    try {
+        const problems = await openGallery(page);
+        expect(await page.evaluate(() => matchMedia('(any-pointer: coarse)').matches)).toBe(true);
+        await page.evaluate(async () => {
+            const { createTable } = await import(new URL('../js/table.js', location.href).href);
+            for (const kind of ['button', 'plain']) {
+                const table = createTable(document, {
+                    idPrefix: `touch-${kind}`, caption: 'Files', noun: ['type', 'types'], urlState: false,
+                    columns: ['name', 'files', 'lines', 'status'].map(key => ({ key, label: key, type: 'text' })),
+                    rows: [{ name: 'Alpha', files: '2', lines: '4', status: 'Open' }, { name: 'Beta', files: '1', lines: '9', status: 'Done' }],
+                    defaultSort: 'name',
+                    renderCell(row, column) {
+                        if (column.key !== 'status') {
+                            return row[column.key];
+                        }
+                        const button = document.createElement('button');
+                        button.className = kind === 'button' ? 'button button--secondary' : '';
+                        button.textContent = row.status;
+                        return button;
+                    }
+                });
+                table.element.id = `touch-${kind}`;
+                table.element.querySelector('table').classList.add('table--dense');
+                document.querySelector('#table').append(table.element);
+            }
+            // A static summary card has its own layout rules.
+            document.querySelector('#table-history table').classList.add('table--dense');
+        });
+        for (const id of ['touch-button', 'touch-plain', 'table-history']) {
+            const rows = page.locator(`#${id} tbody tr`);
+            await expect(rows.first()).toHaveCSS('display', 'grid');
+            const spill = await rows.evaluateAll(nodes => nodes.map(row => {
+                const bottom = Math.max(...[...row.children].map(cell => cell.getBoundingClientRect().bottom));
+                return Math.max(0, Math.round(bottom - row.getBoundingClientRect().bottom));
+            }));
+            expect.soft(spill, id).toEqual(spill.map(() => 0));
+        }
+        expect(problems).toEqual([]);
+    }
+    finally {
+        await page.close();
+    }
+});
+
 test('table rows share a first baseline and fit their action column', async ({ page }) => {
     const problems = await openGallery(page);
     const section = page.locator('#table');
