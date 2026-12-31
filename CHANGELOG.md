@@ -9,7 +9,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## v1.2.1-pre
+## v1.2.1 [released: 2026-12-31]
 - Components: Fixed overlapping cards of dense tables with row buttons on touch screens.
 
 ## v1.2.0 [released: 2026-12-31]
