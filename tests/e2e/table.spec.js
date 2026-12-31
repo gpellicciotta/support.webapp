@@ -138,7 +138,7 @@ test('button widths follow sorting, loading, filtering and cards', { tag: ['@any
     expect(problems).toEqual([]);
 });
 
-test('dense cards with buttons hold their fields on touch screens', { tag: ['@any-theme', '@any-width'] }, async ({ browser, baseURL }) => {
+test('dense cards with buttons hold their fields on touch screens', { tag: '@any-theme' }, async ({ browser, baseURL }) => {
     const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true });
     try {
         const problems = await openGallery(page);
