@@ -989,7 +989,8 @@
     "icon-events",
     "icon-logs",
     "icon-broadcast",
-    "icon-note"
+    "icon-note",
+    "icon-issue-report"
   ],
   "components": [
     "button",

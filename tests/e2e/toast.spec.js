@@ -108,3 +108,36 @@ test('toast Undo, Ctrl+Z, expiry, and modal holding', async ({ page }, testInfo)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(problems).toEqual([]);
 });
+
+test('a toast keeps its message on one line where the screen has room', { tag: '@any-theme' }, async ({ page }) => {
+    const problems = await openGallery(page);
+    await page.evaluate(async () => {
+        const { createToast } = await import(new URL('../js/toast.js', location.href).href);
+        const toaster = createToast({ document });
+        const settings = { persistent: true, actionLabel: 'Close', onAction: () => {} };
+        toaster.show('The issue (with ID #0124) has been reported.', settings);
+        toaster.show('Could not download session-s-0042-raw.log: the server is busy.', { ...settings, actionLabel: 'Try again' });
+        toaster.show('This message has far more words than a toast should hold. '.repeat(6), settings);
+    });
+    const toasts = page.locator('body > .toast-region .toast');
+    await expect(toasts).toHaveCount(3);
+    const lines = () => toasts.locator('.toast__text').evaluateAll(texts => texts.map(text => {
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        return new Set([...range.getClientRects()].map(rect => Math.round(rect.top))).size;
+    }));
+    const wide = page.viewportSize().width >= 1024;
+    const [receipt, failure, long] = await lines();
+    if (wide) {
+        expect([receipt, failure]).toEqual([1, 1]);
+    }
+    expect(long).toBeGreaterThan(1);
+    for (const toast of await toasts.all()) {
+        const { x, width } = await toast.boundingBox();
+        expect(x).toBeGreaterThanOrEqual(0);
+        expect(x + width).toBeLessThanOrEqual(page.viewportSize().width);
+        // A long message keeps a readable line length.
+        expect(width).toBeLessThanOrEqual(760);
+    }
+    expect(problems).toEqual([]);
+});

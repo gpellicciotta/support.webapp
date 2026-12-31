@@ -1,6 +1,55 @@
 import { expect, test } from '@playwright/test';
 import { TEXT_200, TEXT_SPACING } from './gallery-helpers.js';
 
+test('keeps a red discard border without relative colors', async ({ page }) => {
+    await page.route('**/base.css', async route => {
+        const response = await route.fetch();
+        const body = (await response.text()).replaceAll('hsl(from', 'unsupported(from');
+        await route.fulfill({ response, body });
+    });
+    await page.goto('/demo/issue-report.html');
+    await page.locator('select').selectOption({ label: 'Filled' });
+    await page.keyboard.press('Escape');
+    const border = page.locator('[data-confirm]:visible');
+    const expected = await border.evaluate(node => {
+        node.style.color = 'color-mix(in srgb, red 75%, var(--color-danger))';
+        return getComputedStyle(node).color;
+    });
+    await expect(border).toHaveCSS('border-top-color', expected, { timeout: 1000 });
+});
+
+test('refreshes demo context and shares the existing receipt region', { tag: '@any-theme' }, async ({ page }) => {
+    await page.goto('/demo/issue-report.html');
+    const region = page.locator('.toast-region');
+    expect(await region.count()).toBe(1);
+    const original = await region.elementHandle();
+    for (const state of ['Empty', 'Filled']) {
+        await page.locator('select').selectOption({ label: state });
+        const dialog = page.getByRole('dialog');
+        await dialog.getByText('Show context details').click();
+        await expect(dialog.getByText(state, { exact: true })).toBeVisible();
+        await dialog.getByText(state === 'Empty' ? 'Cancel' : 'Send', { exact: true }).click();
+    }
+    await expect(region.locator('.toast')).toHaveText(/#124/);
+    await expect(region).toHaveCount(1);
+    expect(await original.evaluate(node => node.isConnected)).toBe(true);
+});
+
+test('draws the shared header glyph in every look', { tag: '@any-theme' }, async ({ page }) => {
+    for (const look of ['neutral', 'bright', 'warm']) {
+        await page.goto(`/demo/issue-report.html?look=${look}`);
+        const glyph = page.locator('.icon-button use');
+        await expect(glyph).toHaveAttribute('href', new RegExp(`/${look}/icons.svg#icon-issue-report$`));
+        const paths = await glyph.evaluate(async node => {
+            const response = await fetch(node.getAttribute('href'));
+            const sprite = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+            return [...sprite.querySelectorAll('#icon-issue-report path')].map(path => path.getAttribute('d'));
+        });
+        expect(paths).toEqual(['M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2Z', 'M12 7v4m0 3h.01']);
+        await expect.poll(() => glyph.evaluate(node => node.getBBox().width)).toBeGreaterThan(0);
+    }
+});
+
 test('reports by keyboard and displays each gallery state', async ({ page }, info) => {
     const problems = [];
     page.on('console', message => message.type() === 'error' && problems.push(message.text()));

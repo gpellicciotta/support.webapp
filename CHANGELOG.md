@@ -10,12 +10,14 @@ All notable changes to this project are documented here.
 ---
 
 ## v1.1.2-pre
+- Components: Widened toasts, so a message keeps to one line wherever the screen has room for it.
+- Components: Added Report an Issue with app-approved paths, context read at each opening, retry and discard confirmation.
+  A persistent toast shows the issue ID, in the app's own toast region when it passes one. Every look has the header icon.
 - DevEx: Checked keyboard focus on the visible face of compact row buttons.
 - Components: Stacked activity and status in narrow table cards to keep enlarged text and controls visible.
 - Components: Kept dense row clicks within their buttons and drew one focus ring without resizing the visible button.
 - Components: Aligned table text and compact row buttons on one baseline and matched button widths within each column.
 - Components: Centered selected text in card table toolbars and kept the full focus ring visible above adjacent cards.
-- Components: Added Report an Issue with app-approved paths, optional context, retry, discard confirmation and a persistent confirmation showing the issue ID.
 - Components: Enlarged the report expand mark, aligned context in a two-column card and clarified the confirmation.
 - Components: Stacked report context values below labels when enlarged text leaves insufficient column space.
 - Docs: Designed Report an Issue with a header shortcut, optional context and a persistent confirmation showing the report ID.

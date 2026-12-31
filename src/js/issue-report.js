@@ -4,6 +4,7 @@ import { createToast } from './toast.js';
 
 const defaults = {
     heading: 'Report an Issue', title: 'Title (optional)', text: 'What went wrong or could be better?',
+    readonlyHint: 'Leave out passwords and access tokens.',
     hint: 'Required. Leave out passwords and access tokens.', include: 'Include context',
     details: 'Show context details', cancel: 'Cancel', send: 'Send', retry: 'Retry', close: 'Close',
     question: 'Discard your report?', keep: 'Keep editing', discard: 'Discard',
@@ -57,6 +58,16 @@ function snapshot(doc, context, labels) {
         .map(([label, value]) => ({ label: String(label), value: String(value) }));
 }
 
+function contextRows(doc, context, labels) {
+    try {
+        return snapshot(doc, (typeof context === 'function' ? context() : context) ?? {}, labels);
+    }
+    catch {
+        // A failing app must still be able to report the problem.
+        return snapshot(doc, {}, labels);
+    }
+}
+
 export function createIssueReport(doc, options) {
     const root = doc.createElement('dialog');
     const id = 'issue-report-' + ++sequence;
@@ -103,8 +114,11 @@ export function createIssueReport(doc, options) {
     return attachIssueReport(root, options);
 }
 
-export function attachIssueReport(root, { context = {}, onSubmit, labels: overrides } = {}) {
+export function attachIssueReport(root, { context = {}, onSubmit, toaster, labels: overrides } = {}) {
     const labels = { ...defaults, ...overrides };
+    if (!onSubmit) {
+        labels.hint = labels.readonlyHint;
+    }
     const doc = root.ownerDocument;
     const find = selector => root.querySelector(selector);
     for (const node of root.querySelectorAll('[data-label]')) {
@@ -113,6 +127,7 @@ export function attachIssueReport(root, { context = {}, onSubmit, labels: overri
     const form = find('form');
     const title = find('[name=title]');
     const text = find('textarea');
+    text.required = Boolean(onSubmit);
     const include = find('[role=switch]');
     const send = find('[type=submit]');
     const cancel = find('[data-label=cancel]');
@@ -124,7 +139,7 @@ export function attachIssueReport(root, { context = {}, onSubmit, labels: overri
     const events = new doc.defaultView.AbortController();
     const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: events.signal });
     let details;
-    let toaster;
+    let ownToaster;
     let busy = false;
     let rows = [];
 
@@ -156,7 +171,7 @@ export function attachIssueReport(root, { context = {}, onSubmit, labels: overri
         }
         details ??= attachCollapsible(find('.collapsible'));
         clear();
-        rows = snapshot(doc, context, labels);
+        rows = contextRows(doc, context, labels);
         for (const { label, value } of rows) {
             const term = doc.createElement('dt');
             const definition = doc.createElement('dd');
@@ -198,7 +213,8 @@ export function attachIssueReport(root, { context = {}, onSubmit, labels: overri
         error.hidden = true;
         update();
         try {
-            const { id } = await onSubmit({ title: title.value.trim(), text: text.value, context: include.checked ? rows : [] });
+            const answer = await onSubmit({ title: title.value.trim(), text: text.value, context: include.checked ? rows : [] });
+            const id = answer?.id;
             if (events.signal.aborted) {
                 return;
             }
@@ -206,14 +222,14 @@ export function attachIssueReport(root, { context = {}, onSubmit, labels: overri
                 throw new Error(labels.error);
             }
             finish();
-            toaster ??= createToast({ document: doc });
-            toaster.show(lines(labels.sent).replace('{{id}}', () => id), {
+            const receipt = toaster ?? (ownToaster ??= createToast({ document: doc }));
+            receipt.show(lines(labels.sent).replace('{{id}}', () => id), {
                 persistent: true, actionLabel: labels.close, onAction: () => {}
             });
         }
         catch (reason) {
             if (!events.signal.aborted) {
-                error.textContent = lines(overrides?.error || reason?.message || (typeof reason === 'string' && reason) || labels.error);
+                error.textContent = lines(reason?.message || (typeof reason === 'string' && reason) || labels.error);
                 error.hidden = false;
             }
         }
@@ -246,7 +262,7 @@ export function attachIssueReport(root, { context = {}, onSubmit, labels: overri
         }
         clear();
         details?.destroy();
-        toaster?.destroy();
+        ownToaster?.destroy();
     }
     return { element: root, open, close, destroy };
 }

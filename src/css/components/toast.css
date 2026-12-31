@@ -14,7 +14,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) min(var(--space-3), 3.75vw);
-  max-inline-size: min(100%, var(--width-side-panel));
+  max-inline-size: min(100%, var(--width-reading));
   padding-inline: min(var(--space-4), 5vw) min(var(--space-1), 1.25vw);
   padding-block: var(--space-1);
   border: var(--border-width) solid var(--color-border);

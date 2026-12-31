@@ -1,5 +1,5 @@
 <!-- First-party warm glyphs, MIT, copyright 2026 Giovanni Pellicciotta.
-Core and gallery supplements from neutral (MIT): icon-status-todo, icon-status-in-progress, icon-status-completed, icon-status-cancelled, icon-clock, icon-help, icon-more, icon-back, icon-plus, icon-search, icon-sort, icon-chevron-down, icon-chevron-up, icon-settings, icon-bell, icon-sync-local, icon-sync-synced, icon-sync-syncing, icon-sync-offline, icon-sync-sign-in, icon-sync-error, icon-nav-menu, icon-nav-collapse, icon-nav-hide, icon-nav-close, icon-refresh, icon-overview, icon-sessions, icon-events, icon-logs, icon-broadcast. -->
+Core and gallery supplements from neutral (MIT): icon-status-todo, icon-status-in-progress, icon-status-completed, icon-status-cancelled, icon-clock, icon-help, icon-issue-report, icon-more, icon-back, icon-plus, icon-search, icon-sort, icon-chevron-down, icon-chevron-up, icon-settings, icon-bell, icon-sync-local, icon-sync-synced, icon-sync-syncing, icon-sync-offline, icon-sync-sign-in, icon-sync-error, icon-nav-menu, icon-nav-collapse, icon-nav-hide, icon-nav-close, icon-refresh, icon-overview, icon-sessions, icon-events, icon-logs, icon-broadcast. -->
 <svg xmlns="http://www.w3.org/2000/svg">
 <symbol id="icon-counters" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></symbol>
 <symbol id="icon-todos" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
@@ -52,6 +52,10 @@ Core and gallery supplements from neutral (MIT): icon-status-todo, icon-status-i
     <circle cx="12" cy="12" r="9"/>
     <path d="M12 7v5l3 2"/>
   </symbol>
+<symbol id="icon-issue-report" viewBox="0 0 24 24">
+  <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2Z"/>
+  <path d="M12 7v4m0 3h.01"/>
+</symbol>
 <symbol id="icon-help" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="9"/>
     <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2M12 16.5h.01"/>

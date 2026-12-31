@@ -625,7 +625,13 @@ We keep the header icon on phones. Its tooltip and accessible name are “Report
 The [Help page](#help-page) keeps its existing email option.
 
 #### Construction and ownership
-- `createIssueReport(document, { context, onSubmit, labels })` builds the root.
+- `createIssueReport(document, { context, onSubmit, toaster, labels })` builds the root.
+- We use `createIcon(document, 'issue-report')` with the active look’s sprite for the header button.
+- We pass a context object or a synchronous function returning one. Each opening takes a fresh snapshot.
+- If the function throws or returns nothing, `null` or unusable data, we show only automatic details.
+- We can pass the app’s `toaster` for receipts. The panel destroys only a toaster it creates itself.
+- A rejection message takes precedence over `labels.error`. We can customize read-only guidance with `labels.readonlyHint`.
+- Read-only reports ignore `labels.hint`. The default `labels.readonlyHint` is “Leave out passwords and access tokens.”
 - `attachIssueReport(root, options)` enhances an existing root with the same options.
 - We use the dialog markup from `createIssueReport` and mount it before opening so context controls resolve their IDs.
 - For Actions, we pass the menu button to `open` after closing the menu.
@@ -1227,6 +1233,7 @@ The skeleton shows enhanced state; remove `hidden` for the readable, script-free
 
 ### toast
 Toast. The toast region sits in the shell's overlay layer; the live region announces the text.
+A toast grows with its message up to `--width-reading`, so it breaks the message only when the screen or that width leaves no room.
 `toast.js` uses `file-download.js` when `download` (`{ json | blob | source | url, filename, label? }` or a `createFileDownload` handle) is passed, making the toast persistent by default.
 Its button carries `data-toast-action="download"`, ignores `Ctrl+Z`, and revokes its object URL when dismissed.
 

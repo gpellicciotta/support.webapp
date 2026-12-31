@@ -343,6 +343,9 @@ Each draws the menu lines with a shortened bottom line and a symbol in the botto
 - `icon-broadcast`: megaphone with waves for the Broadcasts screen.
 - `icon-note`: folded note for the Changelog screen.
 
+**[Decided]** The core list adds `icon-issue-report`, a speech bubble with an exclamation mark, for Report an Issue.
+**[Why]** Every app opens the same panel from its header, so every look must have the glyph.
+
 ### Focus
 - One global `:focus-visible` glow marks focus, from [reset.css](../../src/css/reset.css).
 - The glow is a solid `--focus-ring-width` contour in `--color-focus`, plus a soft halo at 20% of that color.

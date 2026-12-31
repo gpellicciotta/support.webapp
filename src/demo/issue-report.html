@@ -13,12 +13,7 @@
     <header class="app__top-bar">
         <h1 class="app__brand">Help</h1>
         <div class="app__top-actions">
-            <button type="button" class="icon-button" title="Report an issue" aria-label="Report an issue">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2Z"/>
-                    <path d="M12 7v4m0 3h.01"/>
-                </svg>
-            </button>
+            <button type="button" class="icon-button" title="Report an issue" aria-label="Report an issue"></button>
         </div>
     </header>
     <main class="app__main">
@@ -44,9 +39,24 @@
         </section>
     </main>
     <script type="module">
+        import { createToast } from '../js/toast.js';
         import { createIssueReport } from '../js/issue-report.js';
+        import { createIcon, setSpriteUrl } from '../js/icon.js';
 
-        const context = { screen: 'Help', version: '1.1.1', lastError: 'Search timed out.', extra: { Project: 'Customer portal' } };
+        const stylesheet = document.querySelector('link[rel=stylesheet]');
+        const look = new URLSearchParams(location.search).get('look');
+        if (['bright', 'warm'].includes(look)) {
+            stylesheet.href = `../looks/${look}/index.css`;
+        }
+        setSpriteUrl(new URL('icons.svg', stylesheet.href).href);
+        document.querySelector('.icon-button').append(createIcon(document, 'issue-report'));
+
+        const select = document.querySelector('select');
+        const toaster = createToast({ document });
+        const context = () => ({
+            screen: 'Help', version: '1.1.1', lastError: 'Search timed out.',
+            extra: { Project: 'Customer portal', Example: select.selectedIndex ? select.value : 'Manual' }
+        });
         let attempt;
         async function onSubmit() {
             const state = attempt;
@@ -59,9 +69,8 @@
             }
             return { id: '124' };
         }
-        const report = createIssueReport(document, { context, onSubmit });
+        const report = createIssueReport(document, { context, onSubmit, toaster, labels: { error: 'Service unavailable.' } });
         const preview = createIssueReport(document, { context });
-        const select = document.querySelector('select');
         const menu = document.querySelector('details');
         for (const button of document.querySelectorAll('button')) {
             button.onclick = () => {
@@ -75,9 +84,9 @@
             if (!select.selectedIndex) {
                 return;
             }
-            select.selectedIndex = 0;
             const controller = state === 'Read-only' ? preview : report;
             controller.open(select);
+            select.selectedIndex = 0;
             const form = controller.element.querySelector('form');
             if (state !== 'Empty') {
                 form.querySelector('input').value = 'Help search times out';
